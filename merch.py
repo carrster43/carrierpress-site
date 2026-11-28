@@ -85,9 +85,9 @@ CUBEMELON_BOOKS = {
     "the-first-flicker", "static-orchard", "the-loop-that-spoke", "the-broken-save",
     "the-moving-line", "the-between-badge",
 }
-# What a Cubemelon book page shows from that group: tees, hoodies and the sheet.
-CUBEMELON_ON_BOOKS = ("Tee (Adult)", "Tee (Youth)", "Hoodie (Adult)", "Hoodie (Youth)", "Crew Sticker Sheet")
-# Sorted past the 8 tile cap so the sticker sheet shows in its place (author 11-28);
+# What a Cubemelon book page shows from that group: tees, hoodies and the kids sheet (author 11-28).
+CUBEMELON_ON_BOOKS = ("Tee (Adult)", "Tee (Youth)", "Hoodie (Adult)", "Hoodie (Youth)", "Kids Sticker Sheet")
+# Sorted past the 8 tile cap so the kids sticker sheet shows in its place (author 11-28);
 # it stays one tap away on /shop/.
 PAST_CAP = ("Crew Hoodie (Youth)",)
 
