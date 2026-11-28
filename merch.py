@@ -85,8 +85,11 @@ CUBEMELON_BOOKS = {
     "the-first-flicker", "static-orchard", "the-loop-that-spoke", "the-broken-save",
     "the-moving-line", "the-between-badge",
 }
-# What a Cubemelon book page shows from that group: the tees and the sheet.
+# What a Cubemelon book page shows from that group: tees, hoodies and the sheet.
 CUBEMELON_ON_BOOKS = ("Tee (Adult)", "Tee (Youth)", "Hoodie (Adult)", "Hoodie (Youth)", "Crew Sticker Sheet")
+# Sorted past the 8 tile cap so the sticker sheet shows in its place (author 11-28);
+# it stays one tap away on /shop/.
+PAST_CAP = ("Crew Hoodie (Youth)",)
 
 MAX = 8  # tiles in one strip; the rest are a tap away on /shop/
 
@@ -105,7 +108,7 @@ def _rank(title):
     t = title.lower()
     for i, k in enumerate(("book cover poster", "book cover canvas", "book cover note card",
                            "t-shirt", "quote card", "plate poster", "plate canvas", "plate note card",
-                           "tee (adult)", "tee (youth)", "hoodie (adult)", "hoodie (youth)", "sticker sheet")):
+                           "tee (adult)", "tee (youth)", "sticker sheet", "hoodie (adult)", "hoodie (youth)")):
         if k in t:
             return i
     return 99
@@ -120,7 +123,7 @@ def products_for(slug):
     if slug in CUBEMELON_BOOKS:
         out += [i for i in _items() if i["group"] == "cubemelon"
                 and any(i["title"].endswith(k) for k in CUBEMELON_ON_BOOKS)]
-    return sorted(out, key=lambda i: _rank(i["title"]))
+    return sorted(out, key=lambda i: (i["title"].endswith(PAST_CAP), _rank(i["title"])))
 
 
 def _price(i):
