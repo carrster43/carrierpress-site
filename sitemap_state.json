@@ -660,8 +660,8 @@
     "sha256": "ba4f139f5bcdc772a96ae426928178f0cfd64aae550c2845aa70d38bbeb36576"
   },
   "/catalog/": {
-    "lastmod": "2026-11-27",
-    "sha256": "182e3ba79976e658d5bbb3edd2bfff4f17340b89f10ab37365bc76c9e23f5cca"
+    "lastmod": "2026-11-28",
+    "sha256": "525af41b9d2c9f1ce95d65defeb1d706f27a955c4c9d2f1bdb22e06f36e8652b"
   },
   "/channelmarks/": {
     "lastmod": "2026-11-28",
@@ -1088,8 +1088,8 @@
     "sha256": "543c120482dc49e6e75a0a8e6bc4849dc59ae7c42810b047e51e0a76e7060ec3"
   },
   "/shop/": {
-    "lastmod": "2026-11-27",
-    "sha256": "0cc5598144b33d6594a509b4a21181df9e5b8acb053f43ddb1a09edb28384d34"
+    "lastmod": "2026-11-28",
+    "sha256": "6657e062cebb22190e612e095f6450f926fa0423c6f1c6180db569cd6d94212a"
   },
   "/soleledger/": {
     "lastmod": "2026-11-28",
@@ -1168,7 +1168,7 @@
     "sha256": "a320fc65ac88b363ccc2702a3feaeb77652220533746179d65b9e38cac6c5962"
   },
   "/young-readers/": {
-    "lastmod": "2026-11-27",
-    "sha256": "8a95e274f0d083fda5520f78f70136c7134eccd08544b3aaa4470e68838cfd65"
+    "lastmod": "2026-11-28",
+    "sha256": "10306785d7d23435efbef08053d76c34d833320fc7eb0ed8f2bd5e5baee7e1d8"
   }
 }

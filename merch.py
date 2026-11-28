@@ -178,7 +178,7 @@ def book_strip(slug):
 def comics_strip():
     """Captain Cubemelon tees and stickers, under the comics band."""
     items = [i for i in _items() if i["group"] == "cubemelon"]
-    order = ("Tee (Adult)", "Tee (Youth)", "Hoodie", "Crew Sticker Sheet", "Captain Cubemelon Sticker", "Poster")
+    order = ("Tee (Adult)", "Tee (Youth)", "Hoodie", "Crew Sticker Sheet", "Kids Sticker Sheet", "Captain Cubemelon Sticker", "Poster")
     items.sort(key=lambda i: next((n for n, k in enumerate(order) if k in i["title"]), 99))
     if not items:
         return ""
