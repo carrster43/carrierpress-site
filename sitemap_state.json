@@ -661,7 +661,7 @@
   },
   "/catalog/": {
     "lastmod": "2026-11-28",
-    "sha256": "2e89d68c73acbda03e9746cda48c6bade983379a5aba2142255fd6056c427d2d"
+    "sha256": "ebe5c650a92a816208c861199c803bf66d4c6f764072028c6508dd2db8fd75e3"
   },
   "/channelmarks/": {
     "lastmod": "2026-11-28",
@@ -688,7 +688,7 @@
     "sha256": "5f3f5d743c17f27ebc0bec997445d0b47214ea8a5eeda65e9f4828dc57250768"
   },
   "/fair/": {
-    "lastmod": "2026-11-27",
+    "lastmod": "2026-11-28",
     "sha256": "52b8c29cddc141f4e270200e64de50ae367a8333f1f1abc6779cf7efb4aef900"
   },
   "/fiction/": {
@@ -1089,7 +1089,7 @@
   },
   "/shop/": {
     "lastmod": "2026-11-28",
-    "sha256": "131d6c05d3eda0d6bf936dc92624f42ffb7f675997fca5689cb8ad1a68bebbad"
+    "sha256": "d2334a83bc583e1be919611bc6cd917c1597c190111a8c889d7f71dfe5127197"
   },
   "/soleledger/": {
     "lastmod": "2026-11-28",
@@ -1148,7 +1148,7 @@
     "sha256": "f293647b1950ad7d28f0498bf98d67a40945315921b73e2d1e2af02224403925"
   },
   "/weird-fiction/the-king-in-yellow/": {
-    "lastmod": "2026-11-27",
+    "lastmod": "2026-11-28",
     "sha256": "15e3f121ccb7515f3092b1037666bebb2afd22e6308c45bb05ed9a44c2999fdc"
   },
   "/weird-fiction/the-king-in-yellow/carcosa/": {
@@ -1169,6 +1169,6 @@
   },
   "/young-readers/": {
     "lastmod": "2026-11-28",
-    "sha256": "2a9186f048da848c8d50376215356b5c6803872ef0466744c04741c8bf9450b4"
+    "sha256": "469bcb9552c1172ad7234932b64561ff79e8d022b3063edddf4a3446cc183ef8"
   }
 }

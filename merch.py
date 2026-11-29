@@ -184,7 +184,7 @@ def comics_strip():
         return ""
     return _strip(items, "Wear the crew",
                   "Captain Cubemelon tees and hoodies for kids and grown ups, stickers of every crew member, "
-                  "a Captain mug, and the comic covers as posters.", SHOP + "#cubemelon")
+                  "Captain and crew mugs, and the comic covers as posters.", SHOP + "#cubemelon")
 
 
 if __name__ == "__main__":
