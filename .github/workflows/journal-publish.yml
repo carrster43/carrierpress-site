@@ -1,0 +1,103 @@
+# Publish scheduled journal posts on their date.
+#
+# Posts are written ahead as drafts (`draft: true` plus a `date:`), by a hand
+# session or by the private carrier-ops writer. Every morning at 6 AM Central
+# this flips the drafts that are due (publish_due_drafts.py has the guards),
+# rebuilds the site the same way season.yml does, checks it, pushes, and tells
+# IndexNow about the new page.
+#
+# ▶ IndexNow is called here, not left to indexnow.yml: a push made with this
+#   workflow's GITHUB_TOKEN never starts another workflow (GitHub's rule).
+# ▶ A failed run (a draft that breaks a house rule, a stale draft, a broken link)
+#   emails the repo owner. Nothing is published on a failure.
+name: journal-publish
+
+on:
+  schedule:
+    - cron: "0 12 * * *"   # 12:00 UTC = 6 AM Central (7 AM in summer)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: journal-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Flip the drafts that are due
+        id: flip
+        run: |
+          # A problem with one draft must not hold back another that is fine, so
+          # the exit code is read in the last step instead of stopping here.
+          python3 publish_due_drafts.py | tee flip.log || true
+          if grep -q '^PUBLISHED' flip.log; then echo "due=yes" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Rebuild, the same list as season.yml
+        if: steps.flip.outputs.due == 'yes'
+        run: |
+          python3 make_apps.py
+          python3 make_app_pages.py
+          python3 make_progress.py
+          python3 make_audio.py
+          python3 make_privacy.py
+          python3 make_support.py
+          python3 make_immersive.py
+          python3 nav.py
+          python3 build.py
+          python3 make_promos.py
+          python3 make_sprout.py
+
+      - name: Check before publishing
+        if: steps.flip.outputs.due == 'yes'
+        run: |
+          python3 check_support.py
+          python3 check_links.py
+
+      - name: Publish
+        if: steps.flip.outputs.due == 'yes'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          BEFORE=$(git rev-parse HEAD)
+          echo "BEFORE=$BEFORE" >> "$GITHUB_ENV"
+          git add -A
+          SLUGS=$(grep '^PUBLISHED' flip.log | cut -d' ' -f2 | paste -sd, -)
+          git commit -m "Journal: publish $SLUGS (scheduled draft, $(date -u +%F))"
+          git pull --rebase origin main
+          git push
+
+      - name: Wait for Pages, then tell IndexNow
+        if: steps.flip.outputs.due == 'yes'
+        run: |
+          want=$(sha256sum sitemap_state.json | cut -d' ' -f1)
+          for i in $(seq 1 40); do
+            got=$(curl -s https://carrierpress.com/sitemap_state.json | sha256sum | cut -d' ' -f1)
+            if [ "$got" = "$want" ]; then
+              echo "live after $((i*15))s"
+              python3 indexnow.py --diff "$BEFORE" HEAD
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "Pages did not publish within 10 minutes; IndexNow not sent (the next Mac push sends it)."
+
+      - name: Fail the run if any draft was held back
+        if: always()
+        run: |
+          if grep -q '^PROBLEM' flip.log 2>/dev/null; then
+            grep '^PROBLEM' flip.log
+            exit 1
+          fi
