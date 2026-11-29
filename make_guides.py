@@ -13,6 +13,10 @@ Guide in its back matter. Each page links to the edition it comes from.
 
 SOURCE. guides_src/<book-slug>.md, copied verbatim from the edition's
 2_EDITION/READERS_GUIDE.md under A_Publishing_House/Classics/Classics_Republish.
+EXCEPT the-king-in-yellow.md and carcosa.md (2026-11-28): those two editions
+print no Reader's Guide, so their guides were written for the site from each
+edition's INTRODUCTION.md and ANNOTATIONS_AND_GLOSSARY.md. They are not in the
+books; never copy them into an interior (no revisions to a live title).
 The slug is the book's own /books/<slug>/ slug, so a guide whose book leaves
 the catalogue fails the build instead of linking to a missing page. books.py
 reads the same folder to put a link on the book page.
