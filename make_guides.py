@@ -17,6 +17,15 @@ EXCEPT the-king-in-yellow.md and carcosa.md (2026-11-28): those two editions
 print no Reader's Guide, so their guides were written for the site from each
 edition's INTRODUCTION.md and ANNOTATIONS_AND_GLOSSARY.md. They are not in the
 books; never copy them into an interior (no revisions to a live title).
+father-brown.md (2026-11-29) comes from the "READER'S GUIDE" and "A CHESTERTON
+TIMELINE" sections at the end of PRODUCTION/12_Chesterton_Father_Brown/
+2_EDITION/ANNOTATIONS_AND_GLOSSARY.md (that edition has no READERS_GUIDE.md);
+the guide's own line "Ten questions for discussion" became its heading.
+dancers-in-the-dark.md (2026-11-29) comes from Annex sections II, III and IV of
+Dancers_in_the_Dark/2_NEW_MATERIAL/ANNEX.md. That source has em dashes in its
+prose; on this page only they became commas, colons or parentheses (the house
+no-dash rule; no word changed), and "A Brief Life" became "a brief timeline"
+so the timeline renders. The printed book is untouched.
 The slug is the book's own /books/<slug>/ slug, so a guide whose book leaves
 the catalogue fails the build instead of linking to a missing page. books.py
 reads the same folder to put a link on the book page.

@@ -324,8 +324,8 @@
     "sha256": "0290073330aae223a4cd03cf31567a5a53e067758aea4036e92d72fea2cc8d6e"
   },
   "/books/dancers-in-the-dark/": {
-    "lastmod": "2026-11-27",
-    "sha256": "6d37c8a576cb901c1e9cece7108ed4474bc5c2f232542d42fbdeb312bfbea505"
+    "lastmod": "2026-11-29",
+    "sha256": "74e5a2f5fa75551a4155747e7287b589c20b7ea47b5bb81dde3be677eab35eea"
   },
   "/books/digital-gold-rush/": {
     "lastmod": "2026-11-27",
@@ -336,8 +336,8 @@
     "sha256": "29a280db66e1997c89dcd279a21a1660c30d4bc9ae723f1fde56f5e3ffb9da83"
   },
   "/books/father-brown/": {
-    "lastmod": "2026-11-27",
-    "sha256": "1745dbf4f0a37ad656d11ba01fb8cb12b55410fb8381cc02df26383a8b6616c1"
+    "lastmod": "2026-11-29",
+    "sha256": "d79af6149f964d30d49f7e24675ebbdc1f88a028c53a937bdb52e8a8aa6e3b5e"
   },
   "/books/ghost-stories-of-an-antiquary/": {
     "lastmod": "2026-11-28",
@@ -720,60 +720,68 @@
     "sha256": "25baa50947c141be15fdfb4fb2b20dc57b9bbc249eaca317e64056dcc3390e28"
   },
   "/guides/": {
-    "lastmod": "2026-11-28",
-    "sha256": "07e5cdd3069e18db7a5d8564f256aff044ae01b4a451121e84fa2cbcdb7dd653"
+    "lastmod": "2026-11-29",
+    "sha256": "9caaa17d9e29d44d10ce56e62ea3684451c810f1a22624930817b2a3908959b5"
   },
   "/guides/a-honeymoon-in-space/": {
-    "lastmod": "2026-11-28",
-    "sha256": "86711a24b5f37800d8d32148748265f7609c5e96af73725a6f73007a194ed6d6"
+    "lastmod": "2026-11-29",
+    "sha256": "7d9d0a0a97028d03d205f1785d473b383d9083d375baa89645f8bb6c5947ec95"
   },
   "/guides/carcosa/": {
-    "lastmod": "2026-11-28",
-    "sha256": "8794a9794ad5f6af82deb98b8fcb258d2c2352283322b7fbb100a0cf8a6143de"
+    "lastmod": "2026-11-29",
+    "sha256": "3d36a6e1400de1cea2f16c1afac404311178668faf5228de1c1ff6b38dee17e0"
+  },
+  "/guides/dancers-in-the-dark/": {
+    "lastmod": "2026-11-29",
+    "sha256": "70107a42961c9bfb276ee0948968c40db4d38b287c4bc2ee78a4100fa53ac6ca"
+  },
+  "/guides/father-brown/": {
+    "lastmod": "2026-11-29",
+    "sha256": "556673a0e2d7d234afb193a255494269271e5c82668f4beffc35bb95ba8d109e"
   },
   "/guides/sweeney-todd-volume-two/": {
-    "lastmod": "2026-11-28",
-    "sha256": "105ad984d5a3336806f986a348622304d8bf90390ce790a419f2b5a6b008505c"
+    "lastmod": "2026-11-29",
+    "sha256": "4617b5b561a5111d72536eadac94e250ba9c793fec9ea38e9d3e0c91d427c740"
   },
   "/guides/the-blue-castle/": {
-    "lastmod": "2026-11-28",
-    "sha256": "fd7311b0a1b7ce8ca8f625faaefcb097b6ba4300fe1c582aabad692635267f30"
+    "lastmod": "2026-11-29",
+    "sha256": "9826d292ad71222b68b2ff2aed098cc6ccd538099a7ea296b0692df5a2fd8d68"
   },
   "/guides/the-enchanted-april/": {
-    "lastmod": "2026-11-28",
-    "sha256": "a9d5ffd35f2c27525c0e22cc0dfda38f6a418f5bf8f221aabac8fd39d9afd560"
+    "lastmod": "2026-11-29",
+    "sha256": "025c3911249536573f24beadedae9e08746b1f90b900050cdcbba3126c17e504"
   },
   "/guides/the-extraordinary-adventures-of-arsene-lupin/": {
-    "lastmod": "2026-11-28",
-    "sha256": "134bf82319ff93a5972ee29a638de8a3f869d3f7f972eaa37ae8e9258dbddafb"
+    "lastmod": "2026-11-29",
+    "sha256": "051bc635bd6ba394e6192753df22de6395695e4f68bc46886b0cceadd6d8165a"
   },
   "/guides/the-green-mummy/": {
-    "lastmod": "2026-11-28",
-    "sha256": "12c4ae8314ddd81111222bdf9b3a9e44b6e659e44f56feed97399c8ef3f71d50"
+    "lastmod": "2026-11-29",
+    "sha256": "051cfb7bb91e9988af86d634437adbefcf11101f31cd801b559b5fc2279d9a37"
   },
   "/guides/the-king-in-yellow/": {
-    "lastmod": "2026-11-28",
-    "sha256": "9aba72e40b8140219e5c00b87b991ebd09a1b2a2bbd2712c3b5b6eff109cf920"
+    "lastmod": "2026-11-29",
+    "sha256": "1a0d615a2fea579ea8715445776d5b4eb0c570945bd99761fe16adfb7bb974f2"
   },
   "/guides/the-man-who-was-thursday/": {
-    "lastmod": "2026-11-28",
-    "sha256": "6df54cccbd638566ca9c3da5e4db574c166d83af3eafe2252d4749316d5dc40f"
+    "lastmod": "2026-11-29",
+    "sha256": "d4ef29546ca12f520c9e7140ec7c28a31443448a9d9834ec3d41656f38c588d4"
   },
   "/guides/the-monk/": {
-    "lastmod": "2026-11-28",
-    "sha256": "14d6264fc4dafdab2038b342b0df7aa84a2ae6165b899d7660029097ae9d4d20"
+    "lastmod": "2026-11-29",
+    "sha256": "e1e5d699feefb1b1cbaf8e11580501f6edc123e11910f9cb501c38b01a792617"
   },
   "/guides/the-murder-of-roger-ackroyd/": {
-    "lastmod": "2026-11-28",
-    "sha256": "65a8b28f44cfe66c68572482daff4d1e08ca462a3665e6dfb67587788b136e0d"
+    "lastmod": "2026-11-29",
+    "sha256": "234604f3936f58779232e4544d092c73e2e7fc528cd8b8f3e352463faa680f78"
   },
   "/guides/the-mysteries-of-udolpho/": {
-    "lastmod": "2026-11-28",
-    "sha256": "4548329fd4701954f4b29be63deaf0f62afcd6a2a38ef453bb658c0b8f4bc228"
+    "lastmod": "2026-11-29",
+    "sha256": "6d2ed8d4712fd61a57fc3165f140bcf1d4059a4659a4111bbf289090219b854b"
   },
   "/guides/the-secret-of-chimneys/": {
-    "lastmod": "2026-11-28",
-    "sha256": "f3d17de7d0f5907e27ad8a4e3d7fca9ee8ecdf7f8907e822b7fc8a3a65049dcb"
+    "lastmod": "2026-11-29",
+    "sha256": "5c52ec5cb5fc53fd455e04abbbf77fe573575d81695e230b99b0f2dd89218ac2"
   },
   "/handoff/": {
     "lastmod": "2026-11-28",
