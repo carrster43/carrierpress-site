@@ -52,3 +52,5 @@ The text itself is never altered.
 
 Both are available on Amazon. For the rest of the shelf James belongs to, from Chambers and
 Machen to Blackwood, see [classic weird fiction and cosmic horror](/weird-fiction/).
+
+For the nights after Christmas, read [The Willows, a summer story for the longest nights](/blog/the-willows-for-the-longest-nights.html).

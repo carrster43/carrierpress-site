@@ -493,7 +493,10 @@ def _page(D, S, b, sec, slug, siblings):
                   "ghost-stories-of-an-antiquary": '<p><a href="/blog/m-r-james-ghost-stories-for-christmas.html">'
                                                    'M. R. James and the ghost story at Christmas</a></p>',
                   "more-ghost-stories-of-an-antiquary": '<p><a href="/blog/m-r-james-ghost-stories-for-christmas.html">'
-                                                        'M. R. James and the ghost story at Christmas</a></p>'}.get(slug, "")
+                                                        'M. R. James and the ghost story at Christmas</a></p>',
+                  # The winter Blackwood journal post (2026-11-28), paired with the James post.
+                  "the-willows": '<p><a href="/blog/the-willows-for-the-longest-nights.html">'
+                                 'The Willows, a summer story for the longest nights</a></p>'}.get(slug, "")
         body.append('<div class="adds"><h2>What this edition adds</h2><ul>'
                     + "".join(f'<li>{e(a)}</li>' for a in adds) + '</ul>' + guide + '</div>')
     fmts = _formats_html(asin, title)
