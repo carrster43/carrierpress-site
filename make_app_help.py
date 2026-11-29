@@ -746,10 +746,43 @@ def cast():
                   "Labs LLC.")
 
 
+# ── Written guides for the other paid apps (2026-11-29) ─────────────────────
+# One file per app in app_help/<slug>.py, drafted from that app's own repo:
+# HUB_PATH, HUB_LABEL, HUB_NAME, CTA, CTA_LABEL, FINE and PAGES (the CANCEL_PAGES
+# shape), plus CLAIMS (every statement about the app, with the file and line in
+# the app's repo that shows it) and SOURCES (the official pages behind every
+# rule, date or figure). CLAIMS and SOURCES are never rendered; they are the
+# record a reviewer checks before a page changes. Same rules as Canceled: no
+# free tier or price is promised (the web apps sit behind the paid gate), and a
+# page never says the app does what its code does not.
+GUIDE_DIR = pathlib.Path("app_help")
+GUIDES = {}
+for _f in sorted(GUIDE_DIR.glob("*.py")) if GUIDE_DIR.is_dir() else []:
+    import runpy as _runpy
+    _g = _runpy.run_path(str(_f))
+    _slug = _f.stem
+    if _g["HUB_PATH"] != "/apps/%s/help/" % _slug:
+        raise SystemExit("make_app_help: %s HUB_PATH %r" % (_f, _g["HUB_PATH"]))
+    GUIDES[_slug] = _g
+    HUBS[_slug] = (_g["HUB_PATH"], _g["HUB_LABEL"])
+    import apps_data as _ad
+    APP_NAME[_slug] = next(a["name"] for a in _ad.APPS if a.get("slug") == _slug)
+
+
+def guides():
+    n = 0
+    for slug, g in GUIDES.items():
+        text = json.dumps(g["PAGES"]) + g["CTA"] + g["FINE"] + g["HUB_LABEL"]
+        if re.search("[\u2013\u2014]|--", text):
+            raise SystemExit("make_app_help: %s guide has an em or en dash" % slug)
+        n += _guide(slug, g["PAGES"], g["CTA"], g["CTA_LABEL"], g["HUB_NAME"], g["FINE"])
+    return n
+
+
 def build():
-    n = endorsed() + boatready() + cancelled() + cast()
+    n = endorsed() + boatready() + cancelled() + cast() + guides()
     print("app help: %d page(s) -> apps/endorsed/practice/, apps/boatready/requirements/, apps/cancelled/help/, "
-          "apps/cast/help/" % n)
+          "apps/cast/help/%s" % (n, "".join(", " + g["HUB_PATH"].strip("/") + "/" for g in GUIDES.values())))
 
 
 if __name__ == "__main__":

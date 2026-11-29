@@ -200,12 +200,44 @@
     "sha256": "cc519acd66be4e5925c760938d1ef6a27f0b428f7c8ea3da54a8573b7e9cf610"
   },
   "/apps/pantry/": {
-    "lastmod": "2026-11-28",
-    "sha256": "1997def7e3c984f7180082cf61e910c73b603a17e4be7a8f9dfe586f18e54e5a"
+    "lastmod": "2026-11-29",
+    "sha256": "bbdb3c6af3f518432a339dd23fb22c03d43246ceeb8d6c328ab669ffcfce114f"
+  },
+  "/apps/pantry/help/": {
+    "lastmod": "2026-11-29",
+    "sha256": "27fdb88fbab0be66b74bfb640878175ce086e64963b8aed49d2accab2afb1f77"
+  },
+  "/apps/pantry/help/best-by-vs-use-by/": {
+    "lastmod": "2026-11-29",
+    "sha256": "8d003f0ac4cded4f89d0abd5199433388f9aaefcc561d146def71026fb6aa279"
+  },
+  "/apps/pantry/help/cut-food-waste/": {
+    "lastmod": "2026-11-29",
+    "sha256": "5a40ce7cd080db6a1253baa6e163ed0e1fbb3e33d37ad5d055b3024bb37b9bf2"
+  },
+  "/apps/pantry/help/first-in-first-out/": {
+    "lastmod": "2026-11-29",
+    "sha256": "46efaf1b6b861ccc2b2228e052ea3c62c69c5c7e48f630bf6ba9efef28703028"
   },
   "/apps/papertrail/": {
-    "lastmod": "2026-11-28",
-    "sha256": "538fdcd1dddb219046d407c1f8e09f762f1751eaa5cc0421339c703d578694c8"
+    "lastmod": "2026-11-29",
+    "sha256": "9c245fe1a8b1139e623b8434a5d45eb25891ae1a1fa1750a2bb8e0365eae7f45"
+  },
+  "/apps/papertrail/help/": {
+    "lastmod": "2026-11-29",
+    "sha256": "f3b59e0d371c8a4912794098523cd83abf3151fdc34437660faa5525f764bf1a"
+  },
+  "/apps/papertrail/help/home-records-to-keep/": {
+    "lastmod": "2026-11-29",
+    "sha256": "5aa4bbab859c26a4d2b211233eec86cf75dbb060dc22f35d269ca93cec8a364b"
+  },
+  "/apps/papertrail/help/how-long-to-keep-receipts/": {
+    "lastmod": "2026-11-29",
+    "sha256": "69854d82aa6be29a444025a02ab7e526a5f7c69764d1064ff709f389223d3d6f"
+  },
+  "/apps/papertrail/help/warranty-claim/": {
+    "lastmod": "2026-11-29",
+    "sha256": "db0e5b80f53973e8b1e3df8dffd698020022592852c3347849071306b35950ec"
   },
   "/apps/permitpath/": {
     "lastmod": "2026-11-28",
@@ -224,12 +256,44 @@
     "sha256": "45bfad2a7fedef9650c58b0d3cc20b8927d49338d681b5151efc1659877fe03c"
   },
   "/apps/quiet/": {
-    "lastmod": "2026-11-28",
-    "sha256": "8a2a4529380590b162eb562ca043404408c20f030a76b61e47dea504a2324020"
+    "lastmod": "2026-11-29",
+    "sha256": "c68521c229b7ece47cef1bf2b95437bb7dbdfe14b7c9857a661c416cf5009ceb"
+  },
+  "/apps/quiet/help/": {
+    "lastmod": "2026-11-29",
+    "sha256": "e723d96b22eac3d378674ce505229439450f842ef28e59c748722a6602075a9d"
+  },
+  "/apps/quiet/help/back-up-a-private-journal/": {
+    "lastmod": "2026-11-29",
+    "sha256": "664ce4251d9b4fb0e1af732cec80afcbf86bf2b8e60637fb9b1b07a33f778c45"
+  },
+  "/apps/quiet/help/daily-journal-habit/": {
+    "lastmod": "2026-11-29",
+    "sha256": "efe59f5f25becb301fe6e2fe7311f53e2d2a5b6944410c11429ec4fbe43b5568"
+  },
+  "/apps/quiet/help/journal-prompts/": {
+    "lastmod": "2026-11-29",
+    "sha256": "17713d4545ee6caeac5d55180a64e8d734c158fa575d984cbef6dfdd3e6232ea"
   },
   "/apps/soleledger/": {
-    "lastmod": "2026-11-28",
-    "sha256": "2959707f895244bc68b56b6593ae3a2fe7b3c0bb520ac1d31012fe29c9bad6ca"
+    "lastmod": "2026-11-29",
+    "sha256": "bf4d9a7f9ac516cd23c5a75c21b7dbcf842585a4740f5ce016579e3cf621fd85"
+  },
+  "/apps/soleledger/help/": {
+    "lastmod": "2026-11-29",
+    "sha256": "bbec0790cbcf61f1afcfb7d9d7c003b5bec0fc287aa3c8ee798cc09ccc5ec153"
+  },
+  "/apps/soleledger/help/1099-does-not-match/": {
+    "lastmod": "2026-11-29",
+    "sha256": "585e2337649b079ad34a55b2e51577d1d79f29b0a698ed2056590240334560f3"
+  },
+  "/apps/soleledger/help/landlord-records/": {
+    "lastmod": "2026-11-29",
+    "sha256": "303b21213e37393024a6594fb3b0b41a871deac2f4471ef30bff3959b9874368"
+  },
+  "/apps/soleledger/help/schedule-c-records/": {
+    "lastmod": "2026-11-29",
+    "sha256": "62a2d584979337362e84c5d6882240023c98f8ee0030798efcf3658df11d3aa5"
   },
   "/apps/spellbright/": {
     "lastmod": "2026-11-28",
@@ -252,12 +316,40 @@
     "sha256": "de4f04beb389a19ebc43fe9301ea7c067b39466613d8be01cf279bf59b36d83e"
   },
   "/apps/tradedesk/": {
-    "lastmod": "2026-11-28",
-    "sha256": "8a53625e05f75088039a8b857bfd0878fefd3d51bff551d4e8aa038f7e955523"
+    "lastmod": "2026-11-29",
+    "sha256": "7fafb53bdbc80f55f2f1de64975579daed402dd117868021f9a9858750b635bc"
+  },
+  "/apps/tradedesk/help/": {
+    "lastmod": "2026-11-29",
+    "sha256": "fc026af91980c43dc11aae86cb0d79b2ce9505d47d87fa4089e6f5d6a947454c"
+  },
+  "/apps/tradedesk/help/change-orders/": {
+    "lastmod": "2026-11-29",
+    "sha256": "4aa97692a35446878b9bcfa949ac134a7d722a6f47a4b3fa96a2340da8a2e26a"
+  },
+  "/apps/tradedesk/help/job-records/": {
+    "lastmod": "2026-11-29",
+    "sha256": "ec3c980e0f7123667c2daf082928732dcc0f5f7b7d9ab7fbafca334749acad0d"
+  },
+  "/apps/tradedesk/help/scope-of-work/": {
+    "lastmod": "2026-11-29",
+    "sha256": "fdcaa872fd0f1529e6da6153df1110e27da743d54393eee58f6026b05f60ef3e"
   },
   "/apps/vetpocket/": {
-    "lastmod": "2026-11-28",
-    "sha256": "23d3e5ef8b1e4c81eebe41adaf6e3212a86a95491e2739e943b3f4210d654c3c"
+    "lastmod": "2026-11-29",
+    "sha256": "a69e75d30dbb1392dafd279daf70a538e9252534981cb9541cf5b6fb2c82b28a"
+  },
+  "/apps/vetpocket/help/": {
+    "lastmod": "2026-11-29",
+    "sha256": "a25f5e53376dc1c9d930d12b17497fda2e84c38ebde732618d838d53c55b8a91"
+  },
+  "/apps/vetpocket/help/boarding-groomer-new-vet/": {
+    "lastmod": "2026-11-29",
+    "sha256": "ab3bdd36289c7778b98cba53e1f680cfefe88d2164509d0a0884fddfccabe42e"
+  },
+  "/apps/vetpocket/help/track-vaccinations/": {
+    "lastmod": "2026-11-29",
+    "sha256": "ab7c63f25c6b8c53cf6d9aa522bc611bb48e95fe9e4bd83fed82f6b15485552a"
   },
   "/apps/waitlist/": {
     "lastmod": "2026-11-28",
