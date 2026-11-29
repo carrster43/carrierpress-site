@@ -340,16 +340,16 @@
     "sha256": "1745dbf4f0a37ad656d11ba01fb8cb12b55410fb8381cc02df26383a8b6616c1"
   },
   "/books/ghost-stories-of-an-antiquary/": {
-    "lastmod": "2026-11-27",
-    "sha256": "b26174e94a0c6c4a9b414703e6acf2545cc9b83cab8a084c1952b5d16e74279f"
+    "lastmod": "2026-11-28",
+    "sha256": "4bc7aaaf7976405927643f23132fc15cdd727c0d4c38e49db6d77d2ed080166b"
   },
   "/books/letters-for-cash/": {
     "lastmod": "2026-11-27",
     "sha256": "67c08c6712263dbfc7230a7d67c92f4da09195b4f48fca40f820c60204026aa6"
   },
   "/books/more-ghost-stories-of-an-antiquary/": {
-    "lastmod": "2026-11-27",
-    "sha256": "d24608ba77b65dffd13d5b68adfde1c118802956b3a55832024687c02bf31ab6"
+    "lastmod": "2026-11-28",
+    "sha256": "f0f2ddc67817810fc27673a23f3743bf99be0c33b0a30dcf3f04a4405a593ca5"
   },
   "/books/mrs-kehoe/": {
     "lastmod": "2026-11-27",
@@ -717,7 +717,7 @@
   },
   "/gifts/": {
     "lastmod": "2026-11-28",
-    "sha256": "e5f4fc570701117cf2a20cf4b53e3338e21e8a29700e3e694c0c9b275b1fb7a2"
+    "sha256": "25baa50947c141be15fdfb4fb2b20dc57b9bbc249eaca317e64056dcc3390e28"
   },
   "/guides/": {
     "lastmod": "2026-11-27",

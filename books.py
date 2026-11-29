@@ -488,7 +488,12 @@ def _page(D, S, b, sec, slug, siblings):
         guide += {"the-king-in-yellow": '<p><a href="/weird-fiction/the-king-in-yellow/">The King in Yellow, '
                                         'explained: the play, the reading order, the Yellow Sign</a></p>',
                   "carcosa": '<p><a href="/weird-fiction/the-king-in-yellow/carcosa/">Carcosa, Hastur and Hali: '
-                             'where the names come from</a></p>'}.get(slug, "")
+                             'where the names come from</a></p>',
+                  # The Christmas journal post (2026-11-12), linked from both M. R. James volumes (2026-11-28).
+                  "ghost-stories-of-an-antiquary": '<p><a href="/blog/m-r-james-ghost-stories-for-christmas.html">'
+                                                   'M. R. James and the ghost story at Christmas</a></p>',
+                  "more-ghost-stories-of-an-antiquary": '<p><a href="/blog/m-r-james-ghost-stories-for-christmas.html">'
+                                                        'M. R. James and the ghost story at Christmas</a></p>'}.get(slug, "")
         body.append('<div class="adds"><h2>What this edition adds</h2><ul>'
                     + "".join(f'<li>{e(a)}</li>' for a in adds) + '</ul>' + guide + '</div>')
     fmts = _formats_html(asin, title)

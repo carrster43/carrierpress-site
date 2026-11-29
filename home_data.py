@@ -245,7 +245,9 @@ SEASONS = {
                        ("A ghost story for Christmas",
                         "M. R. James wrote these to read aloud to friends at Christmas, and the "
                         "habit has never quite died. Blackwood's river island belongs beside them.",
-                        ["B0HH3CJRRW", "B0HL24L2L3", "B0HGTD7VBZ"]),
+                        ["B0HH3CJRRW", "B0HL24L2L3", "B0HGTD7VBZ"],
+                        ("Read: M. R. James and the ghost story at Christmas",
+                         "/blog/m-r-james-ghost-stories-for-christmas.html")),
                        ("For the reader who likes it strange",
                         "The 1895 book a century of weird fiction grew from, the Bierce tales it "
                         "borrowed from, Lovecraft's own mythos stories, the novel behind Fritz "

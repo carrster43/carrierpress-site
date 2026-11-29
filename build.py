@@ -1376,7 +1376,9 @@ def write_gifts():
     index = {b["a"]: b for s_ in D["sections"] for b in s_["books"]}
     out = ['<section class="cat-hero"><div class="wrap"><p class="eyebrow">Gift guide</p>',
            f'<h1>{e(h1)}</h1><p>{e(intro)}</p></div></section>']
-    for n_, (heading, blurb, asins) in enumerate(shelves, 1):
+    for n_, shelf in enumerate(shelves, 1):
+        heading, blurb, asins = shelf[:3]
+        read = shelf[3] if len(shelf) > 3 else None   # optional (label, href): a journal post for the shelf
         out += [f'<section class="gift-shelf" aria-labelledby="g-{n_}"><div class="wrap"><div class="sec-head">',
                 f'<h2 id="g-{n_}">{e(heading)}</h2><p>{e(blurb)}</p></div><div class="shelf">']
         for a in asins:
@@ -1389,7 +1391,10 @@ def write_gifts():
                 card["t"] = name
                 card.pop("omnibus", None)
             out.append(book_card(card, "group", anchor=False))
-        out += ['</div></div></section>']
+        out += ['</div>']
+        if read:
+            out.append(f'<p class="see-all"><a href="{e(read[1])}">{e(read[0])}</a></p>')
+        out += ['</div></section>']
     if H.HOLIDAY_CODE:
         # Gumroad only: the apps and Cast. Never placed on a book card.
         code, first, last = H.HOLIDAY_CODE
