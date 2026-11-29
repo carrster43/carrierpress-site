@@ -38,6 +38,19 @@ import weird_data
 AMZ = commerce.AMZ_URL   # tag lives in commerce.AMZ_TAG; empty until approved
 REVIEW = "https://www.amazon.com/review/create-review?asin={}"
 
+
+def _post_live(slug):
+    """True when posts/ holds a journal post with this slug that is not a draft.
+    Lets a book page carry a link to a post written ahead of its date: the link
+    appears in the same build that publishes the post (blog.py), never before."""
+    from _md import front_matter
+    for name in os.listdir("posts"):
+        if name.endswith(".md"):
+            meta, _ = front_matter(open(os.path.join("posts", name), encoding="utf-8").read())
+            if meta.get("slug") == slug:
+                return str(meta.get("draft", "")).lower() != "true"
+    return False
+
 # A printing correction shown on one book page (author approved 2026-11-04). Keyed by
 # the catalog ASIN. It never mentions ratings or reviews, and it stays apart from the
 # Leave a review link so the contact route is open to every reader, not only unhappy
@@ -496,7 +509,11 @@ def _page(D, S, b, sec, slug, siblings):
                                                         'M. R. James and the ghost story at Christmas</a></p>',
                   # The winter Blackwood journal post (2026-11-28), paired with the James post.
                   "the-willows": '<p><a href="/blog/the-willows-for-the-longest-nights.html">'
-                                 'The Willows, a summer story for the longest nights</a></p>'}.get(slug, "")
+                                 'The Willows, a summer story for the longest nights</a></p>',
+                  # The Boxing Day Father Brown post (written 2026-11-29 for 2026-12-05); shows once it is live.
+                  "father-brown": ('<p><a href="/blog/the-flying-stars-a-christmas-crime.html">'
+                                   'The Flying Stars, a Christmas crime for Boxing Day</a></p>'
+                                   if _post_live("the-flying-stars-a-christmas-crime") else "")}.get(slug, "")
         body.append('<div class="adds"><h2>What this edition adds</h2><ul>'
                     + "".join(f'<li>{e(a)}</li>' for a in adds) + '</ul>' + guide + '</div>')
     fmts = _formats_html(asin, title)
