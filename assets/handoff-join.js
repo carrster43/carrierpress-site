@@ -70,10 +70,27 @@
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
   }
 
-  /* ---- Joining, from an invite link: /apps/handoff/?join=CODE ---- */
+  /* ---- Joining, from an invite link: /apps/handoff/#join=CODE (?join=CODE before 2026-11-28) ----
+     The code leaves the address bar at once (author 2026-11-28): this site
+     counts visits with a beacon that sees the full page address. It is kept
+     in this tab's sessionStorage until the join succeeds, so a reload still
+     offers to join. */
+  var KEPT = "handoff.join";
   var join = document.getElementById("hj-join");
   var code = "";
-  try { code = (new URLSearchParams(location.search).get("join") || "").trim(); } catch (e) { code = ""; }
+  try {
+    var u = new URL(location.href);
+    var hash = new URLSearchParams(u.hash.replace(/^#/, ""));
+    var fromLink = hash.get("join") !== null ? hash.get("join") : u.searchParams.get("join");
+    if (fromLink !== null) {
+      if (fromLink.trim()) sessionStorage.setItem(KEPT, fromLink.trim());
+      u.searchParams.delete("join");
+      var tail = u.hash;
+      if (hash.get("join") !== null) { hash.delete("join"); tail = hash.toString() ? "#" + hash.toString() : ""; }
+      history.replaceState(null, "", u.pathname + u.search + tail);
+    }
+    code = (sessionStorage.getItem(KEPT) || "").trim();
+  } catch (e) { code = ""; }
   if (join && code) {
     var form = document.getElementById("hj-join-form");
     var nameIn = document.getElementById("hj-name");
@@ -97,9 +114,8 @@
           say(note, failed(res), true);
           return;
         }
-        // The invite is used up: take it out of the address bar so a reload
-        // does not offer to join again.
-        try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
+        // The invite is used up: forget it so a reload does not offer to join again.
+        try { sessionStorage.removeItem(KEPT); } catch (e) {}
         form.hidden = true;
         shown.textContent = res.recoveryCode;
         done.hidden = false;
