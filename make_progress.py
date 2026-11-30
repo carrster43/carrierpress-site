@@ -632,7 +632,9 @@ def review_book_pages():
             slugs[key] = s
             taken.add(s)
         slug = slugs[key]
-        t, by = bk["t"], bk.get("by") or S_AUTHOR
+        # a generic row title ("The Complete Series") reads as the series name on its own page
+        t = bk["series"] if bk["t"] in GENERIC_TITLES and bk["series"] else bk["t"]
+        by = bk.get("by") or S_AUTHOR
         amazon = (REVIEW.format(bk["a"]) if bk["a"]
                   else "https://www.amazon.com/s?k=" + quote(t + " " + by) + "&i=stripbooks")
         gr = "https://www.goodreads.com/search?q=" + quote(t + " " + by)
