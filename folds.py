@@ -64,7 +64,7 @@ FOLDED = {
     "doorstop": ("soleledger", "Books for One", "Doorstop is now part of Books for One, as its Rentals section."),
     # 2026-11-23 (author: "fold Errand into Bench as a desk", "It's going to be
     # one app"): never launched, no product ever sold or drafted on Gumroad.
-    "errand": ("bench", "Bench", "Errand is now part of Bench, as its Errands desk."),
+    "errand": ("bench", "Agent Desk", "Errand is now part of Agent Desk, as its Errands desk."),
 }
 
 # Folded, but its landing page stays a page. Empty since 2026-11-17: the

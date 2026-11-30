@@ -1,8 +1,8 @@
 {
- "bench/web-01-desks": "Bench desk list with the Author desk and Errands desk open and two desks coming, each run by a named professional",
- "bench/web-02-author": "Bench Author desk with its jobs: listing package, front and back matter, back-cover and A+ copy, and library and bookstore pitches",
- "bench/web-03-listing": "Bench listing package form filled in for an example cozy mystery, with title, genre, readers and the book's opening, demonstration data",
- "bench/web-04-errands": "Bench Errands desk with its Plan an errand job, which returns a plan in steps ending with the one thing only you can do",
+ "bench/web-01-desks": "Agent Desk desk list with the Author desk and Errands desk open and two desks coming, each run by a named professional",
+ "bench/web-02-author": "Agent Desk Author desk with its jobs: listing package, front and back matter, back-cover and A+ copy, and library and bookstore pitches",
+ "bench/web-03-listing": "Agent Desk listing package form filled in for an example cozy mystery, with title, genre, readers and the book's opening, demonstration data",
+ "bench/web-04-errands": "Agent Desk Errands desk with its Plan an errand job, which returns a plan in steps ending with the one thing only you can do",
  "boatready/web-01-describe": "Boat Ready gear screen with enclosed engine space and night use switched on, totalling 12 items for the boat, demonstration data",
  "boatready/web-02-requirements": "Required items for a 22 foot gas inboard boat: distress signals, extinguisher, ventilation, flame arrestor, each with its CFR rule, demonstration data",
  "boatready/web-03-my-boat": "Saved boat Marigold with 7 of 12 items checked and flares flagged as expiring in 2 months, demonstration data",

@@ -533,11 +533,11 @@ APPS = [
     # Bench as a desk", "It's going to be one app", "Bench key opens both"),
     # Bench 1eda159, AppGate ca21234 (gate 0d0fa625). Errand's row stays below as
     # the record; folds.FOLDED takes it off the site.
-    dict(n=46, slug="bench", headline="AI desks run by people who know the trade.", name="Bench",
+    dict(n=46, slug="bench", headline="AI desks run by people who know the trade.", name="Agent Desk",
          blurb="Each desk is built and run by someone who knows the work, with its own checks. One key opens two: the Author desk, for listing copy, front and back matter, back-cover copy and pitches for a self-published book, and the Errands desk, which plans the errand you have been putting off and stops where you take over.",
          status="build", shape="sub", price="$19.99 a month or $191.99 a year",
          free="The samples on this page show exactly what is sent, what the checks catch and which plans are refused.",
-         note="Bench drafts. It never sends, posts or files anything for you."),
+         note="Agent Desk drafts. It never sends, posts or files anything for you."),
 
     dict(n=34, slug=None, name="Rough-In",
          blurb="The code answer for electricians with the article number attached, refusing to answer when it cannot cite one.",

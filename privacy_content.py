@@ -2475,10 +2475,10 @@ APPS["bench"] = dict(
     # lib/phi.ts, gate/bench-desks.mjs) and AppGate 06abd4b (src/ai/bench.js).
     # Web only: there is no phone app, no account and no database.
     updated="22 November 2026",
-    name="Bench",
-    summary="What Bench sends to write a draft, and the fact that your drafts stay in your browser.",
+    name="Agent Desk",
+    summary="What Agent Desk sends to write a draft, and the fact that your drafts stay in your browser.",
     body="""
-<p>Bench is a set of AI desks for particular trades, used in a browser at
+<p>Agent Desk is a set of AI desks for particular trades, used in a browser at
 carrierpress.com/bench/app. It has no account, no sign in and no database. This
 policy explains what leaves your browser and what does not.</p>
 
@@ -2501,9 +2501,9 @@ your browser erases it, so Your work offers <strong>Download a copy</strong>.
 is not already there; the file is not sent anywhere. <strong>Erase
 everything</strong> removes every draft from that browser.</p>
 
-<h2>Bench sends nothing for you</h2>
+<h2>Agent Desk sends nothing for you</h2>
 
-<p>Bench drafts. It never sends, posts, files or books anything on your behalf.
+<p>Agent Desk drafts. It never sends, posts, files or books anything on your behalf.
 <strong>Open in my mail app</strong> and <strong>Ask the operator</strong> open a
 message in your own mail program, unsent; nothing goes until you send it yourself.</p>
 
@@ -2517,7 +2517,7 @@ Social Security number or a date of birth.</p>
 
 <h2>Your license key</h2>
 
-<p>Bench opens only with a license key, from your Gumroad receipt or a Carrier Press
+<p>Agent Desk opens only with a license key, from your Gumroad receipt or a Carrier Press
 Access key. When you paste it on this app's page, it goes to our server on Cloudflare,
 which asks Gumroad whether the key is good and stores nothing. If it is, your browser
 keeps the key in an encrypted cookie that scripts on the page cannot read, and about
