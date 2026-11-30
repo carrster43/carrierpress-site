@@ -587,6 +587,84 @@ if(navigator.share){{sh.hidden=false;sh.addEventListener('click',function(){{nav
                 "\n".join(b))
 
 
+# ------------------------------------------------------- one book review ----
+# /reviews/<slug>/ : the page the QR code on every book's last printed page
+# opens (author 2026-11-29). The QR is printed into thousands of copies, so a
+# slug, once in reviews/slugs.json, NEVER changes: new books are appended, old
+# entries are never renamed or removed. If an ASIN changes, edit catalog.json;
+# the printed QR keeps working because it points here, not at Amazon.
+SLUGS = ROOT / "reviews" / "slugs.json"
+S_AUTHOR = "Jeffrey L. Carrier"
+# Books that print a review page but are not on a catalog shelf yet.
+EXTRA_REVIEW_BOOKS = [
+    {"t": "At the Mountains of Madness and Other Mythos Tales", "by": "H. P. Lovecraft", "a": ""},
+]
+GENERIC_TITLES = {"The Complete Series"}
+
+
+def _slugify(s):
+    import re
+    s = s.lower().replace("&", "and").replace("'", "").replace("’", "")
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+
+
+def review_book_pages():
+    from urllib.parse import quote
+    cat = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
+    slugs = json.loads(SLUGS.read_text(encoding="utf-8")) if SLUGS.exists() else {}
+    books_ = []
+    for sec in cat["sections"]:
+        for bk in sec.get("books", []):
+            if not bk.get("a", "").startswith("B0"):
+                continue
+            books_.append(dict(bk, series=sec["name"] if sec.get("kind") == "series" else ""))
+    books_ += [dict(x, series="") for x in EXTRA_REVIEW_BOOKS]
+    taken = set(slugs.values())
+    out = []
+    for bk in books_:
+        key = bk["a"] or _slugify(bk["t"])
+        if key not in slugs:
+            base = _slugify((bk["series"] + " " + bk["t"]) if bk["t"] in GENERIC_TITLES else bk["t"])
+            s = base if base not in taken else base + "-" + key.lower()
+            slugs[key] = s
+            taken.add(s)
+        slug = slugs[key]
+        t, by = bk["t"], bk.get("by") or S_AUTHOR
+        amazon = (REVIEW.format(bk["a"]) if bk["a"]
+                  else "https://www.amazon.com/s?k=" + quote(t + " " + by) + "&i=stripbooks")
+        gr = "https://www.goodreads.com/search?q=" + quote(t + " " + by)
+        bn = "https://www.barnesandnoble.com/s/" + quote(t)
+        cover = (f'<img class="cv" src="/assets/covers/{bk["a"]}.jpg" alt="" width="120" height="192">'
+                 if bk["a"] and (ROOT / "assets" / "covers" / f'{bk["a"]}.jpg').exists() else "")
+        body = f"""<div class="one">{cover}
+<div><p class="kick">Thank you for reading</p>
+<h1>{e(t)}</h1>
+<p class="by">{e(by)}</p></div></div>
+<p class="lede">If you liked the book, please leave a review. A sentence or two is plenty. Honest
+reviews help other readers find a book, and they matter more to a small press than anything else.</p>
+<div class="btns big">
+<a class="btn p" href="{e(amazon)}" rel="noopener">Review it on Amazon</a>
+<a class="btn" href="{e(gr)}" rel="noopener">Review it on Goodreads</a>
+<a class="btn" href="{e(bn)}" rel="noopener">Review it on Barnes &amp; Noble</a>
+</div>
+<p class="asof">Bought it somewhere else? A review on that store helps just as much.</p>
+<div class="note"><p><strong>The ground rules.</strong> Every honest review is welcome, whatever the
+rating. We never pay for, reward, or trade anything for a review. Amazon only accepts reviews from
+accounts with a recent purchase, and asks the author's family and close friends not to review.</p></div>
+<p><a href="/reviews/">Read another of our books? Every title is on one page.</a></p>"""
+        css = (".one{display:flex;gap:22px;align-items:center;margin:8px 0 18px}"
+               ".one .cv{border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.18);flex:none}"
+               ".kick{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}"
+               ".one h1{margin:0 0 6px}.by{margin:0;color:var(--muted)}"
+               ".btns.big{display:flex;flex-direction:column;gap:10px;max-width:420px;margin:22px 0 12px}"
+               ".btns.big .btn{text-align:center;padding:14px 18px;font-size:1.05rem}")
+        out.append(page(f"reviews/{slug}", f"Review {t}",
+                        f"Leave an honest review of {t} on Amazon, Goodreads or Barnes & Noble.",
+                        body, css))
+    SLUGS.write_text(json.dumps(slugs, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    return out
+
+
 # ----------------------------------------------------------------- links ----
 # The link-in-bio page. Built here, not on Linktree: it lives on the press's own
 # domain, costs nothing, needs no account, and every link comes from the same
@@ -708,3 +786,5 @@ body{{background:var(--paper)}}
 if __name__ == "__main__":
     for p in (progress(), support(), reviews(), links()):
         print("wrote", p.relative_to(ROOT))
+    rp = review_book_pages()
+    print("wrote", len(rp), "per-book review pages")
