@@ -37,7 +37,7 @@ def read(t):
 
 def main():
     write = "--write" in sys.argv
-    d = json.load(open("catalog.json"), object_pairs_hook=collections.OrderedDict)
+    d = json.load(open("catalog.json", encoding="utf-8"), object_pairs_hook=collections.OrderedDict)
     books = [b for s in d["sections"] for b in s["books"]]
     today = datetime.date.today().isoformat()
     changed = gone = 0
@@ -64,7 +64,7 @@ def main():
             if write: b["rating"]["checked"] = today
         time.sleep(1.5)
     if write:
-        open("catalog.json", "w").write(json.dumps(d, indent=2, ensure_ascii=False) + "\n")
+        open("catalog.json", "w", encoding="utf-8", newline="\n").write(json.dumps(d, indent=2, ensure_ascii=False) + "\n")
         print("catalog.json updated. Now run: python3 build.py")
     print(f"\n{changed} changed, {gone} disappeared. "
           f"{'WROTE' if write else 'Report only, pass --write to apply.'}")

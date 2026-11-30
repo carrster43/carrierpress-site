@@ -144,9 +144,9 @@ def shoot(card_html, out, tmp):
 
 
 def main(only):
-    D = json.load(open(HERE / "catalog.json"))
+    D = json.load(open(HERE / "catalog.json", encoding="utf-8"))
     S = D["site"]
-    F = json.load(open(HERE / "formats.json"))["books"]
+    F = json.load(open(HERE / "formats.json", encoding="utf-8"))["books"]
     all_slugs = [slug for _, _, slug in books.records(D)]
     unknown = sorted(set(only) - set(all_slugs))
     if unknown:
