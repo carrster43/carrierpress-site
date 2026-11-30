@@ -51,6 +51,41 @@ def _post_live(slug):
                 return str(meta.get("draft", "")).lower() != "true"
     return False
 
+
+# Journal posts written ahead (2026-11-29, author "create 3 month advance journals to
+# be released on schedule"), one a Saturday from 2026-12-12 to 2027-02-27. Book slug
+# to post slug. journal-publish.yml flips each draft live on its date; the link on the
+# book page appears in that same build, never before (_post_live).
+JOURNAL_AHEAD = {
+    "the-king-in-yellow": "the-king-in-yellow-the-play-you-must-not-read",          # 2026-12-12
+    "the-secret-of-chimneys": "the-secret-of-chimneys-a-house-full-of-guests",      # 2026-12-19
+    "the-mysteries-of-udolpho": "the-mysteries-of-udolpho-for-the-quiet-week",      # 2026-12-26
+    "the-murder-of-roger-ackroyd": "the-murder-of-roger-ackroyd-to-start-the-year", # 2027-01-02
+    "dr-mabuse-the-gambler": "dr-mabuse-a-villain-to-start-the-year",               # 2027-01-09
+    "the-extraordinary-adventures-of-arsene-lupin": "arsene-lupin-for-grey-january", # 2027-01-16
+    "carcosa": "carcosa-for-the-deep-of-winter",                                    # 2027-01-23
+    "the-man-who-was-thursday": "the-man-who-was-thursday-a-nightmare-for-february", # 2027-01-30
+    "the-monk": "the-monk-for-the-dark-end-of-winter",                              # 2027-02-06
+    "the-blue-castle": "the-blue-castle-for-valentines-weekend",                    # 2027-02-13
+    "the-enchanted-april": "the-enchanted-april-a-cure-for-late-february",          # 2027-02-20
+    "dancers-in-the-dark": "dancers-in-the-dark-the-end-of-winter",                 # 2027-02-27
+}
+
+
+def _journal_ahead_link(book_slug):
+    """The book page's link to its written-ahead journal post, once that post is live."""
+    post = JOURNAL_AHEAD.get(book_slug)
+    if not post or not _post_live(post):
+        return ""
+    from _md import front_matter
+    for name in os.listdir("posts"):
+        if name.endswith(".md"):
+            meta, _ = front_matter(open(os.path.join("posts", name), encoding="utf-8").read())
+            if meta.get("slug") == post:
+                return (f'<p><a href="/blog/{post}.html">'
+                        f'{html.escape(str(meta.get("title", "")), quote=True)}</a></p>')
+    return ""
+
 # A printing correction shown on one book page (author approved 2026-11-04). Keyed by
 # the catalog ASIN. It never mentions ratings or reviews, and it stays apart from the
 # Leave a review link so the contact route is open to every reader, not only unhappy
@@ -514,6 +549,7 @@ def _page(D, S, b, sec, slug, siblings):
                   "father-brown": ('<p><a href="/blog/the-flying-stars-a-christmas-crime.html">'
                                    'The Flying Stars, a Christmas crime for Boxing Day</a></p>'
                                    if _post_live("the-flying-stars-a-christmas-crime") else "")}.get(slug, "")
+        guide += _journal_ahead_link(slug)
         body.append('<div class="adds"><h2>What this edition adds</h2><ul>'
                     + "".join(f'<li>{e(a)}</li>' for a in adds) + '</ul>' + guide + '</div>')
     fmts = _formats_html(asin, title)
