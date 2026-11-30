@@ -119,8 +119,8 @@ UPDATED_OVERRIDE = {
     # The Binder and Books for One 2026-11-24 (audience sims R1): the web version
     # first, bought on Gumroad: key, no account, keep a copy (Safari's week),
     # restore, refunds; the Apple purchase and email sign-in scoped to the
-    # iPhone app.
-    "thebinder": "24 November 2026",
+    # iPhone app. 30 November 2026: ten sections, the Agreements section added.
+    "thebinder": "30 November 2026",
     "soleledger": "24 November 2026",
     # FirstDay, Homeroom, Stuck, Pantry, Potluck, Through the Gate 2026-11-24
     # (audience sims R1): the web version first (Gumroad key, no account, keep a

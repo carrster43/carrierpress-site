@@ -2663,8 +2663,9 @@ place.</p>
 # checklist; staged release deferred to v1.1, so the policy must NOT promise it.
 APPS["thebinder"] = dict(
     # Copy genuinely changed: 2 October 2026; 18 November 2026 (the web version
-    # section, checked against TheBinder 20c622c).
-    updated="24 November 2026",
+    # section, checked against TheBinder 20c622c); 30 November 2026 (ten
+    # sections: the Agreements section, TheBinder 0a9993f).
+    updated="30 November 2026",
     name="The Binder",
     summary="What The Binder holds, and an honest account of what it does and does not yet do when you die.",
     body="""
@@ -2730,7 +2731,7 @@ about the phone app.</p>
 you write is saved, it is encrypted in your browser with a key worked out from your
 passphrase. What is kept, in that browser's storage for carrierpress.com on that
 device, is only the encrypted binder, the values needed to check a passphrase
-against it, which of the nine sections have something saved and when each was last
+against it, which of the ten sections have something saved and when each was last
 saved (so the binder screen can show your progress before you unlock it), and the
 date you last downloaded the encrypted copy, so the app can remind you when it is
 old. Your passphrase and its key are never saved anywhere: they are held in
