@@ -178,18 +178,46 @@ def latest_floor_week():
     return max(weeks) if weeks else None
 
 
+def floor_weeks_to_try(today):
+    """This week's Monday, and next Monday from Friday on, newest first."""
+    monday = today - dt.timedelta(days=today.weekday())
+    weeks = [monday]
+    if today.weekday() >= 4:
+        weeks.insert(0, monday + dt.timedelta(days=7))
+    return weeks
+
+
+def floor_week_direct(start):
+    """The week's own schedule file, asked for by name. None when not posted."""
+    week = start.strftime("%Y%m%d")
+    try:
+        items = floor_items(fetch(FLOOR_FILE.format(week=week)), start, f"{FLOOR_PAGE}Default.aspx?date={start}")
+    except (urllib.error.URLError, ET.ParseError, RuntimeError, TimeoutError):
+        return None
+    return items or None
+
+
 def house_floor(today):
     week = latest_floor_week()
-    if not week:
-        return []
-    start = dt.date(int(week[:4]), int(week[4:6]), int(week[6:]))
-    # The Clerk leaves the last schedule up through a recess. A schedule for a
-    # week already over says nothing about what is being decided now.
-    if today > start + dt.timedelta(days=6):
-        print(f"House floor: last schedule is the week of {start}, over; none listed.")
-        return []
-    url = FLOOR_FILE.format(week=week)
-    return floor_items(fetch(url), start, f"{FLOOR_PAGE}Default.aspx?date={start}")
+    if week:
+        start = dt.date(int(week[:4]), int(week[4:6]), int(week[6:]))
+        # The Clerk leaves the last schedule up through a recess. A schedule for
+        # a week already over says nothing about what is being decided now.
+        if today <= start + dt.timedelta(days=6):
+            url = FLOOR_FILE.format(week=week)
+            return floor_items(fetch(url), start, f"{FLOOR_PAGE}Default.aspx?date={start}")
+        print(f"House floor: newest linked schedule is the week of {start}, over.")
+    # The front page can lag the posted file (review R16 H17: on Sunday evening,
+    # 29 November, it still linked 16 November while the 30 November week was
+    # being posted). Ask for this week's file, and next week's from Friday on,
+    # before saying none is listed.
+    for start in floor_weeks_to_try(today):
+        items = floor_week_direct(start)
+        if items:
+            print(f"House floor: read the week of {start} by name, {len(items)} items.")
+            return items
+    print("House floor: no current schedule found; none listed (the app says what its copy shows and links the House's page).")
+    return []
 
 
 def floor_items(xml_bytes, start, page_url):
