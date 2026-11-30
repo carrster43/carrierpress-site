@@ -597,7 +597,9 @@ SLUGS = ROOT / "reviews" / "slugs.json"
 S_AUTHOR = "Jeffrey L. Carrier"
 # Books that print a review page but are not on a catalog shelf yet.
 EXTRA_REVIEW_BOOKS = [
-    {"t": "At the Mountains of Madness and Other Mythos Tales", "by": "H. P. Lovecraft", "a": ""},
+    # "key" pins the slugs.json entry made before the ASIN was known (printed QR).
+    {"t": "At the Mountains of Madness and Other Mythos Tales", "by": "H. P. Lovecraft",
+     "a": "B0HRYH4RM3", "key": "at-the-mountains-of-madness-and-other-mythos-tales"},
 ]
 GENERIC_TITLES = {"The Complete Series"}
 
@@ -622,7 +624,7 @@ def review_book_pages():
     taken = set(slugs.values())
     out = []
     for bk in books_:
-        key = bk["a"] or _slugify(bk["t"])
+        key = bk.get("key") or bk["a"] or _slugify(bk["t"])
         if key not in slugs:
             base = _slugify((bk["series"] + " " + bk["t"]) if bk["t"] in GENERIC_TITLES else bk["t"])
             s = base if base not in taken else base + "-" + key.lower()
