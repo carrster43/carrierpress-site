@@ -56,9 +56,13 @@ BIO = [
  "to the literary <em>Keystone Cycle</em>. Whatever the shelf, the pull is the same: a documented "
  "record, a family secret, and someone who decides to keep reading when it would be easier to stop.",
 
- "Before he wrote fiction he served in the U.S. Navy and the U.S. Air Force.",
+ "<em>The American Firsts</em> are his historical crime novels, built from the documented record. "
+ "For readers ages 8 to 12 he writes <em>The Atherton Manor Mysteries</em>, the <em>Gadget Sandbox "
+ "Chronicles</em> and <em>The Glitch Blocks</em>. He also edits the Carrier Press classics line, "
+ "restoring and annotating work from the decades before horror and detective fiction found their names.",
 
- "He lives on the Mississippi Gulf Coast with his two sons.",
+ "Before he wrote fiction he served in the U.S. Navy and the U.S. Air Force. He founded Carrier "
+ "Press, and lives on the Mississippi Gulf Coast with his two sons.",
 ]
 
 def _guard_select():
