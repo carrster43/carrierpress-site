@@ -1,0 +1,63 @@
+# Keep Who Serves' "what is being decided now" current without an app release.
+#
+# Every day this re-reads the bodies doing the deciding (open federal comment
+# periods from federalregister.gov, the House floor schedule for the current
+# week from docs.house.gov, scheduled committee hearings from api.congress.gov,
+# and the confirmed local agenda pages) and publishes the result at
+# https://carrierpress.com/whoserves/data/decisions.json. The app fetches that
+# file, accepts it only if it is newer and well-formed, and keeps its bundled
+# list otherwise (HomeRule lib/live.ts, acceptDecisions). Daily because a
+# comment deadline does not wait for a weekly job, and a floor item drops
+# after 6 days.
+#
+# THE SCRIPT IS A VERBATIM COPY of HomeRule's scripts/build-decisions.py, at
+# vendor/whoserves/, because that repo is private and this workflow cannot read
+# it (author 2026-11-28: "Publish it"). Copied from HomeRule f26ef3c.
+#
+# ⛔ A REFUSAL IS A FAILED RUN, ON PURPOSE. The script exits non-zero instead of
+# publishing when it finds fewer than MIN_COMMENTS open comment periods: that is
+# a broken reading, not a quiet month. GitHub emails the repository owner about
+# a failed scheduled run, which is the alert.
+#
+# Hearings need the repository secret CONGRESS_API_KEY (the same one the weekly
+# record job uses). Without it the file still builds, just without hearings.
+#
+# Nothing is published when nothing changed: no commit, no deploy.
+name: whoserves-decisions
+
+on:
+  schedule:
+    - cron: "41 9 * * *"   # daily 09:41 UTC, off the hour
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: whoserves-decisions
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rebuild what is being decided now
+        env:
+          CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
+        run: python3 vendor/whoserves/build-decisions.py --json whoserves/data/decisions.json
+
+      - name: Publish if anything changed
+        run: |
+          if git diff --quiet -- whoserves/data/decisions.json; then
+            echo "No change since the last published copy."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add whoserves/data/decisions.json
+          git commit -m "Who Serves decisions: daily refresh $(date -u +%F)"
+          git pull --rebase origin main
+          git push
