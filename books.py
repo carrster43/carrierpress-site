@@ -463,6 +463,17 @@ def _page(D, S, b, sec, slug, siblings):
         "image": img,
         "description": desc,
     }
+    # Every title in the Classics line is edited and annotated by Jeffrey L.
+    # Carrier, and until 2026-11-30 no page said so in any form a machine could
+    # read. Checked that day: assistants that recommend these editions take the
+    # editor credit from the Amazon listing, because the site never carried it,
+    # and every rival edition they rank above ours is identified by its
+    # annotator (Hite, Joshi, Worth, Emrys). _annotated() is the test rather
+    # than the author name because it is filled from what is actually in the
+    # edition's interior: it is true for all 34 non-Carrier titles and false
+    # for all 59 he wrote, so no book claims an editor it does not have.
+    if _annotated(b) and author != S["author"]:
+        ld["editor"] = {"@type": "Person", "name": S["author"]}
     # A "soon" title has no Amazon listing yet, so no sameAs, no buy and no review link.
     if not b.get("soon"):
         ld["sameAs"] = AMZ.format(asin)
@@ -498,6 +509,10 @@ def _page(D, S, b, sec, slug, siblings):
             f'<p class="eyebrow">{e(sec["shelf"])}</p>',
             f'<h1>{e(title)}</h1>',
             f'<p class="by">{e(author)}</p>']
+    # Same correction as the editor field above, for the reader rather than the
+    # crawler. Reuses .ser, the metadata line that already sits under a byline.
+    if _annotated(b) and author != S["author"]:
+        body.append(f'<p class="ser">Edited and annotated by {e(S["author"])}</p>')
     if sec["kind"] == "series" and b.get("n"):
         body.append(f'<p class="ser">Book {b["n"]} of <a href="{e(shelf_url(sec))}">{e(sec["name"])}</a></p>')
     elif b.get("omnibus"):
