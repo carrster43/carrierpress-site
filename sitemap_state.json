@@ -5,7 +5,7 @@
   },
   "/apps/": {
     "lastmod": "2026-11-30",
-    "sha256": "81ca24f932e26e47733892399220e1b59001a70478ef31af507a61981a1a8309"
+    "sha256": "1f5a97fe6e4b5f19d2ed92e2d7ed84bac6e2d52e2f66932166ea99f69d3b1d18"
   },
   "/apps/bench/": {
     "lastmod": "2026-11-28",
@@ -89,7 +89,7 @@
   },
   "/apps/downpour/": {
     "lastmod": "2026-11-30",
-    "sha256": "f9fe8eb75092c2b683487a72fbbac58d64d16d92c55172df4c045b7208ceee13"
+    "sha256": "7d40f08030ecfdbfac2749be63cc2d8a7c54d1c6fcdfe9ea057e9cd02310508e"
   },
   "/apps/endorsed/": {
     "lastmod": "2026-11-28",
@@ -304,8 +304,8 @@
     "sha256": "116b75b677d7607c40ae518c1bdc8de85a96b310eabc211d263403258c9b7e9e"
   },
   "/apps/thebinder/": {
-    "lastmod": "2026-11-28",
-    "sha256": "eb7cddb547b3a43bfed93efc11c917670fd0912de5c320c435659e56ec479cb7"
+    "lastmod": "2026-11-30",
+    "sha256": "be6e6e11398ab5335b61fd77d232ec7b6648b14ef44bd7cc32dcaa4a85876eff"
   },
   "/apps/threshold/": {
     "lastmod": "2026-11-28",
@@ -773,7 +773,7 @@
   },
   "/downpour/": {
     "lastmod": "2026-11-30",
-    "sha256": "0378a4b2ca2d5e2d0d0edf571a1516ad2f010b47a3d15a121be30e4a43fc527b"
+    "sha256": "d92ef39f724bbbe168b3a074672129917445883243defc9b64e26cce503e2bfd"
   },
   "/endorsed/": {
     "lastmod": "2026-11-28",
@@ -1604,8 +1604,8 @@
     "sha256": "b0668b0ae2d6167d4aa502ab5327743665a0c4a8f410b9dd2cc0f34d5fbc70c3"
   },
   "/thebinder/": {
-    "lastmod": "2026-11-28",
-    "sha256": "0de9b58f89ee46e31b0b1a1e4963f6b25d9884ba39b76787e4202b18dac9d91b"
+    "lastmod": "2026-11-30",
+    "sha256": "ec8c9547016bbee42ebe566a8d88beae961bbb651c045205b2357870e0889e6c"
   },
   "/threshold/": {
     "lastmod": "2026-11-28",
