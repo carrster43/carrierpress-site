@@ -600,6 +600,7 @@ EXTRA_REVIEW_BOOKS = [
     # "key" pins the slugs.json entry made before the ASIN was known (printed QR).
     {"t": "At the Mountains of Madness and Other Mythos Tales", "by": "H. P. Lovecraft",
      "a": "B0HRYH4RM3", "key": "at-the-mountains-of-madness-and-other-mythos-tales"},
+    {"t": "The Adventures of Tom Sawyer", "by": "Mark Twain", "a": "B0HGBH3J7X"},
 ]
 GENERIC_TITLES = {"The Complete Series"}
 
