@@ -808,8 +808,8 @@
     "sha256": "1ad326c643974da91f2feeed6370f51572620552a9b8771ce9801dfabfcefc93"
   },
   "/gifts/": {
-    "lastmod": "2026-11-28",
-    "sha256": "25baa50947c141be15fdfb4fb2b20dc57b9bbc249eaca317e64056dcc3390e28"
+    "lastmod": "2026-12-02",
+    "sha256": "1ab0f851f6ffd09e1a67c494d7afb2e1a0bd4da6bcb06808d784a291893d2821"
   },
   "/guides/": {
     "lastmod": "2026-11-29",
@@ -920,232 +920,232 @@
     "sha256": "4037548300a4998de5768c8861d42b5af036f4cdd35bbbd64efcf2b29006e9ef"
   },
   "/officials/": {
-    "lastmod": "2026-11-27",
-    "sha256": "4ca606962a30133fa0d6827817424d3d1b86ede1c8cfea914a9b3c535301a4cc"
+    "lastmod": "2026-12-02",
+    "sha256": "a9f9555b9d4a037b9d95def253195aeaee0ac645bafa1664c16778ab21de53a4"
   },
   "/officials/alabama/": {
-    "lastmod": "2026-11-27",
-    "sha256": "eaaf6e0168dc2e0323e385c58e7434068200e48e069cffd9c264c6d24cb52700"
+    "lastmod": "2026-12-02",
+    "sha256": "287a530fc9652ce43429ba6f8e763befbc6f35164be2d116213ca68a2ed93bf6"
   },
   "/officials/alaska/": {
-    "lastmod": "2026-11-27",
-    "sha256": "d8bc74b0fb9f284219b25fe88620aaafd44efe91fd97dd74eda72cb60fac214f"
+    "lastmod": "2026-12-02",
+    "sha256": "166699692994e244e4db9691a918b31a498874b24de36020ae6ec80d22228f7f"
   },
   "/officials/american-samoa/": {
-    "lastmod": "2026-11-27",
-    "sha256": "c5e20b0c11ed293e13f1acfb7f1ade8b59d2c9c88617b863e3f7811f10973b05"
+    "lastmod": "2026-12-02",
+    "sha256": "9106ec3ae03244fa799bb7c88a3954d12abe725b5d25c4c257d43a45cf844a16"
   },
   "/officials/arizona/": {
-    "lastmod": "2026-11-27",
-    "sha256": "5dbdc517d6b89796dca3be5ba7f5025049fd8f92299c1048543b21cfaa229d04"
+    "lastmod": "2026-12-02",
+    "sha256": "95c12a68f5d8616789f6de1e76a979ed7b27c3cb4a78e5a7fa84933f407c2398"
   },
   "/officials/arkansas/": {
-    "lastmod": "2026-11-27",
-    "sha256": "4092a560307b0671184a71b8e83ac1fed4a03eb2dd6fba74b305bf044dd039b5"
+    "lastmod": "2026-12-02",
+    "sha256": "dcd8a5070312c61b37bfa37818d2a1ab27edf85d11b9ee04b178545eba8824f0"
   },
   "/officials/california/": {
-    "lastmod": "2026-11-27",
-    "sha256": "20d51868a8a795cff870b47387f6c3104393a20079ef3deb5d41e34ed9cb3f3d"
+    "lastmod": "2026-12-02",
+    "sha256": "33a657fbadb98ad284ce05b54578a4ceba2a2005ec0bda9b4d7274083d786451"
   },
   "/officials/colorado/": {
-    "lastmod": "2026-11-27",
-    "sha256": "e34d826941a659c1b48bcf1483800e5ce4ee4d9e183d1e5344846345ffad8b47"
+    "lastmod": "2026-12-02",
+    "sha256": "3bb5e1e499b4fe4a702eafac2a856f65cab70da6b98a407c3cb449218a93efa2"
   },
   "/officials/connecticut/": {
-    "lastmod": "2026-11-27",
-    "sha256": "7484afcf6f4e425d3dde9e02ac4f6dcad030a77241d49c0c7519783aba64847e"
+    "lastmod": "2026-12-02",
+    "sha256": "f850c760e0fb8232de5a8c6af518038951ed08690c8f862521aac2ed40cfb731"
   },
   "/officials/delaware/": {
-    "lastmod": "2026-11-27",
-    "sha256": "bc33b96d5cbe18575b920b388c1a68c15f14ae0ee87c13f18743aee592551f09"
+    "lastmod": "2026-12-02",
+    "sha256": "c54b3bf551f9b40a072a4be2310b1ecb8ec04252d9d615f30c121ac6aefac258"
   },
   "/officials/district-of-columbia/": {
-    "lastmod": "2026-11-27",
-    "sha256": "58903f2a63a458a0e0b39d96c38b26348a880394e4fc584bb8a1c58e78974459"
+    "lastmod": "2026-12-02",
+    "sha256": "9bf8a914435fc99cc03d730022574641a1cf5b8d543f2dddf46656f03cafcfda"
   },
   "/officials/florida/": {
-    "lastmod": "2026-11-27",
-    "sha256": "88aad2c6f35db58f5069e3470b910f433db702a3b29602d2b0cb1b973db9e901"
+    "lastmod": "2026-12-02",
+    "sha256": "59d0213666022ae6296ba15bfdc8fd12ab137f920955907f40f599afb2b289c4"
   },
   "/officials/georgia/": {
-    "lastmod": "2026-11-27",
-    "sha256": "2ddd64bde2755a8a88641006ba9ac7611c0dce49b8374475e9753050cbd61520"
+    "lastmod": "2026-12-02",
+    "sha256": "4dcb0b35d60678207e9bfca4bd5546b155c7035a5a0afe66318067ae99f46bbf"
   },
   "/officials/guam/": {
-    "lastmod": "2026-11-27",
-    "sha256": "b1e81caf91e3243f5c410b62753cb087ea4a8fd6612150a62f482bb1a4ddf1c6"
+    "lastmod": "2026-12-02",
+    "sha256": "424cc006ca3ff07c8c2d3c3cd2269224153a41466c1aee4a4e413d3356e2cf07"
   },
   "/officials/hawaii/": {
-    "lastmod": "2026-11-27",
-    "sha256": "226b392759a695858fa2f0c549ab3ea0da70d68e74eef953860a24ea252c1dcf"
+    "lastmod": "2026-12-02",
+    "sha256": "062c3cec4175809ad1001c2c71edb7ea109d5fc4313a0179914246a516a04133"
   },
   "/officials/idaho/": {
-    "lastmod": "2026-11-27",
-    "sha256": "8074163910b282cce34f1935e8246d20ac72eed1044459f1c3b44c59f709d508"
+    "lastmod": "2026-12-02",
+    "sha256": "e2ce5f8011e32feabafbafaa01a06fc114a1280eb0f8dea7ae8d968b35f8742f"
   },
   "/officials/illinois/": {
-    "lastmod": "2026-11-27",
-    "sha256": "de05b2dabf4cc77334ad7f5da06ac1759303e648b64e62dc25a24dbcfbdf0c24"
+    "lastmod": "2026-12-02",
+    "sha256": "668676fc7f30936f6d928ac647250dae8e7493cb425a6f05f91c56ae4085caca"
   },
   "/officials/indiana/": {
-    "lastmod": "2026-11-27",
-    "sha256": "d1d6accb44d30b52d30f9d44a8c9ae6ab8c9c5752f615c8d9c6781dccca193d6"
+    "lastmod": "2026-12-02",
+    "sha256": "a153818da5fbabb19cec306795b5ee35988d4d05a9ddf508f2de1445de1b20ce"
   },
   "/officials/iowa/": {
-    "lastmod": "2026-11-27",
-    "sha256": "d4d3a6fcc6bb12a4b12e86f70953482cb40e3b49d42fe68296e74884aa249f71"
+    "lastmod": "2026-12-02",
+    "sha256": "e49ad53187e7aa534d94dd72d87de49040cacaf3979a830db6d2bd1fa59876c0"
   },
   "/officials/kansas/": {
-    "lastmod": "2026-11-27",
-    "sha256": "379d83d1aa001f3adee298ca5807bd07da64f7023a45fdc9c67c44f81c5e3a8c"
+    "lastmod": "2026-12-02",
+    "sha256": "13a4c5925acfe157c2d64f00059e625381689e1fb5f4bead8b14c91fb3b7c825"
   },
   "/officials/kentucky/": {
-    "lastmod": "2026-11-27",
-    "sha256": "4e97ec3a8820bb1ec0867963ab9213bf7620da6c634c8d401511c58e82239b64"
+    "lastmod": "2026-12-02",
+    "sha256": "030a326b7b782809012087ca7d932f33accd6d5472c71ed53191543374576be6"
   },
   "/officials/louisiana/": {
-    "lastmod": "2026-11-27",
-    "sha256": "9ee4c7048768a88d0f3124f800e5496cc0bfba069f9ef5e5d7f30d03fd393e58"
+    "lastmod": "2026-12-02",
+    "sha256": "8ec00d042bf170fb0f03a8cef7426752ac7cff55132d56951a78dfc7006ffaf8"
   },
   "/officials/maine/": {
-    "lastmod": "2026-11-27",
-    "sha256": "824740547b2e6baf05fff8b1aa760dcaa58fd800990a1dab8a217bd70a9d2015"
+    "lastmod": "2026-12-02",
+    "sha256": "944510dc51f6c631d182f0213a36ca0a15e6396619c8b668f576240a5db575d1"
   },
   "/officials/maryland/": {
-    "lastmod": "2026-11-27",
-    "sha256": "982402314e3af8a3e03612d73519bf233b0e0edabc8a381f2b134a7f8abe6a2f"
+    "lastmod": "2026-12-02",
+    "sha256": "60136bf2feadf3e4fc9db6c8cb2105f9ca4d33d2580318a4ac393b2c1d7bee78"
   },
   "/officials/massachusetts/": {
-    "lastmod": "2026-11-27",
-    "sha256": "3d6273d25e45816586cb08c0792b8ac0c5324d61c9b8cd33367cd4beba8d056f"
+    "lastmod": "2026-12-02",
+    "sha256": "d4144a2cbbf6afb7607402f3d3a716bdddf4c330c4165f461c5f23f766f3adcd"
   },
   "/officials/michigan/": {
-    "lastmod": "2026-11-27",
-    "sha256": "371adeafa6aaa807b995ae662973a3f07e9e3e18fa0e645d33d6f2da2d3f37a1"
+    "lastmod": "2026-12-02",
+    "sha256": "e081b81649f879be21eb0c0064fb250f382a5883fda2b6653ac82679111abc20"
   },
   "/officials/minnesota/": {
-    "lastmod": "2026-11-27",
-    "sha256": "5f758bc43b9abd7fa21e2ba244e04cd7636473bb5f2febf413ab1c2d14438b9a"
+    "lastmod": "2026-12-02",
+    "sha256": "406e2a73b00e1f98b5818a8fdbbb398e8e1bee764e4d37b3c3775722e1649797"
   },
   "/officials/mississippi/": {
-    "lastmod": "2026-11-27",
-    "sha256": "a1d64d488b08014defc8f77923636d20ee7a8f818b751c9a136aa48914f70420"
+    "lastmod": "2026-12-02",
+    "sha256": "81a8f12aa693129d7dbbfffe6ba193e8a8ac263751ed715f9a3cb1419706ee4a"
   },
   "/officials/missouri/": {
-    "lastmod": "2026-11-27",
-    "sha256": "f7a7235f8e452ca26a5ef443566ea0980bf931681730f467e7e2eddf80639dc5"
+    "lastmod": "2026-12-02",
+    "sha256": "1206c477dd1236ef5ff7ac34caaba0f0e065a01b2aeccfdda58d09a5ee37d901"
   },
   "/officials/montana/": {
-    "lastmod": "2026-11-27",
-    "sha256": "e7231e1e4a33225e6a97ba5f4e0f57c14d833217086d5e19cb76dcd20a6eee4f"
+    "lastmod": "2026-12-02",
+    "sha256": "7e51ee29b23e0ecbbc16cbdebe5e8e1ad0bc738f8278c35a6c33b59ffed39db8"
   },
   "/officials/nebraska/": {
-    "lastmod": "2026-11-27",
-    "sha256": "048e0a131a412e8e0443ffca022a6c0c5dac6f3b0b3e15e10af78b5464815434"
+    "lastmod": "2026-12-02",
+    "sha256": "493ad76f5cc09d00898f4d0123852dba7077a3a2fe57b805cedecc54180681a2"
   },
   "/officials/nevada/": {
-    "lastmod": "2026-11-27",
-    "sha256": "7e545d0701b31e3c9303cae503f9119cc4d5123d54a304fbdcb678dc6cf95766"
+    "lastmod": "2026-12-02",
+    "sha256": "66eee072ebba6f1aaba17a7188aee287a48bed2bff8b17340288011c5a1b9acf"
   },
   "/officials/new-hampshire/": {
-    "lastmod": "2026-11-27",
-    "sha256": "6480cd6d0c138d172cc3e7dae26825d286dc24605f42422caeb1982172af0efa"
+    "lastmod": "2026-12-02",
+    "sha256": "8a25d996ea395ade2f38640eb7063f56a2d0065d851ad1f9217f340e8e3cf978"
   },
   "/officials/new-jersey/": {
-    "lastmod": "2026-11-27",
-    "sha256": "32ab373f5395d1abbd60dc44a18c4fb889cadd9d538c4ff030b92db40186a543"
+    "lastmod": "2026-12-02",
+    "sha256": "54bb5450b45cdeb782d8bc1acc08620875098883d25750f1edcfdd825d6bb144"
   },
   "/officials/new-mexico/": {
-    "lastmod": "2026-11-27",
-    "sha256": "c110c38043187ec4b87ad351bcba64111b2e2c48704523443f9f211d0612c7c2"
+    "lastmod": "2026-12-02",
+    "sha256": "4b7c2814d449d95be2647ca080f93ff8ce644c7d7e164de8b98f7ac19330d0e4"
   },
   "/officials/new-york/": {
-    "lastmod": "2026-11-27",
-    "sha256": "083231a5d4e695c896ecffea88831da7fa40025aa936806a9f7ef0eb898b8b20"
+    "lastmod": "2026-12-02",
+    "sha256": "6bf2c34bd40b016f8e394ce77c35e38944acf927ae3c925f1888095776b5afd5"
   },
   "/officials/north-carolina/": {
-    "lastmod": "2026-11-27",
-    "sha256": "80fdea8583765e1829d9914b4fc76ddb7d2ed912aa933c979e74dc5a6b9ae0b8"
+    "lastmod": "2026-12-02",
+    "sha256": "8353358f4bd9b0d366e0d1c335d8dbcdbc86a933ba962baa47b05b66280da496"
   },
   "/officials/north-dakota/": {
-    "lastmod": "2026-11-27",
-    "sha256": "540f1343080a5a052b43d0418ccb6f8e5e2071f28e1a0efb55eb3aaf9761de27"
+    "lastmod": "2026-12-02",
+    "sha256": "19da62a21291add95667c31601932a717ae71402b2ac17a1e91f50bd5b8c7913"
   },
   "/officials/northern-mariana-islands/": {
-    "lastmod": "2026-11-27",
-    "sha256": "e8d800eeb84f5fc38484649d5c8f0497011d95a83134ce10839a7458d1bc5723"
+    "lastmod": "2026-12-02",
+    "sha256": "6e073363893f7091189d270a2ddbd484ad674d58f8aca5e7635e277371e1a8a1"
   },
   "/officials/ohio/": {
-    "lastmod": "2026-11-27",
-    "sha256": "158313c3c32050c6296631ea85005cc30d96793e37ad7168a743fe65036c9f40"
+    "lastmod": "2026-12-02",
+    "sha256": "1c21abcc6cbc34c8841f0b9f662f6c196b8a6d6593081bea445f88f8c3cf3e99"
   },
   "/officials/oklahoma/": {
-    "lastmod": "2026-11-27",
-    "sha256": "6190b6aaa8392dd88e62e3ca9223316bb7e8b010a174f97c69323cb0a170200f"
+    "lastmod": "2026-12-02",
+    "sha256": "7138f3445a48fe7c1527b83490b7561445d20f0b79aef25193b5e91896e5518d"
   },
   "/officials/oregon/": {
-    "lastmod": "2026-11-27",
-    "sha256": "aabf3640a98dd83270db373b3ab35b49a82410782c38a0788bec4575672fbe3d"
+    "lastmod": "2026-12-02",
+    "sha256": "4c3ea927af35cfc90547d898c3feb0d2e2ead1292f70995e19b8588e74c842f1"
   },
   "/officials/pennsylvania/": {
-    "lastmod": "2026-11-27",
-    "sha256": "6fcc4e2bacff4e0b973fa8bb512c0ddcdce5162acd9cfed80d01c83828ef7c5a"
+    "lastmod": "2026-12-02",
+    "sha256": "856a2262d89dc7f8dda63afc31935df8036176281e4fb3c1b8c867f9b689eaf7"
   },
   "/officials/puerto-rico/": {
-    "lastmod": "2026-11-27",
-    "sha256": "13a3d2540a99d13ab8952c4d1e8b5b7b7a34a054b88ebe6e51bff0e0c133b5b2"
+    "lastmod": "2026-12-02",
+    "sha256": "0686e3499b1a1f78ed31f3d972be73d4bb0da563d52dc0ea9960a6d88d57ae60"
   },
   "/officials/rhode-island/": {
-    "lastmod": "2026-11-27",
-    "sha256": "ea0bc9ce9c724e6850037af8c81e708c38bdde5ffd364a71c1a51d510f0b6383"
+    "lastmod": "2026-12-02",
+    "sha256": "c481ca22d0a5b429156f4e264a944d12963d49f63824a380dde83101883d30a6"
   },
   "/officials/south-carolina/": {
-    "lastmod": "2026-11-27",
-    "sha256": "7180d3a53c56a11a72f00bd9302b8526442b363833f6b366055b9bd3b77a89df"
+    "lastmod": "2026-12-02",
+    "sha256": "b27a2b0cdf8bec2cecfb2a71a919555ff83e9a6db3f5056276bba4898a51d47e"
   },
   "/officials/south-dakota/": {
-    "lastmod": "2026-11-27",
-    "sha256": "312eb0aa57b6b728d9c1864afd281df4588615ad73d23088252716d969bbd6a5"
+    "lastmod": "2026-12-02",
+    "sha256": "01ef51ff1bb34fceedd3228d1f87881f36401335f57bf98ea8833e760f3906fb"
   },
   "/officials/tennessee/": {
-    "lastmod": "2026-11-27",
-    "sha256": "d6960e76b10ffabc1346f9b8fc0c0e7d7239c8afdbdc5619d5e5b9634c92af55"
+    "lastmod": "2026-12-02",
+    "sha256": "d2b2c3214763551897313d713802eaf9cd49c64e48983e1a8a4443894c25901d"
   },
   "/officials/texas/": {
-    "lastmod": "2026-11-27",
-    "sha256": "5c93d5f2a4881cf0fe9f624dc0eccb7b6dd058540e7e4d46ef7259f78886b44d"
+    "lastmod": "2026-12-02",
+    "sha256": "e7dbdc24d70630e4be2c03f2f552e9117bd5205fdb8cafc3193f064fedb7cf53"
   },
   "/officials/u-s-virgin-islands/": {
-    "lastmod": "2026-11-27",
-    "sha256": "7ff43ca6abd6fd33adacbc1249c136706e137e1f9899ea0735224fbf36c03f57"
+    "lastmod": "2026-12-02",
+    "sha256": "5c0ca6edbdb3173427f6d15e0faa950d0bf0b14dbb6ec3f6a1dc1736c6fd1938"
   },
   "/officials/utah/": {
-    "lastmod": "2026-11-27",
-    "sha256": "b0cb5f631d654b82d0410353282d0e0c85c195dcb35ebbef28d05eec96bbc4f4"
+    "lastmod": "2026-12-02",
+    "sha256": "15d66f45757198be8d28f62307084a60d7deab702608cf8d7bde666167932672"
   },
   "/officials/vermont/": {
-    "lastmod": "2026-11-27",
-    "sha256": "d6b80b7dfe55f054e2d154fa288a9ce62c326286a4fccd73de53aefd06cb7485"
+    "lastmod": "2026-12-02",
+    "sha256": "4e60a5a2ea9ac93a6bf9e9f892e4a6434b48467d26645aed098eed68f8ee1bba"
   },
   "/officials/virginia/": {
-    "lastmod": "2026-11-27",
-    "sha256": "15020a3237d1c82ee04ae72fafd66bbedfca6e1ae0375d7740fdf02e1ea92b0e"
+    "lastmod": "2026-12-02",
+    "sha256": "4cc636cddb5a0f1905a09bdaa0c3eddddf211da6b70d576637209fa11e7a4e71"
   },
   "/officials/washington/": {
-    "lastmod": "2026-11-27",
-    "sha256": "66b212e118ecfee78280f472c97495d4f094e343b70d8fe26806563bca222ba3"
+    "lastmod": "2026-12-02",
+    "sha256": "af260dcfcf573e545e8d4bcb856f9d684a4330ef3a9447d5dd6cd7d4e206c315"
   },
   "/officials/west-virginia/": {
-    "lastmod": "2026-11-27",
-    "sha256": "7b356ef28a47788a6b4fd933d854e49ccaa4b3e438a7d7dec34d55f42f238d46"
+    "lastmod": "2026-12-02",
+    "sha256": "60c2629d4b86e32efacc74811e9c5439f720517cc237ad1b59a7a9224108527a"
   },
   "/officials/wisconsin/": {
-    "lastmod": "2026-11-27",
-    "sha256": "1e0448b041b817ad95fb20debd18d5b50c790439aa1ead175b81191b8cc6be3b"
+    "lastmod": "2026-12-02",
+    "sha256": "8c29a0b8c78ab0c22a62ff336d3dda3c1b5c8922f4bf6a735ea070fd0d579e14"
   },
   "/officials/wyoming/": {
-    "lastmod": "2026-11-27",
-    "sha256": "22ced3abb435575f1112e4bd89f5b0bc54bc5c31c627c013338583b0d25c817c"
+    "lastmod": "2026-12-02",
+    "sha256": "89eb1c9c9ab051422d4ec2f5dfd6711196fcf6e1754bd00740d2908e3fb7e16e"
   },
   "/pantry/": {
     "lastmod": "2026-11-28",
