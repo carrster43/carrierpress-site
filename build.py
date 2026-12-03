@@ -736,9 +736,11 @@ def top10_html():
             f'{e(name)}</a>'
             + (f'<span class="by">{e(b["by"])}</span>' if b.get("by") else '')
             + f'<span {_books.b3_attrs("mini", b["a"], name)}></span>'
-            + f'</span><a class="buy" href="{url}" target="_blank" rel="noopener" '
+            + '</span><span class="t10-buys">'
+            + f'<a class="buy" href="{url}" target="_blank" rel="noopener" '
               f'aria-label="{e(_lbl(b["a"]))}, {e(name)}, on Amazon">{e(_lbl(b["a"]))}</a>'
-            + _books.paperback_button(b["a"], name, "buy") + '</li>')
+            + _books.paperback_button(b["a"], name, "buy")
+            + '</span></li>')
     out.append('</ol>')
     # The complete list: every title that sold, collapsed by default so the
     # landing page still opens on the ten. Text only, no covers, so 30+ rows
