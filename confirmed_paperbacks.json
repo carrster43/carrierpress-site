@@ -1,0 +1,11 @@
+{
+  "note": "Paperback ASINs confirmed live on Amazon. One ASIN per entry. books.py turns on a paperback button for the catalogue title whose formats.json paperback ASIN matches. Wave 1 (2 December 2026): six ASINs, including The King in Yellow B0H86SF5BV. Do not add Dancers in the Dark B01HPTYD8S (pending) or any ISBN that has no ASIN.",
+  "asins": [
+    "B0H86SF5BV",
+    "B0H7XQ5FSQ",
+    "B0HKLGJM53",
+    "B0HGZJW7YX",
+    "B0HGG934BB",
+    "B0HKLCVWJJ"
+  ]
+}

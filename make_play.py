@@ -135,7 +135,7 @@ table.pl-keys td.k{{font-family:var(--sans);font-size:13px;color:var(--muted);wh
       <a href="/labs/">Labs</a>
       <a href="/apps/">Apps</a>
       <a href="/audio/">Audio</a>
-      <a class="nav-cta" href="/#free">Free Sample</a>
+      <a class="nav-cta" href="/free/">Free Sample</a>
     </nav>
   </div>
 </header>

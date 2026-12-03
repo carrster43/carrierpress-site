@@ -630,7 +630,7 @@ section + section{padding-top:10px}
 .top10{padding:20px 0 60px}
 .top10-list{list-style:none;margin:0;padding:0;display:grid;gap:10px;
   grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
-.top10-list li{display:flex;align-items:center;gap:14px;background:var(--card);
+.top10-list li{display:flex;flex-wrap:wrap;align-items:center;gap:14px;background:var(--card);
   border:1px solid var(--line);border-radius:10px;padding:10px 14px}
 .top10 .rank{flex:0 0 2ch;font-size:1.5rem;font-weight:700;color:var(--gold);text-align:right;
   font-variant-numeric:tabular-nums}
@@ -640,6 +640,11 @@ section + section{padding-top:10px}
 .top10 .t10-title{color:var(--ink);text-decoration:none;font-weight:600}
 .top10 .t10-title:hover{color:var(--gold)}
 .top10 .by{font-size:.85rem;color:var(--muted);font-style:italic}
+/* The buy links sit in their own group. The group will not shrink below the
+   words, so on a narrow Top 10 column it wraps under the title instead of
+   crushing the byline. One button or two, same rule. */
+.top10 .t10-buys{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px 12px;
+  flex:1 0 auto;margin-left:auto}
 .top10 .buy{flex:0 0 auto;font-family:var(--sans);font-size:.82rem;font-weight:600;color:var(--ink);
   text-decoration:none;border-bottom:1.5px solid var(--gold);white-space:nowrap}
 .top10 .buy:hover{color:var(--gold)}

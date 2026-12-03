@@ -302,6 +302,17 @@ def build(S, issues):
         backs = ('<h2 class="sp-back-head">Back issues</h2>' + backs) if backs else ""
     else:
         lead, backs = "<p>The first issue is being written.</p>", ""
+    # Holiday note on the index only, and only while the gift season is on, so a
+    # Christmas line does not sit on the magazine in July. No order-by date.
+    holiday = ""
+    import home_data
+    if home_data.SEASON_KEY == "holiday":
+        holiday = ('<p>This season: <em>The King in Yellow</em>, <em>Carcosa</em>, '
+                   '<em>The Blue Castle</em>, and <em>The Golem</em> are the restored editions '
+                   'we would point you to first, along with the James and Blackwood books in the '
+                   'latest issue. The <a href="/gifts/">gift guide</a> groups them by the reader '
+                   'you are buying for. Each copy is printed when you order it. Check the delivery '
+                   'date on the Amazon listing, and again at checkout, if it needs to arrive by Christmas.</p>')
     _write(f"{root}/index.html",
            _head(S, D.NAME, D.TAGLINE, base, "website",
                       {"@context": "https://schema.org", "@type": "Periodical",
@@ -310,7 +321,7 @@ def build(S, issues):
            + '<section class="sprout"><div class="wrap wrap-narrow"><div class="sec-head">'
              f'<p class="eyebrow">{e(D.CADENCE)}</p><h1 class="sp-mast">{e(D.NAME)}</h1>'
              f'<p>{e(D.TAGLINE)}</p></div>'
-           + _subscribe() + lead + backs + _ai() + "</div></section>" + blog._foot(S))
+           + _subscribe() + holiday + lead + backs + _ai() + "</div></section>" + blog._foot(S))
 
     rss = "".join(
         f"<item><title>{e(D.NAME)} No. {i['no']}: {e(i['cover'])}</title>"

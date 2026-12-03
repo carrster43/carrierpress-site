@@ -422,7 +422,7 @@ def page():
     </a>
     <nav class="nav" aria-label="Main">
       <a href="/fiction/">Fiction</a>
-      <a class="nav-cta" href="/#free">Free Sample</a>
+      <a class="nav-cta" href="/free/">Free Sample</a>
     </nav>
   </div>
 </header>
@@ -466,8 +466,7 @@ Your royalty is {ROYALTY}.</p>
 
 <h2 id="who">Who you work with</h2>
 <div class="who"><img src="/assets/portrait.jpg" width="110" height="108" alt="Jeffrey L. Carrier" loading="lazy">
-<p>Carrier Press is run by its publisher, Jeffrey L. Carrier, a novelist and a veteran of the U.S. Navy and
-U.S. Air Force, from the Mississippi Gulf Coast. Your book is handled by the publisher from the first read to
+<p>Jeffrey L. Carrier writes literary suspense, cozy mystery, and books for young readers, and he edits the Carrier Press classics line. He founded Carrier Press and lives on the Mississippi Gulf Coast with his two sons. He served in the U.S. Navy and the U.S. Air Force. Your book is handled by the publisher from the first read to
 release day. <a href="/#about">More about Jeffrey</a>.</p></div>
 
 <h2 id="how">How it works</h2>

@@ -103,7 +103,10 @@ def book_card(b, kind, anchor=True):
     bits.append(f'<h3><a href="{page}">{e(b["t"])}</a></h3>')
     if b.get("by"):
         bits.append(f'<p class="by">{e(b["by"])}</p>')
-    if b.get("hook"):
+    if b.get("hook_html"):
+        # Trusted markup from write_gifts only. Catalog hooks stay escaped.
+        bits.append(f'<p class="hook">{b["hook_html"]}</p>')
+    elif b.get("hook"):
         bits.append(f'<p class="hook">{e(b["hook"])}</p>')
     if b.get("note"):
         bits.append(f'<p class="fmt">{e(b["note"])}</p>')
@@ -138,7 +141,8 @@ def book_card(b, kind, anchor=True):
     bits.append(f'<p class="actions">'
                 f'<a class="buy" href="{url}" target="_blank" rel="noopener" '
                 f'aria-label="{e(label)}, {e(b["t"])}, on Amazon">{e(label)}</a>'
-                f'<a class="rev" href="{REVIEW.format(asin)}" target="_blank" rel="noopener" '
+                + _books.paperback_button(asin, b["t"], "buy")
+                + f'<a class="rev" href="{REVIEW.format(asin)}" target="_blank" rel="noopener" '
                 f'aria-label="Leave a review of {e(b["t"])} on Amazon">Leave a review</a></p>')
     # Ebook direct and the Cast audiobook, under the hardcover (author 2026-11-20).
     bits.append(_books.other_formats_html(asin, b["t"], BOOK_URL[asin]))
@@ -427,7 +431,8 @@ def bestseller_html():
     out.append(f'<p class="actions">'
                f'<a class="buy" href="{url}" target="_blank" rel="noopener" '
                f'aria-label="{e(_lbl(lead["a"]))}, {e(lead["t"])}, on Amazon">{e(_lbl(lead["a"]))}</a>'
-               f'<a class="rev" href="{REVIEW.format(lead["a"])}" target="_blank" '
+               + _books.paperback_button(lead["a"], lead["t"], "buy")
+               + f'<a class="rev" href="{REVIEW.format(lead["a"])}" target="_blank" '
                f'rel="noopener" aria-label="Leave a review of {e(lead["t"])} on Amazon">'
                f'Leave a review</a></p>')
     # The book in 3D and on the table, filled by assets/xr/book3d.js.
@@ -731,8 +736,11 @@ def top10_html():
             f'{e(name)}</a>'
             + (f'<span class="by">{e(b["by"])}</span>' if b.get("by") else '')
             + f'<span {_books.b3_attrs("mini", b["a"], name)}></span>'
-            + f'</span><a class="buy" href="{url}" target="_blank" rel="noopener" '
-              f'aria-label="{e(_lbl(b["a"]))}, {e(name)}, on Amazon">{e(_lbl(b["a"]))}</a></li>')
+            + '</span><span class="t10-buys">'
+            + f'<a class="buy" href="{url}" target="_blank" rel="noopener" '
+              f'aria-label="{e(_lbl(b["a"]))}, {e(name)}, on Amazon">{e(_lbl(b["a"]))}</a>'
+            + _books.paperback_button(b["a"], name, "buy")
+            + '</span></li>')
     out.append('</ol>')
     # The complete list: every title that sold, collapsed by default so the
     # landing page still opens on the ten. Text only, no covers, so 30+ rows
@@ -969,7 +977,8 @@ def threads_html():
             buy = AMZ.format(_books.print_edition(t["a"])[1])
             actions = (f'<a class="buy" href="{buy}" target="_blank" rel="noopener" '
                        f'aria-label="{e(_lbl(t["a"]))}, {e(b["t"])}, on Amazon">{e(_lbl(t["a"]))}</a>'
-                       f'<a class="next" href="{e(nhref)}">{e(nlabel)}</a>')
+                       + _books.paperback_button(t["a"], b["t"], "buy")
+                       + f'<a class="next" href="{e(nhref)}">{e(nlabel)}</a>')
         elif kind == "app":
             slug = t["slug"]
             a = apps.get(slug)
@@ -1161,7 +1170,7 @@ HTML = f"""<!doctype html>
       <a href="/classics/">Classics</a>{journal_nav}
       <a href="#about">About</a>
       <a href="/labs/">Labs</a>
-      <a class="nav-cta" href="#free">Free Sample</a>
+      <a class="nav-cta" href="/free/">Free Sample</a>
     </nav>
   </div>
 </header>
@@ -1235,7 +1244,7 @@ HTML = f"""<!doctype html>
       <div>
         <h4>Read</h4>
         <ul>
-          <li><a href="#free">Free sample</a></li>
+          <li><a href="/free/">Free sample</a></li>
           <li><a href="/catalog/">Every book</a></li>
           <li><a href="/gifts/">Gift guide</a></li>
           <li><a href="{e(S['amazon_author'])}" target="_blank" rel="noopener">All books on Amazon</a></li>
@@ -1378,8 +1387,25 @@ def write_gifts():
                         G.get("intro", H.GIFTS_INTRO))
     shelves = G.get("shelves") or H.GIFTS
     index = {b["a"]: b for s_ in D["sections"] for b in s_["books"]}
+    # Holiday shelf lines for the four wave-1 titles. Card titles stay the catalogue
+    # titles; the sentence is the approved gift-guide line. Italics are markup.
+    gift_hook = {
+        "B0H7W7VY7S": ("The restored, annotated Chambers: the play you never get to read, "
+                       "and the book readers have been buying this autumn. Hardcover and paperback."),
+        "B0HGG934BB": ("The mythos before Lovecraft, in one annotated volume: the book that stands "
+                       "behind <em>The King in Yellow</em>. Hardcover and paperback."),
+        "B0H7QFWVXG": ("L. M. Montgomery\u2019s adult novel, annotated, for a grown reader. "
+                       "Hardcover and paperback."),
+        "B0H2Y3TMMC": ("Meyrink\u2019s Prague novel, in a new annotated translation, for a winter night. "
+                       "Hardcover and paperback."),
+    }
     out = ['<section class="cat-hero"><div class="wrap"><p class="eyebrow">Gift guide</p>',
-           f'<h1>{e(h1)}</h1><p>{e(intro)}</p></div></section>']
+           f'<h1>{e(h1)}</h1><p>{e(intro)}</p>']
+    if H.SEASON_KEY == "holiday":
+        out.append('<p>Each hardcover and paperback is printed when you order it. Amazon has not '
+                   'published one national cutoff for standard shipping this year. Check the delivery '
+                   'date on the listing, and again at checkout, if the book needs to arrive by Christmas.</p>')
+    out.append('</div></section>')
     for n_, shelf in enumerate(shelves, 1):
         heading, blurb, asins = shelf[:3]
         read = shelf[3] if len(shelf) > 3 else None   # optional (label, href): a journal post for the shelf
@@ -1394,6 +1420,9 @@ def write_gifts():
             if name:
                 card["t"] = name
                 card.pop("omnibus", None)
+            if a in gift_hook:
+                card.pop("hook", None)
+                card["hook_html"] = gift_hook[a]
             out.append(book_card(card, "group", anchor=False))
         out += ['</div>']
         if read:
@@ -1429,6 +1458,38 @@ print(f"gifts: {write_gifts()}")
 # shared with the journal posts, /weird-fiction/ and /classics/ (imported at the top).
 
 
+# Next title in the same group, after a free sample.
+# The King in Yellow leads to Carcosa. Both M. R. James volumes lead to The Willows.
+# The visible sentences are the approved /free/ copy. More Ghost Stories is in the
+# rule; the supplied sentence names Ghost Stories of an Antiquary.
+NEXT_IN_GROUP = (
+    ("the-king-in-yellow", "/books/carcosa/", "Carcosa"),
+    ("ghost-stories-of-an-antiquary", "/books/the-willows/", "The Willows"),
+    ("more-ghost-stories-of-an-antiquary", "/books/the-willows/", "The Willows"),
+)
+
+
+def _free_follow():
+    """Welcome line, Sprout and gift-guide asks, and the two next-title lines."""
+    return (
+        '<p>Welcome. Your sample is the opening of <em>The King in Yellow</em>: the introduction '
+        'and two complete stories. Confirm the email and it arrives as EPUB and PDF, yours to keep.</p>\n'
+        '<p>If you want the Friday letter as well, Sprout is five minutes, once a week, on what grew '
+        'at the press. <a href="/sprout/">Read this week\u2019s issue</a>, or wait for the welcome note '
+        'and join from there.</p>\n'
+        '<p>If you are buying for someone else, the <a href="/gifts/">gift guide</a> groups the books '
+        'by the reader. Each copy is printed when you order it. Check the delivery date on the Amazon '
+        'listing, and again at checkout, if it needs to arrive by Christmas.</p>\n'
+        '<p>When you finish the sample, the next book is <em>Carcosa</em>: the mythos before Lovecraft, '
+        'in one annotated volume, the shelf that stands behind <em>The King in Yellow</em>. '
+        '<a href="/books/carcosa/">Carcosa</a></p>\n'
+        '<p>If you came for a Christmas ghost story, <em>Ghost Stories of an Antiquary</em> is the one '
+        'to read aloud. The book for the nights after it is <em>The Willows</em>. '
+        '<a href="/books/ghost-stories-of-an-antiquary/">Ghost Stories of an Antiquary</a>'
+        ' &middot; <a href="/books/the-willows/">The Willows</a></p>\n'
+    )
+
+
 def write_free():
     form = _magnet.form("free")
     body = ('<section id="free" class="magnet" aria-labelledby="h-free"><div class="wrap magnet-in"><div>'
@@ -1441,7 +1502,7 @@ def write_free():
             'introduction and two complete stories, "The Repairer of Reputations" and "The Mask," with '
             'three of its illustrations. It arrives in your inbox as EPUB and PDF, yours to keep.</p>'
             f'<div style="margin-top:22px">{form}</div>'
-            '<p>Then a short welcome note from me, and word when the next book is out.</p>'
+            + _free_follow() +
             '</div><div class="magnet-cover"><img src="/assets/covers/B0H7W7VY7S.jpg" width="313" '
             'height="500" alt="Cover of The King in Yellow"></div></div></section>')
     return _subpage("free", body, "Free Sample: The King in Yellow | Carrier Press",
@@ -1502,6 +1563,7 @@ def write_weird():
             '<p class="actions">'
             f'<a class="buy" href="{AMZ.format(buy_asin)}" target="_blank" rel="noopener" '
             f'aria-label="{e(_books.buy_label(fmt))}, {e(lead["t"])}, on Amazon">{e(_books.buy_label(fmt))}</a>'
+            + _books.paperback_button(W.KIY, lead["t"], "buy")
             + f'<a class="rev" href="{BOOK_URL[W.KIY]}">About this edition</a></p>',
             f'<p {_books.b3_attrs("dialog", W.KIY, lead["t"])}></p>',
             '</div></div></div></section>']

@@ -13,8 +13,8 @@ wrong once. A list of four links does not deserve four copies.
 
 HOW. Each generator writes its file as before, then calls patch() on it. patch()
 finds the contiguous run of links inside <nav class="nav"> and replaces it with
-the one list below. It never touches the Free Sample link after them, which
-genuinely differs: on the homepage it is a same-page jump.
+the one list below. It never touches the Free Sample link after them. That
+link is /free/ on every page, including the homepage.
 
 It asserts it found exactly one run. A nav it cannot recognise is a nav that has
 been restructured, and silently leaving it alone is how this drifted in the
@@ -35,7 +35,7 @@ import play_data
 
 # The whole long nav, in order (site review 2026-11-05, #5: Money was on no page,
 # and book and app pages had dropped Young Readers and About). Only the Free
-# Sample link stays in each template, because the homepage's is a same-page jump.
+# Sample link stays in each template. It is /free/ everywhere, including the homepage.
 #
 # 2026-11-08 (author, book fair brand review): the menu is the BOOKS. A stranger
 # who scans in from a fair table should read a publisher, so the shelves and the

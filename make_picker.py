@@ -175,6 +175,9 @@ def data(D):
         out = {"a": asin, "t": books.display_title(b, sec), "url": f"/books/{slug}/",
                "why": whys.get(asin) or b.get("hook") or _first_para(b.get("desc")),
                "facts": facts}
+        pb = books.confirmed_paperback(asin)
+        if pb:
+            out["pb"] = pb
         for key, gift in (("buy", False), ("gift", True)):
             fmt, a, price = _edition(asin, gift)
             if not fmt:   # promote-print rule: a pick must open a print edition
@@ -280,7 +283,7 @@ HEAD = """<!doctype html>
     </a>
     <nav class="nav" aria-label="Main">
       <a href="/fiction/">Fiction</a>
-      <a class="nav-cta" href="/#free">Free Sample</a>
+      <a class="nav-cta" href="/free/">Free Sample</a>
     </nav>
   </div>
 </header>
@@ -315,8 +318,11 @@ function who(k){for(var i=0;i<D.who.length;i++)if(D.who[i].k===k)return D.who[i]
 function lane(aud,k){var L=D.lanes[aud]||[];for(var i=0;i<L.length;i++)if(L[i].k===k)return L[i];return null;}
 function buy(p,gift,small){
   var b=gift?p.gift:p.buy, label=b.f==='Amazon'?'Buy on Amazon':('Buy the '+b.f.toLowerCase());
-  return '<a class="go" href="'+D.amz.replace('{}',encodeURIComponent(b.a))+'" target="_blank" rel="noopener" '+
+  var html='<a class="go" href="'+D.amz.replace('{}',encodeURIComponent(b.a))+'" target="_blank" rel="noopener" '+
     'aria-label="'+esc(label+', '+p.t+', on Amazon')+'">'+esc(label)+'</a>';
+  if(p.pb && p.pb!==b.a) html+='<a class="go" href="'+D.amz.replace('{}',encodeURIComponent(p.pb))+'" target="_blank" rel="noopener" '+
+    'aria-label="'+esc('Buy the paperback, '+p.t+', on Amazon')+'">Buy the paperback</a>';
+  return html;
 }
 function facts(p){return p.facts.length?'<p class="pk-facts">'+esc(p.facts.join(' · '))+'</p>':'';}
 function opts(items,cur,attr){
@@ -356,7 +362,7 @@ function render(focus){
         '<span class="pk-msg" role="status" aria-live="polite"></span>'+
         '<span class="pk-fine">The list is kept by MailerLite, the mailing service Carrier Press uses. It holds your email and the answers you picked here, nothing else.</span></form>')+
       (l.magnet?'<div class="pk-box"><p>Not ready to buy? Read the opening of The King in Yellow first, free by email.</p>'+
-        '<p><a class="more" href="/#free">Get the free sample</a></p></div>':'')+
+        '<p><a class="more" href="/free/">Get the free sample</a></p></div>':'')+
       '<p class="pk-end"><button type="button" data-reset>Start over</button><a href="'+esc(D.shelf[w.aud])+'">See the whole shelf</a></p></section>');
   }
   root.innerHTML=out.join('');
