@@ -103,7 +103,10 @@ def book_card(b, kind, anchor=True):
     bits.append(f'<h3><a href="{page}">{e(b["t"])}</a></h3>')
     if b.get("by"):
         bits.append(f'<p class="by">{e(b["by"])}</p>')
-    if b.get("hook"):
+    if b.get("hook_html"):
+        # Trusted markup from write_gifts only. Catalog hooks stay escaped.
+        bits.append(f'<p class="hook">{b["hook_html"]}</p>')
+    elif b.get("hook"):
         bits.append(f'<p class="hook">{e(b["hook"])}</p>')
     if b.get("note"):
         bits.append(f'<p class="fmt">{e(b["note"])}</p>')
@@ -1382,8 +1385,25 @@ def write_gifts():
                         G.get("intro", H.GIFTS_INTRO))
     shelves = G.get("shelves") or H.GIFTS
     index = {b["a"]: b for s_ in D["sections"] for b in s_["books"]}
+    # Holiday shelf lines for the four wave-1 titles. Card titles stay the catalogue
+    # titles; the sentence is the approved gift-guide line. Italics are markup.
+    gift_hook = {
+        "B0H7W7VY7S": ("The restored, annotated Chambers: the play you never get to read, "
+                       "and the book readers have been buying this autumn. Hardcover and paperback."),
+        "B0HGG934BB": ("The mythos before Lovecraft, in one annotated volume: the book that stands "
+                       "behind <em>The King in Yellow</em>. Hardcover and paperback."),
+        "B0H7QFWVXG": ("L. M. Montgomery\u2019s adult novel, annotated, for a grown reader. "
+                       "Hardcover and paperback."),
+        "B0H2Y3TMMC": ("Meyrink\u2019s Prague novel, in a new annotated translation, for a winter night. "
+                       "Hardcover and paperback."),
+    }
     out = ['<section class="cat-hero"><div class="wrap"><p class="eyebrow">Gift guide</p>',
-           f'<h1>{e(h1)}</h1><p>{e(intro)}</p></div></section>']
+           f'<h1>{e(h1)}</h1><p>{e(intro)}</p>']
+    if H.SEASON_KEY == "holiday":
+        out.append('<p>Each hardcover and paperback is printed when you order it. Amazon has not '
+                   'published one national cutoff for standard shipping this year. Check the delivery '
+                   'date on the listing, and again at checkout, if the book needs to arrive by Christmas.</p>')
+    out.append('</div></section>')
     for n_, shelf in enumerate(shelves, 1):
         heading, blurb, asins = shelf[:3]
         read = shelf[3] if len(shelf) > 3 else None   # optional (label, href): a journal post for the shelf
@@ -1398,6 +1418,9 @@ def write_gifts():
             if name:
                 card["t"] = name
                 card.pop("omnibus", None)
+            if a in gift_hook:
+                card.pop("hook", None)
+                card["hook_html"] = gift_hook[a]
             out.append(book_card(card, "group", anchor=False))
         out += ['</div>']
         if read:
@@ -1433,11 +1456,10 @@ print(f"gifts: {write_gifts()}")
 # shared with the journal posts, /weird-fiction/ and /classics/ (imported at the top).
 
 
-# Next title in the same group, after a free sample. This page sends The King
-# in Yellow, so the visible recommendation is Carcosa. The M. R. James rows are
-# the same rule for a sample page that does not exist yet: both volumes lead to
-# The Willows. Marketing replaces the visible sentences; the map stays.
-FREE_SAMPLE_SLUG = "the-king-in-yellow"
+# Next title in the same group, after a free sample.
+# The King in Yellow leads to Carcosa. Both M. R. James volumes lead to The Willows.
+# The visible sentences are the approved /free/ copy. More Ghost Stories is in the
+# rule; the supplied sentence names Ghost Stories of an Antiquary.
 NEXT_IN_GROUP = (
     ("the-king-in-yellow", "/books/carcosa/", "Carcosa"),
     ("ghost-stories-of-an-antiquary", "/books/the-willows/", "The Willows"),
@@ -1446,21 +1468,23 @@ NEXT_IN_GROUP = (
 
 
 def _free_follow():
-    """Placeholder follow-on links. Short neutral text, marked temporary."""
-    nxt = next(row for row in NEXT_IN_GROUP if row[0] == FREE_SAMPLE_SLUG)
-    rules = "\n".join(f"     {slug} -> {href} ({title})" for slug, href, title in NEXT_IN_GROUP)
+    """Welcome line, Sprout and gift-guide asks, and the two next-title lines."""
     return (
-        '<!-- PLACEHOLDER BLOCK. Marketing will replace the four lines below. Temporary on purpose. -->\n'
-        '<!-- PLACEHOLDER welcome -->\n'
-        '<p>Welcome.</p>\n'
-        '<!-- PLACEHOLDER Sprout newsletter -->\n'
-        '<p><a href="/sprout/">Sprout</a></p>\n'
-        '<!-- PLACEHOLDER gift guide -->\n'
-        '<p><a href="/gifts/">Gift guide</a></p>\n'
-        '<!-- PLACEHOLDER next title in the same group.\n'
-        f'{rules}\n'
-        '     This page sends the King in Yellow sample, so the link shown is Carcosa. -->\n'
-        f'<p>Next: <a href="{e(nxt[1])}">{e(nxt[2])}</a></p>\n'
+        '<p>Welcome. Your sample is the opening of <em>The King in Yellow</em>: the introduction '
+        'and two complete stories. Confirm the email and it arrives as EPUB and PDF, yours to keep.</p>\n'
+        '<p>If you want the Friday letter as well, Sprout is five minutes, once a week, on what grew '
+        'at the press. <a href="/sprout/">Read this week\u2019s issue</a>, or wait for the welcome note '
+        'and join from there.</p>\n'
+        '<p>If you are buying for someone else, the <a href="/gifts/">gift guide</a> groups the books '
+        'by the reader. Each copy is printed when you order it. Check the delivery date on the Amazon '
+        'listing, and again at checkout, if it needs to arrive by Christmas.</p>\n'
+        '<p>When you finish the sample, the next book is <em>Carcosa</em>: the mythos before Lovecraft, '
+        'in one annotated volume, the shelf that stands behind <em>The King in Yellow</em>. '
+        '<a href="/books/carcosa/">Carcosa</a></p>\n'
+        '<p>If you came for a Christmas ghost story, <em>Ghost Stories of an Antiquary</em> is the one '
+        'to read aloud. The book for the nights after it is <em>The Willows</em>. '
+        '<a href="/books/ghost-stories-of-an-antiquary/">Ghost Stories of an Antiquary</a>'
+        ' &middot; <a href="/books/the-willows/">The Willows</a></p>\n'
     )
 
 
@@ -1476,7 +1500,6 @@ def write_free():
             'introduction and two complete stories, "The Repairer of Reputations" and "The Mask," with '
             'three of its illustrations. It arrives in your inbox as EPUB and PDF, yours to keep.</p>'
             f'<div style="margin-top:22px">{form}</div>'
-            '<p>Then a short welcome note from me, and word when the next book is out.</p>'
             + _free_follow() +
             '</div><div class="magnet-cover"><img src="/assets/covers/B0H7W7VY7S.jpg" width="313" '
             'height="500" alt="Cover of The King in Yellow"></div></div></section>')

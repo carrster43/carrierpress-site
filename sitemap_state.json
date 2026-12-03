@@ -1,7 +1,7 @@
 {
   "/": {
     "lastmod": "2026-12-03",
-    "sha256": "1560f29545e752779cf9ba72bbfe48ee3240145b07e5d9cca25cc95acd3416ce"
+    "sha256": "52a8239753c6e58b6d0b6c630be379b4f61ba32fae6772ec9381893ae944e6ea"
   },
   "/apps/": {
     "lastmod": "2026-12-03",
@@ -573,7 +573,7 @@
   },
   "/books/the-king-in-yellow/": {
     "lastmod": "2026-12-03",
-    "sha256": "23df4afffb06ffd8d1c21ec29751be67724ceccf4a0a7b34674e979ffe18a9e5"
+    "sha256": "f8729a0697a7f9ac82c44f247a6be134c932699e748db9c5bfdc10938c1b9b68"
   },
   "/books/the-last-adviser/": {
     "lastmod": "2026-12-03",
@@ -753,7 +753,7 @@
   },
   "/catalog/": {
     "lastmod": "2026-12-03",
-    "sha256": "638b62d72f39843c9a403b3000f4ce4a03aa11d2aac2c60f865c8c61f2ea2b56"
+    "sha256": "236307d90b6c4d73c723d3da13a460ef72077014bb154e8164d759e5354f17c7"
   },
   "/channelmarks/": {
     "lastmod": "2026-11-28",
@@ -761,7 +761,7 @@
   },
   "/classics/": {
     "lastmod": "2026-12-03",
-    "sha256": "5782708970c07d76385d6188dff483199b4372eaf3df26d38c6a19586d1b3251"
+    "sha256": "9d635fc0f650929d0649dad3051894d5c72a2e00f8129a90dc195c10b2adf91d"
   },
   "/conceptionzodiac/": {
     "lastmod": "2026-11-28",
@@ -801,7 +801,7 @@
   },
   "/free/": {
     "lastmod": "2026-12-03",
-    "sha256": "2b9951f944628a281ab05ed865266d8331deba6247d3de0656131b319e25a5d8"
+    "sha256": "c1a182b9f04c91497f60d7c14ca85d5c6c54bab0d3941840bfad6422a5d340b8"
   },
   "/gedcompletion/": {
     "lastmod": "2026-11-28",
@@ -809,7 +809,7 @@
   },
   "/gifts/": {
     "lastmod": "2026-12-03",
-    "sha256": "c17073551363e9067a99d6cb41b02e1cb6984b587ee884c8da74fbf48575e826"
+    "sha256": "87a43e6a135c4e9a49be9727d0ca1f12eee241d5ec442c808f500d5443f62336"
   },
   "/guides/": {
     "lastmod": "2026-12-03",
@@ -1161,7 +1161,7 @@
   },
   "/pick/": {
     "lastmod": "2026-12-03",
-    "sha256": "ce690f603d3409cb90f27cea13369474263880b60bbd16e95f01fd754b932baf"
+    "sha256": "0527ed943e895640780e2cc91aa8e732889da015eb248e8432406971962771a3"
   },
   "/pillproof/": {
     "lastmod": "2026-11-28",
@@ -1185,7 +1185,7 @@
   },
   "/publish/": {
     "lastmod": "2026-12-03",
-    "sha256": "a7233569d13ef917f8618fffd1540225107ec156072bb534194572fe08302b06"
+    "sha256": "f07428ddb07ce51347b935adf19ef00229ec68a7df62cfdc4188523686de6deb"
   },
   "/quiet/": {
     "lastmod": "2026-11-28",
@@ -1585,7 +1585,7 @@
   },
   "/sprout/": {
     "lastmod": "2026-12-03",
-    "sha256": "b2c1e70341eb8980da18f8a44843d2708ffcc7fde804a172190c34f75efe7987"
+    "sha256": "b5f4b249a9c686cf866b9a2819e9d9149c14bf1a06ca6ac2593028393489a9b5"
   },
   "/sprout/1/": {
     "lastmod": "2026-12-03",
@@ -1629,7 +1629,7 @@
   },
   "/weird-fiction/": {
     "lastmod": "2026-12-03",
-    "sha256": "fc6e361107ed37258b8752f0566b0790b92a4a352807f1faab350ab908436d07"
+    "sha256": "23707c9b2ad5515a40a19f66daa54d2cd2fcb54bf8ad3c9c55a46c871e01eb55"
   },
   "/weird-fiction/the-king-in-yellow/": {
     "lastmod": "2026-12-03",

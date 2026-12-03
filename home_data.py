@@ -252,7 +252,7 @@ SEASONS = {
                         "The 1895 book a century of weird fiction grew from, the Bierce tales it "
                         "borrowed from, Lovecraft's own mythos stories, the novel behind Fritz "
                         "Lang's master criminal, and the penny dreadful that became a musical.",
-                        ["B0H7W7VY7S", "B0HGG934BB", "B0HQ55DVX2", "B0H7LYK2QQ", "B0H7R61S7C"]),
+                        ["B0H7W7VY7S", "B0HGG934BB", "B0H2Y3TMMC", "B0HQ55DVX2", "B0H7LYK2QQ", "B0H7R61S7C"]),
                        ("For the reader who has everything",
                         "A forgotten 1925 theory of time and life by William James Sidis, and the "
                         "original gentleman thief.",

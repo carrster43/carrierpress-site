@@ -129,8 +129,8 @@ FORMAT_ORDER = ["Hardcover", "Paperback", "Kindle", "Audiobook"]
 
 # Confirmed paperback listings. The file is the list to extend: one paperback
 # ASIN per row. A button is drawn only for an ASIN in this file, matched to the
-# catalogue title through the Paperback row in formats.json. The King in Yellow
-# stays off the list until its listing is confirmed.
+# catalogue title through the Paperback row in formats.json. Dancers in the Dark
+# (B01HPTYD8S) stays off the list: that ASIN is not confirmed.
 _PB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "confirmed_paperbacks.json")
 
 
