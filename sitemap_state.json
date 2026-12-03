@@ -752,8 +752,8 @@
     "sha256": "ba4f139f5bcdc772a96ae426928178f0cfd64aae550c2845aa70d38bbeb36576"
   },
   "/catalog/": {
-    "lastmod": "2026-11-28",
-    "sha256": "e635b5e4b7fc32a62aef36b15fba9dc71634b655a9152869ee5d93ae2c6da2f9"
+    "lastmod": "2026-12-03",
+    "sha256": "ac4a74964f3772a829faf1d29935af3af238e8e8c07bf1f2b456e340a05e64d9"
   },
   "/channelmarks/": {
     "lastmod": "2026-11-28",
@@ -1180,8 +1180,8 @@
     "sha256": "1e23917b25b37c7b0b300a09b69432a18d730dffa71f3cdaa2676001279f46b5"
   },
   "/progress/": {
-    "lastmod": "2026-11-30",
-    "sha256": "2c6bad19170fe2ab6b6ecf48071fad42dbd5cf98907ad33213f626d3ef7135bc"
+    "lastmod": "2026-12-03",
+    "sha256": "0069594ee2abecdd3116a70dd06d10ada1cb5f64d0d3f4b75b601b6de2b1282e"
   },
   "/publish/": {
     "lastmod": "2026-11-27",
@@ -1652,7 +1652,7 @@
     "sha256": "a320fc65ac88b363ccc2702a3feaeb77652220533746179d65b9e38cac6c5962"
   },
   "/young-readers/": {
-    "lastmod": "2026-11-28",
-    "sha256": "ff486af30a7afd42e4a3d2d13ac5c3e8431809b944a326f6f1fd8d7164df16e9"
+    "lastmod": "2026-12-03",
+    "sha256": "a89c79b0dc7883317197465cf122c57123b44620739489e7b2b991d4c6421d1b"
   }
 }

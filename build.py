@@ -584,60 +584,81 @@ def music_html():
     out += ['</div>', '</div>', '</section>']
     return "\n".join(out)
 
+def _comic_novel_note(C):
+    """The Gadget Sandbox novels share two issue titles. Link each one that has a page.
+
+    The note stays plain text for a title with no page, so a missing book cannot
+    ship a dead link. The novels are on Amazon. The comic issues are not.
+    """
+    N = C.get("novels") or {}
+    titles = [t.strip() for t in (N.get("titles") or []) if str(t).strip()]
+    if not titles:
+        return ""
+    series = (N.get("series") or "").strip()
+    by_title = {}
+    for sec in D["sections"]:
+        if series and sec.get("name") != series:
+            continue
+        for b in sec["books"]:
+            if b.get("t") in titles and b.get("a") in BOOK_URL:
+                by_title[b["t"]] = BOOK_URL[b["a"]]
+    if len(by_title) < len(titles):
+        for sec in D["sections"]:
+            for b in sec["books"]:
+                if b.get("t") in titles and b.get("t") not in by_title and b.get("a") in BOOK_URL:
+                    by_title[b["t"]] = BOOK_URL[b["a"]]
+    bits = []
+    for t in titles:
+        href = by_title.get(t)
+        bits.append(f'<a href="{e(href)}">{e(t)}</a>' if href else e(t))
+    named = bits[0] if len(bits) == 1 else ", ".join(bits[:-1]) + " and " + bits[-1]
+    label = (N.get("label") or "The Gadget Sandbox novels").strip()
+    return (f'<p class="fine">{e(label)} {named} share these titles and are on Amazon. '
+            f'They are the novels, not the comic issues.</p>')
+
+
 def comics_html():
-    """Featured comics band. Not books either, and labelled the same way.
+    """Featured comics band. Not books, and labelled as such.
 
-    Same guard as the music and support bands: an entry with no usable link is
-    skipped and the whole band disappears if nothing is configured, so a store
-    that does not exist yet cannot ship as a dead tile.
+    Same guard as the music and support bands: an entry with no Gumroad url is
+    skipped and the whole band disappears if nothing is configured.
 
-    TWO SEPARATE RAILS PER ISSUE, and they are not interchangeable. `url` is the
-    Gumroad digital edition, which is the live paid channel. `print` is the
-    IndyPlanet print on demand listing, which is submitted but not yet public, so
-    every `print` is currently empty and simply does not render. Filling one in
-    catalog.json is the entire job of publishing it.
-
-    `printnote` is shown ONLY while no issue has a print url. The day the first
-    IndyPlanet listing goes live the note retires itself, so the page can never
-    promise a print edition it is already selling.
+    Each issue is a digital download (PDF and CBZ) on Gumroad. There is no print
+    edition, no paperback, no ISBN, and no Amazon, KDP, or Draft2Digital listing
+    for these issues. `merch` is the Printful shop for shirts and the rest.
     """
     C = D.get("comics") or {}
     if not C.get("enabled"):
         return ""
-    items = [i for i in C.get("items", [])
-             if i.get("img") and (i.get("url", "").strip() or i.get("print", "").strip())]
+    items = [i for i in C.get("items", []) if i.get("img") and i.get("url", "").strip()]
     if not items:
         return ""
-    any_print = any(i.get("print", "").strip() for i in items)
     out = ['<section id="comics" class="comics" aria-labelledby="h-comics">',
            '<div class="wrap">', '<div class="sec-head">',
            f'<p class="eyebrow">{e(C["shelf"])}</p>',
            f'<h2 id="h-comics">{e(C["name"])}</h2>',
            f'<p>{e(C["blurb"])}</p>']
-    if C.get("printnote") and not any_print:
-        out.append(f'<p class="fine">{e(C["printnote"])}</p>')
+    note = _comic_novel_note(C)
+    if note:
+        out.append(note)
     out += ['</div>', '<div class="records">']
     for i in items:
-        digital, printed = i.get("url", "").strip(), i.get("print", "").strip()
-        primary = digital or printed
+        digital = i["url"].strip()
         out.append(
             f'<article class="record">'
-            f'<a href="{e(primary)}" target="_blank" rel="noopener">'
+            f'<a href="{e(digital)}" target="_blank" rel="noopener">'
             f'<img src="assets/comics/{e(i["img"])}.jpg" loading="lazy" decoding="async" '
             f'width="600" height="928" alt="Cover of Captain Cubemelon and Friends, '
             f'{e(i["num"])}, {e(i["title"])}"></a>'
             f'<div class="meta"><span class="num">{e(i["num"])}</span>'
-            f'<h3><a href="{e(primary)}" target="_blank" rel="noopener">{e(i["title"])}</a></h3>'
+            f'<h3><a href="{e(digital)}" target="_blank" rel="noopener">{e(i["title"])}</a></h3>'
             + (f'<p class="fmt">{e(i["note"])}</p>' if i.get("note") else '')
             + '<p class="actions">'
-            + (f'<a class="buy" href="{e(digital)}" target="_blank" rel="noopener">'
-               'Digital edition</a>' if digital else '')
-            + '</p>'
-            + (f'<p class="plat"><a href="{e(printed)}" target="_blank" rel="noopener">'
-               'Print edition</a></p>' if printed else '')
-            + '</div></article>')
-    # Captain Cubemelon tees, stickers and comic posters on the Quick Store (merch.py, 2026-11-27).
-    out += ['</div>', _merch.comics_strip(), '</div>', '</section>']
+            + f'<a class="buy" href="{e(digital)}" target="_blank" rel="noopener" '
+              f'aria-label="Buy {e(i["title"])} on Gumroad">Buy on Gumroad</a>'
+            + '</p></div></article>')
+    # Shirts, stickers and posters. The store link is merch, not a comic edition.
+    out += ['</div>', _merch.comics_strip(C.get("merch") or ""), '</div>', '</section>']
     return "\n".join(out)
 
 def excerpt_html():
