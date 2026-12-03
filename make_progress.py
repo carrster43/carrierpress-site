@@ -206,7 +206,7 @@ def page(path, title, desc, body, css=""):
       <a href="/classics/">Classics</a>
       <a href="/blog/">Journal</a>
       <a href="/labs/">Labs</a>
-      <a class="nav-cta" href="/#free">Free Sample</a>
+      <a class="nav-cta" href="/free/">Free Sample</a>
     </nav>
   </div>
 </header>
@@ -434,7 +434,7 @@ def support():
 <p class="lede">Carrier Press is one person. Buying a book is the best support there is, and a review is the
 next best. If you want to back the work directly, you can give once or every month. Support is a thank you,
 not a purchase: nothing is promised in return.</p>
-<p class="lede">Not ready to give? <a href="/#free">Join the free reader list</a>. It costs nothing,
+<p class="lede">Not ready to give? <a href="/free/">Join the free reader list</a>. It costs nothing,
 and it brings free chapters and a note when each new book is out.</p>
 <p class="asof">Support is a payment to a small for profit press, not a charitable gift, and is not tax deductible.</p>
 <nav class="jump" aria-label="On this page"><a href="#buy">Buy a book or app</a><a href="#once">Give once</a><a href="#monthly">Give monthly</a>

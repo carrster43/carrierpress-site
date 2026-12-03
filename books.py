@@ -127,19 +127,62 @@ _FMT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "formats.js
 FORMATS = json.load(open(_FMT_PATH, encoding="utf-8")) if os.path.exists(_FMT_PATH) else {"books": {}}
 FORMAT_ORDER = ["Hardcover", "Paperback", "Kindle", "Audiobook"]
 
+# Confirmed paperback listings. The file is the list to extend: one paperback
+# ASIN per row. A button is drawn only for an ASIN in this file, matched to the
+# catalogue title through the Paperback row in formats.json. The King in Yellow
+# stays off the list until its listing is confirmed.
+_PB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "confirmed_paperbacks.json")
+
+
+def _load_confirmed_paperbacks():
+    """{catalogue ASIN: paperback ASIN} for listings confirmed live."""
+    if not os.path.exists(_PB_PATH):
+        return {}
+    data = json.load(open(_PB_PATH, encoding="utf-8"))
+    asins = data.get("asins") or []
+    if len(asins) != len(set(asins)):
+        raise SystemExit("confirmed_paperbacks.json: duplicate ASIN")
+    for a in asins:
+        if not re.fullmatch(r"[A-Z0-9]{10}", a):
+            raise SystemExit(f"confirmed_paperbacks.json: {a} is not an ASIN")
+    wanted = set(asins)
+    found = {}
+    for cat, rec in FORMATS["books"].items():
+        for f in rec.get("formats") or []:
+            if f.get("f") == "Paperback" and f.get("asin") in wanted:
+                found.setdefault(f["asin"], []).append(cat)
+    missing = [a for a in asins if a not in found]
+    if missing:
+        raise SystemExit("confirmed_paperbacks.json: not a paperback in formats.json: "
+                         + ", ".join(missing))
+    dupes = {a: cats for a, cats in found.items() if len(cats) > 1}
+    if dupes:
+        raise SystemExit(f"confirmed_paperbacks.json: paperback ASIN used by more than one title: {dupes}")
+    return {cats[0]: pb for pb, cats in found.items()}
+
+
+CONFIRMED_PAPERBACK = _load_confirmed_paperbacks()
+
+
+def confirmed_paperback(asin):
+    """The confirmed paperback ASIN for this catalogue title, or None."""
+    return CONFIRMED_PAPERBACK.get(asin)
+
 
 def _formats_html(asin, title):
-    """The formats list on a book page. No prices and no paperback row (author
-    2026-11-20): hardcovers sell most, so the page sends readers to the hardcover,
-    and a reader who wants the paperback picks it on Amazon's own format switcher."""
+    """The formats list on a book page. No prices. The paperback row is hidden
+    when a hardcover exists (author 2026-11-20: hardcovers sell most, and Amazon's
+    page has its own format switcher), unless that paperback is in
+    confirmed_paperbacks.json."""
     rec = FORMATS["books"].get(asin)
     if not rec or not rec.get("formats"):
         return ""
     # A book with no hardcover keeps its paperback row, or it would list no print edition.
+    confirmed = confirmed_paperback(asin)
     has_hc = any(f["f"] == "Hardcover" and f.get("asin") for f in rec["formats"])
     rows = []
     for f in sorted(rec["formats"], key=lambda f: FORMAT_ORDER.index(f["f"]) if f["f"] in FORMAT_ORDER else 9):
-        if f["f"] == "Paperback" and has_hc:
+        if f["f"] == "Paperback" and has_hc and f.get("asin") != confirmed:
             continue
         bits = [x for x in (f"{f['pages']} pages" if f.get("pages") else "",
                             f"ISBN {f['isbn']}" if f.get("isbn") else "") if x]
@@ -172,6 +215,23 @@ def _buy_link(asin, title):
     name, a, _ = print_edition(asin)
     label = buy_label(name)
     return (f'<a class="go" href="{AMZ.format(a)}" target="_blank" rel="noopener" '
+            f'aria-label="{e(label)}, {e(title)}, on Amazon">{e(label)}</a>')
+
+
+def paperback_button(asin, title, cls):
+    """A second buy link for a confirmed paperback, beside the hardcover button.
+
+    Empty when this title has no row in confirmed_paperbacks.json, or when the
+    primary button already opens that paperback. `cls` is the button class the
+    surface already uses ("go" on a book page, "buy" on a shelf card)."""
+    pb = confirmed_paperback(asin)
+    if not pb:
+        return ""
+    _, primary, _ = print_edition(asin)
+    if primary == pb:
+        return ""
+    label = "Buy the paperback"
+    return (f'<a class="{cls}" href="{AMZ.format(pb)}" target="_blank" rel="noopener" '
             f'aria-label="{e(label)}, {e(title)}, on Amazon">{e(label)}</a>')
 
 
@@ -559,7 +619,8 @@ def _page(D, S, b, sec, slug, siblings):
     else:
         body += [fmts or '<p class="avail">Available on Amazon.</p>',
              '<p class="acts">'
-             + _buy_link(asin, title) +
+             + _buy_link(asin, title)
+             + paperback_button(asin, title, "go") +
              f'<a class="rev" href="{REVIEW.format(asin)}" target="_blank" rel="noopener" '
              f'aria-label="Leave a review of {e(title)} on Amazon">Leave a review</a>'
              '</p>' + other_formats_html(asin, title), '</div>',
@@ -651,7 +712,7 @@ def _page(D, S, b, sec, slug, siblings):
     </a>
     <nav class="nav" aria-label="Main">
 {nav.block().lstrip(chr(10))}
-      <a class="nav-cta" href="/#free">Free Sample</a>
+      <a class="nav-cta" href="/free/">Free Sample</a>
     </nav>
   </div>
 </header>
@@ -689,6 +750,10 @@ def build(D, S, root="books"):
     """Write every book page; remove pages for titles no longer in the catalogue.
     Returns the list of url paths written, for the sitemap."""
     recs = records(D)
+    on_shelf = {b["a"] for b, _, _ in recs}
+    off = [cat for cat in CONFIRMED_PAPERBACK if cat not in on_shelf]
+    if off:
+        raise SystemExit("confirmed paperback is not in the catalogue: " + ", ".join(off))
     os.makedirs(root, exist_ok=True)
     keep = {slug for _, _, slug in recs}
     for d in os.listdir(root):

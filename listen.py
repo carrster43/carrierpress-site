@@ -449,7 +449,7 @@ HEAD = """<!doctype html>
       <a href="/classics/">Classics</a>
       <a href="/blog/">Journal</a>
       <a href="/labs/">Labs</a>
-      <a class="nav-cta" href="/#free">Free Sample</a>
+      <a class="nav-cta" href="/free/">Free Sample</a>
     </nav>
   </div>
 </header>

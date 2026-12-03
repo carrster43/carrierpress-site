@@ -194,7 +194,7 @@ HEAD = """<!doctype html>
     </a>
     <nav class="nav" id="site-nav" aria-label="Main">
       <a href="/fiction/">Fiction</a>
-      <a class="nav-cta" href="/#free">Free Sample</a>
+      <a class="nav-cta" href="/free/">Free Sample</a>
     </nav>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     {navjs}

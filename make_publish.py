@@ -422,7 +422,7 @@ def page():
     </a>
     <nav class="nav" aria-label="Main">
       <a href="/fiction/">Fiction</a>
-      <a class="nav-cta" href="/#free">Free Sample</a>
+      <a class="nav-cta" href="/free/">Free Sample</a>
     </nav>
   </div>
 </header>

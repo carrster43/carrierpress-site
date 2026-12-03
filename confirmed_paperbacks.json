@@ -1,0 +1,10 @@
+{
+  "note": "Paperback ASINs confirmed live on Amazon. One ASIN per entry. books.py turns on a paperback button for the catalogue title whose formats.json paperback ASIN matches. Add ASINs here when the next sheet is confirmed. Leave a title out until its listing is confirmed. The King in Yellow is omitted on purpose: its paperback listing is not confirmed.",
+  "asins": [
+    "B0H7XQ5FSQ",
+    "B0HKLGJM53",
+    "B0HGZJW7YX",
+    "B0HGG934BB",
+    "B0HKLCVWJJ"
+  ]
+}

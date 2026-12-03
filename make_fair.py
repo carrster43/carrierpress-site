@@ -133,7 +133,7 @@ HEAD = """<!doctype html>
     </a>
     <nav class="nav" aria-label="Main">
       <a href="/fiction/">Fiction</a>
-      <a class="nav-cta" href="/#free">Free Sample</a>
+      <a class="nav-cta" href="/free/">Free Sample</a>
     </nav>
   </div>
 </header>
@@ -188,7 +188,7 @@ def build():
         b.append('</section>')
     b += ['<div class="fr-box">', '<h2>Read the opening first</h2>',
           '<p>The first chapters of The King in Yellow, free by email.</p>',
-          '<p><a class="go" href="/#free">Get the free sample</a></p>', '</div>',
+          '<p><a class="go" href="/free/">Get the free sample</a></p>', '</div>',
           '<div class="fr-box">', '<h2>Booksellers, librarians and teachers</h2>',
           '<p>Each book\'s page lists the ISBN for every format. To order for a store, a library '
           'or a classroom, write to <a href="mailto:%s">%s</a>.</p>' % (TRADE_EMAIL, TRADE_EMAIL),
