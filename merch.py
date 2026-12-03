@@ -143,7 +143,7 @@ def _label(i, book):
     return i["title"]
 
 
-def _strip(items, heading, lede, more, book=None):
+def _strip(items, heading, lede, more, book=None, store=None):
     show = items[:MAX]
     left = len(items) - len(show)
     b = ['<aside class="mx" aria-label="%s">' % e(heading),
@@ -156,6 +156,10 @@ def _strip(items, heading, lede, more, book=None):
     b.append('<p class="mx-more"><a href="%s">%s</a></p>'
              % (e(more), "See %d more in the shop" % left if left else "Visit the Carrier Press shop"))
     b.append('<p class="mx-n">Printed when you order it and shipped to US addresses.</p>')
+    # `store` is the Printful shop. It is merch, not a printed comic.
+    if (store or "").strip():
+        b.append('<p class="mx-n">Merch is on <a href="%s" target="_blank" rel="noopener">Printful</a>.</p>'
+                 % e(store.strip()))
     b.append('</aside>')
     s = "\n".join(b)
     for bad in ("—", "–", "&mdash;", "&ndash;"):
@@ -175,8 +179,12 @@ def book_strip(slug):
                   "The cover and lines from this book as wall art, note cards and more.", SHOP, slug)
 
 
-def comics_strip():
-    """Captain Cubemelon tees and stickers, under the comics band."""
+def comics_strip(store=""):
+    """Captain Cubemelon tees and stickers, under the comics band.
+
+    `store` is the Printful shop (catalog.json comics.merch). The comic issues
+    themselves are not sold here.
+    """
     items = [i for i in _items() if i["group"] == "cubemelon"]
     order = ("Tee (Adult)", "Tee (Youth)", "Hoodie", "Crew Sticker Sheet", "Kids Sticker Sheet", "Mug", "Tote", "Captain Cubemelon Sticker", "Poster")
     items.sort(key=lambda i: next((n for n, k in enumerate(order) if k in i["title"]), 99))
@@ -184,7 +192,8 @@ def comics_strip():
         return ""
     return _strip(items, "Wear the crew",
                   "Captain Cubemelon tees and hoodies for kids and grown ups, stickers of every crew member, "
-                  "Captain and crew mugs and totes, and posters of the crew and the comic covers.", SHOP + "#cubemelon")
+                  "Captain and crew mugs and totes, and posters of the crew and the comic covers.",
+                  SHOP + "#cubemelon", store=store)
 
 
 if __name__ == "__main__":
