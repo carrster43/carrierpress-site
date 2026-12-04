@@ -4,6 +4,25 @@
 Usage:  python3 build.py
 No dependencies. Edit catalog.json to add or change titles, then re-run.
 """
+# Re-exec in Python's UTF-8 mode (PEP 540) unless we are already in it.
+#
+# Every module below reads catalog.json, formats.json and friends at IMPORT
+# time, and 31 of those call sites use open() or Path.read_text() without an
+# encoding. On macOS and Linux that is harmless because the locale is UTF-8.
+# On the Windows Gateway the default is cp1252, so the build died on the first
+# non-ASCII byte in catalog.json and the site could not be built on that
+# machine at all (found 2026-11-30; `main` failed the same way).
+#
+# This guard is deliberate rather than 31 separate edits: it also covers call
+# sites added later, and it fixes writes as well as reads, which matters most
+# for refresh_ratings.py --write, where a cp1252 round-trip would have mangled
+# every accented character in the catalogue. It must stay ABOVE the imports.
+import os as _os, sys as _sys
+if not _sys.flags.utf8_mode:
+    import subprocess as _sp
+    _sys.exit(_sp.call([_sys.executable, "-X", "utf8",
+                        _os.path.abspath(__file__)] + _sys.argv[1:]))
+
 import magnet as _magnet  # the free sample signup form, shared
 import commerce
 import apps_data
@@ -15,7 +34,7 @@ import books as _books
 import merch as _merch
 import weird_data as W
 
-D = json.load(open("catalog.json"))
+D = json.load(open("catalog.json", encoding="utf-8"))
 S = D["site"]
 AMZ = commerce.AMZ_URL   # tag lives in commerce.AMZ_TAG; empty until approved
 # Amazon's own one-tap review composer. Wording stays neutral: soliciting a specific

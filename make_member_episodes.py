@@ -35,7 +35,7 @@ def runtime(path):
 
 
 def main():
-    rows = list(csv.DictReader(open(PODCASTS / "PODCAST_QUEUE.tsv", newline=""), delimiter="\t"))
+    rows = list(csv.DictReader(open(PODCASTS / "PODCAST_QUEUE.tsv", newline="", encoding="utf-8"), delimiter="\t"))
     catalog = json.loads(pathlib.Path("catalog.json").read_text())
     by_slug = {slug: b for b, _sec, slug in books.records(catalog)}
     free = {ep["asin"] for ep in listen.EPISODES} | {s["asin"] for s in listen.SOON}
