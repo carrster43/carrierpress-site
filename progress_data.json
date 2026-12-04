@@ -1015,7 +1015,7 @@
   {
    "name": "Stuck",
    "slug": "stuck",
-   "what": "Homework help that is Socratic by architecture and structurally cannot output the answer.",
+   "what": "Homework help built to ask, not tell: the tutor is told never to give a step of your child's own problem.",
    "status": "built",
    "price": "$11.99/mo",
    "next": "Launch prep"

@@ -44,7 +44,7 @@ SEARCH = {
     "pillproof": ("Medication Log for a Parent, With Family Updates | PillProof",
                   "A medication log for someone you look after: each dose taken or skipped, with the time and whose word it is, plus family updates and appointments."),
     "thebinder": ("If Something Happens File: Will, Accounts, Wishes | The Binder", None),
-    "stuck": ("Socratic Homework Help That Never Gives the Answer | Stuck", None),
+    "stuck": ("Socratic Homework Help Built to Ask, Not Tell | Stuck", None),
     "errand": ("AI Errand Assistant That Stops Before You Confirm | Errand", None),
     "quiet": ("Private Browser Journal, No Account and No Sync | Quiet", None),
     "pantry": ("Meal Planner From What Is Already in Your Kitchen | Pantry", None),

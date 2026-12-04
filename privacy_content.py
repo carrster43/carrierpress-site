@@ -1168,7 +1168,11 @@ APPS["handoff"] = dict(
     # gate's own tables in AppGate f23bb86 src/handoff/object.js). HELD on
     # branch handoff-web until the gate is deployed and Jeffrey says go.
     # 28 November 2026: visit counts on the web named (author decisions 2026-11-28).
-    updated="28 November 2026",
+    # 30 November 2026 (Handoff R2 H14): every setting of a calendar day is kept,
+    # the settlement record is named, the daily count is per parent, and invite
+    # links carry the code after a # (gate object.js custody_changes, settlements,
+    # party_writes; api.js #join=).
+    updated="30 November 2026",
     name="Handoff",
     summary="What Handoff keeps for a shared custody arrangement, what the other parent can see, and what an export contains, on the phone and in a browser.",
     body="""
@@ -1270,16 +1274,19 @@ and neither of them holds it.</p>
   <li><strong>The children's first names</strong>, and a date of birth only if one is given.</li>
   <li><strong>The calendar</strong>: which parent each child is with on each day set,
   the reason when the usual pattern changes, and who set the day and when.</li>
+  <li><strong>Each earlier setting of a calendar day</strong>: which parent, the
+  reason, who set it and when.</li>
   <li><strong>Every message</strong>, with the time, the name its author wrote it
   under, and the two hashes that link it to the message before.</li>
   <li><strong>Every expense</strong>: what it was for, the amount, the share asked,
   who raised it, and the other parent's answer and note.</li>
+  <li><strong>Who marked an expense settled</strong>, and when.</li>
   <li><strong>Recovery codes and the key that started the arrangement</strong>, kept
   only as hashes. Neither can be read back from what is stored.</li>
   <li><strong>The invite code</strong>, which works once and for seven days. An unused
   one is kept until it is used or a new one replaces it; a used one is kept with the
   date it was used.</li>
-  <li>A count of how many changes the arrangement made each day, for the daily
+  <li>A count of how many changes each parent made each day, for the daily
   allowance, kept for seven days.</li>
 </ul>
 
@@ -1306,8 +1313,10 @@ from another browser, and we cannot show it again: we keep only its hash.</p>
 
 <p><strong>Nothing in the record can be edited or deleted by either parent.</strong>
 No message, no expense and no answer to an expense can be changed or removed, by you,
-by the other parent, or by us on request. A calendar day can be set again, which
-replaces it and records who set it and when. Changing your display name changes
+by the other parent, or by us on request. A calendar day can be set again. The day
+then shows the new setting, and every earlier setting is kept: which parent, the
+reason, who set it and when. Both parents see them, and an export prints them.
+Changing your display name changes
 only what you write after it: what you already wrote keeps the name it was sealed
 with.</p>
 
@@ -1324,7 +1333,7 @@ request the way any web host does.</p>
 
 <p>On the web, carrierpress.com, this app's own pages included, counts visits with Cloudflare Web Analytics. For each page it sees the page address, the page you came from, your browser and device type, and how long the page took to load. It sets no cookies, and it does not see anything you type or save in the app.</p>
 
-<p>One exception: an invite link carries its join code in the page address, so the visit count can see the code when the link is opened.</p>
+<p>An invite link carries its code after a # in the address, which is never sent to any server; the page removes it from the address as soon as it opens.</p>
 
 <p><strong>If a subscription ends,</strong> both parents can still read the record
 and add to it. Exporting pauses until a key is current again.</p>

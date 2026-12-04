@@ -134,14 +134,15 @@ APPS = [
          # Zodiac ... all free, but they got to watch the ad videos"). Every
          # subscriber tool opens free; the subscription now only turns the ads
          # off (commerce.py). The App Store build is unchanged.
-         status="soon", shape="sub", price="Free, or $2.99/mo or $39.99/yr with no promos",
+         status="soon", shape="sub", price="Free, or $2.99/mo or $39.99/yr to keep ads off",
          # Matched to HomeRule HEAD 2026-10-03 (Paywall.tsx ALWAYS_FREE, docs/description.txt):
          # the lookup is free forever, there is NO trial, and the subscription
          # sends no change notices. `tag` replaces the generic subscription-trial
          # line on the card and the landing page, which would be false here.
          free_label="Free to use",
-         free="Any US address, every government, every office and officeholder, every source and check date, and your election dates. Up to eight saved addresses, what changed since you last looked, recent votes and filings for your members of Congress, a letter addressed to any officeholder you pick, and the sourced record to share. No account. A promo for Carrier Press books and apps may show below the results.",
-         tag="Everything is free in your browser. A key only turns the promos off.",
+         free="Any US address, every government, every office and officeholder, every source and check date, and your election dates. Up to eight saved addresses, what changed since you last looked, recent votes and filings for your members of Congress, a letter addressed to any officeholder you pick, and the sourced record to share. No account. Ads have not started.",
+         # Site fix 2026-11-30 (HomeRule R17 H14): no promo and no AdSense id ship.
+         tag="Everything is free in your browser. Ads have not started; a key keeps them off once they do.",
          note="",
          # The cautious visitor's questions, answered before they pay. Each answer
          # is read from HomeRule (lib/webLicense.web.ts, lib/entitlement.ts,
@@ -269,7 +270,7 @@ APPS = [
          blurb="Homework help built to ask, not tell: the tutor is told never to give a step of your child's own problem. Parents can read every session.",
          status="build", shape="sub", price="$9.99/mo or $79.99/yr",
          free="The sample on this page shows exactly what is sent for a turn.",
-         note="It cannot give an answer. That is not a policy, it is how it is built."),
+         note="Each reply is meant to be a single question. It can slip, which is why every session is there for you to read."),
 
     dict(n=15, slug="scope", name="Scope",
          blurb="Quote to signed statement of work to change order, for solo service providers. Makes raising a change order unemotional.",

@@ -88,16 +88,19 @@ WEB = {
     # (author 2026-11-22; was $4.99) or $39.99 a year (kept, author "Keep yearly plan").
     "whoserves": dict(web="/whoserves/app/", buy=GUMROAD + "whoserves",
                      buy_price="$2.99 a month or $39.99 a year", sub=True,
-                     page_price="Free to use, or $2.99 a month with no promos",
-                     buy_label="Turn off the promos",
-                     price_note="Everything is free, and a promo for Carrier Press books and apps may show below the results. The "
-                                "subscription turns the promos off, $2.99 a month or $39.99 a year, and renews "
-                                "until you cancel. If it ends, Who Serves keeps working, with the promos back.",
+                     # Site fix 2026-11-30 (HomeRule R17 H14): the app shows no promo and
+                     # ships no AdSense id, so nothing is on screen to turn off yet. Worded
+                     # as HomeRule lib/webLicense.web.ts says it while ADS_LIVE is false.
+                     page_price="Free to use, or $2.99 a month to keep ads off",
+                     buy_label="Keep the ads off",
+                     price_note="Everything is free. Ads have not started. A key bought now keeps them off from the day "
+                                "they do: $2.99 a month or $39.99 a year, renewing until you cancel. If it ends, "
+                                "Who Serves keeps working.",
                      buy_note="$2.99 a month or $39.99 a year, renews until cancelled, license key by email",
                      open_label="Open Who Serves",
                      open_note="Free in your browser, no account",
                      key_on_page=True,
-                     access_note="no promos in Who Serves, plus the other web apps, with one key, %s" % ACCESS_PRICE),
+                     access_note="no ads in Who Serves once they start, plus the other web apps, with one key, %s" % ACCESS_PRICE),
     # Cleared, published by Jeffrey 2026-10-21 as a Gumroad membership. The
     # $29.99 one-time key (argfux, /l/endorsed-once, was /l/cleared-once) was published 2026-11-17;
     # the gate (AppGate deployed 40326a4b) opens it as a second "own" product.

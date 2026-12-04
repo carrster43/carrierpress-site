@@ -1,11 +1,11 @@
 {
   "/": {
-    "lastmod": "2026-11-30",
-    "sha256": "48ea6012a86af1d03b5ec1c37a8a3bf157ab28613cdb8ad1aaca629e70ecf71f"
+    "lastmod": "2026-12-04",
+    "sha256": "ba4fe3f7c6c62cf31b1c7971542345de8979051bfae6c0a4dec5ab7c20cb0abc"
   },
   "/apps/": {
-    "lastmod": "2026-11-30",
-    "sha256": "a43a8700e0002c24b4279aa4211ff5b8f4b66c65437b682f5dcb77a448d2fe6e"
+    "lastmod": "2026-12-04",
+    "sha256": "7e8bca3e51827c919dd5af60195147f770a28bff0122156e232f424c61075690"
   },
   "/apps/bench/": {
     "lastmod": "2026-11-30",
@@ -92,8 +92,8 @@
     "sha256": "7d40f08030ecfdbfac2749be63cc2d8a7c54d1c6fcdfe9ea057e9cd02310508e"
   },
   "/apps/endorsed/": {
-    "lastmod": "2026-11-28",
-    "sha256": "7819a0c7774d2d6e9d160408e5fc972145a97bd0bdaa9186965ca10d7bcdb145"
+    "lastmod": "2026-12-04",
+    "sha256": "3f5d47608aa6331d8a8305f59e7946dac9b4cf929077e2bbc7c16a881ba1bbed"
   },
   "/apps/endorsed/practice/": {
     "lastmod": "2026-11-27",
@@ -300,8 +300,8 @@
     "sha256": "0a1e25560994a621a63c9e06302d0969c043608543469ae71c41f279fbb5bedb"
   },
   "/apps/stuck/": {
-    "lastmod": "2026-11-28",
-    "sha256": "116b75b677d7607c40ae518c1bdc8de85a96b310eabc211d263403258c9b7e9e"
+    "lastmod": "2026-12-04",
+    "sha256": "fbca382b7197575e6bb78ede7587fe639f1858361c42ac21638cb78c141e9e74"
   },
   "/apps/thebinder/": {
     "lastmod": "2026-11-30",
@@ -356,8 +356,8 @@
     "sha256": "3d4ea1c9db93a0d85b23ae19bfd1e82a17a30be9203e2960a8f9fa24cfa4c69a"
   },
   "/apps/whoserves/": {
-    "lastmod": "2026-11-28",
-    "sha256": "dc06f43694b1861bd700f517f3db8d70f78ab186e08e05302590debdb2c678ec"
+    "lastmod": "2026-12-04",
+    "sha256": "0d5cac15376857db839cc23d7391f61294a8a608d11b079f22ff122cf96b337c"
   },
   "/audio/": {
     "lastmod": "2026-11-27",
@@ -892,8 +892,8 @@
     "sha256": "2a571c21053a31f1ac2e9b91dbce37161a9cb634bc1de9bd283f7b7ee4e27527"
   },
   "/labs/": {
-    "lastmod": "2026-11-28",
-    "sha256": "11b6bb280e03c92d5775ed89b180f83ff30994456d6400be63aab99dfd7d21f3"
+    "lastmod": "2026-12-04",
+    "sha256": "bb28eb446f2cabcf5de806b951313eb1d404b5d93935f7189fdacb6e1a2c84cd"
   },
   "/licensing/gedcompletion/": {
     "lastmod": "2026-11-22",
@@ -1180,8 +1180,8 @@
     "sha256": "1e23917b25b37c7b0b300a09b69432a18d730dffa71f3cdaa2676001279f46b5"
   },
   "/progress/": {
-    "lastmod": "2026-12-03",
-    "sha256": "0069594ee2abecdd3116a70dd06d10ada1cb5f64d0d3f4b75b601b6de2b1282e"
+    "lastmod": "2026-12-04",
+    "sha256": "ddbb89e8da531ac7c52860338b65ef14a6f96038fea184bde007c047a520afeb"
   },
   "/publish/": {
     "lastmod": "2026-11-27",
@@ -1584,16 +1584,20 @@
     "sha256": "00400bb6a1e57fe936c71ecdb1d623d52647211ceb3d4138b961f3eaf7bb43e1"
   },
   "/sprout/": {
-    "lastmod": "2026-11-27",
-    "sha256": "4d70f701d35a6e6cb8b70cac85dfec9f743ccdef24660b7d1f0bb7195874370f"
+    "lastmod": "2026-12-04",
+    "sha256": "72f96bbd80b46d6d8442c45cc57948b6c3130e48f749ca59b4e7cd932dca97f3"
   },
   "/sprout/1/": {
     "lastmod": "2026-11-27",
     "sha256": "1392fdde9d2d16be1a8a36527fbc811fcfadcd4ef8e26a042be8bc83b39ca5bc"
   },
   "/sprout/2/": {
-    "lastmod": "2026-11-27",
-    "sha256": "1c843e39fda25b274a742ed7cfb25f6c11eaa2b79037e5c7079b44c44ff95291"
+    "lastmod": "2026-12-04",
+    "sha256": "13865c02505d77fbab407142b1c299f885ba663573ea5a85c83664ac58a4e683"
+  },
+  "/sprout/3/": {
+    "lastmod": "2026-12-04",
+    "sha256": "3d20fdbc15817a0769dd0899cd8407d9c476e107f2728153bdbdabcb3b710031"
   },
   "/stuck/": {
     "lastmod": "2026-11-28",

@@ -882,6 +882,14 @@ def page(app):
                    "the only thing sold in it. A tip says thank you and helps pay for the "
                    "time behind the next update, and the next app."
                    % e(app["name"]))
+        elif slug == "whoserves":
+            # Who Serves (2026-11-30, HomeRule R17 H14): the app shows no promo and
+            # ships no AdSense id, so nothing is on screen yet for a key to turn off.
+            ask = ("%s is made by Carrier Labs LLC, with no investors. It is free to use. Ads "
+                   "have not started, and a key bought now keeps them off from the day they do. "
+                   "A tip says thank you and helps pay for the time behind the next update, "
+                   "and the next app."
+                   % e(app["name"]))
         elif slug in apps_data.AD_SUPPORTED:
             # Who Serves, Conception Zodiac (2026-11-24, sims R15 / R6 M4): not a
             # game and not for families. No third party ad ever ran here (no AdSense
