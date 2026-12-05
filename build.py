@@ -332,7 +332,7 @@ def search_html():
             '<p class="ss-status" id="ss-status" role="status" aria-live="polite"></p>'
             '</form></div></section>\n'
             f'<script id="ss-data" type="application/json">{data}</script>\n'
-            '<script src="/assets/search.js" defer></script>')
+            f'<script src="/assets/search.js?v={JS_V}" defer></script>')
 
 
 def featured_html():
@@ -1052,6 +1052,9 @@ feed_link = ('\n<link rel="alternate" type="application/rss+xml" '
 # styles.css for four hours, so a returning visitor would otherwise see new
 # markup (the search box, 2026-11-20) with the old styles until it expired.
 CSS_V = hashlib.sha256(pathlib.Path("styles.css").read_bytes()).hexdigest()[:10]
+# Same for the search script: a fix (carol -> carolina, 2026-12-05) sat behind
+# the old cached copy until the version changed.
+JS_V = hashlib.sha256(pathlib.Path("assets/search.js").read_bytes()).hexdigest()[:10]
 top_html = featured_html() + "\n" + top10_html() + "\n" + bestseller_html()
 # 2026-11-08 (author, book fair brand review): music and the support band no
 # longer sit between the grown-up shelves and the kids' shelves. They follow the
