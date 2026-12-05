@@ -1,7 +1,7 @@
 {
   "/": {
     "lastmod": "2026-12-05",
-    "sha256": "4ea601a2c246cd9917e74ebbcc95202dae353cf4bf85630036017d438b24d98b"
+    "sha256": "021192e9882df1b22ea9d671822ff5ce64a0784e271dce5ec680ccfe8d679853"
   },
   "/apps/": {
     "lastmod": "2026-12-04",
@@ -68,8 +68,8 @@
     "sha256": "c1c9cb14c11bea4ba0e31c825454ac19dee204411ab1f8614a35c5c86f0b1d4c"
   },
   "/apps/cast/help/books-with-a-voice-for-each-character/": {
-    "lastmod": "2026-11-27",
-    "sha256": "25807bcf5bffdd8b3e6817c62db0e1cadb672d21a342049e2d990dcced228870"
+    "lastmod": "2026-12-05",
+    "sha256": "5b81964dcaf4f5cb88232b71172ab5791e04fd383d87d76009036fbc62dd2f1c"
   },
   "/apps/cast/help/how-character-voices-work/": {
     "lastmod": "2026-11-27",
@@ -400,8 +400,8 @@
     "sha256": "beab14604ebfe3a563f786b50c01abb1e5187163f4d540a9037814007d195e9f"
   },
   "/books/beneath-the-surface/": {
-    "lastmod": "2026-11-27",
-    "sha256": "af74e70481b482c05498f3d4406a82cfd72c0726c424b4fe132aad2ee36bc2f9"
+    "lastmod": "2026-12-05",
+    "sha256": "7316f680ccbc19b601e0c5b9708d6441cbc279eb98f8826c44974dfe92a7db61"
   },
   "/books/can-such-things-be/": {
     "lastmod": "2026-11-27",
@@ -412,8 +412,8 @@
     "sha256": "2638174f736b1c827655b52cc272ad81c924fd8dacf0c020be69e6c729e41a30"
   },
   "/books/concrete-mirrors/": {
-    "lastmod": "2026-11-27",
-    "sha256": "0290073330aae223a4cd03cf31567a5a53e067758aea4036e92d72fea2cc8d6e"
+    "lastmod": "2026-12-05",
+    "sha256": "a57de1e23b75e4f5394050ad3f619af0b2fe0d7524d6179b0c5265d91bb9da2e"
   },
   "/books/dancers-in-the-dark/": {
     "lastmod": "2026-11-29",
@@ -480,8 +480,8 @@
     "sha256": "a90dbe18f4877b885a0329a474d8a9d672dce7c0b34ebe788383f20e773cc599"
   },
   "/books/stealing-first-base/": {
-    "lastmod": "2026-11-27",
-    "sha256": "73921c1f0f20921d298018cbd0c6b61f23a4f0de52869f2c512f17295c6d9464"
+    "lastmod": "2026-12-05",
+    "sha256": "48d18d2d7912e67fbd8ec11c0ab3729bf56943660028812032573321ce8797a6"
   },
   "/books/sweeney-todd-volume-one/": {
     "lastmod": "2026-11-27",
@@ -516,8 +516,8 @@
     "sha256": "90212d25fcc8074967f65e8eab07a8ba5fbc2461eb0185f8aa33aac7ea9b49af"
   },
   "/books/the-defects-that-pass-review/": {
-    "lastmod": "2026-11-27",
-    "sha256": "cdf3f9a239c7f5599ab2600d541106fa3a06581607841b2b371c1313943db60b"
+    "lastmod": "2026-12-05",
+    "sha256": "008b534d4648d3843147da4e8080175fb0691395603b833e7d6fff579064301d"
   },
   "/books/the-digital-founders/": {
     "lastmod": "2026-11-27",
@@ -544,8 +544,8 @@
     "sha256": "adde4e847bf9afd72731137559e4de596da0bf37fbf9077c812c5cc820c42196"
   },
   "/books/the-fortune-weaver/": {
-    "lastmod": "2026-11-27",
-    "sha256": "94a788422c62130160a525acdd0d35a1ce21ca8d1d179acd128a97c3631b5f12"
+    "lastmod": "2026-12-05",
+    "sha256": "5247480646358b2fefb5960b8b1059c14f212c2568b5f473b2db2c37596fcc61"
   },
   "/books/the-frost-cave-reset/": {
     "lastmod": "2026-11-28",
@@ -576,8 +576,8 @@
     "sha256": "3e777dc8a35f0daa9068ee3b66b12b4d43b644bcc0abfc10c60604cdf87b6040"
   },
   "/books/the-last-adviser/": {
-    "lastmod": "2026-11-27",
-    "sha256": "b29a98c5fe813e899375ae1654732c73225377e7078ece884db726ac6f656d26"
+    "lastmod": "2026-12-05",
+    "sha256": "595f4bdb2c0b0faf5a6f75a058ea20ceb2996aa472d5614b3c988eb275dcbbae"
   },
   "/books/the-laughing-willow/": {
     "lastmod": "2026-11-27",
@@ -624,8 +624,8 @@
     "sha256": "fda7715bb6b518685946cebaa437e8179831ad8d1e631d8205e34728ab796b6d"
   },
   "/books/the-music-of-the-spheres/": {
-    "lastmod": "2026-11-28",
-    "sha256": "93834997059a3ba294cda391fc000658c994609482ac61e8689699e7b0a23188"
+    "lastmod": "2026-12-05",
+    "sha256": "476b09b56f2a0a13443b1484660d8fd23df32889285be95bd58d59375385034e"
   },
   "/books/the-mysteries-of-udolpho/": {
     "lastmod": "2026-11-27",
@@ -700,16 +700,16 @@
     "sha256": "54d765359cb4b4a1c6b08c49090c9353b86dd258ff6dba2679a792471307e83c"
   },
   "/books/the-starlight-secret-society/": {
-    "lastmod": "2026-11-27",
-    "sha256": "efcaede45fc99bac12175fe1a49d7406578c131dc37960f3ba4294e59be14ec0"
+    "lastmod": "2026-12-05",
+    "sha256": "61aa0c4d000a293c5d3c5491147c2967b0b3b4e6c16b4d5436a61b82550e9e23"
   },
   "/books/the-startup-club/": {
     "lastmod": "2026-11-27",
     "sha256": "91e4dcef146b4dc44aca3d419b02713c2d5cf3e57bc6af7149638baaae14b87b"
   },
   "/books/the-sterling-conspiracy/": {
-    "lastmod": "2026-11-27",
-    "sha256": "6cd90ed029ad07c3724e0658ccac27e4f9adb7ac83825724203a9c3d4fef983d"
+    "lastmod": "2026-12-05",
+    "sha256": "32f6d7ef7045f6f0c2c57302e13ee2ef275166190566cccaec526a132d2bc6b2"
   },
   "/books/the-surprise-book/": {
     "lastmod": "2026-11-27",
@@ -720,8 +720,8 @@
     "sha256": "8975842e0c5aa10111189da3202d4b8ea4ec12c391e3678f402df6d1127b1de0"
   },
   "/books/the-tower-on-the-highest-hill/": {
-    "lastmod": "2026-11-27",
-    "sha256": "e6014f32567fda2f671d2216f33ef549289842a2ffe64ad3ca88a05d337558d5"
+    "lastmod": "2026-12-05",
+    "sha256": "61b1c2ceefbfe75e8254f90c3b183d99591255f210eac9a02f80369b9881d7a4"
   },
   "/books/the-willows/": {
     "lastmod": "2026-11-28",
@@ -732,16 +732,16 @@
     "sha256": "1995552300e96f9672ac8f53c7ae18369c3941290639a5dee6ce7c34bb90abb3"
   },
   "/books/who-wants-to-be-greek-audiobook-edition/": {
-    "lastmod": "2026-11-27",
-    "sha256": "97956d9c055d10b596dc987aee13f4cfecdb3122690d0c4df5ea03ae8bbc7498"
+    "lastmod": "2026-12-05",
+    "sha256": "0f1e144ac55c3c32838f1efba9b260b202f6fc6880be0185e5cb46a60dbf222e"
   },
   "/books/who-wants-to-be-greek-english-narrative-edition/": {
-    "lastmod": "2026-11-27",
-    "sha256": "ffcb988b31d7f6d9159c8245962f838fdab8d0ae9c3372cb52261a4fda5d7797"
+    "lastmod": "2026-12-05",
+    "sha256": "434b7d2161092da5e86bde4f7030e9225d2ccf78faa500f7e2c226cd5a2f2f1a"
   },
   "/books/who-wants-to-be-greek-greek-bilingual-edition/": {
-    "lastmod": "2026-11-27",
-    "sha256": "35e2760754d47e018e14f5ea8d88d0f54e27d7658dd536e5a04c8b48cbd8ed4a"
+    "lastmod": "2026-12-05",
+    "sha256": "cbe555b806a8d66b26a8149c6a4ac6c98e0a59f7e62a5132a08cd03f8f984118"
   },
   "/cancelled/": {
     "lastmod": "2026-11-28",
@@ -752,8 +752,8 @@
     "sha256": "ba4f139f5bcdc772a96ae426928178f0cfd64aae550c2845aa70d38bbeb36576"
   },
   "/catalog/": {
-    "lastmod": "2026-12-03",
-    "sha256": "ac4a74964f3772a829faf1d29935af3af238e8e8c07bf1f2b456e340a05e64d9"
+    "lastmod": "2026-12-05",
+    "sha256": "86cdcb41b31a210776d356c10fd22b7e328a737a8b114485faf15cd8775b0eaa"
   },
   "/channelmarks/": {
     "lastmod": "2026-11-28",
@@ -784,8 +784,8 @@
     "sha256": "52b8c29cddc141f4e270200e64de50ae367a8333f1f1abc6779cf7efb4aef900"
   },
   "/fiction/": {
-    "lastmod": "2026-11-28",
-    "sha256": "83d31402297c23e012267c0f3e03dd711310427673af7591727d8896927ece25"
+    "lastmod": "2026-12-05",
+    "sha256": "79761c10552cfec6bece5f404305589aacf73a367d99e70b9e155e5ae7ed91b8"
   },
   "/firstday/": {
     "lastmod": "2026-11-28",
@@ -800,16 +800,16 @@
     "sha256": "f291796c7ff44e39d6ced8013a0bf9770529676e0f1e95c224585919414c8517"
   },
   "/free/": {
-    "lastmod": "2026-11-27",
-    "sha256": "e37c47ce75b4ca4fe0bb363b18a220b061bab41ff5dfff26175d7419f9340ccd"
+    "lastmod": "2026-12-05",
+    "sha256": "db2eeb319271c6673a591442cfdb59bfbefbd8c508a144b0f3a5e2520401f8e1"
   },
   "/gedcompletion/": {
     "lastmod": "2026-11-28",
     "sha256": "1ad326c643974da91f2feeed6370f51572620552a9b8771ce9801dfabfcefc93"
   },
   "/gifts/": {
-    "lastmod": "2026-12-02",
-    "sha256": "1ab0f851f6ffd09e1a67c494d7afb2e1a0bd4da6bcb06808d784a291893d2821"
+    "lastmod": "2026-12-05",
+    "sha256": "aa2dcb92a134e05eabbc93c6b44123e561de8db31992581c4600fdbf7f01f84f"
   },
   "/guides/": {
     "lastmod": "2026-11-29",
@@ -1160,8 +1160,8 @@
     "sha256": "5685c7d7912389950382a577376ff756fb2b038314abe8e7c1ea4ac86a0f84ee"
   },
   "/pick/": {
-    "lastmod": "2026-11-27",
-    "sha256": "1c59b8a13c9ac94ebf51ed1e788c6db29fdbaf0fa00cad30b9a37dfdd4d41abd"
+    "lastmod": "2026-12-05",
+    "sha256": "ad833f3f00b8971be7198977459eac58bfcaf695583755d1e0d14c9763017fb4"
   },
   "/pillproof/": {
     "lastmod": "2026-11-28",
@@ -1656,7 +1656,7 @@
     "sha256": "a320fc65ac88b363ccc2702a3feaeb77652220533746179d65b9e38cac6c5962"
   },
   "/young-readers/": {
-    "lastmod": "2026-12-03",
-    "sha256": "a89c79b0dc7883317197465cf122c57123b44620739489e7b2b991d4c6421d1b"
+    "lastmod": "2026-12-05",
+    "sha256": "4eff239e27d50437f00e29ae20d525dc5bdfd6e5ae63a666c0de23899578d2a3"
   }
 }

@@ -1,0 +1,25 @@
+{
+ "slugs": [
+  "the-defects-that-pass-review"
+ ],
+ "source": {
+  "file": "~/Documents/SALES_PUSH/APLUS_2026-12-W10/build_fields.json",
+  "key": "dpr"
+ },
+ "top_headline": "A spine printed upside down has perfect measurements",
+ "headline": "A print production manual for the defects that are accepted, printed and delivered",
+ "hl_headline": "The rule. Why it bites. How to check.",
+ "hl_sub": "Three closing lines end each of the 32 numbered chapters",
+ "bullets_headline": "Inside the manual",
+ "bullets": [
+  "Chapter 0 and 32 numbered chapters in seven parts, in the order the work happens",
+  "Twenty figures drawn to scale, from trim, bleed and safety to the hinge and the spine",
+  "Four appendices: a pre-upload checklist, a measurement reference, a glossary, a list of figures"
+ ],
+ "header_alt": "The Defects That Pass Review cover: tall block lettering on black above a line drawing of a book",
+ "detail_alt": "Line drawing of the near corner of a closed book, a red dashed line down the corner, marked 0.008 in",
+ "rows": [],
+ "site_body": "Each of the 32 numbered chapters closes on three lines: the rule, why it bites, and how to check it. Read the book once for the reasoning, then keep it open for the checks. One appendix gathers every closing line into a single checklist, another holds every measurement, and a table near the front sends anyone holding a rejection notice straight to the chapter to start at.",
+ "header_img": "header",
+ "detail_img": "detail"
+}

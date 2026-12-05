@@ -1,0 +1,70 @@
+{
+ "slugs": [
+  "the-starlight-secret-society",
+  "the-music-of-the-spheres",
+  "the-tower-on-the-highest-hill"
+ ],
+ "source": {
+  "file": "~/Documents/SALES_PUSH/APLUS_2026-12-W8/build_fields.json",
+  "key": "ath"
+ },
+ "top_headline": "Inside the old library globe: a hidden panel and a picture of home",
+ "headline": "The Atherton Manor Mysteries: seven children and a chain of clues older than any of them",
+ "hl_headline": "How to read the series",
+ "hl_sub": "One story, told in order. Begin with Book 1.",
+ "bullets_headline": "Inside the series",
+ "bullets": [
+  "The seven: Leo, Clara and Finn Atherton, with Liam, Beatrice, Jasper and Lily",
+  "The grounds: a conservatory, an aviary, a ballroom of mirrors, a hedge garden, a grotto, a hill",
+  "At the back of the books: a letter, journal pages, the Society's papers, a chronology"
+ ],
+ "header_alt": "Covers of The Starlight Secret Society, The Music of the Spheres and The Tower on the Highest Hill",
+ "detail_alt": "A glowing globe of stars and constellations held in a brass ring",
+ "rows": [
+  [
+   "Chapter 1 opens in autumn",
+   [
+    1,
+    0,
+    0
+   ]
+  ],
+  [
+   "Chapter 1 opens in winter",
+   [
+    0,
+    1,
+    0
+   ]
+  ],
+  [
+   "Chapter 1 opens in spring",
+   [
+    0,
+    0,
+    1
+   ]
+  ]
+ ],
+ "site_body": "The three books are one story, told in order, with the same seven children all the way through, so start with Book 1. The Starlight Secret Society is an autumn hunt across the manor grounds. The Music of the Spheres is a winter spent building an instrument drawn in an ancestor's journals. The Tower on the Highest Hill goes back to the family story and asks what the tower really was.",
+ "header_img": "header",
+ "detail_img": "detail",
+ "columns": [
+  [
+   "1. The Starlight Secret Society",
+   "B0H4QHBNT4",
+   "the-starlight-secret-society"
+  ],
+  [
+   "2. The Music of the Spheres",
+   "B0HN3HJJBR",
+   "the-music-of-the-spheres"
+  ],
+  [
+   "3. The Tower on the Highest Hill",
+   "B0HNGNHF35",
+   "the-tower-on-the-highest-hill"
+  ]
+ ],
+ "ai_note": "The pictures in this section were made with AI-assisted illustration tools and finished by Carrier Press."
+}

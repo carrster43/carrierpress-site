@@ -705,6 +705,65 @@
       "ages": "8 to 12"
     },
     {
+      "id": "atherton-manor",
+      "kind": "series",
+      "name": "The Atherton Manor Mysteries",
+      "shelf": "For young readers",
+      "blurb": "Seven children, one manor, and a chain of clues older than any of them. Leo, Clara and Finn Atherton and four friends follow a trail across the manor grounds, from a globe in the library to a tower on the highest hill. One story in three books: read them in order, starting with The Starlight Secret Society. Ages 9 to 14.",
+      "books": [
+        {
+          "t": "The Starlight Secret Society",
+          "a": "B0H483NLCV",
+          "n": 1,
+          "note": "For young readers, ages 9 to 13",
+          "desc": [
+            "A globe. A sundial. A maze of mirrors. An echoing grotto. The Athertons have a story their mother once told them, and a chain of clues that has been waiting for them all along. Atherton Manor sits at the end of a long drive, its west wing closed off, its grounds vast and partly overgrown. Eleven-year-old Leo, ten-year-old Clara, and eight-year-old Finn have lived there all their lives. Their mother has been unwell for two years and rarely leaves the second-floor sitting room. Their father carries the household quietly. Mrs. Penberthy, the housekeeper, observes everything and explains almost nothing.",
+            "Three years ago, on a rainy afternoon, their mother told them a family story about a stone called the Sunstone, a stone the size of a hen’s egg, hidden by an Atherton ancestor at the top of the highest hill. It does not give brilliance. It reveals the brilliance one already has.",
+            "Then they find the first clue.",
+            "A globe in the library yields a parchment map. The conservatory sundial reveals a serpent stone. Hidden mechanisms open. A wooden teardrop. A wooden bird. A walk across the south park to the half-mile-distant aviary. A brass cylinder engraved WHERE LIGHT IS NOT WHAT IT SEEMS. A maze of mirrors in the west wing ballroom. A hedge garden labyrinth built over seven summers by a great-aunt who was disinherited from the family. An echoing grotto with an acoustic puzzle. A storm at the folly tower. An observatory at the summit of the eastern hill, with a celestial alignment that requires every artifact they have collected.",
+            "And, threading through all of it, a rival group of children with their own reasons for finding the Sunstone first, and a man named Mr. Pemberton who is paying them to do it.",
+            "For readers of The Mysterious Benedict Society, The Penderwicks, The Secret Garden, and Frances Hardinge. A quiet, literary middle-grade adventure about three siblings who discover that the path their mother once described, carved through a hundred years of Atherton history, was waiting all along for someone willing to walk it.",
+            "Above the manor, the stars come out. The first meeting of the Atherton Discovery Society begins at the end.",
+            "Book 1 of The Atherton Manor Mysteries. A portion of every sale is donated to the Kids Future Fund."
+          ]
+        },
+        {
+          "t": "The Music of the Spheres",
+          "a": "B0HN3HJJBR",
+          "n": 2,
+          "note": "For young readers, ages 9 to 13",
+          "desc": [
+            "Seven children. Three rooms that answer. An instrument that was never finished.The Athertons found the stones. That was the easy part.",
+            "What they have now is a drawing. Twenty journal volumes in an unlit estate room, seventeen of them still on the shelf and three of them gone. A list of nine places on page two hundred and four, six of them carrying a mark and nobody left alive who knows why. And a chamber under the south lawn that was cut to be an ear, tuned to one note, standing empty for as long as the family has been forgetting it was there.",
+            "Leo is eleven and has spent his whole life not asking for things. Beatrice keeps the record and will not write down a thing she has not seen. Clara draws. Finn is eight and is not stupid, and there is a difference. Lily is seven and hears what nobody else does. Jasper will not let anybody touch a thing until he knows how thick it is. And Liam, whose father owns the mortgage on half the county, has fourteen days before he is sent home.",
+            "Between December and April they go down into the chamber, across the south park to a glass dome that answers only to a song thrush, and a mile and a quarter over wet rock into a grotto that is older than the manor and was a schoolroom before it was anything else. They find four black panels that have been hanging on a ballroom wall being called mirrors for a hundred years. They find a locked drawer, a letter nobody will read to them, and a postscript in the hand of a woman who died in eighteen eighty-one and who asked, in writing, that this family not be the ones to open it.",
+            "And in April, for ninety seconds, the thing works.",
+            "For readers of The Mysterious Benedict Society, The Penderwicks, and Frances Hardinge. A quiet, literary middle grade adventure about seven children building something out of a drawing, and about what it costs the person who has to answer when you finally learn how to ask.",
+            "Best for confident readers of nine and up, and for the adults who end up reading it over their shoulder. The grown-ups in this house are careful, fallible and worth listening to, and they do not take the work out of the children's hands.",
+            "Book 2 of The Atherton Manor Mysteries, and a direct sequel. It follows the same seven children from The Starlight Secret Society and opens at their second meeting. Start with Book 1."
+          ]
+        },
+        {
+          "t": "The Tower on the Highest Hill",
+          "a": "B0HNGNHF35",
+          "n": 3,
+          "note": "For young readers, ages 10 to 14",
+          "desc": [
+            "Seven children. Ninety-one steps. A building that is on no map. Everybody has been inside the tower. Nobody has ever looked at it.",
+            "The story says a man built a tower on the highest hill in his land, and worked there one summer by the light of three candles, and found something. Or made something. Or, depending on which great-aunt tells it, both. The Athertons have been telling that story for two hundred years and not one of them has ever asked when.",
+            "Beatrice asks. What she finds is that the man in the story spent forty-one years out on a flat roof in the rain, complaining of it, and never once wrote the word dome. So the building on the hill is not his tower. And there is nothing else on that hill at all.",
+            "Between May and midsummer, seven children take a hundred foot cord and a curtain weight up a hill and discover that the outside of a building is bigger than the inside. They open a doorway that somebody bricked up after taking its door off its hinges. They find a bought title filed at the bottom of a box under the coal bills, a man who sold sixty-one men and two furnaces to buy a word he could not say out loud, and four lines in a weather book, written between a note about a flue and a note about a gate, that decided which of four children had failed.",
+            "And at the top of ninety-one steps there is a room fourteen feet square, with a stool lying on its side, and a shallow copper dish that nobody alive can explain.",
+            "For readers of The Mysterious Benedict Society, Greenglass House, and Frances Hardinge. A quiet, literary middle grade mystery with no villain in it, about who a place belongs to, what a written record does to people who cannot answer it back, and what seven children decide to do when they find out they could make another one.",
+            "Best for confident readers of ten and up, and for the adults who end up reading it over their shoulder.",
+            "Book 3 of The Atherton Manor Mysteries, and the end of the trilogy. It follows the same seven children from The Starlight Secret Society and The Music of the Spheres. Start with Book 1."
+          ]
+        }
+      ],
+      "kids": true,
+      "ages": "9 to 14"
+    },
+    {
       "id": "standalone",
       "kind": "group",
       "name": "Standalone Novels",
@@ -778,51 +837,7 @@
             "For readers of Daniel Silva, Robert Harris, and Adam Tooze. The Sterling Conspiracy combines the financial forensics of The Big Short with the institutional conspiracy of John le Carré and the historical sweep of Umberto Eco. A novel that leaves you genuinely unsettled about how the world works."
           ]
         },
-        {
-          "t": "The Starlight Secret Society",
-          "a": "B0H483NLCV",
-          "note": "For young readers, ages 9 to 13",
-          "desc": [
-            "A globe. A sundial. A maze of mirrors. An echoing grotto. The Athertons have a story their mother once told them, and a chain of clues that has been waiting for them all along.Atherton Manor sits at the end of a long drive, its west wing closed off, its grounds vast and partly overgrown. Eleven-year-old Leo, ten-year-old Clara, and eight-year-old Finn have lived there all their lives. Their mother has been unwell for two years and rarely leaves the second-floor sitting room. Their father carries the household quietly. Mrs. Penberthy, the housekeeper, observes everything and explains almost nothing.",
-            "Three years ago, on a rainy afternoon, their mother told them a family story about a stone called the Sunstone, a stone the size of a hen’s egg, hidden by an Atherton ancestor at the top of the highest hill. It does not give brilliance. It reveals the brilliance one already has.",
-            "Then they find the first clue.",
-            "A globe in the library yields a parchment map. The conservatory sundial reveals a serpent stone. Hidden mechanisms open. A wooden teardrop. A wooden bird. A walk across the south park to the half-mile-distant aviary. A brass cylinder engraved WHERE LIGHT IS NOT WHAT IT SEEMS. A maze of mirrors in the west wing ballroom. A hedge garden labyrinth built over seven summers by a great-aunt who was disinherited from the family. An echoing grotto with an acoustic puzzle. A storm at the folly tower. An observatory at the summit of the eastern hill, with a celestial alignment that requires every artifact they have collected.",
-            "And, threading through all of it, a rival group of children with their own reasons for finding the Sunstone first, and a man named Mr. Pemberton who is paying them to do it.",
-            "For readers of The Mysterious Benedict Society, The Penderwicks, The Secret Garden, and Frances Hardinge. A quiet, literary middle-grade adventure about three siblings who discover that the path their mother once described, carved through a hundred years of Atherton history, was waiting all along for someone willing to walk it.",
-            "Above the manor, the stars come out. The first meeting of the Atherton Discovery Society begins at the end.",
-            "Book 1 of The Atherton Manor Mysteries. A portion of every sale is donated to the Kids Future Fund."
-          ]
-        },
-        {
-          "t": "The Music of the Spheres",
-          "a": "B0HN3HJJBR",
-          "note": "The Atherton Manor Mysteries, Book 2. For young readers, ages 9 to 13",
-          "desc": [
-            "Seven children. Three rooms that answer. An instrument that was never finished.The Athertons found the stones. That was the easy part.",
-            "What they have now is a drawing. Twenty journal volumes in an unlit estate room, seventeen of them still on the shelf and three of them gone. A list of nine places on page two hundred and four, six of them carrying a mark and nobody left alive who knows why. And a chamber under the south lawn that was cut to be an ear, tuned to one note, standing empty for as long as the family has been forgetting it was there.",
-            "Leo is eleven and has spent his whole life not asking for things. Beatrice keeps the record and will not write down a thing she has not seen. Clara draws. Finn is eight and is not stupid, and there is a difference. Lily is seven and hears what nobody else does. Jasper will not let anybody touch a thing until he knows how thick it is. And Liam, whose father owns the mortgage on half the county, has fourteen days before he is sent home.",
-            "Between December and April they go down into the chamber, across the south park to a glass dome that answers only to a song thrush, and a mile and a quarter over wet rock into a grotto that is older than the manor and was a schoolroom before it was anything else. They find four black panels that have been hanging on a ballroom wall being called mirrors for a hundred years. They find a locked drawer, a letter nobody will read to them, and a postscript in the hand of a woman who died in eighteen eighty-one and who asked, in writing, that this family not be the ones to open it.",
-            "And in April, for ninety seconds, the thing works.",
-            "For readers of The Mysterious Benedict Society, The Penderwicks, and Frances Hardinge. A quiet, literary middle grade adventure about seven children building something out of a drawing, and about what it costs the person who has to answer when you finally learn how to ask.",
-            "Best for confident readers of nine and up, and for the adults who end up reading it over their shoulder. The grown-ups in this house are careful, fallible and worth listening to, and they do not take the work out of the children's hands.",
-            "Book 2 of The Atherton Manor Mysteries, and a direct sequel. It follows the same seven children from The Starlight Secret Society and opens at their second meeting. Start with Book 1."
-          ]
-        },
-        {
-          "t": "The Tower on the Highest Hill",
-          "a": "B0HNGNHF35",
-          "note": "The Atherton Manor Mysteries, Book 3. For young readers, ages 10 to 14",
-          "desc": [
-            "Seven children. Ninety-one steps. A building that is on no map. Everybody has been inside the tower. Nobody has ever looked at it.",
-            "The story says a man built a tower on the highest hill in his land, and worked there one summer by the light of three candles, and found something. Or made something. Or, depending on which great-aunt tells it, both. The Athertons have been telling that story for two hundred years and not one of them has ever asked when.",
-            "Beatrice asks. What she finds is that the man in the story spent forty-one years out on a flat roof in the rain, complaining of it, and never once wrote the word dome. So the building on the hill is not his tower. And there is nothing else on that hill at all.",
-            "Between May and midsummer, seven children take a hundred foot cord and a curtain weight up a hill and discover that the outside of a building is bigger than the inside. They open a doorway that somebody bricked up after taking its door off its hinges. They find a bought title filed at the bottom of a box under the coal bills, a man who sold sixty-one men and two furnaces to buy a word he could not say out loud, and four lines in a weather book, written between a note about a flue and a note about a gate, that decided which of four children had failed.",
-            "And at the top of ninety-one steps there is a room fourteen feet square, with a stool lying on its side, and a shallow copper dish that nobody alive can explain.",
-            "For readers of The Mysterious Benedict Society, Greenglass House, and Frances Hardinge. A quiet, literary middle grade mystery with no villain in it, about who a place belongs to, what a written record does to people who cannot answer it back, and what seven children decide to do when they find out they could make another one.",
-            "Best for confident readers of ten and up, and for the adults who end up reading it over their shoulder.",
-            "Book 3 of The Atherton Manor Mysteries, and the end of the trilogy. It follows the same seven children from The Starlight Secret Society and The Music of the Spheres. Start with Book 1."
-          ]
-        },
+
         {
           "t": "The Fortune Weaver",
           "a": "B0H47ZCBH1",

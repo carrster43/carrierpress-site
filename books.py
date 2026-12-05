@@ -31,6 +31,7 @@ import html, json, os, re, shutil, unicodedata
 import commerce
 import listen
 import make_sprout
+import aplus
 import merch
 import nav
 import weird_data
@@ -168,11 +169,14 @@ def buy_label(fmt):
     return "Buy the hardcover" if fmt == "Hardcover" else "Buy on Amazon"
 
 
-def _buy_link(asin, title):
+def _buy_link(asin, title, label=None):
+    """The Amazon button. label: one wording for every cell of a row (the A+
+    series chart), where "Buy the hardcover" next to "Buy on Amazon" reads as
+    a mismatch; the screen-reader label still names the format."""
     name, a, _ = print_edition(asin)
-    label = buy_label(name)
+    fmt = buy_label(name)
     return (f'<a class="go" href="{AMZ.format(a)}" target="_blank" rel="noopener" '
-            f'aria-label="{e(label)}, {e(title)}, on Amazon">{e(label)}</a>')
+            f'aria-label="{e(fmt)}, {e(title)}, on Amazon">{e(label or fmt)}</a>')
 
 
 def other_formats_html(asin, title, page="", cls="alt-buy"):
@@ -572,6 +576,9 @@ def _page(D, S, b, sec, slug, siblings):
         body.append(strip)
     if asin in CORRECTIONS:
         body.append(CORRECTIONS[asin])
+    # "From the publisher": the title's Amazon A+ pictures, headlines and, for a
+    # series, the reading-order chart (aplus.py; author approved 2026-12-05).
+    body += aplus.block(slug, {sl: (display_title(rb, rs), rb["a"]) for rb, rs, sl in records(D)}, _buy_link)
     if (sec.get("blurb") or "").strip():
         body += ['<aside class="shelf-note">', f'<h2>About the shelf: {e(sec["name"])}</h2>',
                  f'<p>{e(sec["blurb"])}</p>',
@@ -637,7 +644,7 @@ def _page(D, S, b, sec, slug, siblings):
 <script type="application/ld+json">{json.dumps(ld)}</script>
 <script type="application/ld+json">{json.dumps(crumbs)}</script>
 {CSS}
-<style>{listen.CSS}</style>
+<style>{listen.CSS}</style>{aplus.CSS if slug in aplus.PAGES else ''}
 {'' if sq else BOOK3D}
 </head>
 <body>
@@ -689,6 +696,11 @@ def build(D, S, root="books"):
     """Write every book page; remove pages for titles no longer in the catalogue.
     Returns the list of url paths written, for the sitemap."""
     recs = records(D)
+    missing = sorted(set(aplus.PAGES) - {slug for _, _, slug in recs})
+    if missing:
+        raise SystemExit(f"aplus: no book page for {missing}")
+    if aplus.check():
+        print("aplus: site copy matches its KDP source")
     os.makedirs(root, exist_ok=True)
     keep = {slug for _, _, slug in recs}
     for d in os.listdir(root):
