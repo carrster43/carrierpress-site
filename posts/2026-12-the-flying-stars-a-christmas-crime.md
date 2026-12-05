@@ -3,7 +3,7 @@ title: The Flying Stars, a Christmas crime for Boxing Day
 date: 2026-12-05
 slug: the-flying-stars-a-christmas-crime
 summary: G. K. Chesterton's The Flying Stars, the Father Brown story set on Boxing Day, in which a family pantomime hides a diamond theft, and why it is the one to read aloud after Christmas dinner.
-draft: true
+draft: false
 ---
 
 [M. R. James](/blog/m-r-james-ghost-stories-for-christmas.html) has Christmas Eve, and
