@@ -159,6 +159,9 @@
     var words = fold(typed).trim().split(" "), w = words[words.length - 1];
     if (w.length < 2) return Promise.resolve(null);
     return getJSON(wordFiles, "/pd/w/" + w.slice(0, 2) + ".json").then(function (shard) {
+      // A word the index already holds is finished ("carol"): never stretch it
+      // into a commoner word ("carolina") and search for something not typed.
+      if (shard[w]) return null;
       var best = null, most = 20;                    // ignore words fewer than 20 books carry
       Object.keys(shard).forEach(function (tok) {
         if (tok.length > w.length && tok.lastIndexOf(w, 0) === 0 && shard[tok].length > most) {
