@@ -718,15 +718,36 @@ def _titled_sentence(text, title):
     return ""
 
 
+# How the series page names the cast. Book 1 opens with the three Atherton
+# siblings; Liam, Beatrice, Jasper and Lily begin as rivals and later ally.
+# The shelf blurb in catalog.json still says "Seven children", and the A+
+# JSON is left word for word with the KDP field file. This line is only the
+# series page.
+SERIES_CAST = {
+    "atherton-manor": (
+        "Three Atherton siblings (Leo, Clara and Finn), later joined by four other children "
+        "(Liam, Beatrice, Jasper and Lily), follow a trail across the manor grounds, from a globe "
+        "in the library to a tower on the highest hill. One story in three books: read them in "
+        "order, starting with The Starlight Secret Society. Ages 9 to 14."
+    ),
+}
+# Phrases the series page must not use. The A+ site_body still has the second
+# of these; that file is not edited here.
+SERIES_CAST_BANNED = ("seven siblings", "the same seven children all the way through")
+
+
 def _series_page(D, S, sec, slug):
-    """One series home: the catalogue blurb, the three books in order, and the
-    reading-order chart. Every sentence is already on the site (the shelf blurb,
-    or a sentence of the A+ site_body). Nothing here is new copy."""
+    """One series home: the three books in order, and the reading-order chart.
+    The cast line is SERIES_CAST. Each book's short line is the sentence of the
+    A+ site_body that already names that title. The A+ JSON itself is not edited."""
     dom = S["domain"]
     author = S["author"]
     name = sec["name"]
     canon = f"https://{dom}/books/{slug}/"
-    blurb = (sec.get("blurb") or "").strip()
+    blurb = SERIES_CAST.get(sec["id"]) or (sec.get("blurb") or "").strip()
+    for banned in SERIES_CAST_BANNED:
+        if banned in blurb.lower():
+            raise SystemExit(f"books.py: series page cast line contains {banned!r}")
     data = None
     for b in sec["books"]:
         bslug = slugify(display_title(b, sec))
@@ -744,6 +765,9 @@ def _series_page(D, S, sec, slug):
         sentence = _titled_sentence(data.get("site_body") or "", title)
         if not sentence:
             raise SystemExit(f"books.py: series page has no existing sentence for {title}")
+        for banned in SERIES_CAST_BANNED:
+            if banned in sentence.lower():
+                raise SystemExit(f"books.py: series page line for {title} contains {banned!r}")
         asin = b["a"]
         fmt, buy_a, _ = print_edition(asin)
         label = buy_label(fmt)
