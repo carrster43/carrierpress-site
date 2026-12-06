@@ -125,7 +125,7 @@ SEASONS = {
                         ["B0H7PZ3FDM", "B0H7QFWVXG"]),
                        ("To read with the grandchildren",
                         "Book ones, so a gift can become a series. The Atherton Manor Mysteries "
-                        "are for ages 9 to 13.",
+                        "are for ages 9 to 14.",
                         ["B0H483NLCV", "B0GXP2C498"]),
                    ])),
     "fathers": dict(
@@ -387,7 +387,7 @@ GIFTS = [
      ["B0H7W7VY7S", "B0HGG934BB", "B0HQ55DVX2", "B0HGTD7VBZ"]),
     ("For young readers",
      "Book ones, so a gift can become a series. The Atherton Manor Mysteries are for ages "
-     "9 to 13.",
+     "9 to 14.",
      ["B0H483NLCV", "B0GXP2C498", "B0H6FH7TB7"]),
     ("For the classics lover",
      "Newly set editions with new introductions and notes, from a quiet romance to a "

@@ -228,9 +228,27 @@ FORMAT_ONLY = {"paperback", "hardcover", "ebook", "kindle", "kindle edition"}
 def e(x): return html.escape(str(x), quote=True)
 
 
+# A series with its own page. books.build writes /books/<slug>/ and links the
+# book pages here. Every other series still points at its category shelf.
+SERIES_PAGES = {
+    "atherton-manor": "the-atherton-manor-mysteries",
+}
+
+
+def series_path(sec):
+    """/books/<slug>/ when this series has a landing page, else ""."""
+    slug = SERIES_PAGES.get(sec.get("id"))
+    return f"/books/{slug}/" if slug else ""
+
+
 def shelf_url(sec):
-    """The shelf on its category page (build.py CATEGORIES), where it is shown in
-    full; the home page now shows only the first few books of a long shelf."""
+    """Where a book page's series name points. A series with its own page
+    (series_path) goes there. Every other shelf stays on its category page
+    (build.py CATEGORIES); the home page shows only the first few books of a
+    long shelf."""
+    home = series_path(sec)
+    if home:
+        return home
     cat = ("classics" if sec["id"] == "classics" else "young-readers" if sec.get("kids")
            else "money" if sec.get("nonfic") else "fiction")
     return f"/{cat}/#h-{sec['id']}"
@@ -692,6 +710,164 @@ def _guard(path, s):
             raise SystemExit(f"books.py: {path} contains an {what} ({needle!r}). House rule.")
 
 
+def _titled_sentence(text, title):
+    """The sentence in `text` that names `title`, copied whole. "" if none."""
+    for part in re.split(r"(?<=\.)\s+", text or ""):
+        if title in part:
+            return part.strip()
+    return ""
+
+
+# Phrases the series page must not use. Book 1 opens with the three Atherton
+# siblings; the other four join later. The shelf blurb in catalog.json is the
+# cast line. The A+ JSON stays word for word with the KDP field file, and its
+# site_body still has the second phrase.
+SERIES_CAST_BANNED = ("seven siblings", "the same seven children all the way through")
+
+
+def _series_page(D, S, sec, slug):
+    """One series home: the three books in order, and the reading-order chart.
+    The cast line is the shelf blurb. Each book's short line is the sentence of
+    the A+ site_body that already names that title. The A+ JSON itself is not edited."""
+    dom = S["domain"]
+    author = S["author"]
+    name = sec["name"]
+    canon = f"https://{dom}/books/{slug}/"
+    blurb = (sec.get("blurb") or "").strip()
+    for banned in SERIES_CAST_BANNED:
+        if banned in blurb.lower():
+            raise SystemExit(f"books.py: series page cast line contains {banned!r}")
+    data = None
+    for b in sec["books"]:
+        bslug = slugify(display_title(b, sec))
+        if bslug in aplus.PAGES:
+            data = aplus.PAGES[bslug]
+            break
+    if data is None or not data.get("columns"):
+        raise SystemExit(f"books.py: {sec['id']} has a series page but no reading-order chart")
+    pages = {sl: (display_title(rb, rs), rb["a"]) for rb, rs, sl in records(D)}
+    books = sorted(sec["books"], key=lambda b: b.get("n") or 0)
+    cards, items = [], []
+    for i, b in enumerate(books, start=1):
+        title = display_title(b, sec)
+        bslug = slugify(title)
+        sentence = _titled_sentence(data.get("site_body") or "", title)
+        if not sentence:
+            raise SystemExit(f"books.py: series page has no existing sentence for {title}")
+        for banned in SERIES_CAST_BANNED:
+            if banned in sentence.lower():
+                raise SystemExit(f"books.py: series page line for {title} contains {banned!r}")
+        asin = b["a"]
+        fmt, buy_a, _ = print_edition(asin)
+        label = buy_label(fmt)
+        page = f"/books/{bslug}/"
+        note = (b.get("note") or "").strip()
+        cards.append(
+            '<article class="book">'
+            f'<a class="cover" href="{page}"><img src="/assets/covers/{asin}.jpg" loading="lazy" '
+            f'decoding="async" width="313" height="500" alt="Cover of {e(title)}"></a>'
+            '<div class="meta">'
+            + (f'<span class="num">Book {b["n"]}</span>' if b.get("n") else "")
+            + f'<h3><a href="{page}">{e(title)}</a></h3>'
+            + (f'<p class="fmt">{e(note)}</p>' if note else "")
+            + f'<p class="hook">{e(sentence)}</p>'
+            + f'<p class="actions"><a class="buy" href="{AMZ.format(buy_a)}" target="_blank" rel="noopener" '
+            f'aria-label="{e(label)}, {e(title)}, on Amazon">{e(label)}</a>'
+            f'<a class="rev" href="{REVIEW.format(asin)}" target="_blank" rel="noopener" '
+            f'aria-label="Leave a review of {e(title)} on Amazon">Leave a review</a></p>'
+            + other_formats_html(asin, title, page)
+            + '</div></article>'
+        )
+        items.append({"@type": "ListItem", "position": b.get("n") or i, "name": title,
+                      "url": f"https://{dom}{page}"})
+    ld = {"@context": "https://schema.org", "@type": "ItemList", "name": name,
+          "itemListOrder": "https://schema.org/ItemListOrderAscending",
+          "numberOfItems": len(items), "itemListElement": items}
+    crumbs = {
+        "@context": "https://schema.org", "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Carrier Press", "item": f"https://{dom}/"},
+            {"@type": "ListItem", "position": 2, "name": "Books for Young Readers",
+             "item": f"https://{dom}/young-readers/"},
+            {"@type": "ListItem", "position": 3, "name": name, "item": canon},
+        ],
+    }
+    # The share image is the first cover. The A+ banner is an AI picture and
+    # is not shown on this page, so it is not the preview either.
+    cover = books[0]["a"]
+    og_img = f"https://{dom}/assets/covers/{cover}.jpg"
+    body = [
+        f'<p class="crumb"><a href="/young-readers/#h-{e(sec["id"])}">&larr; Back to Books for Young Readers</a></p>',
+        f'<p class="eyebrow">{e(sec.get("shelf") or "")}</p>',
+        f'<h1>{e(name)}</h1>',
+        f'<p class="by">{e(author)}</p>',
+        f'<p class="blurb">{e(blurb)}</p>' if blurb else "",
+        f'<h2 class="ap-bh">{e(data["hl_headline"])}</h2>',
+        f'<p class="ap-sub">{e(data["hl_sub"])}</p>',
+        '<div class="shelf">' + "".join(cards) + '</div>',
+    ]
+    body += aplus.chart_rows(data, pages, _buy_link)
+    body.append(make_sprout.signup_html())
+    desc = blurb or name
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+{MARK}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(name)} | Carrier Press</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{canon}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Carrier Press">
+<meta property="og:title" content="{e(name)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{canon}">
+<meta property="og:image" content="{og_img}">
+<meta property="og:image:width" content="313">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/styles.css?v={CSS_V}">
+<script type="application/ld+json">{json.dumps(ld)}</script>
+<script type="application/ld+json">{json.dumps(crumbs)}</script>
+{CSS}
+{aplus.CSS}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="/">
+      <img class="mark-dark" src="/assets/logo-mark-small.png" alt="" width="34" height="24">
+      <img class="mark-light" src="/assets/logo-mark-light-small.png" alt="" width="34" height="24">
+      <span>Carrier Press</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+{nav.block().lstrip(chr(10))}
+      <a class="nav-cta" href="/#free">Free Sample</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="bk">
+<div class="wrap">
+{chr(10).join(x for x in body if x)}
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="colophon">
+      <span>Carrier Press LLC is an independent publisher in Diamondhead, Mississippi.</span>
+      <span><a href="/">All {sum(1 for s in D["sections"] for x in s["books"] if not x.get("soon"))} titles</a></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
+"""
+
+
 def build(D, S, root="books"):
     """Write every book page; remove pages for titles no longer in the catalogue.
     Returns the list of url paths written, for the sitemap."""
@@ -702,7 +878,15 @@ def build(D, S, root="books"):
     if aplus.check():
         print("aplus: site copy matches its KDP source")
     os.makedirs(root, exist_ok=True)
-    keep = {slug for _, _, slug in recs}
+    by_id = {sec["id"]: sec for sec in D["sections"]}
+    series = []
+    for sid, sslug in SERIES_PAGES.items():
+        if sid not in by_id:
+            raise SystemExit(f"books.py: series page {sslug} names unknown section {sid}")
+        if sslug in {slug for _, _, slug in recs}:
+            raise SystemExit(f"books.py: series page {sslug} collides with a book slug")
+        series.append((by_id[sid], sslug))
+    keep = {slug for _, _, slug in recs} | {sslug for _, sslug in series}
     for d in os.listdir(root):
         p = os.path.join(root, d, "index.html")
         # Only a directory this module made is removed, never anything hand-placed.
@@ -726,4 +910,13 @@ def build(D, S, root="books"):
             f.write(s)
         nav.patch(path)
         paths.append(f"/{root}/{slug}/")
+    for sec, sslug in series:
+        s = _series_page(D, S, sec, sslug)
+        path = os.path.join(root, sslug, "index.html")
+        _guard(path, s)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(s)
+        nav.patch(path)
+        paths.append(f"/{root}/{sslug}/")
     return paths

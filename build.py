@@ -208,6 +208,9 @@ def section(sec, limit=None, head=True):
     if sec.get("series_asin"):
         out.append(f'<p class="series-link"><a href="{AMZ.format(sec["series_asin"])}" '
                    f'target="_blank" rel="noopener">The complete series on Amazon</a></p>')
+    home = _books.series_path(sec)
+    if home:
+        out.append(f'<p class="series-link"><a href="{e(home)}">The series in reading order</a></p>')
     out += ['</div>',
            '<div class="shelf">']
     shown = sec["books"][:limit] if limit else sec["books"]
@@ -272,6 +275,9 @@ def all_books_html():
         for sec in shelves:
             if len(shelves) > 1:
                 out.append(f'<h3 class="cat-shelf">{e(sec["name"])}</h3>')
+                home = _books.series_path(sec)
+                if home:
+                    out.append(f'<p class="series-link"><a href="{e(home)}">The series in reading order</a></p>')
             out.append('<div class="shelf">'
                        + "".join(book_card(b, sec["kind"], anchor=False) for b in sec["books"])
                        + '</div>')

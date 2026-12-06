@@ -48,6 +48,32 @@ def _img(d, key, w, h, alt, cls, wide):
             f'loading="lazy" decoding="async">')
 
 
+def chart_rows(d, pages, buy_link, current=""):
+    """The reading-order table, as the same list of chunks block() joins.
+    current: the slug of the page the reader is on, so that column is marked.
+    Empty on a series page, where no column is the current book."""
+    cols = d.get("columns") or []
+    if not cols:
+        return []
+    out = ['<div class="ap-chart" role="region" aria-label="Reading order" tabindex="0"><table>',
+           '<thead><tr><th scope="col"><span class="vh">Book</span></th>']
+    for label, _, cslug in cols:
+        t, asin = pages[cslug]
+        href = f"/books/{cslug}/"
+        mark = ' aria-current="page"' if current and cslug == current else ""
+        out.append(f'<th scope="col"><a href="{e(href)}"{mark}><img src="/assets/covers/{asin}.jpg" alt="" '
+                   f'width="96" height="154" loading="lazy" decoding="async"><span>{e(label)}</span></a></th>')
+    out.append('</tr></thead><tbody>')
+    for row, ticks in d.get("rows") or []:
+        out.append(f'<tr><th scope="row">{e(row)}</th>'
+                   + "".join('<td><span aria-label="yes">&#10003;</span></td>' if t else
+                             '<td><span class="vh">no</span></td>' for t in ticks) + '</tr>')
+    out.append('<tr class="ap-buy"><th scope="row"><span class="vh">Buy</span></th>'
+               + "".join(f'<td>{buy_link(pages[c][1], pages[c][0], "Buy on Amazon")}</td>' for _, _, c in cols) + '</tr>')
+    out.append('</tbody></table></div>')
+    return out
+
+
 def block(slug, pages, buy_link):
     """HTML for the book page, or [] if the title has no A+ data.
     pages: {slug: (title, site_asin)} for the chart. A chart column is
@@ -71,24 +97,7 @@ def block(slug, pages, buy_link):
            '</div>', '</div>',
            f'<h3 class="ap-bh">{e(d["bullets_headline"])}</h3>',
            '<ul class="ap-bullets">' + "".join(f'<li>{e(x)}</li>' for x in d["bullets"]) + '</ul>']
-    cols = d.get("columns") or []
-    if cols:
-        out.append('<div class="ap-chart" role="region" aria-label="Reading order" tabindex="0"><table>')
-        out.append('<thead><tr><th scope="col"><span class="vh">Book</span></th>')
-        for label, _, cslug in cols:
-            t, asin = pages[cslug]
-            href = f"/books/{cslug}/"
-            mark = ' aria-current="page"' if cslug == slug else ""
-            out.append(f'<th scope="col"><a href="{e(href)}"{mark}><img src="/assets/covers/{asin}.jpg" alt="" '
-                       f'width="96" height="154" loading="lazy" decoding="async"><span>{e(label)}</span></a></th>')
-        out.append('</tr></thead><tbody>')
-        for row, ticks in d.get("rows") or []:
-            out.append(f'<tr><th scope="row">{e(row)}</th>'
-                       + "".join('<td><span aria-label="yes">&#10003;</span></td>' if t else
-                                 '<td><span class="vh">no</span></td>' for t in ticks) + '</tr>')
-        out.append('<tr class="ap-buy"><th scope="row"><span class="vh">Buy</span></th>'
-                   + "".join(f'<td>{buy_link(pages[c][1], pages[c][0], "Buy on Amazon")}</td>' for _, _, c in cols) + '</tr>')
-        out.append('</tbody></table></div>')
+    out.extend(chart_rows(d, pages, buy_link, slug))
     if d.get("ai_note"):
         # House rule: the AI note is the last line of its section, never the first.
         out.append(f'<p class="ap-ai">{e(d["ai_note"])}</p>')
