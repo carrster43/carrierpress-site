@@ -1,0 +1,68 @@
+{
+ "slugs": [
+  "can-such-things-be"
+ ],
+ "source": {
+  "file": "~/Documents/SALES_PUSH/APLUS_SITE_BATCH3_2026-12-06/build_fields.json",
+  "key": "css"
+ },
+ "top_headline": "Bierce put Carcosa here himself",
+ "headline": "Where Carcosa began, in the order Bierce chose",
+ "hl_headline": "What this edition adds",
+ "hl_sub": "What Bierce changed, and what Chambers took",
+ "bullets_headline": "Inside this edition",
+ "bullets": [
+  "An original introduction, plus a headnote before all 24 stories",
+  "84 notes, and a glossary that marks the names Bierce invented",
+  "Four appendices, including 17 readings Bierce changed and the Chambers passages"
+ ],
+ "header_alt": "Can Such Things Be? annotated edition cover, a bare twisted tree above old gravestones",
+ "detail_alt": "A bare twisted tree above leaning gravestones on a grey plain",
+ "rows": [
+  [
+   "Original introduction",
+   [
+    1,
+    1,
+    1
+   ]
+  ],
+  [
+   "Headnote before every story",
+   [
+    1,
+    1,
+    1
+   ]
+  ],
+  [
+   "Notes on real and invented names",
+   [
+    1,
+    0,
+    1
+   ]
+  ]
+ ],
+ "site_body": "Carcosa, Hali and Hastur all begin with Ambrose Bierce. Near the end of his life he gathered the stories that name them into this book, alongside \"The Damned Thing,\" \"Moxon's Master\" and \"The Moonlit Road.\" All twenty-four stories he placed under the title are here, in his order. The appendices show what he changed when he moved them, then set out the Chambers passages that picked up his names and made them into something new.",
+ "header_img": "header",
+ "detail_img": "detail",
+ "columns": [
+  [
+   "Can Such Things Be?",
+   "B0HQCG586W",
+   "can-such-things-be"
+  ],
+  [
+   "The Mystery of Choice",
+   "B0HGS6TH57",
+   "the-mystery-of-choice"
+  ],
+  [
+   "The Call of Cthulhu",
+   "B0HQ55DVX2",
+   "the-call-of-cthulhu-and-other-mythos-tales"
+  ]
+ ],
+ "ai_note": "The pictures in this section were made with AI-assisted illustration tools and finished by Carrier Press."
+}

@@ -1,0 +1,76 @@
+{
+ "slugs": [
+  "the-monk"
+ ],
+ "source": {
+  "file": "~/Documents/SALES_PUSH/APLUS_SITE_BATCH3_2026-12-06/build_fields.json",
+  "key": "mon"
+ },
+ "top_headline": "The holiest man in Madrid has never been tempted",
+ "headline": "The complete novel, in the fuller form that made it notorious",
+ "hl_headline": "What this edition adds",
+ "hl_sub": "The scandal, the sources and the ballads",
+ "bullets_headline": "Inside this edition",
+ "bullets": [
+  "An original introduction on the 1796 scandal and the softened fourth edition of 1798",
+  "Notes on the text, 12 entries, plus a timeline of Lewis's life and ten discussion questions",
+  "Lewis's own verse Preface and his Advertisement naming his sources, both reprinted"
+ ],
+ "header_alt": "The Monk annotated edition cover, a hooded monk holding a candle in a dark stone crypt",
+ "detail_alt": "A hooded monk holding a single candle in the dark",
+ "rows": [
+  [
+   "Original introduction",
+   [
+    1,
+    1,
+    1,
+    0
+   ]
+  ],
+  [
+   "Notes on the text and reader's guide",
+   [
+    1,
+    1,
+    0,
+    1
+   ]
+  ],
+  [
+   "The original preface, reprinted",
+   [
+    1,
+    0,
+    1,
+    0
+   ]
+  ]
+ ],
+ "site_body": "Ambrosio, abbot of the Capuchins of Madrid, is famous for a virtue that has never been tested. Matthew Gregory Lewis drafted his fall before he turned twenty, in ten weeks by his own account, and the scandal after it was published in 1796 led him to issue a softened fourth edition in 1798. This edition prints the fuller text that made the book notorious, with Lewis's spelling and capitals kept and his ballads and epigraphs set as verse.",
+ "header_img": "header",
+ "detail_img": "detail",
+ "columns": [
+  [
+   "The Monk",
+   "B0H7QCF8YR",
+   "the-monk"
+  ],
+  [
+   "The Mysteries of Udolpho",
+   "B0H931T56K",
+   "the-mysteries-of-udolpho"
+  ],
+  [
+   "Sweeney Todd Volume One",
+   "B0HBC1KCK2",
+   "sweeney-todd-volume-one"
+  ],
+  [
+   "Sweeney Todd Volume Two",
+   "B0HB9N84Z3",
+   "sweeney-todd-volume-two"
+  ]
+ ],
+ "ai_note": "The pictures in this section were made with AI-assisted illustration tools and finished by Carrier Press."
+}

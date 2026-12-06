@@ -404,8 +404,8 @@
     "sha256": "7316f680ccbc19b601e0c5b9708d6441cbc279eb98f8826c44974dfe92a7db61"
   },
   "/books/can-such-things-be/": {
-    "lastmod": "2026-11-27",
-    "sha256": "71adf947bae730fd5ccce3b8d3f2f32ec29cd7850f59eea9b794dba6622f0bdf"
+    "lastmod": "2026-12-06",
+    "sha256": "438fe9fb458fdcbfd41d8a22646949bc64fefc30b19ea03a8dcef5feb04a380f"
   },
   "/books/carcosa/": {
     "lastmod": "2026-12-06",
@@ -484,12 +484,12 @@
     "sha256": "48d18d2d7912e67fbd8ec11c0ab3729bf56943660028812032573321ce8797a6"
   },
   "/books/sweeney-todd-volume-one/": {
-    "lastmod": "2026-11-27",
-    "sha256": "cf3c33fbd2efc428003a7f81d09d100e1141c14c6846471c70c8f7f39c7ac655"
+    "lastmod": "2026-12-06",
+    "sha256": "adfa3b38b4fdeaa9237d1f9e8aed5f375f1265325bff2e4a31a464214ff8e185"
   },
   "/books/sweeney-todd-volume-two/": {
-    "lastmod": "2026-11-27",
-    "sha256": "2600a3e5902eb8c17010f2efa7ae7c545521d002b1390358e409b9e69bfe9cdf"
+    "lastmod": "2026-12-06",
+    "sha256": "087a86c47d60f3ae2f57ec4ad6dbe4ef1e28e2d33fc3d0e17060b8f120a928d9"
   },
   "/books/the-animate-and-the-inanimate/": {
     "lastmod": "2026-12-06",
@@ -536,8 +536,8 @@
     "sha256": "823bbe0fd02d1621290de5b9ac7aa98376ee6cbc83e416b51d098b9c49e4f467"
   },
   "/books/the-extraordinary-adventures-of-arsene-lupin/": {
-    "lastmod": "2026-11-28",
-    "sha256": "ea84878b7513d4700de7e49268d4f16db5343ea1a7ff6cf23653563c47c72ed6"
+    "lastmod": "2026-12-06",
+    "sha256": "6df4b395d1787b7517cc988f92442743b5b2718eddab665472b2892c070a21fe"
   },
   "/books/the-first-build/": {
     "lastmod": "2026-11-28",
@@ -556,12 +556,12 @@
     "sha256": "d8b2240cc07e89fc3e7217c844d2b8f58670e7f1ef8461929338e0f461fbb925"
   },
   "/books/the-golem/": {
-    "lastmod": "2026-11-27",
-    "sha256": "c65eff9b038c0e9ed2ff8ea492c7329c0315720328513dec8e0099d2b74d5027"
+    "lastmod": "2026-12-06",
+    "sha256": "4165aa2fe851f076b6f78d0bc5da2a7ae5df83df63ef081de9300b091515a3ff"
   },
   "/books/the-great-god-pan/": {
-    "lastmod": "2026-11-27",
-    "sha256": "39420caa227e8b686a5555c2943dfda1142ebcb63041ba35ecb687a89a275df3"
+    "lastmod": "2026-12-06",
+    "sha256": "5617b1e6499c9acc580ae24268ad0902109b2f29721048d67b355e44eab316a6"
   },
   "/books/the-green-mummy/": {
     "lastmod": "2026-11-27",
@@ -592,8 +592,8 @@
     "sha256": "05f73982395225b500122e40ff6309aa31d89f3258b3b5274f1996bd3831af0f"
   },
   "/books/the-man-who-robbed-the-bank-of-england/": {
-    "lastmod": "2026-11-27",
-    "sha256": "66f96632149d3e8a8b96c4d285544f4b3b0ddc8ef848ab2ad0ddaa6cbb780015"
+    "lastmod": "2026-12-06",
+    "sha256": "7bad704bcffb91ca4c6affdf55ee54632d0b9959916fecd4fd4dc0b9343f91c7"
   },
   "/books/the-man-who-was-thursday/": {
     "lastmod": "2026-11-27",
@@ -612,8 +612,8 @@
     "sha256": "2707cd693c6ccb417aa296c592dc5fa9e567d473f8bd8643605d6befe9d7bd0c"
   },
   "/books/the-monk/": {
-    "lastmod": "2026-11-27",
-    "sha256": "7b2081f46288f9867d5c47cf089e657c5274d6c03c214ac1888290e8ad636778"
+    "lastmod": "2026-12-06",
+    "sha256": "d0bb45441bdbd097f70bd0a11a9a7699c4d1afdbb8e793cfce712eaf633826bd"
   },
   "/books/the-morning-table/": {
     "lastmod": "2026-11-27",
@@ -624,20 +624,20 @@
     "sha256": "a9329944237c5cf9030e0742d4a0201fb059108a5c72929b4567509c9511d99b"
   },
   "/books/the-murder-of-roger-ackroyd/": {
-    "lastmod": "2026-11-27",
-    "sha256": "fda7715bb6b518685946cebaa437e8179831ad8d1e631d8205e34728ab796b6d"
+    "lastmod": "2026-12-06",
+    "sha256": "49e615254638b7232d444ea6bfcf417b748f5cb7fb03a8a8620b64441eb929f3"
   },
   "/books/the-music-of-the-spheres/": {
     "lastmod": "2026-12-06",
     "sha256": "73e15f66fff4a6d64addf2af0b693297b268120fd956d1ba3ecae63bcdaeae67"
   },
   "/books/the-mysteries-of-udolpho/": {
-    "lastmod": "2026-11-27",
-    "sha256": "799c938af6beabfab5f6c08fcb1b52e70b7f8fc2a14af24a2dad288f55a543a9"
+    "lastmod": "2026-12-06",
+    "sha256": "d3817b8aa32bbd43c2a0346c3e2804bf29bc63b243a79d764dbb8ab7a1839b15"
   },
   "/books/the-mystery-of-choice/": {
-    "lastmod": "2026-11-27",
-    "sha256": "f1b2313033f12891263d54e63a203d8caa6e4acc2f09478e0742cdb285b76970"
+    "lastmod": "2026-12-06",
+    "sha256": "2a4fb175eeb626b8a966769f0f9f582242028f39cf2dc72651603b414e3ad631"
   },
   "/books/the-noise-floor/": {
     "lastmod": "2026-11-27",

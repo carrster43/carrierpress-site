@@ -1,0 +1,76 @@
+{
+ "slugs": [
+  "the-man-who-robbed-the-bank-of-england"
+ ],
+ "source": {
+  "file": "~/Documents/SALES_PUSH/APLUS_SITE_BATCH3_2026-12-06/build_fields.json",
+  "key": "bid"
+ },
+ "top_headline": "One missing date gave them away",
+ "headline": "Austin Bidwell's own account of the 1873 Bank of England forgeries",
+ "hl_headline": "What this edition adds",
+ "hl_sub": "Where to believe him, and where to read between the lines",
+ "bullets_headline": "Inside this edition",
+ "bullets": [
+  "An original introduction on the 1873 forgeries: the scheme, the pursuit, the trial, the sentence",
+  "15 chapter headnotes on the finance, the Old Bailey trial and the Victorian prison system",
+  "The complete 1897 memoir, all fifty chapters, from Wall Street to London prison"
+ ],
+ "header_alt": "The Man Who Robbed the Bank of England cover, a banknote-style engraving of a columned bank",
+ "detail_alt": "Engraving of a columned bank building, a horse-drawn carriage on the cobbled street outside",
+ "rows": [
+  [
+   "Original introduction or preface",
+   [
+    1,
+    1,
+    1,
+    1
+   ]
+  ],
+  [
+   "Notes on the text",
+   [
+    1,
+    1,
+    1,
+    1
+   ]
+  ],
+  [
+   "Reader's guide and discussion questions",
+   [
+    1,
+    0,
+    1,
+    1
+   ]
+  ]
+ ],
+ "site_body": "Posing as a wealthy American named Frederick Albert Warren, Austin Bidwell opened an account at the Bank of England. With his brother George and two confederates he drew out roughly one hundred and two thousand pounds on forged bills of exchange, until a single missing date gave them away. This is his own account: the plan, the capture in Havana, the Old Bailey trial and close to twenty years in Victorian prisons, with headnotes that measure his story against the trial record.",
+ "header_img": "header",
+ "detail_img": "detail",
+ "columns": [
+  [
+   "A Honeymoon in Space",
+   "B0HDMM3VXK",
+   "a-honeymoon-in-space"
+  ],
+  [
+   "The Man Who Robbed the Bank of England",
+   "B0H8K7B5HC",
+   "the-man-who-robbed-the-bank-of-england"
+  ],
+  [
+   "The Green Mummy",
+   "B0HBLF6333",
+   "the-green-mummy"
+  ],
+  [
+   "6,000 Tons of Gold",
+   "B0HDR63NB7",
+   "6000-tons-of-gold"
+  ]
+ ],
+ "ai_note": "The pictures in this section were made with AI-assisted illustration tools and finished by Carrier Press."
+}

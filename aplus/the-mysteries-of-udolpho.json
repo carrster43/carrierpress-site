@@ -1,0 +1,76 @@
+{
+ "slugs": [
+  "the-mysteries-of-udolpho"
+ ],
+ "source": {
+  "file": "~/Documents/SALES_PUSH/APLUS_SITE_BATCH3_2026-12-06/build_fields.json",
+  "key": "udo"
+ },
+ "top_headline": "What waits behind the black veil?",
+ "headline": "Ann Radcliffe's 1794 romance, complete: all four volumes in one book",
+ "hl_headline": "What this edition adds",
+ "hl_sub": "A long book, with a guide for the road",
+ "bullets_headline": "Inside this edition",
+ "bullets": [
+  "An original introduction on Radcliffe, her art of terror and the landscape of the sublime",
+  "Notes on the text, 13 entries, including the sublime, the veil and the banditti",
+  "A reader's guide: a timeline of Radcliffe's life and ten discussion questions"
+ ],
+ "header_alt": "The Mysteries of Udolpho annotated edition cover, a castle on a crag under a stormy dusk sky",
+ "detail_alt": "A castle with one lit window high on a mountain crag",
+ "rows": [
+  [
+   "Original introduction",
+   [
+    1,
+    1,
+    1,
+    0
+   ]
+  ],
+  [
+   "Notes on the text and reader's guide",
+   [
+    1,
+    1,
+    0,
+    1
+   ]
+  ],
+  [
+   "The original preface, reprinted",
+   [
+    1,
+    0,
+    1,
+    0
+   ]
+  ]
+ ],
+ "site_body": "Emily St. Aubert is carried off to Udolpho, a vast, half-ruined castle high in the Apennines, in the power of her aunt's new husband, Montoni. Music plays with no visible source, and something waits behind a black veil. Ann Radcliffe's 1794 romance is printed complete, all four volumes and fifty-seven chapters in one book, with her chapter epigraphs and poems kept as verse and notes ready for any name, place or old word that makes you pause.",
+ "header_img": "header",
+ "detail_img": "detail",
+ "columns": [
+  [
+   "The Monk",
+   "B0H7QCF8YR",
+   "the-monk"
+  ],
+  [
+   "The Mysteries of Udolpho",
+   "B0H931T56K",
+   "the-mysteries-of-udolpho"
+  ],
+  [
+   "Sweeney Todd Volume One",
+   "B0HBC1KCK2",
+   "sweeney-todd-volume-one"
+  ],
+  [
+   "Sweeney Todd Volume Two",
+   "B0HB9N84Z3",
+   "sweeney-todd-volume-two"
+  ]
+ ],
+ "ai_note": "The pictures in this section were made with AI-assisted illustration tools and finished by Carrier Press."
+}
