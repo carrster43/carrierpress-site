@@ -2040,6 +2040,7 @@
    "pub": "October 13, 2026"
   },
   "B0HN3HJJBR": {
+   "asof": "December 6, 2026",
    "formats": [
     {
      "asin": "B0HN3HJJBR",
@@ -2047,6 +2048,13 @@
      "isbn": "979-8950343247",
      "pages": 338,
      "price": "$14.99"
+    },
+    {
+     "asin": "B0HR4YNN28",
+     "f": "Hardcover",
+     "isbn": "979-8141097379",
+     "pages": 338,
+     "price": "$26.99"
     },
     {
      "asin": "B0HN3BZM7N",
@@ -2057,6 +2065,7 @@
    "pub": "October 14, 2026"
   },
   "B0HNGNHF35": {
+   "asof": "December 6, 2026",
    "formats": [
     {
      "asin": "B0HNGNHF35",
@@ -2064,6 +2073,13 @@
      "isbn": "979-8950343667",
      "pages": 331,
      "price": "$14.99"
+    },
+    {
+     "asin": "B0HR7L9LPQ",
+     "f": "Hardcover",
+     "isbn": "979-8141098703",
+     "pages": 331,
+     "price": "$26.99"
     },
     {
      "asin": "B0HNFB41G2",
