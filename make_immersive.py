@@ -38,7 +38,7 @@ import apps_data
 import books as _books
 
 OUT = pathlib.Path("immersive")
-D = json.load(open("catalog.json"))
+D = json.load(open("catalog.json", encoding="utf-8"))
 BOOK_URL = _books.url_for(D)
 
 # Short status words for an app card in the room. The long group headings on
