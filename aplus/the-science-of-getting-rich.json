@@ -1,0 +1,60 @@
+{
+ "slugs": [
+  "the-science-of-getting-rich"
+ ],
+ "source": {
+  "file": "~/Documents/SALES_PUSH/APLUS_SITE_BATCH2_2026-12-06/build_fields.json",
+  "key": "wat"
+ },
+ "top_headline": "He meant the word science literally",
+ "headline": "The complete 1910 text, all seventeen chapters, with two companion works",
+ "hl_headline": "What this edition adds",
+ "hl_sub": "One argument about money, traced back to its source",
+ "bullets_headline": "Inside this edition",
+ "bullets": [
+  "An original introduction tracing the line from Franklin through Conwell to Wattles",
+  "A headnote before each of the three works, with what to watch for as you read",
+  "A glossary of 15 entries, including New Thought, the Certain Way, Golconda and Poor Richard"
+ ],
+ "header_alt": "The Science of Getting Rich annotated edition cover, a farmhouse and plowed field at sunrise",
+ "detail_alt": "A farmhouse beyond long plowed furrows at sunrise, one bright glint in the soil",
+ "rows": [
+  [
+   "Original introduction and glossary",
+   [
+    1,
+    1
+   ]
+  ],
+  [
+   "Headnote before every chapter",
+   [
+    0,
+    1
+   ]
+  ],
+  [
+   "Three works in one volume",
+   [
+    1,
+    0
+   ]
+  ]
+ ],
+ "site_body": "Three writers, one argument about money, a hundred and fifty years apart. Wallace D. Wattles's 1910 manual comes first, then Russell H. Conwell's lecture Acres of Diamonds, then Benjamin Franklin's The Way to Wealth from 1758, so the reading runs back toward where the idea began. A headnote opens each work, and a glossary of 15 entries explains the terms, people and places that time has dimmed.",
+ "header_img": "header",
+ "detail_img": "detail",
+ "columns": [
+  [
+   "The Science of Getting Rich",
+   "B0HGVD689V",
+   "the-science-of-getting-rich"
+  ],
+  [
+   "The Animate and the Inanimate",
+   "B0HKLHXXSR",
+   "the-animate-and-the-inanimate"
+  ]
+ ],
+ "ai_note": "The pictures in this section were made with AI-assisted illustration tools and finished by Carrier Press."
+}

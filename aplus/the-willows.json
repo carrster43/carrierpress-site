@@ -1,0 +1,85 @@
+{
+ "slugs": [
+  "the-willows"
+ ],
+ "source": {
+  "file": "~/Documents/SALES_PUSH/APLUS_SITE_BATCH2_2026-12-06/build_fields.json",
+  "key": "wil"
+ },
+ "top_headline": "Two men, a canoe, and an island in the Danube",
+ "headline": "The Willows, with Ancient Sorceries and The Wendigo",
+ "hl_headline": "What this edition adds",
+ "hl_sub": "Three places, three intrusions",
+ "bullets_headline": "Inside this edition",
+ "bullets": [
+  "An original introduction on Blackwood and his method",
+  "A headnote before each story, with what to watch",
+  "A glossary of Blackwood's world, from the bush to the Wendigo",
+  "H. P. Lovecraft's account of Blackwood, reprinted"
+ ],
+ "header_alt": "The Willows annotated edition cover, a canoe on a flooded riverbank under willows",
+ "detail_alt": "A canoe pulled up under the willows",
+ "rows": [
+  [
+   "Original introduction",
+   [
+    1,
+    1,
+    1
+   ]
+  ],
+  [
+   "Headnote before every story",
+   [
+    1,
+    1,
+    1
+   ]
+  ],
+  [
+   "Glossary",
+   [
+    1,
+    1,
+    1
+   ]
+  ],
+  [
+   "Lovecraft essay reprinted",
+   [
+    1,
+    0,
+    1
+   ]
+  ],
+  [
+   "Author's own prefatory notes",
+   [
+    1,
+    1,
+    0
+   ]
+  ]
+ ],
+ "site_body": "Two men camp on a sandbank in the Danube below Vienna, and the river keeps rising. Algernon Blackwood's 1907 story is joined here by two more: a quiet French town whose people seem almost feline, and the Canadian bush north of Rat Portage. They are not a series, but they make one argument three times over, about places that take no interest in us at all, and they sit at the root of what readers now call folk horror.",
+ "header_img": "header",
+ "detail_img": "detail",
+ "columns": [
+  [
+   "Ghost Stories of an Antiquary",
+   "B0HGZJW7YX",
+   "ghost-stories-of-an-antiquary"
+  ],
+  [
+   "More Ghost Stories",
+   "B0HKLCVWJJ",
+   "more-ghost-stories-of-an-antiquary"
+  ],
+  [
+   "The Willows",
+   "B0HGTD7VBZ",
+   "the-willows"
+  ]
+ ],
+ "ai_note": "The pictures in this section were made with AI-assisted illustration tools and finished by Carrier Press."
+}
