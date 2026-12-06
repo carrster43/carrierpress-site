@@ -72,7 +72,11 @@ def bays():
                 "url": BOOK_URL[asin],
             })
         if items:
-            out.append({"name": s["name"], "shelf": s.get("shelf", ""), "items": items})
+            bay = {"name": s["name"], "shelf": s.get("shelf", ""), "items": items}
+            home = _books.series_path(s)
+            if home:
+                bay["home"] = home
+            out.append(bay)
     return out
 
 
@@ -98,7 +102,9 @@ def plain_list(book_bays, app_rows):
     parts = []
     for bay in book_bays:
         links = "".join('<li><a href="%s">%s</a></li>' % (e(i["url"]), e(i["t"])) for i in bay["items"])
-        parts.append('<section><h3>%s</h3><ul>%s</ul></section>' % (e(bay["name"]), links))
+        extra = ('<p class="series-link"><a href="%s">The series in reading order</a></p>'
+                 % e(bay["home"])) if bay.get("home") else ""
+        parts.append('<section><h3>%s</h3>%s<ul>%s</ul></section>' % (e(bay["name"]), extra, links))
     links = "".join('<li><a href="%s">%s</a></li>' % (e(a["url"]), e(a["t"])) for a in app_rows)
     parts.append('<section><h3>Apps</h3><ul>%s</ul></section>' % links)
     return "\n".join(parts)
@@ -210,7 +216,10 @@ PAGE = """<!doctype html>
 def main():
     book_bays = bays()
     app_rows = apps()
-    data = json.dumps({"bays": book_bays, "apps": app_rows}, ensure_ascii=False, separators=(",", ":"))
+    # `home` is only for the plain list under the room. The 3D bay label is
+    # drawn text, not a link, so it is left off the data the room reads.
+    data_bays = [{k: v for k, v in b.items() if k != "home"} for b in book_bays]
+    data = json.dumps({"bays": data_bays, "apps": app_rows}, ensure_ascii=False, separators=(",", ":"))
     # A title containing "</script" would end the data block early.
     data = data.replace("</", "<\\/")
     out = PAGE.format(
