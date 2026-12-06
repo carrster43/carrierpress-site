@@ -718,33 +718,22 @@ def _titled_sentence(text, title):
     return ""
 
 
-# How the series page names the cast. Book 1 opens with the three Atherton
-# siblings; Liam, Beatrice, Jasper and Lily begin as rivals and later ally.
-# The shelf blurb in catalog.json still says "Seven children", and the A+
-# JSON is left word for word with the KDP field file. This line is only the
-# series page.
-SERIES_CAST = {
-    "atherton-manor": (
-        "Three Atherton siblings (Leo, Clara and Finn), later joined by four other children "
-        "(Liam, Beatrice, Jasper and Lily), follow a trail across the manor grounds, from a globe "
-        "in the library to a tower on the highest hill. One story in three books: read them in "
-        "order, starting with The Starlight Secret Society. Ages 9 to 14."
-    ),
-}
-# Phrases the series page must not use. The A+ site_body still has the second
-# of these; that file is not edited here.
+# Phrases the series page must not use. Book 1 opens with the three Atherton
+# siblings; the other four join later. The shelf blurb in catalog.json is the
+# cast line. The A+ JSON stays word for word with the KDP field file, and its
+# site_body still has the second phrase.
 SERIES_CAST_BANNED = ("seven siblings", "the same seven children all the way through")
 
 
 def _series_page(D, S, sec, slug):
     """One series home: the three books in order, and the reading-order chart.
-    The cast line is SERIES_CAST. Each book's short line is the sentence of the
-    A+ site_body that already names that title. The A+ JSON itself is not edited."""
+    The cast line is the shelf blurb. Each book's short line is the sentence of
+    the A+ site_body that already names that title. The A+ JSON itself is not edited."""
     dom = S["domain"]
     author = S["author"]
     name = sec["name"]
     canon = f"https://{dom}/books/{slug}/"
-    blurb = SERIES_CAST.get(sec["id"]) or (sec.get("blurb") or "").strip()
+    blurb = (sec.get("blurb") or "").strip()
     for banned in SERIES_CAST_BANNED:
         if banned in blurb.lower():
             raise SystemExit(f"books.py: series page cast line contains {banned!r}")
