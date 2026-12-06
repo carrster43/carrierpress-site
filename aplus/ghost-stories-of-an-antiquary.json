@@ -1,0 +1,85 @@
+{
+ "slugs": [
+  "ghost-stories-of-an-antiquary"
+ ],
+ "source": {
+  "file": "~/Documents/SALES_PUSH/APLUS_SITE_BATCH2_2026-12-06/build_fields.json",
+  "key": "gs1"
+ },
+ "top_headline": "Written to be read aloud at Christmas",
+ "headline": "The book that remade the English ghost story",
+ "hl_headline": "What this edition adds",
+ "hl_sub": "From Canon Alberic's Scrap-book to The Treasure of Abbot Thomas",
+ "bullets_headline": "Inside this edition",
+ "bullets": [
+  "An original introduction on the scholar who frightened his friends at Christmas",
+  "A headnote before every story, with what to watch for",
+  "A glossary of James's world, and his own note on which places are real",
+  "H. P. Lovecraft on M. R. James, reprinted as an appendix"
+ ],
+ "header_alt": "Ghost Stories of an Antiquary annotated edition cover, an open book by candlelight in an old library",
+ "detail_alt": "An open manuscript beside a candle",
+ "rows": [
+  [
+   "Original introduction",
+   [
+    1,
+    1,
+    1
+   ]
+  ],
+  [
+   "Headnote before every story",
+   [
+    1,
+    1,
+    1
+   ]
+  ],
+  [
+   "Glossary",
+   [
+    1,
+    1,
+    1
+   ]
+  ],
+  [
+   "Lovecraft essay reprinted",
+   [
+    1,
+    0,
+    1
+   ]
+  ],
+  [
+   "Author's own prefatory notes",
+   [
+    1,
+    1,
+    0
+   ]
+  ]
+ ],
+ "site_body": "M. R. James wrote these eight stories to read aloud to his friends at Christmas, and several of the ghost story's lasting shapes begin here: the haunted object, the picture that changes, the thing in the bed, the guardian left over a hidden hoard. \"Oh, Whistle, and I'll Come to You, My Lad,\" \"The Mezzotint\" and \"Count Magnus\" are all here, complete and in the order James chose, each with a short note to read first.",
+ "header_img": "header",
+ "detail_img": "detail",
+ "columns": [
+  [
+   "Ghost Stories of an Antiquary",
+   "B0HGZJW7YX",
+   "ghost-stories-of-an-antiquary"
+  ],
+  [
+   "More Ghost Stories",
+   "B0HKLCVWJJ",
+   "more-ghost-stories-of-an-antiquary"
+  ],
+  [
+   "The Willows",
+   "B0HGTD7VBZ",
+   "the-willows"
+  ]
+ ],
+ "ai_note": "The pictures in this section were made with AI-assisted illustration tools and finished by Carrier Press."
+}

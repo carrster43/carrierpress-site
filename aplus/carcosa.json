@@ -1,0 +1,69 @@
+{
+ "slugs": [
+  "carcosa"
+ ],
+ "source": {
+  "file": "~/Documents/SALES_PUSH/APLUS_SITE_BATCH2_2026-12-06/build_fields.json",
+  "key": "car"
+ },
+ "top_headline": "Where Carcosa began",
+ "headline": "The stories behind the Yellow Mythos, in order",
+ "hl_headline": "What this edition adds",
+ "hl_sub": "Bierce and Chambers, side by side",
+ "bullets_headline": "Inside this edition",
+ "bullets": [
+  "Seven Bierce and Chambers pieces gathered in publication order",
+  "An introduction, plus a dated headnote for each piece",
+  "A glossary of the Yellow Mythos",
+  "Lovecraft's essay on Bierce and Chambers, reprinted"
+ ],
+ "header_alt": "Carcosa annotated edition cover, gold towers and two moons above a dark wood",
+ "detail_alt": "Gold spires of a lost city rising through dark clouds",
+ "rows": [
+  [
+   "Original introduction",
+   [
+    1,
+    1,
+    1
+   ]
+  ],
+  [
+   "Glossary of the Yellow Mythos",
+   [
+    1,
+    1,
+    0
+   ]
+  ],
+  [
+   "New translation from the German",
+   [
+    0,
+    0,
+    1
+   ]
+  ]
+ ],
+ "site_body": "Begin with Ambrose Bierce, and \"An Inhabitant of Carcosa\" and \"Haïta the Shepherd.\" Then turn to Robert W. Chambers, who picked up those names and built the King in Yellow around them. Seven pieces are printed in the order they were published, each with a dated headnote, so you can watch the Yellow Mythos take shape: what Chambers borrowed, and what he made new.",
+ "header_img": "header",
+ "detail_img": "detail",
+ "columns": [
+  [
+   "The King in Yellow",
+   "B0H86SF5BV",
+   "the-king-in-yellow"
+  ],
+  [
+   "Carcosa",
+   "B0HGG934BB",
+   "carcosa"
+  ],
+  [
+   "Dr. Mabuse the Gambler",
+   "B0H7MF4N26",
+   "dr-mabuse-the-gambler"
+  ]
+ ],
+ "ai_note": "The pictures in this section were made with AI-assisted illustration tools and finished by Carrier Press."
+}

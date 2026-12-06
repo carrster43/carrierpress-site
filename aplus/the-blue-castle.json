@@ -1,0 +1,26 @@
+{
+ "slugs": [
+  "the-blue-castle"
+ ],
+ "source": {
+  "file": "~/Documents/SALES_PUSH/APLUS_SITE_BATCH2_2026-12-06/build_fields.json",
+  "key": "bc"
+ },
+ "top_headline": "At twenty-nine, Valancy Stirling decides to live",
+ "headline": "L. M. Montgomery's novel for grown-up readers",
+ "hl_headline": "What this edition adds",
+ "hl_sub": "Ready for a book club",
+ "bullets_headline": "Inside this edition",
+ "bullets": [
+  "An introduction to the novel and its author",
+  "Notes on the text, 11 entries, including Muskoka and John Foster",
+  "Ten discussion questions and a Montgomery timeline"
+ ],
+ "header_alt": "The Blue Castle annotated edition cover, a house on a wooded island in a lake at sunset",
+ "detail_alt": "A loon on a still lake at dusk, a lit house on a wooded island behind it",
+ "rows": [],
+ "site_body": "For twenty-nine years Valancy Stirling has done what her family expects. Then one letter changes the rules, and L. M. Montgomery's 1926 novel follows her out among the Muskoka lakes. This edition is ready for a book club: an introduction, notes on the places and names in the text, ten discussion questions and a timeline of Montgomery's life.",
+ "header_img": "header",
+ "detail_img": "detail",
+ "ai_note": "The pictures in this section were made with AI-assisted illustration tools and finished by Carrier Press."
+}
