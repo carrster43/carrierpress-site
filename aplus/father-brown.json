@@ -1,0 +1,27 @@
+{
+ "slugs": [
+  "father-brown"
+ ],
+ "source": {
+  "file": "~/Documents/SALES_PUSH/APLUS_SITE_BATCH2_2026-12-06/build_fields.json",
+  "key": "fb"
+ },
+ "top_headline": "Everybody underrates him, and so will you",
+ "headline": "The Innocence and the Wisdom, complete in one volume",
+ "hl_headline": "What this edition adds",
+ "hl_sub": "The real priest behind the stories",
+ "bullets_headline": "Inside this edition",
+ "bullets": [
+  "An original introduction, from Ilkley Moor to the page",
+  "A headnote before each of the twenty-four stories",
+  "A glossary, a Chesterton timeline and a reader's guide with ten questions",
+  "A factual note on which television episodes borrow from these stories"
+ ],
+ "header_alt": "Father Brown annotated edition cover, a priest with an umbrella on a rainy lamplit street",
+ "detail_alt": "A priest with an umbrella walking a wet cobbled street",
+ "rows": [],
+ "site_body": "G. K. Chesterton's small, shabby priest carries an umbrella and a brown paper parcel, and he solves crimes by thinking his way inside the criminal's mind. This volume brings the first two collections back together, all twenty-four stories in their original order. The introduction tells how Chesterton found Father Brown in a real priest, John O'Connor, on a walk over Ilkley Moor in 1904, and the notes wait at the back, so \"The Invisible Man\" and \"The Queer Feet\" can be met cold.",
+ "header_img": "header",
+ "detail_img": "detail",
+ "ai_note": "The pictures in this section were made with AI-assisted illustration tools and finished by Carrier Press."
+}

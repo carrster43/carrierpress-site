@@ -1,0 +1,68 @@
+{
+ "slugs": [
+  "the-king-in-yellow"
+ ],
+ "source": {
+  "file": "~/Documents/SALES_PUSH/APLUS_SITE_BATCH2_2026-12-06/build_fields.json",
+  "key": "kiy"
+ },
+ "top_headline": "The forbidden play that drives its readers mad",
+ "headline": "Where the Yellow Sign and Carcosa began",
+ "hl_headline": "What this edition adds",
+ "hl_sub": "The Yellow Sign tales first, then the rest",
+ "bullets_headline": "Inside this edition",
+ "bullets": [
+  "An original introduction tracing the line from Bierce to Chambers to Lovecraft to today",
+  "A headnote before every story, so a first-time reader knows what they are walking into",
+  "A glossary of the Yellow Mythos: Carcosa, Hastur, Hali, the Pallid Mask, the Yellow Sign"
+ ],
+ "header_alt": "The King in Yellow annotated edition cover, a robed king on a throne above Carcosa",
+ "detail_alt": "A crowned king in a long yellow robe on a throne, seen from behind, two suns over the sea",
+ "rows": [
+  [
+   "Original introduction",
+   [
+    1,
+    1,
+    1
+   ]
+  ],
+  [
+   "Glossary of the Yellow Mythos",
+   [
+    1,
+    1,
+    0
+   ]
+  ],
+  [
+   "New translation from the German",
+   [
+    0,
+    0,
+    1
+   ]
+  ]
+ ],
+ "site_body": "The four Yellow Sign tales open the book, from the future New York of \"The Repairer of Reputations\" to the slow dread of \"The Yellow Sign\" itself. The rest of Robert W. Chambers's 1895 collection follows, including the Paris studio stories, where he turns to love and loss. A headnote before every story tells a first-time reader what is coming, and a glossary keeps Carcosa, Hastur, Hali and the Pallid Mask in order.",
+ "header_img": "header",
+ "detail_img": "detail",
+ "columns": [
+  [
+   "The King in Yellow",
+   "B0H86SF5BV",
+   "the-king-in-yellow"
+  ],
+  [
+   "Carcosa",
+   "B0HGG934BB",
+   "carcosa"
+  ],
+  [
+   "Dr. Mabuse the Gambler",
+   "B0H7MF4N26",
+   "dr-mabuse-the-gambler"
+  ]
+ ],
+ "ai_note": "The pictures in this section were made with AI-assisted illustration tools and finished by Carrier Press."
+}

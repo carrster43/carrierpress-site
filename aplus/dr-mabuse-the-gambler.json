@@ -1,0 +1,68 @@
+{
+ "slugs": [
+  "dr-mabuse-the-gambler"
+ ],
+ "source": {
+  "file": "~/Documents/SALES_PUSH/APLUS_SITE_BATCH2_2026-12-06/build_fields.json",
+  "key": "mab"
+ },
+ "top_headline": "He sits down at your table a stranger",
+ "headline": "A new translation from the German",
+ "hl_headline": "What this edition adds",
+ "hl_sub": "A master criminal for a city in chaos",
+ "bullets_headline": "Inside this edition",
+ "bullets": [
+  "A new translation from the German",
+  "An introduction on Jacques, his Berlin, and Fritz Lang's films",
+  "A note on the translation: the title, the names, the card game"
+ ],
+ "header_alt": "Dr. Mabuse the Gambler cover, a pale staring face above red title lettering",
+ "detail_alt": "A man's face half in shadow, staring straight out",
+ "rows": [
+  [
+   "Original introduction",
+   [
+    1,
+    1,
+    1
+   ]
+  ],
+  [
+   "Glossary of the Yellow Mythos",
+   [
+    1,
+    1,
+    0
+   ]
+  ],
+  [
+   "New translation from the German",
+   [
+    0,
+    0,
+    1
+   ]
+  ]
+ ],
+ "site_body": "In the Berlin of 1921, Mabuse brings a new face to every card table, and the men he ruins cannot say afterward who beat them. This is Norbert Jacques's novel, the book behind Fritz Lang's films, in a new translation from the German. The introduction sets Jacques in his city, and a note on the translation explains the choices behind the title, the names and the card game.",
+ "header_img": "header",
+ "detail_img": "detail",
+ "columns": [
+  [
+   "The King in Yellow",
+   "B0H86SF5BV",
+   "the-king-in-yellow"
+  ],
+  [
+   "Carcosa",
+   "B0HGG934BB",
+   "carcosa"
+  ],
+  [
+   "Dr. Mabuse the Gambler",
+   "B0H7MF4N26",
+   "dr-mabuse-the-gambler"
+  ]
+ ],
+ "ai_note": "The pictures in this section were made with AI-assisted illustration tools and finished by Carrier Press."
+}

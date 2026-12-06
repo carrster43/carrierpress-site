@@ -1,0 +1,85 @@
+{
+ "slugs": [
+  "more-ghost-stories-of-an-antiquary"
+ ],
+ "source": {
+  "file": "~/Documents/SALES_PUSH/APLUS_SITE_BATCH2_2026-12-06/build_fields.json",
+  "key": "gs2"
+ },
+ "top_headline": "Twelve more stories, built for a room at Christmas",
+ "headline": "More Ghost Stories, with A Thin Ghost and Others",
+ "hl_headline": "What this edition adds",
+ "hl_sub": "Two books, read in sequence",
+ "bullets_headline": "Inside this edition",
+ "bullets": [
+  "An original introduction on why the stories were built to be spoken",
+  "A headnote before each of the twelve stories: first appearance, real setting, what to watch",
+  "A glossary of the church, antiquarian and Cambridge words his first audience knew",
+  "James's own prefatory notes to both volumes"
+ ],
+ "header_alt": "More Ghost Stories annotated edition cover, carved choir stalls in a dark cathedral",
+ "detail_alt": "Carved cathedral choir stalls",
+ "rows": [
+  [
+   "Original introduction",
+   [
+    1,
+    1,
+    1
+   ]
+  ],
+  [
+   "Headnote before every story",
+   [
+    1,
+    1,
+    1
+   ]
+  ],
+  [
+   "Glossary",
+   [
+    1,
+    1,
+    1
+   ]
+  ],
+  [
+   "Lovecraft essay reprinted",
+   [
+    1,
+    0,
+    1
+   ]
+  ],
+  [
+   "Author's own prefatory notes",
+   [
+    1,
+    1,
+    0
+   ]
+  ]
+ ],
+ "site_body": "Two of M. R. James's collections in one volume, read in the order he wrote them. More Ghost Stories of an Antiquary (1911) finds him at the height of his Christmas manner, written to be read aloud in his rooms at King's. A Thin Ghost and Others (1919) came after four years of war, and the cold comes through. Both are printed complete, \"Casting the Runes\" and \"The Tractate Middoth\" among them, with a headnote before each of the twelve stories.",
+ "header_img": "header",
+ "detail_img": "detail",
+ "columns": [
+  [
+   "Ghost Stories of an Antiquary",
+   "B0HGZJW7YX",
+   "ghost-stories-of-an-antiquary"
+  ],
+  [
+   "More Ghost Stories",
+   "B0HKLCVWJJ",
+   "more-ghost-stories-of-an-antiquary"
+  ],
+  [
+   "The Willows",
+   "B0HGTD7VBZ",
+   "the-willows"
+  ]
+ ],
+ "ai_note": "The pictures in this section were made with AI-assisted illustration tools and finished by Carrier Press."
+}

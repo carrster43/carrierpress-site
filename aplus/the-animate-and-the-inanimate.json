@@ -1,0 +1,60 @@
+{
+ "slugs": [
+  "the-animate-and-the-inanimate"
+ ],
+ "source": {
+  "file": "~/Documents/SALES_PUSH/APLUS_SITE_BATCH2_2026-12-06/build_fields.json",
+  "key": "sid"
+ },
+ "top_headline": "He argued that half the universe runs backward",
+ "headline": "William James Sidis's 1925 cosmology, complete in nineteen chapters",
+ "hl_headline": "What this edition adds",
+ "hl_sub": "The chapter he wrote against himself",
+ "bullets_headline": "Inside this edition",
+ "bullets": [
+  "An original introduction, with a section on what this book is not a prediction of",
+  "A headnote before each of the 19 chapters, plus a glossary of 28 of Sidis's working terms",
+  "Appendix: the 1940 federal appeals court decision in his privacy case, reprinted in full"
+ ],
+ "header_alt": "The Animate and the Inanimate annotated edition cover, a dark checkerboard under a night sky",
+ "detail_alt": "A dark checkerboard of alternating squares receding under faint stars",
+ "rows": [
+  [
+   "Original introduction and glossary",
+   [
+    1,
+    1
+   ]
+  ],
+  [
+   "Headnote before every chapter",
+   [
+    0,
+    1
+   ]
+  ],
+  [
+   "Three works in one volume",
+   [
+    1,
+    0
+   ]
+  ]
+ ],
+ "site_body": "William James Sidis published this cosmology in 1925, at twenty-seven, under his own name. Its claim is a bold one: half the universe runs backward, and that half is the half we call alive. He builds the theory for seventeen chapters, then gives the eighteenth to the case against it, stated in its strongest form. A headnote before each of the nineteen chapters shows what he is doing and where the physics of 1925 has since moved on.",
+ "header_img": "header",
+ "detail_img": "detail",
+ "columns": [
+  [
+   "The Science of Getting Rich",
+   "B0HGVD689V",
+   "the-science-of-getting-rich"
+  ],
+  [
+   "The Animate and the Inanimate",
+   "B0HKLHXXSR",
+   "the-animate-and-the-inanimate"
+  ]
+ ],
+ "ai_note": "The pictures in this section were made with AI-assisted illustration tools and finished by Carrier Press."
+}
