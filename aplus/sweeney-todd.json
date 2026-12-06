@@ -1,0 +1,77 @@
+{
+ "slugs": [
+  "sweeney-todd-volume-one",
+  "sweeney-todd-volume-two"
+ ],
+ "source": {
+  "file": "~/Documents/SALES_PUSH/APLUS_SITE_BATCH3_2026-12-06/build_fields.json",
+  "key": "swe"
+ },
+ "top_headline": "A stranger walks in. He is never seen to walk out.",
+ "headline": "The complete 1850 penny romance of Sweeney Todd, in two volumes",
+ "hl_headline": "What this edition adds",
+ "hl_sub": "One story, two volumes: start with Volume One",
+ "bullets_headline": "Inside this edition",
+ "bullets": [
+  "Volume One: Chapters 1 to 84, an original introduction and the original 1850 Preface",
+  "Volume Two: Chapters 85 to 177, plus 12 notes on Fleet Street London and the penny trade",
+  "Volume Two also has a reader's guide: a Sweeney Todd timeline and ten discussion questions"
+ ],
+ "header_alt": "Sweeney Todd, The String of Pearls, Volumes One and Two: a barber's chair in a gaslit shop",
+ "detail_alt": "An empty barber's chair beside a candle and a razor",
+ "rows": [
+  [
+   "Original introduction",
+   [
+    1,
+    1,
+    1,
+    0
+   ]
+  ],
+  [
+   "Notes on the text and reader's guide",
+   [
+    1,
+    1,
+    0,
+    1
+   ]
+  ],
+  [
+   "The original preface, reprinted",
+   [
+    1,
+    0,
+    1,
+    0
+   ]
+  ]
+ ],
+ "site_body": "A barber's shop beside St. Dunstan's church, a frightened apprentice named Tobias, and Mrs. Lovett's pie shop in Bell Yard, where the pies hide a secret. The tale first ran as a penny serial in 1846 and 1847. This is the far longer version issued in 1850, attributed to James Malcolm Rymer, printed whole across two volumes. Volume One holds Chapters 1 to 84 with the introduction and the 1850 Preface; Volume Two holds Chapters 85 to 177, the notes and the reader's guide.",
+ "header_img": "header",
+ "detail_img": "detail",
+ "columns": [
+  [
+   "The Monk",
+   "B0H7QCF8YR",
+   "the-monk"
+  ],
+  [
+   "The Mysteries of Udolpho",
+   "B0H931T56K",
+   "the-mysteries-of-udolpho"
+  ],
+  [
+   "Sweeney Todd Volume One",
+   "B0HBC1KCK2",
+   "sweeney-todd-volume-one"
+  ],
+  [
+   "Sweeney Todd Volume Two",
+   "B0HB9N84Z3",
+   "sweeney-todd-volume-two"
+  ]
+ ],
+ "ai_note": "The pictures in this section were made with AI-assisted illustration tools and finished by Carrier Press."
+}

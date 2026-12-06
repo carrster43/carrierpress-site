@@ -1,0 +1,76 @@
+{
+ "slugs": [
+  "the-extraordinary-adventures-of-arsene-lupin"
+ ],
+ "source": {
+  "file": "~/Documents/SALES_PUSH/APLUS_SITE_BATCH3_2026-12-06/build_fields.json",
+  "key": "lup"
+ },
+ "top_headline": "He announces his crimes in advance",
+ "headline": "The nine adventures where the world first met Arsène Lupin",
+ "hl_headline": "What this edition adds",
+ "hl_sub": "Sherlock Holmes arrives, under his own name",
+ "bullets_headline": "Inside this edition",
+ "bullets": [
+  "An original introduction on Leblanc, the gentleman thief, and Lupin against Sherlock Holmes",
+  "Notes on the Text, 13 entries, including the Belle Époque, the Sûreté and The Queen's Necklace",
+  "A reader's guide with 10 discussion questions and a brief Leblanc timeline"
+ ],
+ "header_alt": "Arsène Lupin, Gentleman-Burglar annotated edition cover, a thief in a top hat above Paris at night",
+ "detail_alt": "A white-gloved hand raised above the lit streets of Paris, the Eiffel Tower behind",
+ "rows": [
+  [
+   "Original introduction",
+   [
+    1,
+    1,
+    1,
+    1
+   ]
+  ],
+  [
+   "Notes on the text and reader's guide",
+   [
+    1,
+    1,
+    1,
+    1
+   ]
+  ],
+  [
+   "Afterword on the ending",
+   [
+    0,
+    1,
+    0,
+    1
+   ]
+  ]
+ ],
+ "site_body": "Arsène Lupin names the date and the prize, and then he robs you anyway. He walks out of prison when it suits him, robs only those who can afford the lesson, and leaves his calling card in the empty jewel case. Maurice Leblanc's 1907 collection gathers the nine adventures where readers first met him, ending with the one that brings Sherlock Holmes across the Channel. The notes are spoiler-light, so read them before or after the stories.",
+ "header_img": "header",
+ "detail_img": "detail",
+ "columns": [
+  [
+   "The Secret of Chimneys",
+   "B0HBMT87G2",
+   "the-secret-of-chimneys"
+  ],
+  [
+   "The Murder of Roger Ackroyd",
+   "B0HBMQZSLD",
+   "the-murder-of-roger-ackroyd"
+  ],
+  [
+   "Arsène Lupin",
+   "B0H7QH13ZC",
+   "the-extraordinary-adventures-of-arsene-lupin"
+  ],
+  [
+   "The Man Who Was Thursday",
+   "B0H968M82T",
+   "the-man-who-was-thursday"
+  ]
+ ],
+ "ai_note": "The pictures in this section were made with AI-assisted illustration tools and finished by Carrier Press."
+}

@@ -1,0 +1,68 @@
+{
+ "slugs": [
+  "the-great-god-pan"
+ ],
+ "source": {
+  "file": "~/Documents/SALES_PUSH/APLUS_SITE_BATCH3_2026-12-06/build_fields.json",
+  "key": "pan"
+ },
+ "top_headline": "Before Lovecraft, there was Machen",
+ "headline": "The Great God Pan, with The Inmost Light and The White People",
+ "hl_headline": "What this edition adds",
+ "hl_sub": "Three stories, then Machen and Lovecraft on what they did",
+ "bullets_headline": "Inside this edition",
+ "bullets": [
+  "An original introduction, plus a headnote before each of the three stories",
+  "A glossary of Machen's invented vocabulary, 12 entries, marking plainly which words he never defined",
+  "Machen's own 1906 account of the stories and Lovecraft's essay on Machen, both reprinted"
+ ],
+ "header_alt": "The Great God Pan annotated edition cover, a fallen stone column under a twisted tree",
+ "detail_alt": "A fallen Roman column in long grass on a dark hillside",
+ "rows": [
+  [
+   "Original introduction",
+   [
+    1,
+    1,
+    1
+   ]
+  ],
+  [
+   "The author's own account, reprinted",
+   [
+    1,
+    1,
+    0
+   ]
+  ],
+  [
+   "New translation from the German",
+   [
+    0,
+    0,
+    1
+   ]
+  ]
+ ],
+ "site_body": "In 1894 Arthur Machen wrote of a doctor's experiment on a young woman's brain, and of what came into London society after it. He never tells you outright what happened. He hands you a doctor's notes, a scrap of manuscript and a witness who cannot finish a sentence, and lets you put the horror together yourself. The Inmost Light, first printed beside it in 1894, is back in its place, and The White People of 1904 follows: a girl's private diary of the things her nurse taught her.",
+ "header_img": "header",
+ "detail_img": "detail",
+ "columns": [
+  [
+   "The Great God Pan",
+   "B0HGMSMFQK",
+   "the-great-god-pan"
+  ],
+  [
+   "The Three Impostors",
+   "B0HKLJHLQQ",
+   "the-three-impostors"
+  ],
+  [
+   "The Golem",
+   "B0HKLGJM53",
+   "the-golem"
+  ]
+ ],
+ "ai_note": "The pictures in this section were made with AI-assisted illustration tools and finished by Carrier Press."
+}

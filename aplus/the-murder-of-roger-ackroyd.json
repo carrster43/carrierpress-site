@@ -1,0 +1,76 @@
+{
+ "slugs": [
+  "the-murder-of-roger-ackroyd"
+ ],
+ "source": {
+  "file": "~/Documents/SALES_PUSH/APLUS_SITE_BATCH3_2026-12-06/build_fields.json",
+  "key": "ack"
+ },
+ "top_headline": "The ending readers have argued over since 1926",
+ "headline": "Hercule Poirot comes out of retirement in King's Abbot",
+ "hl_headline": "What this edition adds",
+ "hl_sub": "The secret stays behind its own warning",
+ "bullets_headline": "Inside this edition",
+ "bullets": [
+  "An introduction with no spoilers, plus Notes on the Text, 12 entries, King's Abbot to Veronal",
+  "A reader's guide with 10 discussion questions and a Christie timeline",
+  "A clearly marked Afterword, How She Did It, on the solution, for readers who have finished"
+ ],
+ "header_alt": "The Murder of Roger Ackroyd annotated edition cover, a green lamp and a curved dagger on a desk",
+ "detail_alt": "A green-shaded lamp, letters and a curved dagger on a study desk at night",
+ "rows": [
+  [
+   "Original introduction",
+   [
+    1,
+    1,
+    1,
+    1
+   ]
+  ],
+  [
+   "Notes on the text and reader's guide",
+   [
+    1,
+    1,
+    1,
+    1
+   ]
+  ],
+  [
+   "Afterword on the ending",
+   [
+    0,
+    1,
+    0,
+    1
+   ]
+  ]
+ ],
+ "site_body": "In the gossiping village of King's Abbot, the wealthy Roger Ackroyd is found stabbed in his study, and a retired Belgian gentleman who settled there to grow vegetable marrows is persuaded to look into it. He is Hercule Poirot. The complete 1926 novel is here, all twenty-seven chapters, with an introduction that gives nothing away. The ending, argued over ever since, waits in a clearly marked Afterword for after the last page.",
+ "header_img": "header",
+ "detail_img": "detail",
+ "columns": [
+  [
+   "The Secret of Chimneys",
+   "B0HBMT87G2",
+   "the-secret-of-chimneys"
+  ],
+  [
+   "The Murder of Roger Ackroyd",
+   "B0HBMQZSLD",
+   "the-murder-of-roger-ackroyd"
+  ],
+  [
+   "Arsène Lupin",
+   "B0H7QH13ZC",
+   "the-extraordinary-adventures-of-arsene-lupin"
+  ],
+  [
+   "The Man Who Was Thursday",
+   "B0H968M82T",
+   "the-man-who-was-thursday"
+  ]
+ ],
+ "ai_note": "The pictures in this section were made with AI-assisted illustration tools and finished by Carrier Press."
+}

@@ -1,0 +1,68 @@
+{
+ "slugs": [
+  "the-golem"
+ ],
+ "source": {
+  "file": "~/Documents/SALES_PUSH/APLUS_SITE_BATCH3_2026-12-06/build_fields.json",
+  "key": "gol"
+ },
+ "top_headline": "He picks up the wrong hat",
+ "headline": "A new translation from the German",
+ "hl_headline": "What this edition adds",
+ "hl_sub": "Complete and unabridged, all nineteen chapters",
+ "bullets_headline": "Inside this edition",
+ "bullets": [
+  "An original introduction, plus a headnote before each of the nineteen chapters",
+  "A glossary of 31 Kabbalistic, Yiddish and Prague terms, saying plainly where Meyrink invented",
+  "The 1847 Prague Golem legend his first readers knew, newly translated as an appendix"
+ ],
+ "header_alt": "The Golem, a new translation, cover: crooked green roofs of old Prague under a crescent moon",
+ "detail_alt": "Crooked green roofs and gables of old Prague at night",
+ "rows": [
+  [
+   "Original introduction",
+   [
+    1,
+    1,
+    1
+   ]
+  ],
+  [
+   "The author's own account, reprinted",
+   [
+    1,
+    1,
+    0
+   ]
+  ],
+  [
+   "New translation from the German",
+   [
+    0,
+    0,
+    1
+   ]
+  ]
+ ],
+ "site_body": "In one hour's sleep a man lives thirty years of someone else's life: a murder trial, a love affair, a city quarter torn down around him. Gustav Meyrink's 1915 novel is not the clay servant of the old legend. Its Golem comes back to the Prague ghetto about every thirty-three years. This translation is made directly from the 1915 German, all nineteen chapters, with Meyrink's chapter titles and Prague street names kept as he wrote them.",
+ "header_img": "header",
+ "detail_img": "detail",
+ "columns": [
+  [
+   "The Great God Pan",
+   "B0HGMSMFQK",
+   "the-great-god-pan"
+  ],
+  [
+   "The Three Impostors",
+   "B0HKLJHLQQ",
+   "the-three-impostors"
+  ],
+  [
+   "The Golem",
+   "B0HKLGJM53",
+   "the-golem"
+  ]
+ ],
+ "ai_note": "The pictures in this section were made with AI-assisted illustration tools and finished by Carrier Press."
+}

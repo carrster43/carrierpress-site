@@ -1,0 +1,68 @@
+{
+ "slugs": [
+  "the-mystery-of-choice"
+ ],
+ "source": {
+  "file": "~/Documents/SALES_PUSH/APLUS_SITE_BATCH3_2026-12-06/build_fields.json",
+  "key": "moc"
+ },
+ "top_headline": "A comedy about butterflies, with a curse inside",
+ "headline": "Robert W. Chambers's 1897 collection, in his own order",
+ "hl_headline": "What this edition adds",
+ "hl_sub": "Read it in order and spring the trap",
+ "bullets_headline": "Inside this edition",
+ "bullets": [
+  "An original introduction, plus a headnote before all eight pieces",
+  "A glossary of Chambers's Brittany, with a note on the reading order",
+  "His dedication, verse introduction and envoi, set as verse"
+ ],
+ "header_alt": "The Mystery of Choice annotated edition cover, a purple butterfly on a churchyard gravestone",
+ "detail_alt": "A purple butterfly resting on an old gravestone",
+ "rows": [
+  [
+   "Original introduction",
+   [
+    1,
+    1,
+    1
+   ]
+  ],
+  [
+   "Headnote before every story",
+   [
+    1,
+    1,
+    1
+   ]
+  ],
+  [
+   "Notes on real and invented names",
+   [
+    1,
+    0,
+    1
+   ]
+  ]
+ ],
+ "site_body": "Two butterfly collectors feud on the Breton coast, and someone drowns. Later the same village and the same cast dig up a skull with a bullet hole in the forehead, and with it a sixteenth-century curse that carries a family name. Robert W. Chambers hides the fuse inside a comedy and lights it in \"The Messenger,\" which is why his 1897 collection is printed here exactly as he arranged it, all eight pieces, each with its own headnote.",
+ "header_img": "header",
+ "detail_img": "detail",
+ "columns": [
+  [
+   "Can Such Things Be?",
+   "B0HQCG586W",
+   "can-such-things-be"
+  ],
+  [
+   "The Mystery of Choice",
+   "B0HGS6TH57",
+   "the-mystery-of-choice"
+  ],
+  [
+   "The Call of Cthulhu",
+   "B0HQ55DVX2",
+   "the-call-of-cthulhu-and-other-mythos-tales"
+  ]
+ ],
+ "ai_note": "The pictures in this section were made with AI-assisted illustration tools and finished by Carrier Press."
+}
