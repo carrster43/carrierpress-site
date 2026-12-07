@@ -137,6 +137,8 @@ HEAD = f"""<!doctype html>
   display:inline-flex;align-items:center;gap:6px;
 }}
 .ap-card.is-open .ap-badge{{color:var(--gold)}}
+.ap-moved{{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:0;text-transform:none;
+  color:var(--ink);white-space:nowrap;text-decoration:underline;text-underline-offset:2px}}
 /* The blurb takes the slack, not the price block. Bottom-anchoring the price
    with margin-top:auto made it land at a different height in every card,
    because everything below it (free tier, note, links) varies in length. This
@@ -319,15 +321,22 @@ def card(app):
     out.append('<div class="ap-top">')
     out.append('<span class="ap-num">%02d</span>' % app["n"])
     out.append("<h3>%s</h3>" % e(app["name"]))
-    out.append('<span class="ap-badge"><span class="dot dot-%s"></span>%s</span>'
-               % (cls, e(label)))
+    if app.get("slug") == "permitpath":
+        # One label. The checklist lives in Who Serves; "Coming soon" was wrong.
+        out.append('<a class="ap-moved" href="/apps/whoserves/">Moved into Who Serves</a>')
+    else:
+        out.append('<span class="ap-badge"><span class="dot dot-%s"></span>%s</span>'
+                   % (cls, e(label)))
     out.append("</div>")
     # Above the blurb, not below it: the blurb is what stretches to even out a
     # row, so anything under it lands at a different height in every card.
     out.append(shots(app))
     out.append('<p class="ap-blurb">%s</p>' % e(app["blurb"]))
 
-    if app.get("price"):
+    if app.get("slug") == "permitpath":
+        # Not for sale on its own. The status link above is the whole offer.
+        pass
+    elif app.get("price"):
         out.append('<div class="ap-price">%s' % e(app["price"]))
         if app.get("tag"):
             # A row whose terms differ from the default for its shape (Home
@@ -373,7 +382,7 @@ def card(app):
         links.append('<a class="go" href="%s">%s &rarr;</a>'
                      % (e(app["link"]), e(app.get("link_label", "Open it"))))
     # A web-only app (Bench, 2026-11-22) has no iPhone version to wait for.
-    if app["status"] in ("soon", "build", "design") and not app.get("store") \
+    if app.get("slug") != "permitpath" and app["status"] in ("soon", "build", "design") and not app.get("store") \
             and not commerce.WEB.get(app.get("slug") or "", {}).get("web_only"):
         if commerce.WAITLIST_ACTION and app.get("slug"):
             # An app already open on the web is waiting only on its iPhone version;

@@ -72,6 +72,8 @@
   display:inline-flex;align-items:center;gap:6px;
 }
 .ap-card.is-open .ap-badge{color:var(--gold)}
+.ap-moved{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:0;text-transform:none;
+  color:var(--ink);white-space:nowrap;text-decoration:underline;text-underline-offset:2px}
 /* The blurb takes the slack, not the price block. Bottom-anchoring the price
    with margin-top:auto made it land at a different height in every card,
    because everything below it (free tier, note, links) varies in length. This
@@ -654,15 +656,12 @@
 <div class="ap-top">
 <span class="ap-num">25</span>
 <h3>Permit Path</h3>
-<span class="ap-badge"><span class="dot dot-soon"></span>Coming soon</span>
+<a class="ap-moved" href="/apps/whoserves/">Moved into Who Serves</a>
 </div>
 
 <p class="ap-blurb">Per-jurisdiction permit checklists, department by department tracking, and a timeline built from what actually happened rather than what was promised.</p>
-<div class="ap-price">$48.99 per application
-<span class="tag">Free to the person using it. The organisation pays.</span>
-</div>
 
-<div class="ap-links"><a class="go" href="/apps/permitpath/" aria-label="See it: Permit Path">See it &rarr;</a><a href="/apps/permitpath/#waitlist">Join the waiting list</a><a href="/permitpath/">Support</a><a href="/permitpath/privacy/">Privacy</a></div>
+<div class="ap-links"><a class="go" href="/apps/permitpath/" aria-label="See it: Permit Path">See it &rarr;</a><a href="/permitpath/">Support</a><a href="/permitpath/privacy/">Privacy</a></div>
 </article>
 <article class="ap-card">
 <div class="ap-top">
@@ -687,6 +686,7 @@
 <footer class="site-foot">
   <div class="wrap">
     <nav class="foot-more" aria-label="More from Carrier Press"><span>More from Carrier Press</span><a href="/shop/">Shop</a><a href="/guides/">Reader's guides</a><a href="/apps/">Apps</a><a href="/labs/">Labs</a><a href="/progress/">Progress</a><a href="/reviews/">Reviews</a><a href="/support/">Support</a><a href="https://carrierlabs.org/">Cast</a></nav>
+    <nav class="foot-legal" aria-label="Privacy, terms and contact"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a></nav>
     <div class="colophon">
       <span>&copy; 2026 Jeffrey L. Carrier. All rights reserved.</span>
       <span><a href="/">Carrier Press LLC</a>, Diamondhead, Mississippi.</span>
