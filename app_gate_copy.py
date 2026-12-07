@@ -14,10 +14,9 @@ COPY = {
     "endorsed": {
         "tag": "Runs in a browser: a subscription that renews until you cancel, or one payment of $29.99 with nothing to renew. The iPhone app is not out yet.",
         "note": "19 packs and 828 practice questions, from the CDL general test, air brakes and combination vehicles through HazMat, drone, pilot, captain, rail and FEMA. Every answer names its source: the federal rule, the FEMA course text, or your state's law or manual where the state sets it. Every pack was checked item by item by a reviewer who did not write it. Nothing is copied from a state manual.",
-        # 2026-11-30 (Cleared R7 M11): "Free ... 828" read as 828 free. The web app opens
-        # only with a key (190 free questions are the iPhone tier, not out yet), so the
-        # snippet names the price and the three sample questions on this page.
-        "seo_desc": "CDL practice tests with the source under every answer: 828 questions across 19 packs, from $4.99 a month or $29.99 once. See three free on this page.",
+        # 2026-12-07: the snippet names the 190 free practice questions (10 from
+        # each of the 19 packs), not only the three samples on this page.
+        "seo_desc": "CDL practice tests with the source under every answer: 828 questions across 19 packs, from $4.99 a month or $29.99 once. See 190 free practice questions.",
         "faq": {
             "Is there a free CDL practice test?": ("Can I see it before I pay?", "Yes, on this page: three real questions from the General Knowledge pack, with their sources, and screens from the app. The app itself opens only with a key. You see the price, the renewal and how to cancel before you subscribe, and the checkout is on Gumroad, so your card details never reach Endorsed."),
             "What does Endorsed cost?": (None, "$4.99 a month or $49.99 a year, sold through Gumroad, renewing until you cancel, or $29.99 once with nothing to renew. Either one opens every pack, including packs added later. " + KEY_LINE),
