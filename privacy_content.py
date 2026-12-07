@@ -1435,8 +1435,13 @@ APPS["soleledger"] = dict(
     # 16 November 2026 (Rentals, from Doorstop: SoleLedger docs/privacy-policy.md
     # at 03c1479, the tenant's name, the in-browser Doorstop copy); 17 November
     # 2026 (the Doorstop copy paragraph removed: Doorstop was unpublished with no
-    # buyers, so no browser holds a Doorstop ledger to copy).
-    updated="24 November 2026",
+    # buyers, so no browser holds a Doorstop ledger to copy);
+    # 6 December 2026 (SoleLedger docs/privacy-policy.md at 644794d, same text as
+    # e442faa: a document is sent only after a yes, a payer TIN is not kept as a
+    # field, reminder emails carry the quarterly figure, an earlier rentals
+    # backup can be copied in the browser, and deletion names rentals and the
+    # reminder history).
+    updated="6 December 2026",
     summary="What Books for One keeps about your freelance income, deductions and rentals, and what it deliberately does not work out for you.",
     body="""
 <p>Books for One is a freelancer's books: income, deductions, quarterly payments
@@ -1446,14 +1451,19 @@ explains what is kept.</p>
 <h2>Documents you photograph are sent to Anthropic to be read</h2>
 
 <p>This is the part you are least likely to assume, so it is here rather than at
-the bottom. When you photograph a receipt, an invoice or a 1099, or in Rentals a
-lease or a mortgage statement, the image is sent to a large language model run by
+the bottom. Before the first document, Books for One asks whether it may send
+documents to Anthropic, an AI company, and nothing is sent until you say yes. You
+can stop it on Account. When you then photograph a receipt, an invoice or a 1099,
+or in Rentals a lease or a mortgage statement, the image is sent to a large
+language model run by
 <a href="https://www.anthropic.com/legal/privacy">Anthropic</a>, which reads it and
-returns the figures. The whole document goes, including a client's or a tenant's
-name or a payer identification number if it is printed on it.</p>
+returns the figures. The whole page goes, including any names, addresses and tax
+ID numbers printed on it. Anthropic processes it to return the result and does
+not train on it.</p>
 
-<p>Nothing is sent unless you photograph something. Figures you type stay on our
-database.</p>
+<p>Nothing is sent unless you agree and then add a document. Figures you type stay
+on our database. On the phone, the app also keeps whether you allowed documents
+to be sent, and when.</p>
 
 <h2>It does not tell you what to pay</h2>
 
@@ -1472,13 +1482,21 @@ here is tax advice. For that, ask somebody licensed to give it.</p>
   <li><strong>Your email address</strong>, and whether your subscription is active.</li>
   <li><strong>Your income sources</strong>, and every transaction with its amount,
   date, category and your notes.</li>
-  <li><strong>The estimated payments you record</strong> as having been made.</li>
-  <li><strong>1099 forms</strong> you enter or photograph, and how they reconcile.</li>
+  <li><strong>The estimated payments you record</strong> as having been made, and the
+  annual estimated-tax total you enter. Books for One does not work that total
+  out. A quarter of it, less what you have paid, appears in reminder emails.</li>
+  <li><strong>1099 forms</strong> you enter or photograph, and how they reconcile.
+  No taxpayer identification number is saved as a field: when a 1099 is read, the
+  number is dropped and any number shaped like one is masked. Forms are matched
+  by the payer's name or by the payments you tick.</li>
   <li><strong>Your rentals, if you let property</strong>: a name and an optional
   address for each unit, and for each lease the tenant's name, its dates, the
   monthly rent and any deposit held. Rental entries are stored like the rest of
   your books, against their unit.</li>
-  <li><strong>Documents you photograph</strong> and what was read out of them.</li>
+  <li><strong>Documents you photograph</strong>, stored as taken, and what was read
+  out of them. A number printed on the photograph remains in that image. Where
+  the reader saw something it could not place, that text is kept and shown to
+  you.</li>
 </ul>
 
 <p><strong>The tenant's name is somebody else's personal information held in your
@@ -1491,12 +1509,10 @@ It is visible only to you.</p>
 email address. No bank connection and no card details. The app never asks for
 either and has nowhere to put them.</p>
 
-<p><strong>Your own Social Security number is never asked for.</strong> A 1099
-does carry the payer's identification number, which is your client's rather than
-yours, and that number is stored when it is printed on a form you photograph or
-when you type it in. For a company that is an EIN. For a client who is a sole
-trader it may be their Social Security number, so it is treated as sensitive and
-is visible only to you.</p>
+<p><strong>Your own Social Security number is never asked for, and a payer's
+taxpayer identification number is not saved as a field.</strong> It is dropped
+when a 1099 is read. The photograph is still stored as taken, so a number printed
+on it remains in that image.</p>
 
 <h2>Who can see it</h2>
 
@@ -1508,10 +1524,13 @@ it and we do not send it to advertisers.</p>
 <h2>Who else is involved</h2>
 
 <ul>
-  <li><strong>Anthropic</strong> receives documents you photograph, as above.</li>
+  <li><strong>Anthropic</strong> receives documents you photograph, as above, and only
+  after you agree.</li>
   <li><strong>Supabase</strong> hosts the database and sends sign in codes.</li>
   <li><strong>Resend</strong> delivers reminder emails, and receives your email
-  address and the contents of that reminder.</li>
+  address and the contents of that reminder. Email reminders are on once you have
+  entered an annual target; turn them off with "Email me as well" on Account.
+  There is no newsletter and no marketing mail.</li>
   <li><strong>RevenueCat</strong> sits between the app and the app store and
   tracks whether your subscription is active. It receives the purchase events and
   an identifier for your account.</li>
@@ -1535,7 +1554,14 @@ of your last backup, and nothing else about it, so it can tell you when it is ol
 and once something is saved it asks your browser to keep its storage; the browser
 may say no.</p>
 
-<p><strong>Reading a document.</strong> When you add a photo or a PDF, your browser
+<p><strong>Earlier rental records, only if you ask.</strong> If an earlier rentals
+app was used in the same browser, Rentals offers to copy its units, leases and
+entries in. That copy happens inside your browser: nothing is sent anywhere, and
+the earlier records are read but not changed. A copy file downloaded from it can
+be restored the same way.</p>
+
+<p><strong>Reading a document.</strong> Books for One asks once before the first
+document is sent, and sends nothing until you agree. When you add a photo or a PDF, your browser
 sends it to our server (a Cloudflare Worker), which passes it to the Anthropic API
 and returns what it read to your browser. Neither our server nor Cloudflare keeps
 the document or the reading, and the scan is not stored anywhere afterwards, so
@@ -1557,7 +1583,8 @@ browser</strong>. Nothing about your books is held anywhere else to delete.</p>
 <h2>Deleting it</h2>
 
 <p>Deleting your account removes your profile and every source, transaction,
-payment, form and document, immediately and unrecoverably. You may be required to
+payment, 1099, rental unit and lease, stored scan and your reminder history,
+immediately and unrecoverably. You may be required to
 keep records for several years, so export a year before you delete it.</p>
 """,
 )
