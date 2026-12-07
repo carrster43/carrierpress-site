@@ -104,10 +104,16 @@ WEB = {
     # Cleared, published by Jeffrey 2026-10-21 as a Gumroad membership. The
     # $29.99 one-time key (argfux, /l/endorsed-once, was /l/cleared-once) was published 2026-11-17;
     # the gate (AppGate deployed 40326a4b) opens it as a second "own" product.
+    # Paid web beta (2026-12-07). Same three prices. The button subline states
+    # the monthly and yearly figures once, the price line states them once as
+    # beta access, and the note does not repeat them. The one-time link stays.
     "endorsed": dict(web="/endorsed/app/", buy=GUMROAD + "endorsed",
                     buy_price="$4.99 a month or $49.99 a year", sub=True,
-                    price_note="On the web, $4.99 a month or $49.99 a year until you cancel in your Gumroad library, "
-                               "or $29.99 once with nothing to renew.",
+                    buy_label="Get beta access",
+                    buy_note="$4.99 a month or $49.99 a year, license key by email",
+                    page_price="Beta access: $4.99 a month or $49.99 a year",
+                    price_note="Renews until you cancel in your Gumroad library, "
+                               "or pay $29.99 once with nothing to renew.",
                     extra=[(GUMROAD + "endorsed-once", "One-time key on the web",
                             "$29.99 once, opens every pack for good, never renews, license key by email")]),
     # Published by Jeffrey 2026-11-15 (Gumroad drafts 2026-11-14). Flare and

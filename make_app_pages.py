@@ -226,6 +226,34 @@ def button(url, label, sub="", primary=False):
                e(label), "<small>%s</small>" % e(sub) if sub else ""))
 
 
+# Paid web beta notice for the Endorsed hero only (approved 2026-12-07).
+# The words are the approved notice, verbatim. No em or en dash.
+ENDORSED_BETA_PARAS = (
+    "Endorsed is a paid web beta. It is study help for transport licenses, not the official exam, and it does not guarantee a pass.",
+    "What works today: 19 study packs and 828 practice questions, each with its source named under the answer, plus a pre-trip practice checklist. We are still expanding and checking the questions. Rules change, so read the source and, where the answer is a state figure, your own state's manual.",
+    "Found a problem? Write to support@carrierpress.com and name the pack and the question.",
+)
+ENDORSED_BETA_CSS = """.lp-beta{margin:0 0 8px;max-width:66ch}
+.lp-beta h2{font-family:var(--sans);font-size:1.15rem;font-weight:700;line-height:1.3;margin:0 0 8px;color:#fff}
+.lp-beta p{margin:0 0 10px;font-size:15px;line-height:1.55;color:rgba(255,255,255,.92);max-width:66ch}
+.lp-beta p:last-child{margin:0}
+.lp-beta a{color:#fff;text-underline-offset:3px}
+"""
+
+
+def endorsed_beta():
+    for para in ENDORSED_BETA_PARAS:
+        for bad in ("—", "–", "&mdash;", "&ndash;"):
+            if bad in para:
+                raise SystemExit("endorsed beta notice has a dash")
+    body = "".join("<p>%s</p>" % e(p) for p in ENDORSED_BETA_PARAS)
+    body = body.replace(
+        e("support@carrierpress.com"),
+        '<a href="mailto:support@carrierpress.com">support@carrierpress.com</a>',
+        1)
+    return '<div class="lp-beta"><h2>Paid web beta</h2>%s</div>' % body
+
+
 def hero_button(url, label, sub=""):
     """The single white button in the hero."""
     external = url.startswith("http")
@@ -646,6 +674,8 @@ def page(app):
     check_head_lengths(slug, head)
     if not folded:
         head = head.replace("</head>", app_ld(app, og, c), 1)
+    if slug == "endorsed":
+        head = head.replace("</style>", ENDORSED_BETA_CSS + "</style>", 1)
     b = [head]
     look = LOOKS.get(slug)
     style = ' style="--accent:%s"' % look if look else ""
@@ -653,6 +683,10 @@ def page(app):
 
     # ---- The hero: who it is, what it does, ONE thing to do next. ----
     b.append('<section class="lp-hero"%s><div class="wrap lp-hero-in"><div>' % style)
+    # Endorsed: the paid-beta notice is the first thing in the hero, above the
+    # buy button. Other apps are unchanged.
+    if slug == "endorsed":
+        b.append(endorsed_beta())
     ident = ['<div class="lp-id">']
     if icon.exists():
         ident.append('<img class="lp-icon" src="/%s" alt="" width="72" height="72">' % e(icon.as_posix()))
