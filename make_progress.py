@@ -274,7 +274,8 @@ def progress():
     music = [p for p in proj if p["kind"] == "music" and p["name"] != "Velouryx"]
     web_apps = [a for a in apps_data.LISTED if commerce.for_app(a.get("slug", "")).get("buy")]
     soon_apps = [a for a in apps_data.LISTED
-                 if a.get("slug") and a["status"] in ("soon", "build", "design")
+                 if a.get("slug") and a["slug"] != "permitpath"
+                 and a["status"] in ("soon", "build", "design")
                  and not commerce.for_app(a["slug"]).get("web")
                  and (ROOT / "apps" / a["slug"] / "index.html").exists()]
 
@@ -369,6 +370,8 @@ what readers are picking up this month, and what is coming next.</p>
         b.append("<p>On the way, each with a waiting list: "
                  + ", ".join(f'<a href="/apps/{e(a["slug"])}/#waitlist">{e(a["name"])}</a>' for a in soon_apps)
                  + ".</p>")
+        b.append('<p>Permit Path is not on that list. It has '
+                 '<a href="/apps/whoserves/">moved into Who Serves</a>.</p>')
 
     # Also from the studio. Velouryx goes last: its line carries the credit for
     # how the music is made (AI note last, author 2026-11-14).

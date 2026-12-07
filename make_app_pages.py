@@ -355,11 +355,30 @@ def price_line(app):
     return (app["price"], tag)
 
 
+# Permit Path's checklists are in the Who Serves web app (the published bundle
+# shows them after a lookup). One status, not "Coming soon".
+MOVED_INTO = {"permitpath": ("/apps/whoserves/", "Moved into Who Serves")}
+
+# Books for One beta line, fixed wording (2026-12-07). The address is linked;
+# the visible words are this sentence.
+BETA_BANNER = (
+    '<style>.beta-banner{background:#fff8e6;color:#151a33;border:2px solid #c9992a;'
+    'border-radius:8px;padding:14px 16px;margin:18px 0 0;font-family:var(--sans);'
+    'font-size:15px;line-height:1.55;max-width:68ch}.beta-banner a{color:#151a33;font-weight:700}</style>'
+    '<p class="beta-banner" role="note">Early access. Books for One is in beta on the web. '
+    'It gives estimates to help you plan, not tax advice, so check the figures with a tax '
+    'professional before you file. We are still checking and improving it. Found a problem? '
+    'Write to <a href="mailto:support@carrierpress.com">support@carrierpress.com</a>.</p>'
+)
+
+
 def wants_waitlist(app, c):
     """Every app not yet out gets the list. Web-only Downpour is out already.
-    A folded app (Perimeter) has nothing of its own left to launch."""
+    A folded app (Perimeter) has nothing of its own left to launch.
+    Permit Path has moved; there is no launch left to wait for."""
     return (app["status"] != "live" and not c.get("web_only")
-            and app["slug"] not in folds.FOLDED and app["slug"] not in NO_WAITLIST)
+            and app["slug"] not in folds.FOLDED and app["slug"] not in NO_WAITLIST
+            and app["slug"] not in MOVED_INTO)
 
 
 def founding_terms(app, pre):
@@ -700,11 +719,19 @@ def page(app):
                  else "Open now, in your browser")
     elif app["status"] == "design":
         label = apps_data.BADGE["build"][0]
-    ident.append('<div><span class="lp-name">%s</span><span class="lp-status">%s</span></div></div>'
-                 % (e(app["name"]), e(label)))
+    if slug in MOVED_INTO:
+        href, label = MOVED_INTO[slug]
+        ident.append('<div><span class="lp-name">%s</span>'
+                     '<a class="lp-status" href="%s" style="color:#fff;text-decoration:underline">%s</a>'
+                     '</div></div>' % (e(app["name"]), e(href), e(label)))
+    else:
+        ident.append('<div><span class="lp-name">%s</span><span class="lp-status">%s</span></div></div>'
+                     % (e(app["name"]), e(label)))
     b.append("".join(ident))
     b.append("<h1>%s</h1>" % e((seo or {}).get("h1") or app.get("headline") or app["name"]))
     b.append('<p class="lp-blurb">%s</p>' % e(app["blurb"]))
+    if slug == "soleledger":
+        b.append(BETA_BANNER)
     # Handoff only: an invite link lands here with ?join=CODE, so the invited
     # parent sees how to join before anything that asks them to pay.
     if slug == "handoff":
@@ -753,6 +780,9 @@ def page(app):
                "%s once, refunded in full if it never launches" % commerce.PRESALE_PRICE),
               notify and notify]
     offers = [o for o in offers if o and o[0]]
+    if slug in MOVED_INTO:
+        href, moved_label = MOVED_INTO[slug]
+        offers = [(href, moved_label, "Permit checklists live in Who Serves")]
     # The three apps an organisation licenses (author 2026-11-22, "Sales page +
     # inquiry"): the buyer's page takes the hero; the sample and the waiting
     # list drop to the quiet links under it. make_licensing.py writes the pages.
@@ -778,7 +808,8 @@ def page(app):
         price = "%s in the app" % price
         tag = "%s %s" % (tag, c.get("price_note") or "The web version is %s%s." % (
             c["buy_price"], "" if c.get("sub") else " once"))
-    b.append('<p class="lp-price">%s<span>%s</span></p>' % (e(price), e(tag)))
+    if slug not in MOVED_INTO:
+        b.append('<p class="lp-price">%s<span>%s</span></p>' % (e(price), e(tag)))
 
     if gated:
         b.append(app_proofs.CSS)
@@ -852,12 +883,19 @@ def page(app):
         b.append('<h2 class="lp-h2" style="margin-top:36px">Free to read</h2><p><a href="%s">%s</a></p>'
                  % (e(url), e(label)))
 
-    if waiting and commerce.WAITLIST_ACTION:
+    if slug in MOVED_INTO:
+        href, moved_label = MOVED_INTO[slug]
+        b.append('<section class="lp-wait" aria-labelledby="h-moved">'
+                 '<h2 class="lp-h2" id="h-moved">%s</h2>'
+                 '<p>Permit Path is not a separate app on the way. '
+                 'Its permit checklists are in <a href="%s">Who Serves</a>.</p></section>'
+                 % (e(moved_label), e(href)))
+    elif waiting and commerce.WAITLIST_ACTION:
         b.append(waitlist_block(app, pre))
 
     boxes = []
     # A folded app has no trial or free tier of its own: its host's terms apply.
-    free = "" if folded else apps_data.free_tier_rule(app)
+    free = "" if folded or slug in MOVED_INTO else apps_data.free_tier_rule(app)
     if free:
         boxes.append('<div class="lp-box"><h2>%s</h2><p>%s</p></div>'
                      % (e(apps_data.free_label(app)), e(free)))

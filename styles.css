@@ -737,6 +737,8 @@ section + section{padding-top:10px}
 .foot-more span{color:var(--muted);font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
 .foot-more a{color:inherit;text-decoration:none;opacity:.85}
 .foot-more a:hover,.foot-more a:focus-visible{opacity:1;text-decoration:underline;text-decoration-color:var(--gold)}
+.foot-legal{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 0;font-family:var(--sans);font-size:14px}
+.foot-legal a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 
 /* ---------- Home: threads (build.py threads_html, home_data.THREADS) ---------- */
 /* 2026-11-17: the home page opens on a few hooks instead of the catalogue. The

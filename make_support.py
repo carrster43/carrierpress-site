@@ -74,7 +74,8 @@ UPDATED_OVERRIDE = {
     # to cancel, what happens when it ends, the data in a browser, zones.
     "boatready": "5 November 2026",
     # Renamed from Ledger for One on 2026-09-18, which rewrote the body.
-    "soleledger": "18 September 2026",
+    # Beta notice added 2026-12-07. The body is unchanged; the banner is new.
+    "soleledger": "7 December 2026",
     # Canceled rewritten and Cast added on 2026-09-24. Quiet rewritten the same
     # day to say what holds on iPhone and where the purchase starts.
     # Canceled updated 2026-10-02 (R2 M3): multi-file import, Seen once,
@@ -279,10 +280,24 @@ def build(slug):
             continue
         if not (pathlib.Path(target).exists() or pathlib.Path(target, "index.html").exists()):
             return None, f"{slug}: body links to {href}, which does not exist"
+    # Books for One is on sale in the browser and still in beta (2026-12-07).
+    # The sentence is fixed; the address is a link but the words stay exact.
+    banner = ""
+    if slug == "soleledger":
+        banner = (
+            '<style>.beta-banner{background:#fff8e6;color:#151a33;border:2px solid #c9992a;'
+            'border-radius:8px;padding:14px 16px;margin:0 0 22px;font-family:var(--sans);'
+            'font-size:15px;line-height:1.55;max-width:68ch}.beta-banner a{color:#151a33;font-weight:700}</style>\n'
+            '<p class="beta-banner" role="note">Early access. Books for One is in beta on the web. '
+            'It gives estimates to help you plan, not tax advice, so check the figures with a tax '
+            'professional before you file. We are still checking and improving it. Found a problem? '
+            'Write to <a href="mailto:support@carrierpress.com">support@carrierpress.com</a>.</p>\n'
+        )
     page = (HEAD.format(name=html.escape(name), blurb=html.escape(blurb),
                         slug=slug, domain=DOMAIN, privacy_nav=privacy_nav,
                         og=make_app_og.card_url(slug, DOMAIN),
                         updated=UPDATED_OVERRIDE.get(slug, UPDATED))
+            + banner
             + body + "\n"
             + TAIL.format(name=html.escape(name), slug=slug, domain=DOMAIN,
                           privacy_foot=privacy_foot,

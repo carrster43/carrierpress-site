@@ -79,7 +79,8 @@ if play_data.ITCH_URL:
 PAGES = ["index.html", "labs/index.html", "apps/index.html",
          "audio/index.html", "podcast/index.html", "play/index.html",
          "progress/index.html", "support/index.html",
-         "reviews/index.html", "publish/index.html"]
+         "reviews/index.html", "publish/index.html",
+         "privacy/index.html", "terms/index.html", "contact/index.html"]
 
 # One or more consecutive product-section links, each on its own line. The
 # alternation is closed on purpose: a run is only a run if every link in it is a
@@ -152,6 +153,11 @@ def add_holo(s):
 # THE FOOTER ROW. The links that left the menu, just above the copyright line of
 # every page this module patches. Rebuilt each time, so it cannot drift.
 FOOT_MORE = re.compile(r'\n?[ \t]*<nav class="foot-more"[^>]*>.*?</nav>', re.S)
+# Sitewide privacy, terms and contact. Inserted on every page this module
+# patches, except Endorsed: another change owns that landing and its practice
+# pages, and a footer edit there would collide with it.
+LEGAL = (("/privacy/", "Privacy"), ("/terms/", "Terms"), ("/contact/", "Contact"))
+FOOT_LEGAL = re.compile(r'\n?[ \t]*<nav class="foot-legal"[^>]*>.*?</nav>', re.S)
 
 
 def foot_more(s):
@@ -164,6 +170,21 @@ def foot_more(s):
     indent = s[line_start:i]
     return (s[:line_start] + '%s<nav class="foot-more" aria-label="More from Carrier Press">'
             '<span>More from Carrier Press</span>%s</nav>\n' % (indent, links) + s[line_start:])
+
+
+def foot_legal(s, path):
+    """Privacy, terms and contact, in the site footer. Skips Endorsed pages."""
+    s = FOOT_LEGAL.sub("", s)
+    if "endorsed" in pathlib.Path(path).as_posix().split("/"):
+        return s
+    i = s.find('<div class="colophon">', s.find('<footer class="site-foot">'))
+    if s.find('<footer class="site-foot">') < 0 or i < 0:
+        return s
+    links = "".join('<a href="%s">%s</a>' % pair for pair in LEGAL)
+    line_start = s.rfind("\n", 0, i) + 1
+    indent = s[line_start:i]
+    return (s[:line_start] + '%s<nav class="foot-legal" aria-label="Privacy, terms and contact">%s</nav>\n'
+            % (indent, links) + s[line_start:])
 
 
 # THE SEASON. While a season is on (home_data.SEASON_KEY, from the date), every
@@ -218,6 +239,7 @@ def patch(path):
     out = add_toggle(out)
     out = add_holo(out)
     out = foot_more(out)
+    out = foot_legal(out, path)
     out = season(out, path)
     if out != s:
         p.write_text(out, encoding="utf-8")

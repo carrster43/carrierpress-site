@@ -1669,7 +1669,10 @@ def _landing_pages():
         parts = f.parent.parts
         if not parts:
             continue                      # the homepage, listed first on its own
-        if (parts[0] in _SKIP_TOP or "privacy" in parts or "app" in parts
+        # App privacy policies live at /<slug>/privacy/ and stay out of the
+        # sitemap. The sitewide /privacy/ page is a directory of its own and
+        # should be listed.
+        if (parts[0] in _SKIP_TOP or "privacy" in parts[1:] or "app" in parts
                 or any(p.startswith(".") for p in parts)):
             continue
         if parts[0] == "play" and not play_data.ITCH_URL:

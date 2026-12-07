@@ -51,6 +51,15 @@ ONLY = {a for a in sys.argv[1:] if not a.startswith("--")}
 # Hand-written. Never regenerate these.
 PROTECTED = {"flare", "planfinder"}
 
+# Rewritten in the published HTML on 2026-12-07 so each page describes the web
+# app and says the iPhone app is not out. The copy in this file and in
+# privacy_content.py is older and still talks about the iPhone app as if it
+# were on sale. Regenerating these, even with --force, would put that back.
+WEB_REVISED = {
+    "boatready", "cancelled", "cast", "conceptionzodiac",
+    "endorsed", "quiet", "vetpocket", "whoserves",
+}
+
 UPDATED = "2 October 2026"
 # Per-app override, for a page written after the batch above. An entry sets
 # `updated=` only when its copy was actually written on a different day; a
@@ -536,6 +545,9 @@ def main():
                 fh.write(folds.stub(slug, f"/{folds.host(slug)}/privacy/", "privacy"))
             written.append(f"{slug}/privacy/  ->  stub to /{folds.host(slug)}/privacy/")
             continue
+        if slug in WEB_REVISED and os.path.exists(out):
+            skipped.append(slug)
+            continue
         if os.path.exists(out) and not FORCE:
             skipped.append(slug)
             continue
@@ -570,7 +582,10 @@ def main():
     for w in written:
         print(f"wrote  {w}")
     for s in skipped:
-        print(f"kept   {s}/privacy/ (exists; --force to rewrite)")
+        if s in WEB_REVISED:
+            print(f"kept   {s}/privacy/ (web revision of 2026-12-07; not regenerated)")
+        else:
+            print(f"kept   {s}/privacy/ (exists; --force to rewrite)")
     print(f"\n{len(written)} written, {len(skipped)} kept")
 
 

@@ -138,50 +138,24 @@
 <main id="main">
 
 <section class="lp-hero" style="--accent:#3A5A40"><div class="wrap lp-hero-in"><div>
-<div class="lp-id"><img class="lp-icon" src="/apps/icons/permitpath.webp" alt="" width="72" height="72"><div><span class="lp-name">Permit Path</span><span class="lp-status">Coming soon</span></div></div>
+<div class="lp-id"><img class="lp-icon" src="/apps/icons/permitpath.webp" alt="" width="72" height="72"><div><span class="lp-name">Permit Path</span><a class="lp-status" href="/apps/whoserves/" style="color:#fff;text-decoration:underline">Moved into Who Serves</a></div></div>
 <h1>Permit Path</h1>
 <p class="lp-blurb">Per-jurisdiction permit checklists, department by department tracking, and a timeline built from what actually happened rather than what was promised.</p>
-<div class="lp-cta"><a class="lp-btn hero" href="#waitlist">Join the waiting list<small>One email when it launches</small></a></div>
-<p class="lp-price">$48.99 per application<span>Free to the person using it. The organisation pays.</span></p>
+<div class="lp-cta"><a class="lp-btn hero" href="/apps/whoserves/">Moved into Who Serves<small>Permit checklists live in Who Serves</small></a></div>
 <div class="lp-more"><span><a href="/support/">Support the build</a> <small>Gumroad, PayPal or Ethereum</small></span></div>
 </div>
 </div></section>
 <section class="wrap lp">
-<section id="waitlist" class="lp-wait" aria-labelledby="h-wait">
-<h2 class="lp-h2" id="h-wait">On the way</h2>
-<p>Permit Path is on its way. Leave an email and you get one message, the day it opens. Nothing before it.</p>
-<form class="lp-wait-form" action="https://assets.mailerlite.com/jsonp/2504319/forms/201729201809654833/subscribe" method="post">
-<label for="wl-email">Email address</label>
-<div class="lp-wait-row"><input id="wl-email" type="email" name="fields[email]" required autocomplete="email" placeholder="you@example.com">
-<input type="hidden" name="fields[app]" value="permitpath">
-<input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true">
-<button type="submit">Join the waiting list</button></div>
-<p class="lp-wait-msg" role="status" aria-live="polite"></p>
-</form>
-
-<p class="lp-wait-pre">Want to help it along? <a href="/support/">Support the build</a> by Gumroad, PayPal or Ethereum.</p>
-<p class="fine">The list is kept by MailerLite, the mailing service Carrier Press uses. It holds your
-email and the name of this app, nothing else. One click unsubscribes you.</p>
-</section>
-<script>
-(function(){var f=document.querySelector('.lp-wait-form');if(!f||!window.fetch)return;
-f.addEventListener('submit',function(ev){ev.preventDefault();var m=f.querySelector('.lp-wait-msg'),b=f.querySelector('button');
-b.disabled=true;m.textContent='Adding you to the list.';
-fetch(f.action,{method:'POST',body:new FormData(f)}).then(function(r){return r.json()}).then(function(j){
-if(j&&j.success){m.textContent='You are on the list. Check your inbox to confirm.';f.querySelector('input[type=email]').value='';}
-else{m.textContent='That did not go through. Check the address and try again.';b.disabled=false;}
-}).catch(function(){m.textContent='That did not go through. Please try again in a moment.';b.disabled=false;});});})();
-</script>
-
-<div class="lp-split"><div class="lp-box"><h2>Try it</h2><p>The checklist for your jurisdiction is free to read before you file anything.</p></div></div>
-<div class="lp-tip"><p><strong>Support the build.</strong> Every app here is made by Carrier Labs LLC, with no investors. A tip helps pay for the time that brings this one to you.</p><p><a class="lp-btn" href="/support/">Leave a tip<small>Gumroad, PayPal or Ethereum, from $3</small></a></p><p class="fine">A tip buys nothing and unlocks nothing. It is a payment to Jeffrey L. Carrier, not a donation to a charity, and it is not tax-deductible.</p></div>
-<p class="lp-next">While you wait, <a href="/apps/">see the apps ready in your browser today</a>, or hear the opening of any book in <a href="/cast/app/">Cast</a>. Every Friday, <a href="/sprout/">Sprout</a> brings what is new.</p>
+<section class="lp-wait" aria-labelledby="h-moved"><h2 class="lp-h2" id="h-moved">Moved into Who Serves</h2><p>Permit Path is not a separate app on the way. Its permit checklists are in <a href="/apps/whoserves/">Who Serves</a>.</p></section>
+<div class="lp-tip"><p><strong>Support the build.</strong> Every app here is made by Carrier Labs LLC, with no investors. A tip says thank you and helps pay for the time behind the next update, and the next app.</p><p><a class="lp-btn" href="/support/">Leave a tip<small>Gumroad, PayPal or Ethereum, from $3</small></a></p><p class="fine">A tip buys nothing and unlocks nothing. It is a payment to Jeffrey L. Carrier, not a donation to a charity, and it is not tax-deductible.</p></div>
+<p class="lp-next">More to open: <a href="/apps/">every app and price</a>, and in <a href="/cast/app/">Cast</a>, the opening of any book before you buy. Every Friday, <a href="/sprout/">Sprout</a> brings what is new.</p>
 <div class="lp-foot"><a href="/apps/">All apps and prices</a><a href="/support/">Support the build</a><a href="/permitpath/">Support</a><a href="/permitpath/privacy/">Privacy</a></div>
 </section>
 </main>
 <footer class="site-foot">
   <div class="wrap">
     <nav class="foot-more" aria-label="More from Carrier Press"><span>More from Carrier Press</span><a href="/shop/">Shop</a><a href="/guides/">Reader's guides</a><a href="/apps/">Apps</a><a href="/labs/">Labs</a><a href="/progress/">Progress</a><a href="/reviews/">Reviews</a><a href="/support/">Support</a><a href="https://carrierlabs.org/">Cast</a></nav>
+    <nav class="foot-legal" aria-label="Privacy, terms and contact"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a></nav>
     <div class="colophon">
       <span>&copy; 2026 Carrier Labs LLC. All rights reserved.</span>
       <span><a href="/">Carrier Press LLC</a>, Diamondhead, Mississippi.</span>
