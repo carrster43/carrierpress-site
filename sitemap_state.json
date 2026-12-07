@@ -1164,8 +1164,8 @@
     "sha256": "ebf8e9a44a0e6542a9308a2b24802f67b7055c834dbf8f97d11b1d25a1f9c3a0"
   },
   "/permitpath/": {
-    "lastmod": "2026-11-28",
-    "sha256": "5685c7d7912389950382a577376ff756fb2b038314abe8e7c1ea4ac86a0f84ee"
+    "lastmod": "2026-12-07",
+    "sha256": "5e931ef5668eff91f4635504c9bf3c89ac53e242738c13c7a90ba0ea3d5accf6"
   },
   "/pick/": {
     "lastmod": "2026-12-07",
@@ -1596,20 +1596,20 @@
     "sha256": "00400bb6a1e57fe936c71ecdb1d623d52647211ceb3d4138b961f3eaf7bb43e1"
   },
   "/sprout/": {
-    "lastmod": "2026-12-04",
-    "sha256": "72f96bbd80b46d6d8442c45cc57948b6c3130e48f749ca59b4e7cd932dca97f3"
+    "lastmod": "2026-12-07",
+    "sha256": "18ede8562925620e2c35891be21a4f56fd17828b2ab95bf7279615e1e705c0d7"
   },
   "/sprout/1/": {
-    "lastmod": "2026-11-27",
-    "sha256": "1392fdde9d2d16be1a8a36527fbc811fcfadcd4ef8e26a042be8bc83b39ca5bc"
+    "lastmod": "2026-12-07",
+    "sha256": "786b30819bd30b1a0bc76ddfd84d1d6518e7a98e55119b4a7d7b7b28a7f3947c"
   },
   "/sprout/2/": {
-    "lastmod": "2026-12-04",
-    "sha256": "13865c02505d77fbab407142b1c299f885ba663573ea5a85c83664ac58a4e683"
+    "lastmod": "2026-12-07",
+    "sha256": "f2b859e08ff482a72d2268fb02e7bd65f0641204d2853189ac5b1a82cde5382d"
   },
   "/sprout/3/": {
-    "lastmod": "2026-12-04",
-    "sha256": "3d20fdbc15817a0769dd0899cd8407d9c476e107f2728153bdbdabcb3b710031"
+    "lastmod": "2026-12-07",
+    "sha256": "7ec5c316bb02a81153a25a2f526e80e1322d7bb7a7dee86fead93b2d35bc63ec"
   },
   "/stuck/": {
     "lastmod": "2026-11-28",

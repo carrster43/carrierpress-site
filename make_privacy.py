@@ -152,6 +152,11 @@ APPS = {}
 NO_ACCOUNT = {
     "boatready", "cancelled", "cast", "channelmarks", "conceptionzodiac",
     "downpour", "whoserves", "nightwatch", "quiet", "spellbright",
+    # Permit Path, 2026-12-07: folded into Who Serves. The page no longer
+    # describes a sign-in, so "On your phone" would be a claim the rewrite
+    # removed. Not WEB_REVISED: that list skips regeneration, and this entry
+    # is the source the page is generated from.
+    "permitpath",
 }
 
 SIGNIN_ON_PHONE = """
@@ -185,7 +190,9 @@ unless you send it, and the app is not told whether you did.</p>
 
 # Web-only apps: no App Store rating sheet, so the section above would be false.
 # Their own body says how the support link works in a browser.
-NO_RATING_SECTION = {"downpour", "spellbright"}
+# Permit Path, 2026-12-07: same reason as NO_ACCOUNT. The rating section would
+# put the App Store prompt back onto a page that no longer describes one.
+NO_RATING_SECTION = {"downpour", "spellbright", "permitpath"}
 
 # The bulk of the copy lives in privacy_content.py so this file stays small
 # enough to review as a generator rather than as a document. Entries defined
