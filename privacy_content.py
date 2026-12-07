@@ -1841,59 +1841,30 @@ have, save it elsewhere before you delete.</p>
 )
 
 # ── Permit Path ─────────────────────────────────────────────────────────────
-# tables: profiles jurisdictions permit_types requirements applications
-# application_steps. No model call.
+# Rewritten 7 December 2026. Permit Path has moved into Who Serves and no
+# longer collects anything on its own. The old note (profiles, jurisdictions,
+# permit_types, requirements, applications, application_steps) described the
+# standalone app this page used to document.
 APPS["permitpath"] = dict(
-    updated="2 October 2026",
+    updated="7 December 2026",
     name="Permit Path",
-    summary="What Permit Path keeps about your permit applications, and why it never contacts a department for you.",
+    summary="Permit Path no longer collects anything on its own. The Who Serves privacy policy now applies.",
     body="""
-<p>Permit Path tracks a building permit across the departments that have to touch
-it, and builds a timeline from what actually happened. This policy explains what is
-kept.</p>
+<p>Permit Path has moved into Who Serves. Permit Path no longer collects
+anything on its own. The
+<a href="/whoserves/privacy/">Who Serves privacy policy</a> now applies.</p>
 
-<h2>It never files anything and never contacts a department</h2>
+<p>Use Who Serves in your browser at
+<a href="/whoserves/app/">carrierpress.com/whoserves/app</a>. Help is on the
+<a href="/whoserves/">Who Serves support page</a>.</p>
 
-<p>Permit Path is a record of your own application, kept by you. It does not submit
-forms, does not email a plans examiner and has no connection to any municipal
-system. Nothing you enter is sent to a jurisdiction, and no jurisdiction can see
-your account.</p>
+<h2>Permit checklists in Who Serves</h2>
 
-<h2>What is stored</h2>
-
-<ul>
-  <li><strong>Your email address.</strong></li>
-  <li><strong>Each application</strong>: the property it concerns, the permit type,
-  the jurisdiction, and the reference number if you have one.</li>
-  <li><strong>Each step</strong>: which department, what was required, what you
-  submitted and what came back, with dates.</li>
-</ul>
-
-<h2>A note on the property address</h2>
-
-<p>A permit is about a place. If you enter the address of a job, you are storing a
-location, and where it is somebody else's property you are storing a fact about
-them. We do not look it up, do not enrich it against any other source, and do not
-sell or share it.</p>
-
-<h2>What is not stored</h2>
-
-<p>No password, because there is not one. Signing in is by a code sent to your
-email address. No licence number, no contractor bond details, no drawings unless
-you choose to note them, and no payment details.</p>
-
-<h2>Who else is involved</h2>
-
-<p><strong>Supabase</strong> hosts the database and sends the sign in codes.
-Nothing is sent to a language model or to any other company. <strong>This app has
-no in-app purchase</strong>, so there is no payment or subscription information
-about you for anyone to hold.</p>
-
-<h2>Deleting it</h2>
-
-<p>Deleting your account removes your profile and every application and step,
-immediately and unrecoverably. A permit timeline can matter long after the work is
-done, so export one you may need before you delete it.</p>
+<p>For an address in Volusia County, Florida, the web version can show a
+building permit checklist. The boxes you tick and the two dates you may enter
+(when the permit issued, and the last inspection that passed) are kept in your
+browser's own storage for this site and are never sent anywhere, not to us and
+not to Google. Clearing site data removes them.</p>
 """,
 )
 

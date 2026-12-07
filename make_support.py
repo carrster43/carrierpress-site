@@ -44,6 +44,7 @@ build is a check that can be run in CI and mean something.
 """
 import html, pathlib, sys, datetime, re
 
+import check_links
 import folds
 import make_app_og
 import page_ld
@@ -151,6 +152,10 @@ UPDATED_OVERRIDE = {
     "quiet": "28 November 2026",
     "vetpocket": "28 November 2026",
     "whoserves": "28 November 2026",
+    # Permit Path rewritten 2026-12-07: folded into Who Serves. These stay
+    # written pages. It is not in folds.FOLDED, which would replace them with
+    # redirect stubs.
+    "permitpath": "7 December 2026",
 }
 
 HEAD = """<!doctype html>
@@ -274,9 +279,13 @@ def build(slug):
         target = href.strip("/")
         if not target:
             continue
-        # The app itself is served by the gate (AppGate), never by Pages, so
-        # its own /<slug>/app/ link is real even though no file sits here.
-        if target == f"{slug}/app" or target.startswith(f"{slug}/app/"):
+        # Web apps are served by the gate (AppGate), never by Pages, so a
+        # /<slug>/app/ link is real even though no file sits here. That used
+        # to exempt only this page's own app. Permit Path's page points at
+        # Who Serves' app, the same kind of URL, and check_links.GATED already
+        # allows every gated path. Use that list so the two checks agree.
+        if (target.startswith(check_links.GATED)
+                or target == f"{slug}/app" or target.startswith(f"{slug}/app/")):
             continue
         if not (pathlib.Path(target).exists() or pathlib.Path(target, "index.html").exists()):
             return None, f"{slug}: body links to {href}, which does not exist"
