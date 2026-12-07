@@ -110,7 +110,7 @@ WEB = {
     "endorsed": dict(web="/endorsed/app/", buy=GUMROAD + "endorsed",
                     buy_price="$4.99 a month or $49.99 a year", sub=True,
                     buy_label="Get beta access",
-                    buy_note="$4.99 a month or $49.99 a year, license key by email",
+                    buy_note="License key by email",
                     page_price="Beta access: $4.99 a month or $49.99 a year",
                     price_note="Renews until you cancel in your Gumroad library, "
                                "or pay $29.99 once with nothing to renew.",
