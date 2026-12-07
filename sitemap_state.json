@@ -5,7 +5,7 @@
   },
   "/apps/": {
     "lastmod": "2026-12-07",
-    "sha256": "2b08094651093f6c4245acbed9646b4c335eb9de2204fc724b191b1310fd2141"
+    "sha256": "436e92b648e5fbb647e36fe7b45dc253d802c3d1d428b52c3cd5524215e3a03b"
   },
   "/apps/bench/": {
     "lastmod": "2026-11-30",
@@ -241,7 +241,7 @@
   },
   "/apps/permitpath/": {
     "lastmod": "2026-12-07",
-    "sha256": "cc502162210469d529ab960d103d9efaa9c83de29019e8c2bc4d00349fc179cc"
+    "sha256": "318f3c22a4ee713671d9e869b9ee624a7164f80798dcc56308e41cad47c18f6e"
   },
   "/apps/pillproof/": {
     "lastmod": "2026-11-28",
