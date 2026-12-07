@@ -8,12 +8,12 @@
     "sha256": "436e92b648e5fbb647e36fe7b45dc253d802c3d1d428b52c3cd5524215e3a03b"
   },
   "/apps/bench/": {
-    "lastmod": "2026-11-30",
-    "sha256": "29b7985b369d18c42a4c882becc3a2d97502d47de9766fbf3366cde4250d16e9"
+    "lastmod": "2026-12-07",
+    "sha256": "bc2b10c8218d4ceee2967e6547fe01db7f89dc50184dd76ecc56a750ff79dc01"
   },
   "/apps/boatready/": {
-    "lastmod": "2026-11-28",
-    "sha256": "d64cbfd3c7c1e2262e782b7af746d8ee5323971d922833b1a1762294d3c2fd1c"
+    "lastmod": "2026-12-07",
+    "sha256": "ec7b16d2413f020976a8423bb8270a2852e4b7ec649a879c8b4028d931911793"
   },
   "/apps/boatready/requirements/": {
     "lastmod": "2026-12-07",
@@ -40,8 +40,8 @@
     "sha256": "48d009f4bb58ba7798fcdc0ed3304a74dd8d3b976f4fd90a9bc129ff3ad07de9"
   },
   "/apps/cancelled/": {
-    "lastmod": "2026-11-28",
-    "sha256": "251d13f61c9ae0e998719624d2d0f119f79c0a7569098ed97cffc4aa8809d96c"
+    "lastmod": "2026-12-07",
+    "sha256": "79bf836623bbb877318a111d76de72bed2e3b99a632fc6e2a97cf80d6bf382b7"
   },
   "/apps/cancelled/help/": {
     "lastmod": "2026-12-07",
@@ -60,8 +60,8 @@
     "sha256": "ee2f202cd009feb8089525f6a195f144d89c96f7adda15cb147eb3e949fcf79a"
   },
   "/apps/cast/": {
-    "lastmod": "2026-11-28",
-    "sha256": "28a6b4e951db00fb3482ca77dbeae29a44ca0ba8d7d8db5a81e86a8617a29a80"
+    "lastmod": "2026-12-07",
+    "sha256": "a1e6d35a244a8310c0cc9b78131e32d943dfb4fb82b1a629f6a9d962aefb24dc"
   },
   "/apps/cast/help/": {
     "lastmod": "2026-12-07",
@@ -80,16 +80,16 @@
     "sha256": "e47707ddd2b2747ae34001c96b17ac449b6c918bfe4fc1e1b8481735cfb16d7f"
   },
   "/apps/conceptionzodiac/": {
-    "lastmod": "2026-11-28",
-    "sha256": "83fc7921e1a4912bddfe1be7bd92f70f707dd7c901602bdc31d1f6ec47918347"
+    "lastmod": "2026-12-07",
+    "sha256": "d9b3bda5f456b959c9eb20c910d8157521083b5ad41b433805560b0dd7bf4ee1"
   },
   "/apps/crosscheck/": {
-    "lastmod": "2026-11-28",
-    "sha256": "d4d866d991fda24fbc473c36234e077b2e7fe0fddf193e5d606e560f30c04641"
+    "lastmod": "2026-12-07",
+    "sha256": "0ba42c0b4a303496f2e730ebf9b9b2acc529515f7543212f800d9c32219bda0a"
   },
   "/apps/downpour/": {
-    "lastmod": "2026-11-30",
-    "sha256": "7d40f08030ecfdbfac2749be63cc2d8a7c54d1c6fcdfe9ea057e9cd02310508e"
+    "lastmod": "2026-12-07",
+    "sha256": "c7b8183696743a5bb9ac96384468e0cd3bc9ed145326650475f31260da2ea58f"
   },
   "/apps/endorsed/": {
     "lastmod": "2026-12-07",
@@ -176,32 +176,32 @@
     "sha256": "7095dd8a6723d56f5bea73a55e684132b25ede7aa1b7043f8d6ae9eab13dec5e"
   },
   "/apps/firstday/": {
-    "lastmod": "2026-11-28",
-    "sha256": "d7e6f02ff678f8a6a85eff455f4cca7e0486116fb6d6f271945be060d86af455"
+    "lastmod": "2026-12-07",
+    "sha256": "58d6de7d57d60217cb969843c6d9f316e5dc1047b41fae511c35411c8ea49a28"
   },
   "/apps/flare/": {
-    "lastmod": "2026-11-28",
-    "sha256": "e3e0512680ba336ae4447a411edc046d0f63706bc66995b596c886bc87a3732d"
+    "lastmod": "2026-12-07",
+    "sha256": "7c4aef15684d2577fd93beec373598b5bd180f140a9f2cb1bab52c9c9ba24bba"
   },
   "/apps/fluenthour/": {
-    "lastmod": "2026-11-28",
-    "sha256": "0bc816162d393ed2ad6897bdb4428f5554a948aacf93a37e14ea0660a1ebdf01"
+    "lastmod": "2026-12-07",
+    "sha256": "7b9ad3ae87f5fd57a56c5fc31ff43bdd0ff6cebd5ed92f0be11ed00305eaae86"
   },
   "/apps/gedcompletion/": {
-    "lastmod": "2026-11-28",
-    "sha256": "ad7f7fa0ea94aaac6665d7e079c8ed046775e15b0e1bbc7f92d68f05e0bff84a"
+    "lastmod": "2026-12-07",
+    "sha256": "0f8578463eb622d8289c4acf18f28b3aec2fcab93794aa98942b6aec3b1c8efc"
   },
   "/apps/handoff/": {
-    "lastmod": "2026-11-28",
-    "sha256": "b9de30908e17bc80bd90f0c7d45b6216b3725b99c3b05bd982c8da9ac0fbdceb"
+    "lastmod": "2026-12-07",
+    "sha256": "2d61d6d2cdf82bde4bdf3b1e123908c1b4d7b4fec907d7ee25965223c38f68c0"
   },
   "/apps/homeroom/": {
-    "lastmod": "2026-11-28",
-    "sha256": "cc519acd66be4e5925c760938d1ef6a27f0b428f7c8ea3da54a8573b7e9cf610"
+    "lastmod": "2026-12-07",
+    "sha256": "4563d00465cdf2984613b2234e5a3d4bfcf4db3ad00932f653f050c9939ce6b9"
   },
   "/apps/pantry/": {
-    "lastmod": "2026-11-29",
-    "sha256": "bbdb3c6af3f518432a339dd23fb22c03d43246ceeb8d6c328ab669ffcfce114f"
+    "lastmod": "2026-12-07",
+    "sha256": "b3811dd4f62cc5b422b4df6d6fb034b590ac606e815e0c00c0706dd148c2beb9"
   },
   "/apps/pantry/help/": {
     "lastmod": "2026-12-07",
@@ -220,8 +220,8 @@
     "sha256": "b830421c6dd05b2cd36e35ad67d13c1423907e7b1b4cfb6b6557b6aa165294cd"
   },
   "/apps/papertrail/": {
-    "lastmod": "2026-11-29",
-    "sha256": "9c245fe1a8b1139e623b8434a5d45eb25891ae1a1fa1750a2bb8e0365eae7f45"
+    "lastmod": "2026-12-07",
+    "sha256": "6da958148b8e49bf60b48bde76708b27b185cceb551245c527f7cc7d0eac6573"
   },
   "/apps/papertrail/help/": {
     "lastmod": "2026-12-07",
@@ -244,20 +244,20 @@
     "sha256": "318f3c22a4ee713671d9e869b9ee624a7164f80798dcc56308e41cad47c18f6e"
   },
   "/apps/pillproof/": {
-    "lastmod": "2026-11-28",
-    "sha256": "2b679ebc2cd4d998c69b7f74677310460ccd544605c07e6b8036ba863aebebb1"
+    "lastmod": "2026-12-07",
+    "sha256": "1a0d0b923538410397b364c241e04f41266f548d5441118f945003a7ac643f40"
   },
   "/apps/planfinder/": {
-    "lastmod": "2026-11-28",
-    "sha256": "ea83528a5b83b4d85f8d2192b71e45969454901361d8812b0df31b8c838d0f00"
+    "lastmod": "2026-12-07",
+    "sha256": "00798a207a8d0be105f47e7a4bc132406ac082c925bd9fd560532e558d0c8604"
   },
   "/apps/potluck/": {
-    "lastmod": "2026-11-28",
-    "sha256": "45bfad2a7fedef9650c58b0d3cc20b8927d49338d681b5151efc1659877fe03c"
+    "lastmod": "2026-12-07",
+    "sha256": "27373f0b617fd2e994bf324e5d88143aa47037337b14f98c4f49abf3038ee6fe"
   },
   "/apps/quiet/": {
-    "lastmod": "2026-11-29",
-    "sha256": "c68521c229b7ece47cef1bf2b95437bb7dbdfe14b7c9857a661c416cf5009ceb"
+    "lastmod": "2026-12-07",
+    "sha256": "ecbb8d4fad1495fdc83f21222acb0dc13a673f3f8186fa8471f82f466effe1e9"
   },
   "/apps/quiet/help/": {
     "lastmod": "2026-12-07",
@@ -296,28 +296,28 @@
     "sha256": "d30b7ff54942561f1362d642abfa2fadd9b7399d6f26fce27ee84df802b31cb2"
   },
   "/apps/spellbright/": {
-    "lastmod": "2026-11-28",
-    "sha256": "0a1e25560994a621a63c9e06302d0969c043608543469ae71c41f279fbb5bedb"
+    "lastmod": "2026-12-07",
+    "sha256": "709fb9f09352745047e0e347ff42844983a71acb9daa9e6b8fe428d21f479b48"
   },
   "/apps/stuck/": {
-    "lastmod": "2026-12-04",
-    "sha256": "fbca382b7197575e6bb78ede7587fe639f1858361c42ac21638cb78c141e9e74"
+    "lastmod": "2026-12-07",
+    "sha256": "d140f83f94e746815f30c427406e491b102f16f2462a90316da0a979133361c8"
   },
   "/apps/thebinder/": {
-    "lastmod": "2026-11-30",
-    "sha256": "be6e6e11398ab5335b61fd77d232ec7b6648b14ef44bd7cc32dcaa4a85876eff"
+    "lastmod": "2026-12-07",
+    "sha256": "325f15e68ceecdffc2e37e707313a80ac84afb570d448ca6a9ba08967509ec7d"
   },
   "/apps/threshold/": {
-    "lastmod": "2026-11-28",
-    "sha256": "8041613834b88d3625584513486c250aa3ba9c394054887f518dbe209cdf2477"
+    "lastmod": "2026-12-07",
+    "sha256": "8b4f6bdfb2ea300acb24d49eee4b41a4c8baad1d61c8988e7276130ab7eb9c19"
   },
   "/apps/throughthegate/": {
-    "lastmod": "2026-11-28",
-    "sha256": "de4f04beb389a19ebc43fe9301ea7c067b39466613d8be01cf279bf59b36d83e"
+    "lastmod": "2026-12-07",
+    "sha256": "f1e8087bbe7a3b603f9fa4ab6eed361d0055da8b9b5d12c8a68b0a830b6b55d5"
   },
   "/apps/tradedesk/": {
-    "lastmod": "2026-11-29",
-    "sha256": "7fafb53bdbc80f55f2f1de64975579daed402dd117868021f9a9858750b635bc"
+    "lastmod": "2026-12-07",
+    "sha256": "0e6799d95966cf99f8b8ecc4b502953f95557671a68634eb31106204cd38f773"
   },
   "/apps/tradedesk/help/": {
     "lastmod": "2026-12-07",
@@ -336,8 +336,8 @@
     "sha256": "c1a7cf1d0e9588ac4f3dd7ae9eb1c3e768fc55940f633ae255650f20b46f516a"
   },
   "/apps/vetpocket/": {
-    "lastmod": "2026-11-29",
-    "sha256": "a69e75d30dbb1392dafd279daf70a538e9252534981cb9541cf5b6fb2c82b28a"
+    "lastmod": "2026-12-07",
+    "sha256": "11716033943bbd36267b2bc19f2f51ea99f5fdbbfc9886b4323b3596a63d15dc"
   },
   "/apps/vetpocket/help/": {
     "lastmod": "2026-12-07",
@@ -352,12 +352,12 @@
     "sha256": "6c7d3f8e98c3ea946e6b171442da32911e0b96212df01d8434bffa22aadc7c68"
   },
   "/apps/waitlist/": {
-    "lastmod": "2026-11-28",
-    "sha256": "3d4ea1c9db93a0d85b23ae19bfd1e82a17a30be9203e2960a8f9fa24cfa4c69a"
+    "lastmod": "2026-12-07",
+    "sha256": "c94031356074c27c4d81a1dda9096a81e21425a93513baf0c11601cc34b5cd2d"
   },
   "/apps/whoserves/": {
-    "lastmod": "2026-12-04",
-    "sha256": "0d5cac15376857db839cc23d7391f61294a8a608d11b079f22ff122cf96b337c"
+    "lastmod": "2026-12-07",
+    "sha256": "7e86293f53fe1cbc94b21665b06599e201127b427c4a1e473ec82ae10d517893"
   },
   "/audio/": {
     "lastmod": "2026-12-07",
