@@ -158,6 +158,15 @@ UPDATED_OVERRIDE = {
     "permitpath": "7 December 2026",
 }
 
+# Flare's support page is copied from the Flare repo (site/flare/index.html at
+# c2e27df, 8 December 2026) and is not assembled from support_bodies/flare.html.
+# The published page points Privacy at /flare/privacy-ios/ and describes the
+# iPhone app. Rebuilding it here would put the 15 September 2026 article back
+# and link Privacy at /flare/privacy/. The body stays as the record of that
+# older article. Same idea as make_privacy.py's PROTECTED set: a hand-published
+# page is refused, even when this script is asked for that slug alone.
+HAND_PUBLISHED = {"flare"}
+
 HEAD = """<!doctype html>
 <html lang="en">
 <head>
@@ -246,6 +255,11 @@ def build(slug):
     # A folded app (folds.py) is a section of its host now: its support URL,
     # which sits in App Store Connect records, becomes a noindex stub to the
     # host's support page. Its body stays in support_bodies/ as the record.
+    if slug in HAND_PUBLISHED:
+        out = pathlib.Path(slug) / "index.html"
+        if not out.exists():
+            return None, f"{slug}: hand-published support page is missing at {out}"
+        return out, None
     if slug in folds.FOLDED:
         out = pathlib.Path(slug) / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -324,6 +338,9 @@ if __name__ == "__main__":
         out, err = build(s)
         if err:
             bad.append(err)
+        elif s in HAND_PUBLISHED:
+            ok += 1
+            print(f"  kept   {out} (hand-published; not regenerated)")
         else:
             ok += 1
             page_ld.patch(out)   # head-only search metadata (2026-11-20)

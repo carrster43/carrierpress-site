@@ -800,8 +800,12 @@
     "sha256": "5875e43dd357a3eef85e2bf0ba3052c6c5d3420aee112589b6463eaac2f4fd49"
   },
   "/flare/": {
-    "lastmod": "2026-11-28",
-    "sha256": "f205457163d46db23bc341c1a0d9ca46e4cc4000924f4fa78e3ffc3cc3f1b04a"
+    "lastmod": "2026-12-08",
+    "sha256": "409ccd66e3db795f8dbfe97073e750f28b74bbd38e75e19a1a255524ef19058b"
+  },
+  "/flare/support/": {
+    "lastmod": "2026-12-08",
+    "sha256": "84dd52c15762ff17be676d31b0be3706cf16f37ce5b9cb880952a7a25909b82a"
   },
   "/fluenthour/": {
     "lastmod": "2026-11-28",

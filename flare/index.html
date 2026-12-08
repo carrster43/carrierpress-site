@@ -3,22 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<!--
+  Deploy target: carrster43/carrierpress-site
+  Path in that repo: flare/index.html
+  URL after deploy: https://carrierpress.com/flare/
+  This replaces the 15 September 2026 support article at that path.
+  The same article is site/flare/support/index.html for /flare/support/.
+  Do not publish it from the Flare app repository.
+-->
 <title>Flare support</title>
-<meta name="description" content="Help for Flare: what a pattern does and does not mean, why Find patterns is unavailable, what the doctor summary contains, and your account.">
+<meta name="description" content="Help for the Flare iPhone app: what a pattern does and does not mean, what is sent when you ask, subscriptions, and deleting your account.">
 <link rel="canonical" href="https://carrierpress.com/flare/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Flare">
 <meta property="og:title" content="Flare support">
-<meta property="og:description" content="Help for Flare: what a pattern does and does not mean, why Find patterns is unavailable, what the doctor summary contains, and your account.">
+<meta property="og:description" content="Help for the Flare iPhone app: what a pattern does and does not mean, what is sent when you ask, subscriptions, and deleting your account.">
 <meta property="og:url" content="https://carrierpress.com/flare/">
 <meta property="og:image" content="https://carrierpress.com/apps/og/flare.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.png" type="image/png">
 <link rel="stylesheet" href="/styles.css">
 <style>
-/* Scoped here. styles.css is hand edited, shared with the book side of the
-   domain, and has no general prose rules; a utility page is not a reason to
-   add global ones. */
 .policy h2{font-size:1.22rem;font-weight:600;letter-spacing:-.01em;margin:38px 0 12px}
 .policy h3{font-size:1.02rem;font-weight:600;margin:24px 0 8px}
 .policy p{margin:0 0 14px;line-height:1.62}
@@ -27,7 +32,6 @@
 .policy .updated{color:var(--ink-soft);font-size:.95rem;margin-bottom:26px}
 .policy .lede{font-size:1.06rem}
 </style>
-<script type="application/ld+json" data-gen="page_ld">{"@context": "https://schema.org", "@type": "WebPage", "name": "Flare support", "url": "https://carrierpress.com/flare/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Carrier Press", "url": "https://carrierpress.com/"}, "publisher": {"@type": "Organization", "name": "Carrier Press", "url": "https://carrierpress.com/"}, "description": "Help for Flare: what a pattern does and does not mean, why Find patterns is unavailable, what the doctor summary contains, and your account.", "about": {"@type": "SoftwareApplication", "name": "Flare", "url": "https://carrierpress.com/apps/flare/"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -40,7 +44,7 @@
     </a>
     <nav class="nav" aria-label="Main">
       <a class="nav-cta" href="/flare/">Support</a>
-      <a href="/flare/privacy/">Privacy</a>
+      <a href="/flare/privacy-ios/">Privacy</a>
     </nav>
   </div>
 </header>
@@ -48,107 +52,110 @@
 <section><div class="wrap wrap-narrow">
 
 <div class="sec-head">
-  <p class="eyebrow">Flare</p>
+  <p class="eyebrow">Flare on iPhone</p>
   <h1>Flare support</h1>
 </div>
 
 <div class="policy">
 
-<p class="updated">Last updated 15 September 2026.</p>
+<p class="updated">Last updated 3 December 2026.</p>
 
-<p class="lede">Flare is a symptom diary. You record how a day went in about
-thirty seconds, and Flare shows you where things in your own entries appeared
-together, plus a one page summary you can take to an appointment.</p>
+<p class="lede">Flare on iPhone is a symptom diary. You record how a day went, and Flare can
+show you where things in your own entries appeared together, plus a one-page summary you can
+take to an appointment. If you track perimenopause, it can also prepare a short script of what
+to say. If you track a GLP-1 medicine, a Doses tab keeps the dose, your weight, and the changes
+you mark.</p>
 
 <h2>What a pattern means, and what it does not</h2>
 
-<p>Flare reports co-occurrence in your own log and nothing else. It does not
-diagnose, does not identify a cause, does not say whether anything is getting
-better or worse, and does not recommend or discourage any treatment, medication,
-supplement or diet.</p>
+<p>Flare reports co-occurrence in your own log and nothing else. It does not diagnose, does not
+identify a cause, does not say whether anything is getting better or worse, and does not
+recommend or discourage any treatment, medication, supplement, or diet. It does not recommend
+a dose, and it does not name a stage of perimenopause.</p>
 
-<p><strong>Two things appearing near each other in your entries is a place to
-start a conversation, not an answer.</strong> That sentence sits underneath
-every set of findings in the app, and it is attached to them on purpose so that
-findings cannot be shown without it. Each finding also tells you how many of
-your entries it rests on, so you can tell a pattern from a coincidence.</p>
+<p><strong>Two things appearing near each other in your entries is a place to start a
+conversation, not an answer.</strong> That sentence sits underneath every set of findings in
+the app. Each finding also tells you how many of your entries it rests on.</p>
 
 <h2>Why "Find patterns" will not run</h2>
 
-<p>It needs at least seven days logged. Below that the button stays disabled and
-says so, because fewer entries cannot support a pattern and an app that produced
-one anyway would be inventing it.</p>
+<p>It needs at least seven days logged. Below that the button stays disabled, because fewer
+entries cannot support a pattern.</p>
 
-<p>When it does run, the analysis happens on Flare's server rather than on your
-phone, so your entries are sent there to be read: the symptom scores, sleep,
-stress, your food list and the beginning of each note, for up to the last 180
-days, which is worth knowing before you tap it.</p>
+<p>When it does run, nothing is sent until you confirm. Finding patterns reads up to your 180
+most recent days from Supabase, where the diary is stored, and sends them to the Anthropic
+API. Each day includes the symptom scores, hours slept, the stress rating, foods, and the
+first 200 characters of any note. Doses, weight, and your email are not included. The result
+is saved back to your account in Supabase. Anthropic does not use it to train models.</p>
+
+<h2>What to say at an appointment</h2>
+
+<p>On the Report tab, if your condition is perimenopause, "What to say" builds a short script
+from the same kind of confirm. It sends up to 180 days from Supabase to the Anthropic API,
+together with the cycle pattern on your profile. Foods are not included. The script repeats
+what you logged. It is not a clinical assessment and it does not recommend treatment.</p>
 
 <h2>What is in the report</h2>
 
-<p>The Report tab builds one page as a PDF you can share or print: each symptom
-with its average, how many days it was logged and how many of those were at
-seven or above, your mean sleep and stress for the period, and any
-co-occurrences from your most recent run of Patterns.</p>
+<p>The Report tab builds one page as a PDF you can share or print: each symptom with its
+average, how many days it was logged and how many of those were at seven or above, your mean
+sleep and stress for the period, and any co-occurrences from your most recent run of Patterns.
+It says on its face that these are self-reported observations establishing no cause.</p>
 
-<p>It covers every symptom present in your log, not only the ones your current
-condition shows, and says on its face that these are self-reported observations
-establishing no cause.</p>
+<p>The condition you chose decides which symptoms appear on the daily log. Changing it deletes
+nothing you have already recorded.</p>
 
-<p>The condition set on the Account screen decides which symptoms appear on your
-daily log. Four are shared by every condition and the rest change with it, and
-changing it deletes nothing you have already recorded.</p>
+<h2>What this iPhone app does not include</h2>
+
+<p>Filing visit summaries, lab reports, and letters into a checked timeline is not part of the
+iPhone app. The Today, History, Patterns, Report, Doses, and Account tabs are the app.</p>
 
 <h2>Subscription</h2>
 
-<p>Flare is sold as a subscription through your Apple ID. The purchase screen
-inside the app shows the plans and what each one costs, read live from the App
-Store for your country rather than repeated from a web page.</p>
+<p>Flare on iPhone is a subscription through your Apple ID. The purchase screen inside the app
+shows the plans and what each one costs, read live from the App Store. New accounts have 14
+days in the app before that screen appears. That period is not an App Store introductory
+offer. Restore purchase, Terms of Use, and the Privacy Policy are on the purchase screen.</p>
 
 <h3>Managing or cancelling</h3>
 
-<p>A subscription bought through the App Store is managed on your device, not by
-us: <strong>Settings &rsaquo; your name &rsaquo; Subscriptions</strong>.
-Cancelling there stops the renewal and leaves the current period running to its
-end. We cannot cancel it for you and cannot see your payment details.</p>
+<p>A subscription bought through the App Store is managed on your device:
+<strong>Settings &rsaquo; your name &rsaquo; Subscriptions</strong>. Cancelling there stops
+the renewal and leaves the current period running to its end. We cannot cancel it for you and
+cannot see your payment details. A subscription renews until you cancel it there.</p>
 
 <h3>Restoring a purchase</h3>
 
-<p>After a reinstall or a new device, use <strong>Restore purchase</strong> on
-the subscription screen. If it finds nothing, check you are signed in with the
-same Apple ID that bought it before writing in.</p>
+<p>After a reinstall or a new device, use <strong>Restore purchase</strong> on the subscription
+screen. If it finds nothing, check you are signed in with the same Apple ID that bought it.</p>
 
 <h3>Refunds</h3>
 
 <p>Apple is the merchant of record, so refunds are requested from Apple at
 <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
 
-<h2>Deleting your account</h2>
+<h2>Signing in and deleting your account</h2>
 
-<p>From the Account tab, at any time, without asking us. It is immediate and
-permanent: your sign in, your profile, every day you recorded and every pattern
-from them go together, with no backup copy and no restore.</p>
+<p>Signing in is a one-time code emailed to you. From the Account tab you can delete the
+account at any time, without asking us. It is immediate and permanent: your sign-in, your
+profile, every day you recorded, every dose, weight, and change, and every pattern and script
+are deleted together, with no backup copy and no restore.</p>
 
-<p><strong>Deleting the account does not cancel the subscription.</strong> That
-is billed by Apple and nothing in this app can touch it, so cancel it in
-Settings as well. And if you want your diary, share the report before you
-delete.</p>
+<p><strong>Deleting the account does not cancel the subscription.</strong> That is billed by
+Apple. Cancel it in Settings as well. If you want a copy of the diary, share or print the
+report first. The iPhone app has no separate download of the raw log.</p>
 
 <h2>Your data</h2>
 
-<p>What you type into Flare is information about your body, and it is held that
-way. Signing in is a code sent to your email address; there is no password, and
-no name, date of birth, address or insurance detail anywhere in the app. Every
-table checks the signed in account against the owner of the row, so no other
-Flare user can reach your days, and there is no sharing feature, no clinician
-view and no family account. The full policy is at
-<a href="/flare/privacy/">carrierpress.com/flare/privacy</a>.</p>
+<p>What you type into Flare is information about your body. It is stored in Supabase, under
+your account, and another Flare user cannot read it. The full policy is at
+<a href="/flare/privacy-ios/">carrierpress.com/flare/privacy-ios</a>.</p>
 
 <h2>Contact</h2>
 
 <p><a href="mailto:support@carrierpress.com">support@carrierpress.com</a></p>
 
-<p>Every message is read and answered, so a reply may take a few days.</p>
+<p>Every message is read. A reply may take a few days.</p>
 
 <p>Flare is published by Jeffrey L Carrier.</p>
 
@@ -160,7 +167,7 @@ view and no family account. The full policy is at
   <div class="wrap">
     <div class="colophon">
       <span>&copy; 2026 Carrier Labs LLC. All rights reserved.</span>
-      <span><a href="/flare/privacy/">Privacy</a> &middot; <a href="/">Carrier Press</a></span>
+      <span><a href="/flare/privacy-ios/">Privacy</a> &middot; <a href="/">Carrier Press</a></span>
     </div>
   </div>
 </footer>
