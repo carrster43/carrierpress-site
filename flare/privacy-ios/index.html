@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--
+  Deploy target: carrster43/carrierpress-site
+  Path in that repo: flare/privacy-ios/index.html
+  URL after deploy: https://carrierpress.com/flare/privacy-ios/
+  Not live until that file is copied and the site repo is published.
+  Do not publish it from the Flare app repository.
+-->
+<title>Flare privacy policy for iPhone | Carrier Press</title>
+<meta name="description" content="How the Flare iPhone app handles the symptom information you record, where it is stored, and who can see it.">
+<link rel="canonical" href="https://carrierpress.com/flare/privacy-ios/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Carrier Press">
+<meta property="og:title" content="Flare privacy policy for iPhone">
+<meta property="og:description" content="How the Flare iPhone app handles the symptom information you record, where it is stored, and who can see it.">
+<meta property="og:url" content="https://carrierpress.com/flare/privacy-ios/">
+<meta property="og:image" content="https://carrierpress.com/apps/og/flare.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="/styles.css">
+<style>
+.policy h2{font-size:1.22rem;font-weight:600;letter-spacing:-.01em;margin:38px 0 12px}
+.policy p{margin:0 0 14px;line-height:1.62}
+.policy ul{margin:0 0 14px;padding-left:1.1rem}
+.policy li{margin:0 0 10px;line-height:1.62}
+.policy .updated{color:var(--ink-soft);font-size:.95rem;margin-bottom:26px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="/flare/support/">
+      <img class="mark-dark" src="/assets/logo-mark-small.png" alt="" width="34" height="24">
+      <img class="mark-light" src="/assets/logo-mark-light-small.png" alt="" width="34" height="24">
+      <span>Flare</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/flare/support/">Support</a>
+      <a class="nav-cta" href="/flare/privacy-ios/">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section><div class="wrap wrap-narrow">
+
+<div class="sec-head">
+  <p class="eyebrow">Flare on iPhone</p>
+  <h1>Flare privacy policy</h1>
+</div>
+
+<div class="policy">
+
+<p class="updated">Last updated 3 December 2026. This policy is about the iPhone app only.</p>
+
+<p>Flare on iPhone is a symptom diary for chronic conditions and for perimenopause, with a
+Doses section for anyone on a GLP-1 medicine. You record how a day went. When you ask, and only
+after you confirm, Flare can list things that occurred together in that log, or turn the log into
+a short script for an appointment. This page says what the app collects, where that is stored,
+and who else can receive it.</p>
+
+<h2>This is health information, and it is treated that way</h2>
+
+<p>What you type into Flare is information about your body. There is no useful way to soften
+that, so the rest of this page is specific rather than reassuring.</p>
+
+<h2>Your diary is stored in Supabase</h2>
+
+<p>The iPhone app does not keep the health log on the phone. When you save a day, a dose, a
+weight, or a change, that record is stored in our Supabase project, under your account. Signing
+in uses your email address. Supabase sends the one-time sign-in code. The app keeps the sign-in
+session in the iPhone keychain so you stay signed in between launches.</p>
+
+<h2>Finding patterns, or building an appointment script, sends that diary to Anthropic</h2>
+
+<p><strong>This is the part you are least likely to assume, so it is here rather than at the
+bottom.</strong> Flare does not run either of these until you ask, and the app asks you to
+confirm before anything is sent. Your phone sends the request. Supabase reads the rows below
+and sends them to the Anthropic API, which writes the result. The result is saved back to your
+account in Supabase.</p>
+
+<p><strong>Patterns.</strong> Up to your 180 most recent days. Each day includes the date, the
+symptom scores, hours slept, the stress rating, foods you listed, and the first 200 characters
+of any note. Doses, weight, and your email are not included.</p>
+
+<p><strong>Appointment script.</strong> Up to your 180 most recent days, together with the cycle
+pattern saved on your profile. Each day includes the date, the symptom scores, hours slept, the
+stress rating, and the first 200 characters of any note. Foods, doses, weight, and your email
+are not included.</p>
+
+<p>Neither runs until at least seven days are logged. Anthropic processes the request for us and
+does not use it to train models. If you do not want a diary sent to Anthropic, do not use
+Patterns and do not build a script. Logging, history, the report, and Doses all work without
+that.</p>
+
+<h2>What is stored</h2>
+
+<ul>
+  <li><strong>Your email address</strong>, and which condition you chose when you set up.</li>
+  <li><strong>One record per day you fill in:</strong> the severity you gave each symptom on a
+  nought to ten scale, hours slept, a stress rating, any foods you listed, and anything you
+  wrote in the notes field.</li>
+  <li><strong>If you track perimenopause</strong>, the cycle pattern you chose.</li>
+  <li><strong>If you track doses</strong>, the medicine, each dose and the day it started, your
+  weight, and the changes you mark on a day.</li>
+  <li><strong>The patterns Flare generates</strong>, the stretch of dates each one was drawn
+  from, and the appointment scripts it builds.</li>
+  <li><strong>Whether your subscription is active</strong>, and when the current period ends.</li>
+</ul>
+
+<h2>What is not stored</h2>
+
+<p>The app does not ask you to create a password. Signing in is a one-time code sent to your
+email. No name, no date of birth, no address, no phone number, and no insurance or payment
+details. The app has nowhere to put them. Flare on iPhone does not use HealthKit and does not
+read Apple Health. It does not take visit summaries, lab reports, or letters, and it does not
+keep a file of those documents.</p>
+
+<h2>Who can see it</h2>
+
+<p><strong>You, and nobody else using the app.</strong> Every table checks the signed-in account
+against the owner of the row before it returns anything, so another Flare user cannot reach
+your days. There is no sharing feature, no clinician view, and no household or family account.</p>
+
+<ul>
+  <li><strong>Supabase</strong> hosts the database and sends the sign-in codes. It holds the
+  diary and the results described above.</li>
+  <li><strong>Apple</strong> processes the subscription through the App Store. Apple tells us
+  whether a subscription is active. Apple does not receive your diary. A subscription renews
+  until you cancel it in Settings, your name, Subscriptions. Deleting your Flare account does
+  not cancel it.</li>
+  <li><strong>RevenueCat</strong> records that same active or inactive state, and the account
+  id the app is signed in with, so the app knows what to unlock. It receives no symptoms, no
+  notes, and no diary.</li>
+  <li><strong>Anthropic</strong> receives the diary fields described above when, and only when,
+  you confirm Patterns or an appointment script.</li>
+</ul>
+
+<p>That is the complete list of who receives anything you record. The iPhone app contains no
+advertising and no analytics or tracking software. Nothing is sold, and none of it is used to
+train models.</p>
+
+<p>This page is a page on carrierpress.com. A visit to it is counted by Cloudflare Web
+Analytics: the page address, the page you came from, your browser and device type, and how
+long the page took to load. That count sets no cookies, and it does not include anything you
+typed into the app.</p>
+
+<h2>Flare is not medical advice</h2>
+
+<p>A pattern that two things happened near each other is not a finding about your health. Flare
+does not diagnose, treat, or rule anything out, and it does not recommend a dose. The
+appointment script and the doctor summary exist to help you prepare for an appointment, not to
+replace one. If something is getting worse, speak to a clinician.</p>
+
+<h2>Deleting your account</h2>
+
+<p>From the Account tab, at any time, without asking us. It is immediate and permanent.
+Deleting the account deletes the sign-in and, with it, your profile, every day you recorded,
+every dose, weight, and change, and every pattern and script generated from them. Nothing is
+kept for later, and there is no restore. The iPhone app has no separate download of the raw
+log. If you want a copy, share or print the report before you delete.</p>
+
+<p>Cancelling a subscription is separate. It is handled in your Apple subscription settings,
+because Apple owns that relationship rather than us. Terms of Use for the subscription are
+<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple's standard
+licensed-application end user license agreement</a>.</p>
+
+<h2>On your phone</h2>
+
+<p>The app keeps your sign-in in the iPhone keychain, as described above. It also keeps one
+small rating note on the device: how many times something in the app has gone well, the last
+two days that happened, and the app version it last asked on. Nothing you entered is in that
+note, and it never leaves the device. If a rating sheet appears, it is Apple's own sheet.</p>
+
+<p>Contact support opens your mail app with a message addressed to
+<a href="mailto:support@carrierpress.com">support@carrierpress.com</a>. The subject line
+carries the app's name, its version, and your phone's system version. Nothing is sent unless
+you send the message, and the app is not told whether you did.</p>
+
+<h2>Children</h2>
+
+<p>Flare is not directed at children and is not intended for anyone under 18.</p>
+
+<h2>Changes</h2>
+
+<p>Material changes will be announced in the app before they take effect.</p>
+
+<h2>Contact</h2>
+
+<p><a href="mailto:support@carrierpress.com">support@carrierpress.com</a></p>
+
+<p>Flare is published by Jeffrey L Carrier.</p>
+
+</div>
+
+</div></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="colophon">
+      <span>&copy; 2026 Carrier Labs LLC. All rights reserved.</span>
+      <span><a href="/flare/support/">Support</a> &middot; <a href="/">Carrier Press</a></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
