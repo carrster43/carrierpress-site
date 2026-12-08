@@ -86,6 +86,20 @@ class Committed(unittest.TestCase):
             self.assertIn(classics_sale._main_title(self.index[rank][1]), shelf)
             self.assertNotIn(str(rank), self.search)
 
+    def test_a_held_title_is_nowhere_on_sale(self):
+        self.assertTrue(classics_sale.HELD)
+        slugs = set(os.listdir(os.path.join(HERE, "classics")))
+        for n in classics_sale.HELD:
+            self.assertNotIn(str(n), self.sale)
+            self.assertNotIn(n, [row[0] for row in self.search.values()])
+            self.assertFalse(os.path.exists(os.path.join(HERE, "assets", "classics", "%d.jpg" % n)))
+            # No page buys it, and it is still findable as a title we can make.
+            for d in slugs:
+                f = os.path.join(HERE, "classics", d, "index.html")
+                if os.path.isfile(f):
+                    self.assertNotIn("book=lib_%06d" % n, _read("classics", d, "index.html"), d)
+            self.assertIn(n, [rec[0] for rec in self.index.values()])
+
     def test_listing_has_one_card_per_title(self):
         page = _read("classics", "index.html")
         for _, slug, _, _ in self.sale.values():

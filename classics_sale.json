@@ -1099,26 +1099,6 @@
    ]
   },
   {
-   "n": 131,
-   "slug": "at-the-mountains-of-madness",
-   "title": "At the Mountains of Madness",
-   "author": "H. P. Lovecraft",
-   "year": "1936 (serial)",
-   "genre": "horror",
-   "blurb": "A geologist of Miskatonic University breaks his silence to stop a new expedition to the Antarctic. His own team went there to drill for rock. Then their biologist flew west toward a range of mountains higher than any on earth, and his messages stopped. H. P. Lovecraft's great tale of ancient horror beneath the ice. The text as first printed, with a new introduction.",
-   "intro": [
-    "H. P. Lovecraft (1890 to 1937) spent nearly all his life in Providence, Rhode Island, writing stories of cosmic dread for the pulp magazines and thousands of letters to his friends. He wrote At the Mountains of Madness in 1931. It is one of his longest and most ambitious tales, and he had difficulty placing it: it did not reach print until 1936, when it ran as a serial in Astounding Stories in the February, March and April issues, with cuts and changes made by the magazine that Lovecraft greatly disliked.",
-    "The story is told by a geologist of Miskatonic University, the New England university that appears again and again in Lovecraft's fiction. He writes, he tells us at once, because a new and larger expedition is about to set out for the Antarctic, and he must persuade it to turn back. He will have to reveal what he and his companions found there, and he expects not to be believed."
-   ],
-   "edition": "This Reader's Edition gives the text of the novel as it first appeared in print, in the magazine serial of 1936, with its original spelling and punctuation.",
-   "note": "This introduction was written with the assistance of Claude (Anthropic) and checked against the text by Carrier Press.",
-   "blocked": [
-    "CI",
-    "JM",
-    "MX"
-   ]
-  },
-  {
    "n": 133,
    "slug": "carmilla",
    "title": "Carmilla",

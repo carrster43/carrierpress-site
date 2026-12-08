@@ -73,6 +73,11 @@ THUMB_W, THUMB_H = 300, 480
 # after 72 hours. If the gate changes, change these with it.
 DELIVERY = "EPUB, DRM free, delivered by email at once"
 LINK_HOURS = 72
+# Built, but NOT for sale yet: held for a rights check (2026-12-08). The private
+# tool leaves these out of pd/sale.json; this is the second lock, so a refresh
+# that forgets the hold cannot put one on sale. A held title stays in search as
+# a classic we can make. Remove a number only on the author's written yes.
+HELD = {131}
 
 # Only the countries a launch title can be blocked in need a name here (the
 # rights rule: every credited person died by 1945, so only the three longest
@@ -115,6 +120,9 @@ def load():
             _stop("%s is missing while the other sale file exists" % f)
     sale = json.load(open(SALE_JSON, encoding="utf-8"))
     copy = json.load(open(COPY_JSON, encoding="utf-8"))["titles"]
+    held = sorted(n for n in HELD if str(n) in sale or any(t["n"] == n for t in copy))
+    if held:
+        _stop("lib %s is held and must not be on sale (classics_sale.HELD)" % held)
     by_n = {str(t["n"]): t for t in copy}
     if len(by_n) != len(copy):
         _stop("%s lists a lib number twice" % COPY_JSON)
