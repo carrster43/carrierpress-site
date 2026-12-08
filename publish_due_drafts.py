@@ -22,6 +22,7 @@ Two guards, and both STOP rather than publish:
 """
 import datetime, glob, re, sys
 from zoneinfo import ZoneInfo
+import copy_rules
 from _md import front_matter
 
 GRACE_DAYS = 3
@@ -30,7 +31,7 @@ GRACE_DAYS = 3
 # publishing; it never edits the post.
 RULES = [
     (re.compile("[—–]"), "em or en dash"),
-    (re.compile(r"gutenberg", re.I), "names the public-domain source"),
+    (copy_rules.SOURCE_RE, copy_rules.SOURCE_LABEL),
     (re.compile(r"audio ?book", re.I), "says audiobook (Virtual Voice one-way door)"),
     (re.compile(r"best[- ]?sell", re.I), "best seller claim"),
     (re.compile(r"\$\s?\d"), "a price (the site shows no prices)"),

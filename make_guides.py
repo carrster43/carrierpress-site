@@ -45,6 +45,7 @@ import datetime, html, json, pathlib, re
 
 import _md
 import books
+import copy_rules
 import nav
 
 DOMAIN = "carrierpress.com"
@@ -221,7 +222,7 @@ def _write(path, s):
     for bad in ("—", "–", "&mdash;", "&ndash;"):
         if bad in s:
             raise SystemExit("make_guides: a dash reached %s; see the docstring" % path)
-    if re.search(r"gutenberg", s, re.I):
+    if copy_rules.names_source(s):
         raise SystemExit("make_guides: the public domain source is named in %s" % path)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(s, encoding="utf-8")
