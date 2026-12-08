@@ -3923,6 +3923,143 @@ it in Settings.</p>
 )
 
 
+# ── Cast, iPhone-only ────────────────────────────────────────────────────────
+# Published 8 December 2026. StoreKit only: no Gumroad, no license keys, no
+# web checkout. Emitted to /cast/privacy/ios/ by make_privacy.IOS_PAGES.
+# The publisher line (Carrier Labs LLC) is set there, and only for this page.
+# The shared /cast/privacy/ page stays the web policy and is not rewritten.
+APPS["cast-ios"] = dict(
+    name="Cast",
+    updated="8 December 2026",
+    summary="What the Cast iPhone app keeps about you, which is where you are in each book, your listening settings, the books you add and what you have bought, all on your phone.",
+    body="""
+<p>Cast performs books with a narrator and separate voices for the characters.
+It plays the Carrier Press books on its shelf, and EPUB files of your own that
+you add. Books play with no signal, and nothing about what you listen to leaves
+your phone.</p>
+
+<p>This page describes the iPhone app. The web version, at
+<a href="https://carrierpress.com/cast/app/">carrierpress.com/cast/app/</a>,
+is a separate product with its own
+<a href="https://carrierpress.com/cast/privacy/">privacy policy</a>.</p>
+
+<h2>There is no account</h2>
+
+<p><strong>You do not sign in, because there is nothing to sign in to.</strong>
+This app has no database of ours, no cloud sync and no backend.</p>
+
+<h2>The voices are made on your phone</h2>
+
+<p>Cast reads with natural voices generated on your iPhone by an open source
+speech model (Kokoro), or with the iPhone's own voices if you choose them.
+You can also choose to hear a book in one narrator voice, or, on a supported
+iPhone, in your Personal Voice.
+<strong>The text of a book is never sent anywhere to be read aloud.</strong>
+No speech service, no language model online and no server of ours is involved,
+so nobody learns which book you are listening to or how far you got.</p>
+
+<p>The first time you choose the natural voices, Cast asks before it downloads
+the voice model (about 130 MB, once) from GitHub. After that, the voices work
+with no signal.</p>
+
+<p>If you choose Your voice, iPhone asks you to allow Cast to use your
+Personal Voice. That voice stays on this iPhone. Cast does not send it
+anywhere, and it is used only to read the book you are playing.</p>
+
+<h2>Books you add</h2>
+
+<p>When you add an EPUB, Cast reads it on your phone, works out who speaks each
+line, and keeps that prepared script in the app's own storage so the book plays
+again later. The copy of the file it was handed is deleted once it has been
+read. <strong>A book you add is never uploaded</strong>, and we never see its
+title or its text. Tapping Remove deletes it and your place in it.</p>
+
+<h2>What is stored, on your device</h2>
+
+<ul>
+  <li><strong>Where you are in each book</strong>, as a line number and the time
+  you were last there, so a book opens where you left it.</li>
+  <li><strong>Your listening settings</strong>: the reading speed, natural or
+  iPhone voices, the narrator you picked, whether a book plays in one voice,
+  whether you chose Your voice, and whether a short piece of music plays at
+  the start and end of a book.</li>
+  <li><strong>The natural voice model</strong>, once you download it, so the
+  voices work offline.</li>
+  <li><strong>The books you added</strong>, as described above.</li>
+  <li><strong>Natural voice lines already made</strong> for the book you are
+  listening to, and a short list of the next lines to make, so the voices keep
+  going with the screen locked. On the charger, the phone may prepare further
+  lines while Cast is closed. They are replaced as you listen and removed
+  with the book.</li>
+  <li><strong>What you have bought</strong>: which books, and whether your
+  subscription is active and until when, so the app does not have to ask the
+  App Store every time it opens.</li>
+  <li><strong>When the app last asked for a rating</strong>, described
+  below.</li>
+</ul>
+
+<p>That is the whole list. No name, no email address, no location and no
+listening history beyond that one line number and time per book is asked for or
+kept. <strong>None of it is ever uploaded</strong>, because there is nowhere to
+upload it to.</p>
+
+<h2>What Cast connects to</h2>
+
+<ul>
+  <li><strong>The App Store</strong>, to show prices, to buy a book or the
+  subscription, to restore purchases, and at launch to pick up a purchase or
+  renewal it has not seen yet. Apple handles the payment and tells the app only
+  that the purchase exists. We never see your card or your Apple Account.</li>
+  <li><strong>GitHub, once</strong>, to download the natural voice model the
+  first time you choose it. It is an ordinary file download: nothing about you
+  or your books is sent, and after that the voices work offline.</li>
+  <li><strong>Expo's update service</strong>, at launch, to ask whether a
+  newer version of the app's code is ready, which is how fixes reach you
+  between App Store releases. The request carries the app's version, the
+  update it is running and a random number made for this install, which says
+  nothing about who you are or what you listen to.</li>
+</ul>
+
+<p>Like any download, these services see your phone's internet address when
+it connects. The app itself has no analytics, no crash reporting, no advertising and no
+tracking software of any kind.</p>
+
+<h2>The subscription</h2>
+
+<p>Cast: Your own books lets the books you add play in full, monthly or
+yearly, and may begin with a free trial. It renews automatically through your
+Apple Account until you cancel it in your iPhone's Settings, under your Apple
+Account and Subscriptions. Books on the Cast shelf are bought one at a time,
+each a one-time purchase of a license to listen to the full book. Purchases
+are sold by Apple through the App Store, not by us and not on a website.</p>
+
+<h2>Deleting it</h2>
+
+<p>There is no account to close. <strong>Deleting the app removes everything
+above</strong>: your place in every book, your settings and the books you
+added. We hold no copy. If your iPhone backs up to iCloud or a computer, that
+backup includes Cast's data, as it does any app's, and stays under your Apple
+Account. Your purchases are held by Apple rather than by us, so reinstalling
+and tapping Restore purchases brings them back without paying again. Deleting
+the app does not cancel a subscription; cancel it in Settings.</p>
+
+<h2>The rating prompt and Contact support</h2>
+
+<p>After something in the app has gone well, it may now and then ask Apple to
+show the App Store's own rating sheet. So that it asks rarely, it keeps one small
+note on your device: how many times things have gone well, the last two days they
+did, and the app version it last asked on. Nothing you entered is in that note,
+and it never leaves the device. Whatever you choose in the rating sheet is handled
+by Apple.</p>
+
+<p>Contact support opens your own mail app with a message addressed to
+support@carrierpress.com. The subject line carries the app's name, its version
+and your phone's system version, so we know which build you mean. Nothing is sent
+unless you send it, and the app is not told whether you did.</p>
+""",
+)
+
+
 # ── Endorsed ──────────────────────────────────────────────────────────────────
 # Written 2026-10-15 from ~/Projects/Cleared (working name). Facts, from the code:
 #   storage: "progress:<pack>" (lib/storage.ts), "unlocked" (lib/purchases.ts),

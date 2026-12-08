@@ -60,6 +60,18 @@ WEB_REVISED = {
     "endorsed", "quiet", "vetpocket", "whoserves",
 }
 
+# iOS-only policies, keyed by the privacy_content.py entry. They write to
+# <host>/privacy/ios/ and never to <host>/privacy/, so a web page in
+# WEB_REVISED stays as it is. Rewrite just the iPhone page with:
+#   python3 make_privacy.py --force cast-ios
+IOS_PAGES = {
+    "cast-ios": {
+        "host": "cast",
+        "title_suffix": " (iPhone)",
+        "publisher": "Carrier Labs LLC",
+    },
+}
+
 UPDATED = "2 October 2026"
 # Per-app override, for a page written after the batch above. An entry sets
 # `updated=` only when its copy was actually written on a different day; a
@@ -71,14 +83,14 @@ SHELL = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{name} privacy policy | Carrier Press</title>
+<title>{name} privacy policy{title_suffix} | Carrier Press</title>
 <meta name="description" content="{summary}">
-<link rel="canonical" href="https://carrierpress.com/{slug}/privacy/">
+<link rel="canonical" href="https://carrierpress.com/{path}/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Carrier Press">
-<meta property="og:title" content="{name} privacy policy">
+<meta property="og:title" content="{name} privacy policy{title_suffix}">
 <meta property="og:description" content="{summary}">
-<meta property="og:url" content="https://carrierpress.com/{slug}/privacy/">
+<meta property="og:url" content="https://carrierpress.com/{path}/">
 <meta property="og:image" content="{og}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.png" type="image/png">
@@ -105,7 +117,7 @@ SHELL = """<!doctype html>
       <span>{name}</span>
     </a>
     <nav class="nav" aria-label="Main">{support_nav}
-      <a class="nav-cta" href="/{slug}/privacy/">Privacy</a>
+      <a class="nav-cta" href="/{path}/">Privacy</a>
     </nav>
   </div>
 </header>
@@ -114,7 +126,7 @@ SHELL = """<!doctype html>
 
 <div class="sec-head">
   <p class="eyebrow">{name}</p>
-  <h1>{name} privacy policy</h1>
+  <h1>{name} privacy policy{title_suffix}</h1>
 </div>
 
 <div class="policy">
@@ -125,7 +137,7 @@ SHELL = """<!doctype html>
 
 <p><a href="mailto:support@carrierpress.com">support@carrierpress.com</a></p>
 
-<p>{name} is published by Jeffrey L Carrier.</p>
+<p>{name} is published by {publisher}.</p>
 
 </div>
 
@@ -542,9 +554,12 @@ def main():
             sys.exit(f"refusing to generate {slug}: that page is hand written")
         if ONLY and slug not in ONLY:
             continue
-        out_dir = os.path.join(HERE, slug, "privacy")
+        ios = IOS_PAGES.get(slug)
+        host = ios["host"] if ios else slug
+        rel_path = f"{host}/privacy/ios" if ios else f"{slug}/privacy"
+        out_dir = os.path.join(HERE, *rel_path.split("/"))
         out = os.path.join(out_dir, "index.html")
-        if slug in folds.FOLDED:
+        if slug in folds.FOLDED and not ios:
             # The entry above stays in privacy_content.py as the record; the
             # page is a stub to the host's policy, which now covers the section.
             os.makedirs(out_dir, exist_ok=True)
@@ -565,32 +580,38 @@ def main():
         # only when the page exists, for the same reason make_support.py
         # withholds the privacy link: a dead link on a page App Review opens
         # is the defect these pages exist to close.
-        has_support = os.path.exists(os.path.join(HERE, slug, "index.html"))
-        support_nav = f'\n      <a href="/{slug}/">Support</a>' if has_support else ""
-        support_foot = f'<a href="/{slug}/">Support</a> &middot; ' if has_support else ""
+        has_support = os.path.exists(os.path.join(HERE, host, "index.html"))
+        support_nav = f'\n      <a href="/{host}/">Support</a>' if has_support else ""
+        support_foot = f'<a href="/{host}/">Support</a> &middot; ' if has_support else ""
         html = SHELL.format(
             name=app["name"],
-            slug=slug,
-            og=make_app_og.card_url(slug),
+            path=rel_path,
+            title_suffix=ios["title_suffix"] if ios else "",
+            publisher=ios["publisher"] if ios else "Jeffrey L Carrier",
+            og=make_app_og.card_url(host),
             summary=app["summary"],
             updated=app.get("updated", UPDATED),
             body=app["body"],
-            device=("" if slug in NO_ACCOUNT else SIGNIN_ON_PHONE)
-                   + ("" if slug in NO_RATING_SECTION else FEEDBACK_SECTION),
-            home=f"/{slug}/" if has_support else "/",
+            # An iOS-only body already includes its rating and support section
+            # and must not pick up a second copy, or any sign-in boilerplate.
+            device=("" if (ios or slug in NO_ACCOUNT) else SIGNIN_ON_PHONE)
+                   + ("" if (ios or slug in NO_RATING_SECTION) else FEEDBACK_SECTION),
+            home=f"/{host}/" if has_support else "/",
             support_nav=support_nav,
             support_foot=support_foot,
         )
         with open(out, "w", encoding="utf-8") as fh:
             fh.write(html)
         page_ld.patch(out)   # head-only search metadata (2026-11-20)
-        written.append(f"{slug}/privacy/  ->  https://carrierpress.com/{slug}/privacy/")
+        written.append(f"{rel_path}/  ->  https://carrierpress.com/{rel_path}/")
 
     for w in written:
         print(f"wrote  {w}")
     for s in skipped:
         if s in WEB_REVISED:
             print(f"kept   {s}/privacy/ (web revision of 2026-12-07; not regenerated)")
+        elif s in IOS_PAGES:
+            print(f"kept   {IOS_PAGES[s]['host']}/privacy/ios/ (exists; --force to rewrite)")
         else:
             print(f"kept   {s}/privacy/ (exists; --force to rewrite)")
     print(f"\n{len(written)} written, {len(skipped)} kept")
