@@ -1671,10 +1671,11 @@ def _landing_pages():
             continue                      # the homepage, listed first on its own
         # App privacy policies live at /<slug>/privacy/ and stay out of the
         # sitemap. The sitewide /privacy/ page is a directory of its own and
-        # should be listed. /soleledger/privacy-ios/ is the iPhone policy,
-        # reached the same way, so that directory stays out too.
-        if (parts[0] in _SKIP_TOP or "privacy" in parts[1:]
-                or "privacy-ios" in parts[1:] or "app" in parts
+        # should be listed. /<slug>/privacy-ios/ is the same kind of page
+        # (the iPhone policy, reached from the app, not from search).
+        if (parts[0] in _SKIP_TOP
+                or any(p == "privacy" or p.startswith("privacy-") for p in parts[1:])
+                or "app" in parts
                 or any(p.startswith(".") for p in parts)):
             continue
         if parts[0] == "play" and not play_data.ITCH_URL:
