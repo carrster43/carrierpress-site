@@ -941,6 +941,21 @@ section + section{padding-top:10px}
 .ss-sugico{flex:none;width:30px;color:var(--muted)}
 .ss-sug .ss-txt strong{font-weight:500}
 .ss-note{padding:8px 16px 10px;font-family:var(--sans);font-size:.8rem;color:var(--muted)}
+/* A price in the dropdown: classics only (author 2026-12-07). Our own shelf
+   classics show the price of the edition Buy opens; a classic sold direct shows
+   its price and a Buy pill. The row is one link, so the pill is a label, not a
+   second button. */
+.ss-price{margin-left:auto;padding-left:10px;flex:none;font-family:var(--sans);font-size:.82rem;font-weight:600;
+  color:var(--ink-soft);white-space:nowrap}
+.ss-price small{font-size:.74rem;font-weight:500;color:var(--muted)}
+.ss-sale .ss-price{color:var(--ink);font-size:.92rem}
+.ss-buy{flex:none;font-family:var(--sans);font-size:.78rem;font-weight:700;color:#151a33;background:var(--gold);
+  padding:4px 11px;border-radius:999px}
+.ss-sale a:hover .ss-buy,.ss-sale[aria-selected="true"] .ss-buy{background:var(--gold-bright)}
+.ss-more a{display:block;padding:8px 16px 10px;font-family:var(--sans);font-size:.85rem;font-weight:600;color:var(--ink);
+  text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+@media(max-width:460px){.ss-price{display:flex;flex-direction:column;align-items:flex-end;line-height:1.25}
+  .ss-sale .ss-price{font-size:.86rem}.ss-buy{padding:4px 9px}}
 /* /request/ */
 .rq{max-width:640px}
 .rq h1{margin-bottom:4px}
@@ -954,6 +969,11 @@ section + section{padding-top:10px}
 .rq-fmt small{font-size:.8rem;color:var(--muted);line-height:1.35}
 @media(max-width:560px){.rq-fmts{grid-template-columns:1fr}}
 .rq-back{font-family:var(--sans);font-size:.9rem;margin-top:22px}
+.rq-sale{border-left:3px solid var(--gold);padding:6px 0 6px 14px;font-family:var(--sans);font-weight:600}
+.rq-sale a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+/* Reader's Editions on /classics/ (classics_sale.listing_html) */
+.re-list{padding:8px 0 56px}
+.re-list .sec-head{padding-top:40px;border-top:1px solid var(--line)}
 .ss-status{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media(max-width:460px){.site-search{padding-top:16px}#ss-q{font-size:16px;padding:12px 16px 12px 44px}}
 

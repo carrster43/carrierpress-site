@@ -1760,6 +1760,30 @@
    ],
    "pub": "July 23, 2026"
   },
+  "B0HGBH3J7X": {
+   "asof": "December 8, 2026",
+   "formats": [
+    {
+     "asin": "B0HT1FNKZ9",
+     "f": "Paperback",
+     "isbn": "979-8145995190",
+     "pages": 286,
+     "price": "$15.99"
+    },
+    {
+     "asin": "B0HT1S4XXP",
+     "f": "Hardcover",
+     "isbn": "979-8146001449",
+     "pages": 286,
+     "price": "$23.99"
+    },
+    {
+     "asin": "B0HGBH3J7X",
+     "f": "Kindle",
+     "price": "$7.99"
+    }
+   ]
+  },
   "B0HGG934BB": {
    "formats": [
     {

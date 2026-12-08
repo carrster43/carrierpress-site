@@ -38,6 +38,8 @@ GATED = tuple(f"{slug}/app" for slug in ("endorsed", "boatready", "whoserves", "
                                             "thebinder", "firstday", "tradedesk", "pantry", "fluenthour", "homeroom", "stuck", "pillproof",
                                             "handoff", "crosscheck", "spellbright", "potluck", "bench"))
 
+GATE_BUY = "__gate/classics/buy"
+
 
 def check(root="."):
     broken, checked = Counter(), 0
@@ -58,6 +60,11 @@ def check(root="."):
             # The paid web apps are not in this repo: a Cloudflare Worker serves
             # them behind a key (~/Projects/AppGate), so no file exists to find.
             if target.lstrip("/").startswith(GATED):
+                continue
+            # The Buy link on a /classics/<slug>/ page. The same Worker answers
+            # it (country check, then checkout), so no file exists to find.
+            # Exact route only: a mistyped gate path must still fail here.
+            if target.lstrip("/") == GATE_BUY:
                 continue
             base = root if target.startswith("/") else os.path.dirname(page)
             path = os.path.normpath(os.path.join(base, target.lstrip("/")))

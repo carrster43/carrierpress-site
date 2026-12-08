@@ -61,6 +61,12 @@ jobs:
         # control that clean copy still passes. Standard library only.
         run: python3 -m unittest test_copy_rules -v
 
+      - name: The classics on sale agree with themselves
+        # Reads the COMMITTED sale list, search file, pages and thumbnails: every
+        # Buy button names its own book, every search row sits on its own rank,
+        # and no page is left over from a title no longer on sale. Exact checks.
+        run: python3 -m unittest test_classics_sale -v
+
       - name: Support bodies obey the house rules
         # Already written, never run by anything. Catches a price or a trial
         # length in copy, an em dash, a disallowed tag, an unclosed tag, and a

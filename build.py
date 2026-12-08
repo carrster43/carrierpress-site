@@ -12,6 +12,7 @@ import json, html, pathlib, datetime, hashlib
 import nav, play_data
 import home_data as H
 import books as _books
+import classics_sale as _sale
 import merch as _merch
 import weird_data as W
 
@@ -286,11 +287,34 @@ def all_books_html():
     return "\n".join(out)
 
 
+def _search_price(asin):
+    """The price a classics shelf title shows in the search dropdown: the price
+    of the edition its Buy button opens (books.print_edition: hardcover first),
+    named, as formats.json read it off Amazon. "Hardcover $23.99".
+
+    ⛔ SEARCH ONLY, AND THE CLASSICS SHELF ONLY (author 2026-12-07). The
+    2026-11-20 rule, no price on a card, stands everywhere else on the site.
+    This exists because a classic for sale direct shows its price in the same
+    dropdown, and our own editions beside it would otherwise look unpriced.
+    A title with no price in formats.json for that edition stops the build
+    rather than ship a row with a hole in it."""
+    fmt, opens, _ = _books.print_edition(asin)
+    rows = (_books.FORMATS["books"].get(asin) or {}).get("formats", [])
+    # No print edition (one title, Kindle only): Buy opens the catalogue
+    # listing itself, so that is the row to price.
+    row = next((f for f in rows if f.get("asin") == opens and (not fmt or f["f"] == fmt)), None)
+    if not row or not row.get("price"):
+        raise SystemExit(f"search: classics title {asin} has no price in formats.json for the edition "
+                         "its Buy button opens; run make_formats.py")
+    return f'{row["f"]} {row["price"]}'
+
+
 def _search_items():
     """Every product the search box offers: each book (catalogue order) and each
     listed app with a page. [{t, s, k, u, i, x}] = title, subline, kind, url,
     image, and extra words searched but not shown (a book's hook, an app's blurb
-    and search title), so "taxes" finds Books for One."""
+    and search title), so "taxes" finds Books for One. A classics shelf title
+    also carries p, its price (_search_price)."""
     items = []
     for c in CATEGORIES:
         for sec in D["sections"]:
@@ -299,9 +323,12 @@ def _search_items():
             for b in sec["books"]:
                 sub = " · ".join(x for x in (b.get("by"), sec["name"] if sec["name"] != c["label"] else "",
                                             "Coming soon" if b.get("soon") else "") if x)
-                items.append({"t": _books.display_title(b, sec), "s": sub, "k": c["label"],
-                              "u": BOOK_URL[b["a"]], "i": f'/assets/covers/{b["a"]}.jpg',
-                              "x": " ".join(x for x in (b.get("hook"), b.get("note"), sec.get("shelf")) if x)})
+                item = {"t": _books.display_title(b, sec), "s": sub, "k": c["label"],
+                        "u": BOOK_URL[b["a"]], "i": f'/assets/covers/{b["a"]}.jpg',
+                        "x": " ".join(x for x in (b.get("hook"), b.get("note"), sec.get("shelf")) if x)}
+                if sec["id"] == "classics" and not b.get("soon"):
+                    item["p"] = _search_price(b["a"])
+                items.append(item)
     for a in apps_data.LISTED:
         slug = a.get("slug")
         if not slug or not pathlib.Path("apps", slug, "index.html").exists():
@@ -1325,6 +1352,10 @@ def write_category(c):
                             f'Start with weird fiction and cosmic horror, from The King in Yellow.</a></p>'
                             '</div></section>\n', 1)
     if c["slug"] == "classics":
+        # Every Reader's Edition on sale, at /classics/#readers-editions. The
+        # search dropdown's "more" link and every sale page point here.
+        body += "\n" + _sale.listing_html(SALE_TITLES)
+    if c["slug"] == "classics":
         body += ('\n<section aria-label="Free sample"><div class="wrap">'
                  + _magnet.block("classics", "The introduction and two complete stories from the restored, "
                                  "annotated edition, sent to your inbox as EPUB and PDF.")
@@ -1348,6 +1379,12 @@ def write_category(c):
     nav.patch(out)
     return out
 
+
+# READER'S EDITIONS FOR SALE (author 2026-12-07). Built before the category
+# pages because /classics/ lists them, and before the sitemap because
+# _landing_pages() finds each /classics/<slug>/ by its canonical.
+SALE_TITLES, SALE_PAGES = _sale.build(D, S)
+print(f"classics for sale: {len(SALE_PAGES)} page(s) -> classics/<slug>/, pd/sale-search.json")
 
 for _c in CATEGORIES:
     print(f"category: {write_category(_c)}")
@@ -1480,6 +1517,106 @@ def write_free():
 
 
 print(f"free: {write_free()}")
+
+
+# CLASSIC REQUESTS (author 2026-11-23, "Request it, email when ready"). The home
+# search lists public domain books we do not sell yet; a click lands here with
+# ?b=<book number>&r=<rank>. The page reads the title and author from our own
+# /pd/ index, never from the URL, so a crafted link cannot put words on the page.
+# REQUEST_FORM is the embedded form "Classic request (carrierpress.com search)":
+# group Classic requests, custom field classic_request = "<title> | <author> |
+# lib_<our book number>". Double opt-in is ON, so every request is a confirmed
+# address. To see demand: MailerLite, group Classic requests, sort or export by
+# the Classic request field.
+#
+# ▶ THIS GENERATOR WAS LOST ONCE. It was added on 2026-11-23 and deleted the
+# same night by a commit made from an older copy of this file, and for two
+# weeks request/index.html was a page no generator wrote: its header and footer
+# stopped following the rest of the site. Restored 2026-12-08. If this page
+# ever shows up in CI's "regenerate and expect no diff" step, that is the check
+# doing what it could not do while the generator was missing.
+#
+# The 2026-11-23 "order it now" block (pay first, we build it after) is NOT
+# restored: the author settled on build first, then sell (2026-12-07). A title
+# that is built sells from its own page under /classics/, and this page sends a
+# visitor there when the book they asked about is one of them (pd/sale-search.json).
+REQUEST_FORM = "204952433403627391"
+
+
+def write_request():
+    action = f"https://assets.mailerlite.com/jsonp/{_magnet.ML_ACCOUNT}/forms/{REQUEST_FORM}/subscribe"
+    body = ('<section id="request" class="magnet" aria-labelledby="h-req"><div class="wrap"><div class="rq">'
+            '<p class="eyebrow" id="rq-eyebrow">A classic we can make for you</p>'
+            '<h1 id="h-req"><em id="rq-title">This classic</em></h1>'
+            '<p class="rq-by" id="rq-by"></p>'
+            # Shown instead of the request form when the book has since gone on sale.
+            '<p class="rq-sale" id="rq-sale" hidden>This one is ready. Our Reader\'s Edition ebook is on '
+            'sale now. <a id="rq-sale-link" href="/classics/#readers-editions">See it and buy</a>.</p>'
+            '<div id="rq-ask">'
+            '<p>Carrier Press does not print this one yet. Ask for it, and you put it on our press list. '
+            'We read every request, and the most wanted titles are the next ones we make: a clean new '
+            'typesetting, a new cover, and a short introduction to bring you into the book.</p>'
+            '<p>If we make it, you get one email the day it is on Amazon. That is all.</p>'
+            f'<form id="rq-form" class="sp-form" action="{e(action)}" method="post">'
+            '<label class="sp-label" for="rq-email">Your email</label>'
+            '<div class="sp-row"><input id="rq-email" type="email" name="fields[email]" '
+            'required autocomplete="email" placeholder="you@example.com">'
+            '<input type="hidden" name="fields[classic_request]" id="rq-field" value="">'
+            '<input type="hidden" name="ml-submit" value="1">'
+            '<button class="btn btn-ink" type="submit">Ask for this edition</button></div>'
+            '<p class="sp-fine">No spam. The list is kept by MailerLite, the mailing service Carrier Press '
+            'uses. It holds your email and the book you asked for, and every email has a one click '
+            'unsubscribe.</p>'
+            '<p class="sp-done" hidden>Request in. Check your inbox for a confirmation email from '
+            'Jeffrey L. Carrier and click the link inside, so we know where to tell you. If it is not '
+            'there, look in Promotions or Spam.</p></form>'
+            '</div>'
+            '<p class="rq-back"><a href="/">Search for another book</a> or '
+            '<a href="/catalog/">browse everything we print now</a>.</p>'
+            '</div></div></section>'
+            '<script>(function(){'
+            'var p=new URLSearchParams(location.search),g=parseInt(p.get("b"),10),r=parseInt(p.get("r"),10);'
+            'var t=document.getElementById("rq-title"),b=document.getElementById("rq-by"),'
+            'fld=document.getElementById("rq-field"),f=document.getElementById("rq-form");'
+            'function show(rec){t.textContent=rec[1];b.textContent=rec[2]?"by "+rec[2]:"";'
+            'document.title=rec[1]+" | Ask for this classic | Carrier Press";'
+            'fld.value=rec[1]+" | "+(rec[2]||"unknown author")+" | lib_"+String(rec[0]).padStart(6,"0");}'
+            'if(!(g>0)){f.hidden=true;t.textContent="Pick a classic first";'
+            'b.textContent="Search for any public domain book on the home page, then choose it.";return;}'
+            'fld.value="lib_"+String(g).padStart(6,"0");'
+            # A book that has since gone on sale: point at its page. The slug is
+            # ours, and is still checked before it goes into a link.
+            'fetch("/pd/sale-search.json").then(function(x){return x.ok?x.json():{};}).then(function(m){'
+            'Object.keys(m).forEach(function(k){var s=m[k];if(k!=="ours"&&s[0]===g&&/^[a-z0-9-]+$/.test(s[2])){'
+            'document.getElementById("rq-sale-link").href="/classics/"+s[2]+"/";'
+            'document.getElementById("rq-sale").hidden=false;'
+            'document.getElementById("rq-ask").hidden=true;'
+            'document.getElementById("rq-eyebrow").textContent="A classic you can read today";}});})'
+            '.catch(function(){});'
+            # The rank in the link can be a month stale after an index refresh, so
+            # look in its record file and the two beside it before giving up.
+            'var n=r>=0?Math.floor(r/500):0,tries=[n,n-1,n+1].filter(function(x){return x>=0;});'
+            'function gone(){f.hidden=true;t.textContent="We could not find that book";'
+            'b.textContent="The link may be old. Search for it again on the home page.";}'
+            '(function next(){var k=tries.shift();if(k===undefined){gone();return;}'
+            'fetch("/pd/r/"+k+".json").then(function(x){return x.ok?x.json():[];}).then(function(recs){'
+            'for(var i=0;i<recs.length;i++){if(recs[i][0]===g){show(recs[i]);return;}}next();})'
+            '.catch(next);})();'
+            'f.addEventListener("submit",function(ev){ev.preventDefault();'
+            'fetch(f.action,{method:"POST",body:new FormData(f)}).then(function(x){return x.json();})'
+            '.then(function(j){if(j&&j.success){f.querySelector(".sp-row").hidden=true;'
+            'f.querySelector(".sp-done").hidden=false;}else{f.submit();}})'
+            '.catch(function(){f.submit();});});})();</script>')
+    out = _subpage("request", body, "Ask for a Classic | Carrier Press",
+                   "Ask Carrier Press to make a new edition of a public domain classic, and get one "
+                   "email the day it is out.", keep=["request"])
+    # A template page: one URL per book would be thin, duplicate content.
+    page = out.read_text(encoding="utf-8")
+    out.write_text(page.replace("<head>", '<head>\n<meta name="robots" content="noindex">', 1), encoding="utf-8")
+    return out
+
+
+print(f"request: {write_request()}")
 
 
 def write_weird():

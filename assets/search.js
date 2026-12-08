@@ -3,10 +3,17 @@
       the list cannot drift from the catalogue. Focus or click shows every
       product; typing narrows it. Each word typed must start a word in the title,
       the subline or the kind.
-   2. Classics we can make for you (author 2026-11-23): public domain books we
-      do not print yet, from the static index under /pd/. It loads only once
-      someone types, and only the pieces the typed words need. A click opens
-      /request/?b=<book number>&r=<rank>. */
+   2. Classics, from the static index under /pd/ (author 2026-11-23). It loads
+      only once someone types, and only the pieces the typed words need. A
+      classic comes back one of two ways:
+        - FOR SALE (author 2026-12-07): we have built it as a Reader's Edition
+          ebook. It shows its cover, its price and a Buy pill under "Classics
+          for sale", and opens its own page, /classics/<slug>/.
+        - NOT YET: listed under "Classics we can make for you" with a blank
+          cover. A click opens /request/?b=<book number>&r=<rank>.
+      Which is which comes from /pd/sale-search.json, fetched once, on the
+      first classics lookup. If that file cannot be read, every classic falls
+      back to the request list, which is how search worked before it existed. */
 (function () {
   var q = document.getElementById("ss-q"), list = document.getElementById("ss-list"),
       status = document.getElementById("ss-status"), dataEl = document.getElementById("ss-data");
@@ -55,7 +62,10 @@
   }
 
   /* ---------- classics (public domain index) ---------- */
-  var PD_MAX = 8, PD_SHARD = 500;
+  // PD_MAX caps the request list. SALE_MAX is its own, larger cap: a broad word
+  // ("ghost") should list the titles a visitor can buy today, most read first,
+  // and past the cap a "more" link opens the full list.
+  var PD_MAX = 8, SALE_MAX = 20, PD_SHARD = 500, SALE_ALL = "/classics/#readers-editions";
   // Words the index leaves out (the index builder's stop list), plus one letter words, so
   // "World War I" asks only for "world" and "war".
   var STOP = {};
@@ -63,7 +73,19 @@
    "that these those into over under upon about after before than then de la le du des et en")
     .split(" ").forEach(function (w) { STOP[w] = 1; });
   var wordFiles = {}, recFiles = {}, decoded = {};
-  var pd = { query: null, items: [], pending: false }, timer = null;
+  var pd = { query: null, sale: [], saleTotal: 0, items: [], pending: false }, timer = null;
+  // { "<rank>": [book number, price, slug, blocked flag, title, author] }, built
+  // by classics_sale.py from the same record files this script reads. Fetched
+  // once. A failure is not remembered, so the next search tries again, and it
+  // resolves to {} so nothing is shown as for sale that might not be.
+  var salePromise = null;
+  function getSale() {
+    if (!salePromise) salePromise = fetch("/pd/sale-search.json").then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }).catch(function () { salePromise = null; return {}; });
+    return salePromise;
+  }
 
   function getJSON(cache, url) {
     if (!cache[url]) cache[url] = fetch(url).then(function (r) {
@@ -84,16 +106,13 @@
     out.sort(function (a, b) { return a - b; });
     return (decoded[w] = out.filter(function (x, i) { return i === 0 || x !== out[i - 1]; }));
   }
-  // Ranks found in every list, smallest (most read) first, at most PD_MAX.
+  // Ranks found in every list, smallest (most read) first. ALL of them: a title
+  // for sale can sit well below the eight most read matches, and the caller
+  // applies the two caps.
   function intersect(lists) {
     lists.sort(function (a, b) { return a.length - b.length; });
     var sets = lists.slice(1).map(function (l) { var s = {}; l.forEach(function (x) { s[x] = 1; }); return s; });
-    var hits = [];
-    for (var i = 0; i < lists[0].length && hits.length < PD_MAX; i++) {
-      var x = lists[0][i];
-      if (sets.every(function (s) { return s[x]; })) hits.push(x);
-    }
-    return hits;
+    return lists[0].filter(function (x) { return sets.every(function (s) { return s[x]; }); });
   }
   // Names the index cannot spell: the "I" in World War I is one letter, so it is
   // dropped and "world war" alone also finds The War of the Worlds. The books
@@ -104,40 +123,61 @@
     var f = " " + fold(text).trim() + " ";
     ALIAS.forEach(function (a) { f = f.replace(a[0], a[1]); });
     var words = f.split(" ").filter(function (w) { return w.length >= 2 && !STOP[w]; });
-    if (!words.length) return Promise.resolve([]);
-    return Promise.all(words.map(function (w) {
+    if (!words.length) return Promise.resolve({ sale: [], saleTotal: 0, items: [] });
+    return Promise.all([getSale(), Promise.all(words.map(function (w) {
       return getJSON(wordFiles, "/pd/w/" + w.slice(0, 2) + ".json")
         .then(function (shard) { return ranksFor(shard, w); }, function () { return []; });
-    })).then(function (lists) {
-      var ranks = intersect(lists), need = {};
+    }))]).then(function (got) {
+      var onSale = got[0], sale = [], ranks = [], need = {}, ours = {};
+      // A book on our own shelf is already in the results above, as ours. Its
+      // row in the classics index stays out until the index is next rebuilt.
+      (onSale.ours || []).forEach(function (r) { ours[r] = 1; });
+      intersect(got[1]).forEach(function (r) {
+        if (ours[r]) return;
+        if (onSale[r]) sale.push(r);
+        else if (ranks.length < PD_MAX) ranks.push(r);
+      });
+      // A title for sale carries its own title and author, so it needs no
+      // record file. Only the request rows do.
+      var saleItems = sale.slice(0, SALE_MAX).map(function (r, i) {
+        var s = onSale[r];
+        return { id: "ss-f" + i, k: "Sale", t: s[4], s: s[5], p: "$" + Number(s[1]).toFixed(2),
+                 i: "/assets/classics/" + s[0] + ".jpg", u: "/classics/" + s[2] + "/" };
+      });
       ranks.forEach(function (r) { need[Math.floor(r / PD_SHARD)] = 1; });
       return Promise.all(Object.keys(need).map(function (n) {
         return getJSON(recFiles, "/pd/r/" + n + ".json").then(function (recs) { return [n, recs]; });
       })).then(function (pairs) {
         var byShard = {};
         pairs.forEach(function (p) { byShard[p[0]] = p[1]; });
-        return ranks.map(function (r, i) {
+        return { sale: saleItems, saleTotal: sale.length, items: ranks.map(function (r, i) {
           var rec = byShard[Math.floor(r / PD_SHARD)][r % PD_SHARD];
           return { id: "ss-p" + i, k: "Classic", t: rec[1], s: rec[2],
                    u: "/request/?b=" + rec[0] + "&r=" + r };
-        });
+        }) };
+      }, function () {
+        // The record files are unreachable but the sale list is not: still
+        // show what can be bought.
+        return { sale: saleItems, saleTotal: sale.length, items: [] };
       });
     });
   }
+  function pdClear() { pd.sale = []; pd.saleTotal = 0; pd.items = []; }
   function queuePd() {
     var text = q.value.trim();
     if (text === pd.query) return;
     clearTimeout(timer);
-    pd.query = text; pd.items = [];
+    pd.query = text; pdClear();
     if (fold(text).replace(/ /g, "").length < 3) { pd.pending = false; return; }
     pd.pending = true;
     timer = setTimeout(function () {
       pdSearch(text).then(function (found) {
         if (q.value.trim() !== text) return;              // the visitor kept typing
-        pd.items = found; pd.pending = false; render(true);
+        pd.sale = found.sale; pd.saleTotal = found.saleTotal; pd.items = found.items;
+        pd.pending = false; render(true);
       }, function () {
         if (q.value.trim() !== text) return;
-        pd.items = []; pd.pending = false; render(true);  // index unreachable: our own results stand alone
+        pdClear(); pd.pending = false; render(true);      // index unreachable: our own results stand alone
       });
     }, 180);
   }
@@ -185,6 +225,12 @@
     });
   }
 
+  // "Hardcover $23.99" -> the format small, then the amount; "$3.99" as it is.
+  // Two parts so a phone can stack them and leave the title its width.
+  function price(p) {
+    var cut = p.lastIndexOf(" ");
+    return cut < 0 ? esc(p) : "<small>" + esc(p.slice(0, cut)) + "</small> " + esc(p.slice(cut + 1));
+  }
   function option(it) {
     if (it.fill) {
       return '<li class="ss-opt ss-sug" role="option" id="' + it.id + '" aria-selected="false">' +
@@ -197,10 +243,16 @@
     var img = it.k === "Classic" ? '<span class="ss-pdcover" aria-hidden="true"></span>'
       : it.i ? '<img src="' + esc(it.i) + '" alt="" loading="lazy" decoding="async" class="' +
           (it.k === "App" ? "ss-app" : "ss-cover") + '">' : '<span class="ss-noimg"></span>';
-    return '<li class="ss-opt" role="option" id="' + it.id + '" aria-selected="false">' +
+    // A price shows on classics only: ours from the catalogue (it.p, written by
+    // build.py), and a Reader's Edition for sale, which also gets the Buy pill.
+    var sale = it.k === "Sale";
+    return '<li class="ss-opt' + (sale ? " ss-sale" : "") + '" role="option" id="' + it.id +
+      '" aria-selected="false">' +
       '<a href="' + esc(it.u) + '" tabindex="-1">' + img +
       '<span class="ss-txt"><strong>' + esc(it.t) + "</strong>" +
-      (it.s ? "<small>" + esc(it.s) + "</small>" : "") + "</span></a></li>";
+      (it.s ? "<small>" + esc(it.s) + "</small>" : "") + "</span>" +
+      (it.p ? '<span class="ss-price">' + price(it.p) + "</span>" : "") +
+      (sale ? '<span class="ss-buy">Buy</span>' : "") + "</a></li>";
   }
   function render(fromPd) {
     if (!fromPd) queuePd();
@@ -209,7 +261,7 @@
     var sugs = q.value.trim() ? [] : SUGGEST.slice(0, 5).map(function (s, i) {
       return { id: "ss-s" + i, fill: s, k: "Try" };
     });
-    shown = sugs.concat(local, pd.items);
+    shown = sugs.concat(local, pd.sale, pd.items);
     var keep = fromPd && active >= 0 ? active : -1;
     active = -1;
     q.removeAttribute("aria-activedescendant");
@@ -225,6 +277,15 @@
       }
       html += option(it);
     });
+    if (pd.sale.length) {
+      html += '<li class="ss-group" role="presentation">Classics for sale</li>';
+      pd.sale.forEach(function (it) { html += option(it); });
+      html += pd.saleTotal > pd.sale.length
+        ? '<li class="ss-more" role="presentation"><a href="' + SALE_ALL + '" tabindex="-1">' +
+            (pd.saleTotal - pd.sale.length) + " more for sale. See every Reader's Edition</a></li>"
+        : '<li class="ss-note" role="presentation">Reader\'s Editions: the complete text with a new ' +
+            "introduction. Ebook, in your inbox at once.</li>";
+    }
     if (pd.items.length) {
       html += '<li class="ss-group" role="presentation">Classics we can make for you</li>';
       pd.items.forEach(function (it) { html += option(it); });
@@ -235,9 +296,10 @@
     }
     if (!shown.length && !pd.pending) html = '<li class="ss-empty" role="presentation">No match. Try a shorter word, or browse every shelf below.</li>';
     list.innerHTML = html;
-    var n = local.length, c = pd.items.length;
-    status.textContent = (n || c)
-      ? [n ? n + (n === 1 ? " product" : " products") : "", c ? c + (c === 1 ? " classic" : " classics") : ""]
+    var n = local.length, f = pd.saleTotal, c = pd.items.length;
+    status.textContent = (n || f || c)
+      ? [n ? n + (n === 1 ? " product" : " products") : "", f ? f + (f === 1 ? " classic" : " classics") + " for sale" : "",
+         c ? c + (c === 1 ? " classic" : " classics") + " we can make" : ""]
           .filter(Boolean).join(", ")
       : pd.pending ? "" : "No matches";
     open();
