@@ -26,6 +26,7 @@ Rules kept here: no em or en dashes; never name the public domain source.
 import datetime, html, json, pathlib, re
 
 import books
+import copy_rules
 import nav
 
 DOMAIN = "carrierpress.com"
@@ -350,6 +351,15 @@ CARCOSA_BOX = ("<em>Carcosa</em> gathers the two Bierce stories and the Chambers
                "Chambers.")
 
 
+def _guard(s, path):
+    """Stop a page that breaks a house rule. Raises before anything is written."""
+    for bad in ("—", "–", "&mdash;", "&ndash;"):
+        if bad in s:
+            raise SystemExit("make_kiy_pages: a dash reached %s" % path)
+    if copy_rules.names_source(s) or re.search(r"best ?sell", s, re.I):
+        raise SystemExit("make_kiy_pages: a forbidden word reached %s" % path)
+
+
 def build():
     D = json.loads(pathlib.Path("catalog.json").read_text(encoding="utf-8"))
     recs = {b["a"]: (b, sec, slug) for b, sec, slug in books.records(D)}
@@ -405,11 +415,7 @@ def build():
         s = (HEAD.format(title=e(p["title"]), desc=e(p["desc"]), domain=DOMAIN, path=p["path"], h1=e(p["h1"]),
                          css=CSS, ld=json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"))
              + "\n".join(b) + FOOT.format(year=year))
-        for bad in ("—", "–", "&mdash;", "&ndash;"):
-            if bad in s:
-                raise SystemExit("make_kiy_pages: a dash reached %s" % p["path"])
-        if re.search(r"gutenberg|best ?sell", s, re.I):
-            raise SystemExit("make_kiy_pages: a forbidden word reached %s" % p["path"])
+        _guard(s, p["path"])
         out = pathlib.Path(p["path"].strip("/")) / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(s, encoding="utf-8")

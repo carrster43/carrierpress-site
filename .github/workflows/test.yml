@@ -48,6 +48,19 @@ jobs:
       # If that ever stops being true this step is where to add a requirements
       # file, and the absence of one here is the reminder.
 
+      - name: The public domain source is named nowhere
+        # ⛔ Pages serves EVERY tracked file, scripts and JSON included, so a
+        # word in any of them is a word on carrierpress.com. This reads every
+        # tracked file (binary ones and the insides of EPUBs too) plus every
+        # file name, and fails on one hit. The word is not written in this
+        # workflow either: copy_rules.py assembles it from pieces.
+        run: python3 check_never_name.py
+
+      - name: Each never-name guard still refuses the word
+        # The repo's first unit tests. One per generator guard, each with a
+        # control that clean copy still passes. Standard library only.
+        run: python3 -m unittest test_copy_rules -v
+
       - name: Support bodies obey the house rules
         # Already written, never run by anything. Catches a price or a trial
         # length in copy, an em dash, a disallowed tag, an unclosed tag, and a
