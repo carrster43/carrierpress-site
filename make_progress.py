@@ -172,13 +172,20 @@ PROGRESS_CSS = """.sell{list-style:none;padding:0;margin:18px 0 8px;display:grid
 """
 
 
-def page(path, title, desc, body, css=""):
+def page(path, title, desc, body, css="", ld=None):
+    # Google shows about 65 characters of a title: a long one drops the press
+    # name, as the book pages do. ld is one optional JSON-LD dict for the head.
+    full = f"{title} | Carrier Press"
+    if len(full) > 65:
+        full = title
+    ld_tag = ('\n<script type="application/ld+json">'
+              + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>") if ld else ""
     head = f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(title)} | Carrier Press</title>
+<title>{e(full)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="https://carrierpress.com/{path}/">
 <meta property="og:type" content="website">
@@ -187,7 +194,7 @@ def page(path, title, desc, body, css=""):
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="https://carrierpress.com/{path}/">
 <meta property="og:image" content="https://carrierpress.com/assets/og-image.png">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary_large_image">{ld_tag}
 <link rel="icon" href="/assets/favicon.png" type="image/png">
 <link rel="stylesheet" href="/styles.css">
 <style>{CSS}{css}</style>
@@ -669,9 +676,17 @@ accounts with a recent purchase, and asks the author's family and close friends 
                ".one h1{margin:0 0 6px}.by{margin:0;color:var(--muted)}"
                ".btns.big{display:flex;flex-direction:column;gap:10px;max-width:420px;margin:22px 0 12px}"
                ".btns.big .btn{text-align:center;padding:14px 18px;font-size:1.05rem}")
-        out.append(page(f"reviews/{slug}", f"Review {t}",
-                        f"Leave an honest review of {t} on Amazon, Goodreads or Barnes & Noble.",
-                        body, css))
+        desc = f"Leave an honest review of {t} on Amazon, Goodreads or Barnes & Noble."
+        # WebPage JSON-LD: only what the page shows. No rating, no review count.
+        about = {"@type": "Book", "name": t, "author": {"@type": "Person", "name": by}}
+        if cover:
+            about["image"] = f'https://carrierpress.com/assets/covers/{bk["a"]}.jpg'
+        ld = {"@context": "https://schema.org", "@type": "WebPage",
+              "name": f"Review {t}", "url": f"https://carrierpress.com/reviews/{slug}/",
+              "description": desc, "inLanguage": "en",
+              "isPartOf": {"@type": "WebSite", "name": "Carrier Press", "url": "https://carrierpress.com/"},
+              "about": about}
+        out.append(page(f"reviews/{slug}", f"Review {t}", desc, body, css, ld=ld))
     SLUGS.write_text(json.dumps(slugs, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     return out
 
