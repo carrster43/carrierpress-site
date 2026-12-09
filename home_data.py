@@ -274,8 +274,15 @@ def season_on(day):
     return hits[0] if hits else None
 
 
+# TODAY is the one date every date-driven piece of the site reads: the season,
+# the holiday code and the spotlight below. CP_TODAY=YYYY-MM-DD forces it for a
+# local preview or an edge test ("what does the home page look like on January
+# 7?"), the way SPROUT_TODAY does for the magazine. Never set it in CI.
+_today = os.environ.get("CP_TODAY")
+TODAY = _D.fromisoformat(_today) if _today else _D.today()
+
 _force = os.environ.get("CP_SEASON")
-SEASON_KEY = (None if _force == "none" else _force) if _force else season_on(_D.today())
+SEASON_KEY = (None if _force == "none" else _force) if _force else season_on(TODAY)
 if SEASON_KEY is not None and SEASON_KEY not in SEASONS:
     raise SystemExit(f"home_data: unknown season {SEASON_KEY!r}")
 SEASON = SEASONS.get(SEASON_KEY)
@@ -335,6 +342,67 @@ THREADS = [
          next=("Meet Cast", "https://carrierlabs.org/")),
 ]
 
+# >>> SPOTLIGHTS <<<
+# A spotlight is one book the home page leads with for a short, dated window that
+# does not line up with a season (author 2026-12-09, "go on the Epiphany plan").
+# While one is on, the home page opens its threads with the spotlight's feature
+# card, and a small shelf follows the threads. It is DERIVED FROM THE DATE exactly
+# like a season: season.yml reruns the generators every morning, so the card and
+# the shelf appear on `first` and are gone the morning after `last`, with nobody
+# at a keyboard. A spotlight may overlap a season (this one starts inside the
+# holiday season and outlasts it by a day); two spotlights may not overlap.
+#
+#   first, last   the first and the LAST day it shows (inclusive)
+#   a             the catalogue ASIN the card is about
+#   title         the card's heading (the catalogue title carries the edition)
+#   eyebrow, line the card's label and hook
+#   journal       slug of a journal post; once that post is live the card's
+#                 onward link goes to it, and until then to the book's own page
+#   next          the onward link's words for each of those two cases
+#   shelf         eyebrow, heading, blurb and the books of the shelf under the
+#                 threads. A book is an ASIN, or (ASIN, title to show).
+#
+# Epiphany in Tarpon Springs is January 6. The card and the shelf show from the
+# day after Christmas through January 7 (the plan Jeffrey approved 2026-12-09:
+# "shows December 26, gone after January 7"). Dated to this winter only; to
+# bring it back next year, add a second entry with next winter's dates.
+SPOTLIGHTS = [
+    dict(key="epiphany",
+         first=_D(2026, 12, 26), last=_D(2027, 1, 7),
+         a="B07VPL3FS3",
+         title="Who Wants To Be Greek?",
+         eyebrow="Epiphany in Tarpon Springs",
+         line="Ya Ya's lamb skewers are on the grill, the procession is forming and Spring Bayou "
+              "is waiting. Giorgos Balaskapoulos, almost eighteen, has signed up to dive for the "
+              "cross, and he still cannot decide who he wants to be. Who Wants To Be Greek? is "
+              "available on Amazon.",
+         journal="what-happens-in-tarpon-springs-on-january-6",
+         next=dict(journal="What happens in Tarpon Springs on January 6",
+                   book="Meet Giorgos, Ya Ya and the family"),
+         # The Sponge Cache is NOT set in Tarpon Springs (Athens, Alexandria, Kalymnos);
+         # the blurb says what joins the three and must keep saying it truthfully.
+         shelf=dict(eyebrow="The Tarpon Springs shelf",
+                    title="From Tarpon Springs back to the sponge banks",
+                    blurb="Three novels, one thread of sponge divers and the families they made. "
+                          "Who Wants To Be Greek? is set in Tarpon Springs in the days before the "
+                          "dive for the cross and on the day itself. The Drosos Ledger follows "
+                          "Athena Markou, a Tarpon Springs sponge diver's daughter, back to Kalymnos "
+                          "and a ledger that rewrites her family's story. The Sponge Cache reaches "
+                          "back to Kalymnos and the sponge banks those families sailed from.",
+                    books=[("B07VPL3FS3", "Who Wants To Be Greek?"), "B0H59MBV8R", "B0H6CWP5GN"])),
+]
+
+
+def spotlight_on(day):
+    """The spotlight showing on `day`, or None."""
+    hits = [s for s in SPOTLIGHTS if s["first"] <= day <= s["last"]]
+    if len(hits) > 1:
+        raise SystemExit(f"home_data: spotlights overlap on {day}: {[s['key'] for s in hits]}")
+    return hits[0] if hits else None
+
+
+SPOTLIGHT = spotlight_on(TODAY)
+
 # Holiday codes on Gumroad (author 2026-11-25; Documents/SALES_PUSH/HOLIDAY_CODES_2026-27.md):
 # 25% off every live app and Cast book, the first payment only on a subscription.
 # Each is scheduled on Gumroad in Pacific time; these dates must match it. /gifts/ shows
@@ -364,7 +432,7 @@ def holiday_code_on(day):
     return soon[0] if soon else None
 
 
-HOLIDAY_CODE = holiday_code_on(_D.today())
+HOLIDAY_CODE = holiday_code_on(TODAY)
 
 # /gifts/. One shelf per kind of reader, cards from catalog.json via book_card(),
 # so every gift has its print price and its Buy on Amazon button. An entry is an
@@ -393,11 +461,23 @@ GIFTS = [
      "Newly set editions with new introductions and notes, from a quiet romance to a "
      "Gothic doorstop.",
      ["B0H7QFWVXG", "B0H7PZ3FDM", "B0H7QPDD4S", "B0H7QSD429"]),
+    # Who Wants To Be Greek? (author 2026-12-09, the Epiphany plan). True all year,
+    # so it sits in the year-round guide too. The journal link shows once that
+    # post is live (build.py write_gifts checks).
+    ("For the one with a big, loud family",
+     "A boy of almost eighteen in Tarpon Springs, a grandmother with an opinion on everything, "
+     "a brother who dives for sponges and a teacher from Chicago who walks into the curio shop. "
+     "A warm coming-of-age novel that builds to the Feast of Epiphany.",
+     [("B07VPL3FS3", "Who Wants To Be Greek?")],
+     ("Read: what happens in Tarpon Springs on January 6",
+      "/blog/what-happens-in-tarpon-springs-on-january-6.html")),
 ]
 # The holiday guide leads with its own three shelves, then keeps the year-round
 # mystery, young readers and classics shelves (its horror shelf is replaced by
 # the ghost story and strange shelves above).
 # The Enchanted April (B0H7PZ3FDM) leaves the holiday classics shelf: its book page offers
 # the ebook only, and gift copy promotes print (CEO session 2026-11-23, author "Yes, do both").
-SEASONS["holiday"]["gifts"]["shelves"] += [GIFTS[0], GIFTS[2],
+# The Epiphany shelf (GIFTS[4]) comes straight after the three holiday shelves:
+# the story builds to January 6, the day the holiday season on this site ends.
+SEASONS["holiday"]["gifts"]["shelves"] += [GIFTS[4], GIFTS[0], GIFTS[2],
     (GIFTS[3][0], GIFTS[3][1], [a for a in GIFTS[3][2] if a != "B0H7PZ3FDM"])]

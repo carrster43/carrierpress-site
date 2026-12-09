@@ -32,6 +32,7 @@ import commerce
 import listen
 import make_sprout
 import aplus
+import book_extras
 import merch
 import nav
 import weird_data
@@ -71,6 +72,17 @@ JOURNAL_AHEAD = {
     "the-enchanted-april": "the-enchanted-april-a-cure-for-late-february",          # 2027-02-20
     "dancers-in-the-dark": "dancers-in-the-dark-the-end-of-winter",                 # 2027-02-27
 }
+
+
+def _post_title(slug):
+    """The title of the journal post with this slug ("" when there is none)."""
+    from _md import front_matter
+    for name in os.listdir("posts"):
+        if name.endswith(".md"):
+            meta, _ = front_matter(open(os.path.join("posts", name), encoding="utf-8").read())
+            if meta.get("slug") == slug:
+                return str(meta.get("title", ""))
+    return ""
 
 
 def _journal_ahead_link(book_slug):
@@ -594,6 +606,9 @@ def _page(D, S, b, sec, slug, siblings):
         body.append(strip)
     if asin in CORRECTIONS:
         body.append(CORRECTIONS[asin])
+    # "What readers say" and a feature panel, for the titles book_extras.json
+    # names (author 2026-12-09). Under Listen, above the publisher's pictures.
+    body += book_extras.block(slug, _post_live, _post_title)
     # "From the publisher": the title's Amazon A+ pictures, headlines and, for a
     # series, the reading-order chart (aplus.py; author approved 2026-12-05).
     body += aplus.block(slug, {sl: (display_title(rb, rs), rb["a"]) for rb, rs, sl in records(D)}, _buy_link)
@@ -662,7 +677,7 @@ def _page(D, S, b, sec, slug, siblings):
 <script type="application/ld+json">{json.dumps(ld)}</script>
 <script type="application/ld+json">{json.dumps(crumbs)}</script>
 {CSS}
-<style>{listen.CSS}</style>{aplus.CSS if slug in aplus.PAGES else ''}
+<style>{listen.CSS}</style>{aplus.CSS if slug in aplus.PAGES else ''}{book_extras.CSS if slug in book_extras.PAGES else ''}
 {'' if sq else BOOK3D}
 </head>
 <body>
@@ -872,6 +887,7 @@ def build(D, S, root="books"):
     """Write every book page; remove pages for titles no longer in the catalogue.
     Returns the list of url paths written, for the sitemap."""
     recs = records(D)
+    book_extras.check({slug for _, _, slug in recs})
     missing = sorted(set(aplus.PAGES) - {slug for _, _, slug in recs})
     if missing:
         raise SystemExit(f"aplus: no book page for {missing}")

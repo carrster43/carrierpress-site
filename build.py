@@ -946,6 +946,34 @@ def sprout_band_html():
             '</div>' + _sp.form_html() + '</div></div></section>')
 
 
+def spotlight_shelf_html():
+    """The shelf that goes with a dated spotlight (home_data.SPOTLIGHTS `shelf`):
+    a few books that belong together for the days the spotlight is on. Cards
+    come from book_card(), so each has its Buy button. Nothing between windows."""
+    sp = H.SPOTLIGHT
+    if not sp or not sp.get("shelf"):
+        return ""
+    sh = sp["shelf"]
+    index = {b["a"]: b for s_ in D["sections"] for b in s_["books"]}
+    out = [f'<section id="spotlight" class="spot-shelf" aria-labelledby="h-spotlight"><div class="wrap">'
+           f'<div class="sec-head"><p class="eyebrow">{e(sh["eyebrow"])}</p>'
+           f'<h2 id="h-spotlight">{e(sh["title"])}</h2><p>{e(sh["blurb"])}</p></div>'
+           '<div class="shelf">']
+    for a in sh["books"]:
+        a, name = a if isinstance(a, tuple) else (a, None)
+        b = index.get(a)
+        if b is None or b.get("soon"):
+            raise SystemExit(f"home spotlight shelf: {a} is not a buyable catalogue title")
+        card = dict(b)
+        if name:
+            card["t"] = name
+        out.append(book_card(card, "group", anchor=False))
+    out.append('</div></div></section>')
+    # Leads with its own blank line, so the home page is byte for byte the
+    # same as before on every day no spotlight is on.
+    return "\n\n" + "\n".join(out)
+
+
 def threads_html():
     """The home page's hooks: one book, series, app or gift idea per card, each
     with its buy button on the card and a link onward (home_data.THREADS).
@@ -965,13 +993,41 @@ def threads_html():
     threads = list(H.THREADS)
     if H.SEASON and H.SEASON.get("feature"):
         threads.insert(0, dict(H.SEASON["feature"], kind="feature"))
+    # A dated spotlight (home_data.SPOTLIGHTS) leads everything, the season's
+    # own feature card included, for the days it is on.
+    if H.SPOTLIGHT:
+        threads.insert(0, dict(H.SPOTLIGHT, kind="spotlight"))
     for t in threads:
         eyebrow = (t.get("seasonal") or {}).get(H.SEASON_KEY) or t["eyebrow"]
-        nlabel, nhref = t["next"]
+        kind = t["kind"]
+        if kind == "spotlight":
+            # The onward link goes to the journal post once that post is live,
+            # and to the book's own page until then, so it can never be dead.
+            live = bool(t.get("journal")) and _books._post_live(t["journal"])
+            nlabel = t["next"]["journal" if live else "book"]
+            nhref = f'/blog/{t["journal"]}.html' if live else BOOK_URL[t["a"]]
+        else:
+            nlabel, nhref = t["next"]
         if nhref.startswith("book:"):
             nhref = BOOK_URL[nhref[5:]]
-        kind = t["kind"]
-        if kind == "feature":
+        css = kind
+        if kind == "spotlight":
+            # One book across the whole row, like the season's feature card, but
+            # with the book's own cover and its buy button on the card.
+            b = index.get(t["a"])
+            if b is None or b.get("soon"):
+                raise SystemExit(f"home spotlight: {t['a']} is not a buyable catalogue title")
+            css = "feature thread-spotlight"
+            title, title_href = t.get("title") or b["t"], BOOK_URL[t["a"]]
+            art = (f'<a class="thread-art" href="{title_href}" tabindex="-1" aria-hidden="true" '
+                   f'style="max-width:190px;margin:0 auto">'
+                   f'<img src="assets/covers/{t["a"]}.jpg" width="313" height="500" '
+                   f'loading="lazy" decoding="async" alt=""></a>')
+            buy = AMZ.format(_books.print_edition(t["a"])[1])
+            actions = (f'<a class="btn btn-gold" href="{buy}" target="_blank" rel="noopener" '
+                       f'aria-label="{e(_lbl(t["a"]))}, {e(title)}, on Amazon">{e(_lbl(t["a"]))}</a>'
+                       f'<a class="next" href="{e(nhref)}">{e(nlabel)}</a>')
+        elif kind == "feature":
             for a in t["covers"]:
                 if a not in index:
                     raise SystemExit(f"home thread: feature cover {a} is not in the catalogue")
@@ -1019,7 +1075,7 @@ def threads_html():
         else:
             raise SystemExit(f"home thread: unknown kind {kind!r}")
         cards.append(
-            f'<article class="thread thread-{kind}">{art}<div class="thread-meta">'
+            f'<article class="thread thread-{css}">{art}<div class="thread-meta">'
             f'<p class="eyebrow">{e(eyebrow)}</p>'
             f'<h3><a href="{e(title_href)}">{e(title)}</a></h3>'
             f'<p class="thread-line">{e(t["line"])}</p>'
@@ -1202,7 +1258,7 @@ HTML = f"""<!doctype html>
 
 {hero_html()}
 
-{threads_html()}
+{threads_html()}{spotlight_shelf_html()}
 
 {picker_cta_html()}
 
@@ -1413,6 +1469,10 @@ def write_gifts():
     for n_, shelf in enumerate(shelves, 1):
         heading, blurb, asins = shelf[:3]
         read = shelf[3] if len(shelf) > 3 else None   # optional (label, href): a journal post for the shelf
+        # A post written ahead of its date: the link appears in the build that
+        # publishes the post (journal-publish.yml), never before.
+        if read and read[1].startswith("/blog/") and not _books._post_live(read[1][6:-5]):
+            read = None
         out += [f'<section class="gift-shelf" aria-labelledby="g-{n_}"><div class="wrap"><div class="sec-head">',
                 f'<h2 id="g-{n_}">{e(heading)}</h2><p>{e(blurb)}</p></div><div class="shelf">']
         for a in asins:
