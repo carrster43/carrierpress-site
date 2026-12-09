@@ -53,7 +53,7 @@
 
 <div class="policy">
 
-<p class="updated">Last updated 8 December 2026.</p>
+<p class="updated">Last updated 9 December 2026.</p>
 <p>This page is only about the web app at carrierpress.com/cancelled/app/. The iPhone app has its own page.</p>
 <p>Canceled finds the subscriptions you are still paying for and helps you end the ones you do not want. From the same statements it also shows where the rest of your money goes, where you could cut, what an emergency fund would take, and which documents and letters a lender or a hardship program will ask for. In the browser, that work happens inside the tab.</p>
 <h2>Your bank is not connected</h2>
@@ -77,12 +77,13 @@
 <p>You can check the statement claim. With the page loaded, turn off your connection and open a statement: it reads the same. Or watch the browser's Network tab while you open one: nothing from the file goes out. At most you will see the file at a blob: address, which is the tab reading it from memory.</p>
 <h2>The license key</h2>
 <p>The web unlock is a license key, because the browser cannot use the App Store. Gumroad sells it and emails the key on the receipt.</p>
-<p>When you paste a key, the page in your browser sends only that key and a product id to Gumroad:</p>
+<p>On the landing page at /apps/cancelled/, the key you enter is sent to our own check at <code>/__gate/unlock</code> on carrierpress.com, together with the name of this app. The web app at /cancelled/app/ needs a valid key to open.</p>
+<p>The web app itself also checks a key directly with Gumroad:</p>
 <p><code>https://api.gumroad.com/v2/licenses/verify</code></p>
 <p>It asks about this app's own product first. If that is not the key, it asks about the Carrier Press Access membership. Nothing else is sent: no statement, no charge, and nothing you typed into a letter.</p>
 <p>Gumroad's answer is whether the key is good. A refund, a chargeback, an ended membership, a failed renewal, or a Books-only membership does not unlock Canceled.</p>
-<p>What the browser then stores is localStorage, listed above. The page does not set a cookie for the key. No server of ours receives the key, stores it, or checks it. The page has no control that deletes the key by itself. To remove a key, clear this site's data in the browser settings. That also clears any other Carrier Press web app's data in that browser. You can paste the key again from the Gumroad receipt.</p>
-<p>A membership key is asked about again about once a day, the same browser-to-Gumroad request. If Gumroad cannot be reached, the membership stays good for 7 days from its last yes. If Gumroad says it ended, the key is dropped and Canceled locks again. A one-time unlock note is not re-checked and is not cleared by that.</p>
+<p>When the landing page's check says the key is good, this browser keeps an unlock note in localStorage, the notes listed above. A one-time key itself is not written there. A Carrier Press Access key is, as that list says.</p>
+<p>The landing page has Remove my key from this browser. The button posts to <code>/__gate/forget</code> on carrierpress.com, and the page then removes the unlock note and any Access key it stored in this browser. You can paste the key again from the Gumroad receipt.</p>
 <p>Carrier Press Access is an optional membership sold on Gumroad. Its Apps and All Access tiers also open this web app. It is not the iPhone purchase.</p>
 <h2>Buying</h2>
 <p>Buy and Join open Gumroad's own page. What you enter there, including how you pay, goes to Gumroad under its policy and never to Canceled.</p>
