@@ -232,7 +232,7 @@ TAIL = """
 
 <p>Every message is read and answered, so a reply may take a few days.</p>
 
-<p>{name} is published by Jeffrey L Carrier.</p>
+<p>{name} is published by Carrier Labs LLC.</p>
 
 </div>
 
