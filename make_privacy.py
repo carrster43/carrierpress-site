@@ -587,7 +587,7 @@ def main():
             name=app["name"],
             path=rel_path,
             title_suffix=ios["title_suffix"] if ios else "",
-            publisher=ios["publisher"] if ios else "Jeffrey L Carrier",
+            publisher=ios["publisher"] if ios else "Carrier Labs LLC",
             og=make_app_og.card_url(host),
             summary=app["summary"],
             updated=app.get("updated", UPDATED),
