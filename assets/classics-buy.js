@@ -80,7 +80,11 @@
         next(tries.slice(1));
       });
     })([at, at - 1, at + 1].filter(function (x) { return x >= 0; }));
-    gate("offer?book=" + lib(n)).then(function (f) {
+    // The gate tries the book out while this page is read, so one that cannot be
+    // made is never sold. Usually a second or two; past twelve we stop waiting.
+    var asked = 0;
+    (function ask() { gate("offer?book=" + lib(n)).then(function (f) {
+      if (f.checking && ++asked < 10) { if (f.title) { known = true; name(f.title, f.author); } setTimeout(ask, 1200); return; }
       if (f.title) { known = true; name(f.title, f.author); }
       if (!f.ok) { only(f.reason === "country" ? "cb-country" : f.reason === "closed" ? "cb-closed" : "cb-no"); return; }
       var d = (f.price / 100).toFixed(2);
@@ -92,7 +96,7 @@
       a.href = buyUrl(n, "");
       arm(a, n);
       only("cb-yes");
-    }).catch(function () { only("cb-closed"); });
+    }).catch(function () { only("cb-closed"); }); })();
     // Somebody coming back from the checkout, or who bought this before.
     function mine() {
       var o = shelf()[n];

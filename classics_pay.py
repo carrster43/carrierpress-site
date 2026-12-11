@@ -88,7 +88,7 @@ BOOK = """<section class="cp-x" id="cb" aria-labelledby="cb-title"><div class="w
 <p class="blurb">Read it tonight. This is the whole book, freshly laid out for your phone, tablet or e-reader, with a new
 introduction to bring you in.<span id="cb-order"> We make it to order, starting the moment you buy.</span></p>
 <p class="cp-box" id="cb-have" hidden>You already have this one. <a id="cb-have-link" href="/classics/your-book/">Open your book</a>.</p>
-<div class="cp-box" id="cb-wait"><p class="cp-fine" role="status">Checking the price&hellip;</p></div>
+<div class="cp-box" id="cb-wait"><p class="cp-fine" role="status">Checking that we can make this one beautifully&hellip;</p></div>
 <div class="cp-box" id="cb-yes" hidden>
 <p class="cp-price"><strong id="cb-price">$3.99</strong> <span id="cb-when">EPUB, DRM free</span></p>
 <p><a class="go" id="cb-buy" href="/classics/" rel="nofollow">Buy the ebook</a></p>
