@@ -1,0 +1,168 @@
+/* Buying a classic (author 2026-12-11): pay first, and the book is made on the
+   spot. Three places use this file:
+     /classics/book/?b=<book number>&r=<rank>   the page for any classic in search
+     /classics/your-book/?b=&o=                 a buyer's own page: watch it being made, download it
+     /classics/<slug>/                          the Buy button on a title already made
+   The gate (a Cloudflare Worker, not in this repo) answers /__gate/classics/:
+     offer   can this visitor buy this book     buy    country check, then checkout
+     order   how one order stands
+   An order has a secret, made here before paying and carried through checkout.
+   Only someone holding it can see that order, so the buyer's page loads no
+   analytics and never puts the secret anywhere but the gate. */
+(function () {
+  var KEY = "cp-classics";
+  function shelf() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function keep(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function lib(n) { return "lib_" + ("000000" + n).slice(-6); }
+  function secret() {
+    var a = new Uint8Array(18);
+    crypto.getRandomValues(a);
+    return btoa(String.fromCharCode.apply(null, a)).replace(/\+/g, "-").replace(/\//g, "_");
+  }
+  /* One open order per book: pressing Buy twice must not lose the first. */
+  function orderFor(n) {
+    var s = shelf(), o = s[n];
+    if (!o || o.done) o = { o: secret() };
+    o.t = Date.now();
+    s[n] = o; keep(s);
+    return o.o;
+  }
+  function done(n) { var s = shelf(); if (s[n]) { s[n].done = 1; keep(s); } }
+  function gate(path) { return fetch("/__gate/classics/" + path, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  function buyUrl(n, o) { return "/__gate/classics/buy?book=" + lib(n) + "&o=" + o; }
+  function yours(n, o) { return "/classics/your-book/?b=" + n + "&o=" + o; }
+  function $(id) { return document.getElementById(id); }
+  function show(id, on) { var e = $(id); if (e) e.hidden = !on; }
+  function text(id, t) { var e = $(id); if (e) e.textContent = t; }
+  // "24", "lib_000024" or "000024" -> 24
+  function number(v) { var m = /^(?:lib_)?0*(\d{1,6})$/.exec(v || ""); return m ? parseInt(m[1], 10) : 0; }
+
+  /* A Buy button. On a computer the checkout opens in its own tab and this one
+     goes to the buyer's page. On a phone, and inside the browsers social apps
+     carry, two tabs are one too many: the checkout opens here, and the buyer
+     comes back by the link on the receipt or in the email. */
+  function arm(a, n) {
+    a.addEventListener("click", function (ev) {
+      var o = orderFor(n);
+      a.href = buyUrl(n, o);
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+      var desk = window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches;
+      if (!desk) { a.removeAttribute("target"); return; }
+      a.target = "_blank"; a.rel = "noopener nofollow";
+      setTimeout(function () { location.href = yours(n, o); }, 400);
+    });
+  }
+
+  /* ---------- a title already made: /classics/<slug>/ ---------- */
+  [].forEach.call(document.querySelectorAll('a.go[href^="/__gate/classics/buy?book="]'), function (a) {
+    var n = number(new URL(a.href, location.href).searchParams.get("book"));
+    if (n) arm(a, n);
+  });
+
+  /* ---------- any classic: /classics/book/ ---------- */
+  if ($("cb")) (function () {
+    var p = new URLSearchParams(location.search), n = number(p.get("b")), r = parseInt(p.get("r"), 10);
+    function name(t, by) {
+      ["cb-title", "cb-cover-title"].forEach(function (i) { text(i, t); });
+      text("cb-by", by ? "by " + by : ""); text("cb-cover-by", by);
+      $("cb-cover").className = "cb-cover" + (t.length > 34 ? " long" : "");
+      document.title = t + ", ebook, $3.99 | Carrier Press";
+    }
+    function only(id) { ["cb-wait", "cb-yes", "cb-country", "cb-no", "cb-closed"].forEach(function (x) { show(x, x === id); }); }
+    if (!n) { name("Pick a classic first", ""); only("cb-no"); return; }
+    // The title from our own index, never from the link, so a crafted link
+    // cannot put words on this page. The rank in an old link may have moved.
+    var at = r >= 0 ? Math.floor(r / 500) : 0, known = false;
+    (function next(tries) {
+      if (!tries.length) return;
+      fetch("/pd/r/" + tries[0] + ".json").then(function (x) { return x.ok ? x.json() : []; }).catch(function () { return []; }).then(function (recs) {
+        for (var i = 0; i < recs.length; i++) if (recs[i][0] === n) { if (!known) name(recs[i][1], recs[i][2]); return; }
+        next(tries.slice(1));
+      });
+    })([at, at - 1, at + 1].filter(function (x) { return x >= 0; }));
+    gate("offer?book=" + lib(n)).then(function (f) {
+      if (f.title) { known = true; name(f.title, f.author); }
+      if (!f.ok) { only(f.reason === "country" ? "cb-country" : f.reason === "closed" ? "cb-closed" : "cb-no"); return; }
+      var d = (f.price / 100).toFixed(2);
+      text("cb-price", "$" + d);
+      text("cb-when", f.ready ? "EPUB, DRM free, yours at once" : "EPUB, DRM free, made for you in a minute or two");
+      show("cb-order", !f.ready);
+      var a = $("cb-buy");
+      a.textContent = "Buy the ebook, $" + d;
+      a.href = buyUrl(n, "");
+      arm(a, n);
+      only("cb-yes");
+    }).catch(function () { only("cb-closed"); });
+    // Somebody coming back from the checkout, or who bought this before.
+    function mine() {
+      var o = shelf()[n];
+      if (o) gate("order?b=" + lib(n) + "&o=" + o.o).then(function (s) {
+        if (s.state === "making" || s.state === "ready") { $("cb-have-link").href = yours(n, o.o); show("cb-have", true); }
+      }).catch(function () {});
+    }
+    mine();
+    addEventListener("pageshow", function (ev) { if (ev.persisted) mine(); });
+  })();
+
+  /* ---------- a buyer's own page: /classics/your-book/ ---------- */
+  if ($("yb")) (function () {
+    var p = new URLSearchParams(location.search), n = number(p.get("b")), o = p.get("o");
+    if (!/^[\w-]{16,64}$/.test(o || "")) o = null;
+    if (!n || !o) {                    // came from the receipt: the newest order on this device
+      var s = shelf();
+      var k = Object.keys(s).sort(function (a, b) { return (s[b].t || 0) - (s[a].t || 0); })[0];
+      if (k && number(k)) { n = number(k); o = s[k].o; }
+    } else if (!shelf()[n]) { var mine = shelf(); mine[n] = { o: o, t: Date.now() }; keep(mine); }
+    var STATES = ["yb-none", "yb-pay", "yb-make", "yb-ready", "yb-back", "yb-lost"];
+    function only(id) { STATES.forEach(function (x) { show(x, x === id); }); }
+    if (!n || !o) { only("yb-none"); return; }
+    $("yb-again").href = buyUrl(n, o);
+    var began = Date.now(), timer = null, misses = 0;
+    function head(h, sub) { text("yb-h", h); text("yb-sub", sub || ""); }
+    function paint(s) {
+      misses = 0;
+      var t = s.title || "Your book";
+      document.title = (s.state === "ready" ? "Ready: " : "") + t + " | Carrier Press";
+      text("yb-book", s.title ? s.title + (s.author ? " by " + s.author : "") : "");
+      if (s.state === "none") {
+        head("Almost yours", "");
+        show("yb-slow", Date.now() - began > 600000);
+        only("yb-pay"); return wait(Date.now() - began < 180000 ? 3000 : 10000);
+      }
+      if (s.state === "making") {
+        head("We are making your book", "Payment received, thank you. Stay here, or go: it will come to your email too.");
+        var at = s.stages.indexOf(s.stage);
+        [].forEach.call($("yb-steps").children, function (li, i) { li.className = i < at ? "ok" : i === at ? "now" : ""; });
+        text("yb-clock", s.seconds > 150 ? "This one is taking longer than most. We are still on it." : "");
+        only("yb-make"); return wait(2500);
+      }
+      if (s.state === "ready") {
+        head("Your book is ready", "");
+        $("yb-get").href = s.link;
+        var list = $("yb-more-list"), ed = s.editions || [];
+        list.textContent = "";
+        ed.forEach(function (x) {
+          if (!/^https:\/\//.test(x.url)) return;
+          var li = document.createElement("li"), a = document.createElement("a"), sp = document.createElement("span");
+          a.href = x.url; a.textContent = x.label; sp.textContent = x.price + (x.note ? ". " + x.note : "");
+          li.appendChild(a); li.appendChild(sp); list.appendChild(li);
+        });
+        show("yb-more", list.children.length > 0);
+        done(n); only("yb-ready"); return wait(24 * 3600 * 1000);     // a page left open gets a fresh link
+      }
+      head(s.state === "refunding" ? "Your money is on its way back" : "We have refunded you in full", "");
+      ["build", "country", "book"].forEach(function (w) { show("yb-why-" + w, (s.why || "build") === w); });
+      done(n); only("yb-back");
+      if (s.state === "refunding") wait(10000);
+    }
+    function ask() {
+      clearTimeout(timer);
+      gate("order?b=" + lib(n) + "&o=" + o).then(function (s) { if (!s.ok) throw new Error(s.reason); paint(s); })
+        .catch(function () { if (++misses > 3) only("yb-lost"); wait(Math.min(30000, 3000 * misses)); });
+    }
+    function wait(ms) { clearTimeout(timer); timer = setTimeout(ask, Math.min(ms, 2000000000)); }
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) ask(); });
+    only(""); head("One moment", "");
+    ask();
+  })();
+})();

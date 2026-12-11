@@ -93,12 +93,13 @@ class Committed(unittest.TestCase):
             self.assertNotIn(str(n), self.sale)
             self.assertNotIn(n, [row[0] for row in self.search.values()])
             self.assertFalse(os.path.exists(os.path.join(HERE, "assets", "classics", "%d.jpg" % n)))
-            # No page buys it, and it is still findable as a title we can make.
+            # No page buys it, and search does not offer it: everything in search can
+            # be bought (author 2026-12-11).
             for d in slugs:
                 f = os.path.join(HERE, "classics", d, "index.html")
                 if os.path.isfile(f):
                     self.assertNotIn("book=lib_%06d" % n, _read("classics", d, "index.html"), d)
-            self.assertIn(n, [rec[0] for rec in self.index.values()])
+            self.assertNotIn(n, [rec[0] for rec in self.index.values()])
 
     def test_listing_has_one_card_per_title(self):
         page = _read("classics", "index.html")

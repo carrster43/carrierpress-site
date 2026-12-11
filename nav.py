@@ -189,6 +189,9 @@ def skip_measure(path):
     p = pathlib.Path(path)
     if any(part in _GA_SKIP_DIRS for part in p.parts):
         return True
+    # A classics buyer's own page: its address opens that order (classics_pay.py).
+    if "classics" in p.parts and "your-book" in p.parts:
+        return True
     if p.parts and p.parts[0] in {"books", "reviews", "guides"}:
         if any(slug in p.parts for slug in _GA_SKIP_SLUGS):
             return True

@@ -56,6 +56,7 @@ last line of the introduction section, never the first.
 """
 import html, json, os, re, shutil, unicodedata
 
+import classics_pay
 import copy_rules
 import nav
 import books as _books
@@ -75,8 +76,8 @@ DELIVERY = "EPUB, DRM free, delivered by email at once"
 LINK_HOURS = 72
 # Built, but NOT for sale yet: held for a rights check (2026-12-08). The private
 # tool leaves these out of pd/sale.json; this is the second lock, so a refresh
-# that forgets the hold cannot put one on sale. A held title stays in search as
-# a classic we can make. Remove a number only on the author's written yes.
+# that forgets the hold cannot put one on sale. Since 2026-12-11 every book in
+# search can be bought, so a held title is out of search altogether. Remove a number only on the author's written yes.
 HELD = {131}
 
 # Only the countries a launch title can be blocked in need a name here (the
@@ -388,6 +389,7 @@ def _page(S, t, siblings, total):
 <script type="application/ld+json">{_ld(crumbs)}</script>
 {_books.CSS}
 {CSS}
+{classics_pay.JS % classics_pay.version()}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

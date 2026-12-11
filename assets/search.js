@@ -9,11 +9,13 @@
         - FOR SALE (author 2026-12-07): we have built it as a Reader's Edition
           ebook. It shows its cover, its price and a Buy pill under "Classics
           for sale", and opens its own page, /classics/<slug>/.
-        - NOT YET: listed under "Classics we can make for you" with a blank
-          cover. A click opens /request/?b=<book number>&r=<rank>.
+        - MADE WHEN YOU BUY (author 2026-12-11): everything else in the index.
+          A price and a Buy pill too, with a plain cover; it opens
+          /classics/book/?b=<book number>&r=<rank>, where the shopper pays and
+          the book is made on the spot. The index holds only books we may sell.
       Which is which comes from /pd/sale-search.json, fetched once, on the
-      first classics lookup. If that file cannot be read, every classic falls
-      back to the request list, which is how search worked before it existed. */
+      first classics lookup. If that file cannot be read, every classic is sold
+      from /classics/book/, which can sell the ready made ones too. */
 (function () {
   var q = document.getElementById("ss-q"), list = document.getElementById("ss-list"),
       status = document.getElementById("ss-status"), dataEl = document.getElementById("ss-data");
@@ -62,10 +64,10 @@
   }
 
   /* ---------- classics (public domain index) ---------- */
-  // PD_MAX caps the request list. SALE_MAX is its own, larger cap: a broad word
+  // PD_MAX caps the made when you buy list. SALE_MAX is its own, larger cap: a broad word
   // ("ghost") should list the titles a visitor can buy today, most read first,
   // and past the cap a "more" link opens the full list.
-  var PD_MAX = 8, SALE_MAX = 20, PD_SHARD = 500, SALE_ALL = "/classics/#readers-editions";
+  var PD_MAX = 8, SALE_MAX = 20, PD_SHARD = 500, SALE_ALL = "/classics/#readers-editions", PRICE = "$3.99";
   // Words the index leaves out (the index builder's stop list), plus one letter words, so
   // "World War I" asks only for "world" and "war".
   var STOP = {};
@@ -99,7 +101,8 @@
     if (decoded[w]) return decoded[w];
     var out = [];
     Object.keys(shard).forEach(function (tok) {
-      if (tok.lastIndexOf(w, 0) !== 0) return;
+      // "devils" also finds "devil": few people type the apostrophe in Devil's.
+      if (tok.lastIndexOf(w, 0) !== 0 && !(w.length > 3 && tok + "s" === w)) return;
       var prev = 0, d = shard[tok];
       for (var i = 0; i < d.length; i++) { prev += d[i]; out.push(prev); }
     });
@@ -138,7 +141,7 @@
         else if (ranks.length < PD_MAX) ranks.push(r);
       });
       // A title for sale carries its own title and author, so it needs no
-      // record file. Only the request rows do.
+      // record file. Only the made when you buy rows do.
       var saleItems = sale.slice(0, SALE_MAX).map(function (r, i) {
         var s = onSale[r];
         return { id: "ss-f" + i, k: "Sale", t: s[4], s: s[5], p: "$" + Number(s[1]).toFixed(2),
@@ -152,8 +155,8 @@
         pairs.forEach(function (p) { byShard[p[0]] = p[1]; });
         return { sale: saleItems, saleTotal: sale.length, items: ranks.map(function (r, i) {
           var rec = byShard[Math.floor(r / PD_SHARD)][r % PD_SHARD];
-          return { id: "ss-p" + i, k: "Classic", t: rec[1], s: rec[2],
-                   u: "/request/?b=" + rec[0] + "&r=" + r };
+          return { id: "ss-p" + i, k: "Classic", t: rec[1], s: rec[2], p: PRICE,
+                   u: "/classics/book/?b=" + rec[0] + "&r=" + r };
         }) };
       }, function () {
         // The record files are unreachable but the sale list is not: still
@@ -244,8 +247,8 @@
       : it.i ? '<img src="' + esc(it.i) + '" alt="" loading="lazy" decoding="async" class="' +
           (it.k === "App" ? "ss-app" : "ss-cover") + '">' : '<span class="ss-noimg"></span>';
     // A price shows on classics only: ours from the catalogue (it.p, written by
-    // build.py), and a Reader's Edition for sale, which also gets the Buy pill.
-    var sale = it.k === "Sale";
+    // build.py), and any Reader's Edition, which also gets the Buy pill.
+    var sale = it.k === "Sale" || it.k === "Classic";
     return '<li class="ss-opt' + (sale ? " ss-sale" : "") + '" role="option" id="' + it.id +
       '" aria-selected="false">' +
       '<a href="' + esc(it.u) + '" tabindex="-1">' + img +
@@ -287,19 +290,18 @@
             "introduction. Ebook, in your inbox at once.</li>";
     }
     if (pd.items.length) {
-      html += '<li class="ss-group" role="presentation">Classics we can make for you</li>';
+      html += '<li class="ss-group" role="presentation">' + (pd.sale.length ? "More classics" : "Classics for sale") + "</li>";
       pd.items.forEach(function (it) { html += option(it); });
-      html += '<li class="ss-note" role="presentation">Not in print with us yet. Pick one and we will ' +
-        "email you the day our edition is out.</li>";
+      html += '<li class="ss-note" role="presentation">The complete text with a new introduction. ' +
+        "Buy it, and we make your ebook on the spot.</li>";
     } else if (pd.pending) {
       html += '<li class="ss-note" role="presentation">Searching every classic…</li>';
     }
     if (!shown.length && !pd.pending) html = '<li class="ss-empty" role="presentation">No match. Try a shorter word, or browse every shelf below.</li>';
     list.innerHTML = html;
-    var n = local.length, f = pd.saleTotal, c = pd.items.length;
-    status.textContent = (n || f || c)
-      ? [n ? n + (n === 1 ? " product" : " products") : "", f ? f + (f === 1 ? " classic" : " classics") + " for sale" : "",
-         c ? c + (c === 1 ? " classic" : " classics") + " we can make" : ""]
+    var n = local.length, f = pd.saleTotal + pd.items.length;
+    status.textContent = (n || f)
+      ? [n ? n + (n === 1 ? " product" : " products") : "", f ? f + (f === 1 ? " classic" : " classics") + " for sale" : ""]
           .filter(Boolean).join(", ")
       : pd.pending ? "" : "No matches";
     open();
