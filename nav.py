@@ -59,6 +59,7 @@ SECTIONS = [
 if home_data.SEASON and home_data.SEASON.get("nav"):
     SECTIONS.insert(0, home_data.SEASON["nav"])
 MORE = [
+    ("/author/", "The author"),
     ("/shop/", "Shop"),               # merch, Printful Quick Store (author 2026-11-27)
     ("/guides/", "Reader's guides"),  # book club discussion questions (2026-11-27)
     ("/apps/", "Apps"),
@@ -160,12 +161,17 @@ LEGAL = (("/privacy/", "Privacy"), ("/terms/", "Terms"), ("/contact/", "Contact"
 FOOT_LEGAL = re.compile(r'\n?[ \t]*<nav class="foot-legal"[^>]*>.*?</nav>', re.S)
 
 
-def foot_more(s):
+def foot_more(s, path=""):
     s = FOOT_MORE.sub("", s)
     i = s.find('<div class="colophon">', s.find('<footer class="site-foot">'))
     if s.find('<footer class="site-foot">') < 0 or i < 0:
         return s
-    links = "".join('<a href="%s">%s</a>' % (h, t) for h, t in MORE)
+    items = list(MORE)
+    # Christie pages stay as they were: no new footer link.
+    rel = pathlib.Path(path).as_posix()
+    if any(slug in rel.split("/") for slug in ("the-secret-of-chimneys", "the-murder-of-roger-ackroyd")):
+        items = [pair for pair in items if pair[0] != "/author/"]
+    links = "".join('<a href="%s">%s</a>' % (h, t) for h, t in items)
     line_start = s.rfind("\n", 0, i) + 1
     indent = s[line_start:i]
     return (s[:line_start] + '%s<nav class="foot-more" aria-label="More from Carrier Press">'
@@ -238,7 +244,7 @@ def patch(path):
     out = s[:main.start()] + new_nav + s[main.end():]
     out = add_toggle(out)
     out = add_holo(out)
-    out = foot_more(out)
+    out = foot_more(out, path)
     out = foot_legal(out, path)
     out = season(out, path)
     if out != s:
