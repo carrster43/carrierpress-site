@@ -39,7 +39,8 @@ better.
 
 [**Ghost Stories of an Antiquary**](/books/ghost-stories-of-an-antiquary/) is his first
 collection, all eight stories of 1904 in the order he chose, including The Mezzotint and
-"Oh, Whistle". It is the one to start with, and the one to give.
+"Oh, Whistle". It is the one to start with, and the one to give. Discussion questions
+for a book club or a Christmas read-aloud are on the [reader's guide](/guides/ghost-stories-of-an-antiquary/).
 
 [**More Ghost Stories of an Antiquary**](/books/more-ghost-stories-of-an-antiquary/) holds
 the next two collections entire, More Ghost Stories (1911) and A Thin Ghost and Others
