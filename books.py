@@ -273,6 +273,25 @@ def shelf_url(sec):
     return f"/{cat}/#h-{sec['id']}"
 
 
+def breadcrumb_url(sec):
+    """The real page a book breadcrumb names, with no #fragment."""
+    return shelf_url(sec).split("#", 1)[0]
+
+
+# Agatha Christie pages stay byte for byte. No translated site pages were found.
+UNTOUCHED = {"the-secret-of-chimneys", "the-murder-of-roger-ackroyd"}
+
+
+def title_count(D):
+    """Every title record. A coming-soon title counts. A series page does not."""
+    return sum(len(s["books"]) for s in D["sections"])
+
+
+def on_sale_count(D):
+    """Titles a reader can buy now."""
+    return sum(1 for s in D["sections"] for b in s["books"] if not b.get("soon"))
+
+
 def slugify(s):
     s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
     s = re.sub(r"[^a-z0-9]+", "-", s.lower().replace(",", ""))
@@ -737,7 +756,7 @@ def _page(D, S, b, sec, slug, siblings):
   <div class="wrap">
     <div class="colophon">
       <span>Carrier Press LLC is an independent publisher in Diamondhead, Mississippi.</span>
-      <span><a href="/">All {sum(1 for s in D["sections"] for x in s["books"] if not x.get("soon"))} titles</a></span>
+      <span><a href="/">All {title_count(D)} titles</a></span>
     </div>
   </div>
 </footer>
@@ -907,7 +926,7 @@ def _series_page(D, S, sec, slug):
   <div class="wrap">
     <div class="colophon">
       <span>Carrier Press LLC is an independent publisher in Diamondhead, Mississippi.</span>
-      <span><a href="/">All {sum(1 for s in D["sections"] for x in s["books"] if not x.get("soon"))} titles</a></span>
+      <span><a href="/">All {title_count(D)} titles</a></span>
     </div>
   </div>
 </footer>
@@ -946,13 +965,16 @@ def build(D, S, root="books"):
         by_sec.setdefault(r[1]["id"], []).append(r)
     paths = []
     for b, sec, slug in recs:
+        path = os.path.join(root, slug, "index.html")
+        if slug in UNTOUCHED and os.path.isfile(path):
+            paths.append(f"/{root}/{slug}/")
+            continue
         shelf = by_sec[sec["id"]]
         i = next(k for k, r in enumerate(shelf) if r[0]["a"] == b["a"])
         # The titles that follow this one on its shelf, wrapping, at most twelve:
         # every page links onward, and no page links to all thirty classics.
         siblings = [shelf[(i + k) % len(shelf)] for k in range(1, min(len(shelf), 13))]
         s = _page(D, S, b, sec, slug, siblings)
-        path = os.path.join(root, slug, "index.html")
         _guard(path, s)
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:

@@ -164,7 +164,7 @@ def build():
          '<section class="wrap fr" style="padding-top:44px;padding-bottom:64px">',
          '<p class="sec-head" style="margin:0 0 10px"><span class="kicker">From our table</span></p>',
          '<h1>Find the book you picked up</h1>',
-         '<p class="lede">All %d Carrier Press books are here, grouped the way the table is. '
+         '<p class="lede">All %d books on sale are here, grouped the way the table is. '
          'Tap a cover to read what the book is about, see its formats and buy it.</p>'
          % sum(len(r) for g in S.values() for _, r in g),
          '<ul class="fr-jump">']
