@@ -211,7 +211,8 @@ def section(sec, limit=None, head=True):
                    f'target="_blank" rel="noopener">The complete series on Amazon</a></p>')
     home = _books.series_path(sec)
     if home:
-        out.append(f'<p class="series-link"><a href="{e(home)}">The series in reading order</a></p>')
+        label = "Series and reading order" if home.startswith("/series/") else "The series in reading order"
+        out.append(f'<p class="series-link"><a href="{e(home)}">{label}</a></p>')
     out += ['</div>',
            '<div class="shelf">']
     shown = sec["books"][:limit] if limit else sec["books"]
@@ -378,7 +379,7 @@ def featured_html():
     # {count} in the blurb resolves to the live catalogue size, spelled out. The
     # hero and meta description already derive their count; this was the one place
     # it was typed by hand, and it went stale the moment book 79 landed.
-    n = sum(1 for s in D["sections"] for b in s["books"] if not b.get("soon"))
+    n = _books.title_count(D)
     blurb = F["blurb"].replace("{count}", spell(n)).replace("{COUNT}", spell(n).capitalize())
     out = ['<section id="start" class="featured" aria-labelledby="h-featured">',
            '<div class="wrap">', '<div class="sec-head">',
@@ -973,6 +974,34 @@ def sprout_band_html():
             '</div>' + _sp.form_html() + '</div></div></section>')
 
 
+def spotlight_shelf_html():
+    """The shelf that goes with a dated spotlight (home_data.SPOTLIGHTS `shelf`):
+    a few books that belong together for the days the spotlight is on. Cards
+    come from book_card(), so each has its Buy button. Nothing between windows."""
+    sp = H.SPOTLIGHT
+    if not sp or not sp.get("shelf"):
+        return ""
+    sh = sp["shelf"]
+    index = {b["a"]: b for s_ in D["sections"] for b in s_["books"]}
+    out = [f'<section id="spotlight" class="spot-shelf" aria-labelledby="h-spotlight"><div class="wrap">'
+           f'<div class="sec-head"><p class="eyebrow">{e(sh["eyebrow"])}</p>'
+           f'<h2 id="h-spotlight">{e(sh["title"])}</h2><p>{e(sh["blurb"])}</p></div>'
+           '<div class="shelf">']
+    for a in sh["books"]:
+        a, name = a if isinstance(a, tuple) else (a, None)
+        b = index.get(a)
+        if b is None or b.get("soon"):
+            raise SystemExit(f"home spotlight shelf: {a} is not a buyable catalogue title")
+        card = dict(b)
+        if name:
+            card["t"] = name
+        out.append(book_card(card, "group", anchor=False))
+    out.append('</div></div></section>')
+    # Leads with its own blank line, so the home page is byte for byte the
+    # same as before on every day no spotlight is on.
+    return "\n\n" + "\n".join(out)
+
+
 def threads_html():
     """The home page's hooks: one book, series, app or gift idea per card, each
     with its buy button on the card and a link onward (home_data.THREADS).
@@ -992,13 +1021,41 @@ def threads_html():
     threads = list(H.THREADS)
     if H.SEASON and H.SEASON.get("feature"):
         threads.insert(0, dict(H.SEASON["feature"], kind="feature"))
+    # A dated spotlight (home_data.SPOTLIGHTS) leads everything, the season's
+    # own feature card included, for the days it is on.
+    if H.SPOTLIGHT:
+        threads.insert(0, dict(H.SPOTLIGHT, kind="spotlight"))
     for t in threads:
         eyebrow = (t.get("seasonal") or {}).get(H.SEASON_KEY) or t["eyebrow"]
-        nlabel, nhref = t["next"]
+        kind = t["kind"]
+        if kind == "spotlight":
+            # The onward link goes to the journal post once that post is live,
+            # and to the book's own page until then, so it can never be dead.
+            live = bool(t.get("journal")) and _books._post_live(t["journal"])
+            nlabel = t["next"]["journal" if live else "book"]
+            nhref = f'/blog/{t["journal"]}.html' if live else BOOK_URL[t["a"]]
+        else:
+            nlabel, nhref = t["next"]
         if nhref.startswith("book:"):
             nhref = BOOK_URL[nhref[5:]]
-        kind = t["kind"]
-        if kind == "feature":
+        css = kind
+        if kind == "spotlight":
+            # One book across the whole row, like the season's feature card, but
+            # with the book's own cover and its buy button on the card.
+            b = index.get(t["a"])
+            if b is None or b.get("soon"):
+                raise SystemExit(f"home spotlight: {t['a']} is not a buyable catalogue title")
+            css = "feature thread-spotlight"
+            title, title_href = t.get("title") or b["t"], BOOK_URL[t["a"]]
+            art = (f'<a class="thread-art" href="{title_href}" tabindex="-1" aria-hidden="true" '
+                   f'style="max-width:190px;margin:0 auto">'
+                   f'<img src="assets/covers/{t["a"]}.jpg" width="313" height="500" '
+                   f'loading="lazy" decoding="async" alt=""></a>')
+            buy = AMZ.format(_books.print_edition(t["a"])[1])
+            actions = (f'<a class="btn btn-gold" href="{buy}" target="_blank" rel="noopener" '
+                       f'aria-label="{e(_lbl(t["a"]))}, {e(title)}, on Amazon">{e(_lbl(t["a"]))}</a>'
+                       f'<a class="next" href="{e(nhref)}">{e(nlabel)}</a>')
+        elif kind == "feature":
             for a in t["covers"]:
                 if a not in index:
                     raise SystemExit(f"home thread: feature cover {a} is not in the catalogue")
@@ -1046,7 +1103,7 @@ def threads_html():
         else:
             raise SystemExit(f"home thread: unknown kind {kind!r}")
         cards.append(
-            f'<article class="thread thread-{kind}">{art}<div class="thread-meta">'
+            f'<article class="thread thread-{css}">{art}<div class="thread-meta">'
             f'<p class="eyebrow">{e(eyebrow)}</p>'
             f'<h3><a href="{e(title_href)}">{e(title)}</a></h3>'
             f'<p class="thread-line">{e(t["line"])}</p>'
@@ -1098,7 +1155,20 @@ after_books_html = music_html() + "\n" + support_html()
 kids_html = ('<div class="kids-zone">\n' + kids_divider_html() + "\n"
              + "\n".join(section(s, HOME_LIMIT) for s in D["sections"] if s.get("kids"))
              + "\n" + comics_html() + "\n</div>")
-total = sum(1 for s in D["sections"] for b in s["books"] if not b.get("soon"))
+titles = _books.title_count(D)
+on_sale = _books.on_sale_count(D)
+total = titles
+_home_seo = _books.seo_overrides().get("home") or {}
+home_title = (_home_seo.get("seo_title") or "").strip() or "Carrier Press | Books by Jeffrey L. Carrier"
+home_desc = (_home_seo.get("meta_description") or "").strip() or (
+    f"Carrier Press publishes the fiction of Jeffrey L. Carrier, books for young readers, "
+    f"and a line of restored classics. {titles} titles in the catalogue, {on_sale} available now.")
+home_og_title = (_home_seo.get("og_title") or "").strip() or home_title
+home_og_desc = (_home_seo.get("og_description") or "").strip() or (
+    "Literary suspense, cozy mystery, books for young readers, and restored classics.")
+_books.warn_length("home", home_title, home_desc)
+if home_og_title != home_title or home_og_desc != home_desc:
+    _books.warn_length("home og", home_og_title, home_og_desc)
 # Old deep links into the home page. /#b-<asin> (journal posts, social) goes to
 # the book's own page; a moved band (/#top10, /#young, ...) goes to /catalog/.
 HOME_FWD = dict(sorted(BOOK_URL.items()))
@@ -1121,7 +1191,7 @@ ld = {
       "logo": f"https://{S['domain']}/assets/logo-mark.png",
       "description": S["tagline"],
       "sameAs": ["https://www.tiktok.com/@carrierpress"],
-      "founder": {"@type": "Person", "name": S["author"], "url": f"https://{S['domain']}/",
+      "founder": {"@type": "Person", "name": S["author"], "url": f"https://{S['domain']}/author/",
                   "sameAs": [S["amazon_author"], S["bookbub_profile"],
                              "https://www.goodreads.com/author/show/71232009.Jeffrey_L_Carrier"]},
     },
@@ -1173,7 +1243,7 @@ books_ld = {
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "The Carrier Press catalogue",
-  "numberOfItems": sum(len(sec["books"]) for sec in D["sections"]),
+  "numberOfItems": titles,
   "itemListElement": [book_ld(b, i) for i, b in enumerate(
       (b for sec in D["sections"] for b in sec["books"]), start=1)],
 }
@@ -1183,18 +1253,20 @@ HTML = f"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Carrier Press | Books by Jeffrey L. Carrier</title>
-<meta name="description" content="Carrier Press publishes the fiction of Jeffrey L. Carrier, books for young readers, and a line of restored classics. {total} titles, available now.">
+<title>{e(home_title)}</title>
+<meta name="description" content="{e(home_desc)}">
 <link rel="canonical" href="https://{S['domain']}/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Carrier Press">
-<meta property="og:title" content="Carrier Press | Books by Jeffrey L. Carrier">
-<meta property="og:description" content="Literary suspense, cozy mystery, books for young readers, and restored classics.">
+<meta property="og:title" content="{e(home_og_title)}">
+<meta property="og:description" content="{e(home_og_desc)}">
 <meta property="og:url" content="https://{S['domain']}/">
 <meta property="og:image" content="https://{S['domain']}/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(home_og_title)}">
+<meta name="twitter:description" content="{e(home_og_desc)}">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="styles.css?v={CSS_V}">{feed_link}
@@ -1229,7 +1301,7 @@ HTML = f"""<!doctype html>
 
 {hero_html()}
 
-{threads_html()}
+{threads_html()}{spotlight_shelf_html()}
 
 {picker_cta_html()}
 
@@ -1269,6 +1341,7 @@ HTML = f"""<!doctype html>
       <img src="assets/portrait.jpg" width="210" height="207" alt="{e(S['author'])}" loading="lazy">
       <div>{"".join(f"<p>{p}</p>" for p in BIO)}
         <p style="margin-top:22px">
+          <a class="btn btn-ink" href="/author/">About the author</a>
           <a class="btn btn-ink" href="{e(S['bookbub_profile'])}" target="_blank" rel="noopener">Follow on BookBub</a>
         </p>
       </div>
@@ -1331,7 +1404,7 @@ pathlib.Path("index.html").write_text(HTML, encoding="utf-8")
 # nav also lives in three hand-written or separately-templated pages and has
 # already been edited in more files each time it changed.
 nav.patch("index.html")
-print(f"index.html written: {total} titles across {len(D['sections'])} sections, "
+print(f"index.html written: {titles} titles, {on_sale} on sale, across {len(D['sections'])} sections, "
       f"{len(HTML):,} bytes")
 
 
@@ -1341,6 +1414,14 @@ def write_category(c):
     import re
     secs = [s for s in D["sections"] if c["test"](s)]
     n = sum(1 for s in secs for b in s["books"] if not b.get("soon"))
+    ov = _books.seo_overrides().get(c["slug"]) or {}
+    title = (ov.get("seo_title") or "").strip() or c["title"]
+    intro = (ov.get("meta_description") or "").strip() or c["intro"]
+    og_title = (ov.get("og_title") or "").strip() or title
+    og_desc = (ov.get("og_description") or "").strip() or intro
+    _books.warn_length(c["slug"], title, intro)
+    if og_title != title or og_desc != intro:
+        _books.warn_length(c["slug"] + " og", og_title, og_desc)
     body = (f'<section class="cat-hero"><div class="wrap"><p class="eyebrow">{e(c["eyebrow"])}</p>'
             f'<h1>{e(c["h1"])}</h1><p>{e(c["intro"])}</p><p class="cat-count">{n} titles</p>'
             f'</div></section>\n' + "\n".join(section(s, head=len(secs) > 1) for s in secs))
@@ -1363,10 +1444,12 @@ def write_category(c):
     canon = f"https://{S['domain']}/{c['slug']}/"
     page = HTML
     page = re.sub(r'<main id="main">.*</main>', lambda m: f'<main id="main">\n{body}\n</main>', page, flags=re.S)
-    page = re.sub(r'<title>[^<]*</title>', f'<title>{e(c["title"])}</title>', page, count=1)
-    page = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + e(c["title"]), page, count=1)
-    page = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + e(c["intro"]), page, count=1)
-    page = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m.group(1) + e(c["intro"]), page, count=1)
+    page = re.sub(r'<title>[^<]*</title>', f'<title>{e(title)}</title>', page, count=1)
+    page = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + e(og_title), page, count=1)
+    page = re.sub(r'(<meta name="twitter:title" content=")[^"]*', lambda m: m.group(1) + e(og_title), page, count=1)
+    page = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + e(intro), page, count=1)
+    page = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m.group(1) + e(og_desc), page, count=1)
+    page = re.sub(r'(<meta name="twitter:description" content=")[^"]*', lambda m: m.group(1) + e(og_desc), page, count=1)
     page = page.replace(f'<link rel="canonical" href="https://{S["domain"]}/">', f'<link rel="canonical" href="{canon}">')
     page = page.replace(f'<meta property="og:url" content="https://{S["domain"]}/">', f'<meta property="og:url" content="{canon}">')
     page = page.replace(f'<script type="application/ld+json">{json.dumps(books_ld)}</script>\n', '')
@@ -1400,8 +1483,10 @@ def _subpage(slug, body, title, desc, keep=()):
     page = re.sub(r'<main id="main">.*</main>', lambda m: f'<main id="main">\n{body}\n</main>', page, flags=re.S)
     page = re.sub(r'<title>[^<]*</title>', lambda m: f'<title>{e(title)}</title>', page, count=1)
     page = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + e(title), page, count=1)
+    page = re.sub(r'(<meta name="twitter:title" content=")[^"]*', lambda m: m.group(1) + e(title), page, count=1)
     page = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + e(desc), page, count=1)
     page = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m.group(1) + e(desc), page, count=1)
+    page = re.sub(r'(<meta name="twitter:description" content=")[^"]*', lambda m: m.group(1) + e(desc), page, count=1)
     page = page.replace(f'<link rel="canonical" href="https://{S["domain"]}/">', f'<link rel="canonical" href="{canon}">')
     page = page.replace(f'<meta property="og:url" content="https://{S["domain"]}/">', f'<meta property="og:url" content="{canon}">')
     page = re.sub(r'<script>\(function\(\)\{var m=location\.hash.*?</script>\n', '', page, flags=re.S)
@@ -1424,13 +1509,13 @@ def write_catalog():
     body = (f'<section class="cat-hero"><div class="wrap"><p class="eyebrow">The whole catalogue</p>'
             f'<h1>Every Carrier Press book</h1>'
             f'<p>Fiction by {e(S["author"])}, restored classics, books for young readers and '
-            f'personal finance, all available on Amazon. Start with the best sellers, or jump to a shelf.</p>'
-            f'<p class="cat-count">{total} titles &middot; '
+            f'personal finance. {on_sale} are available on Amazon. Start with the best sellers, or jump to a shelf.</p>'
+            f'<p class="cat-count">{titles} titles &middot; '
             + " &middot; ".join(f'<a href="#{a}">{e(l)}</a>' for a, l in jumps)
             + '</p></div></section>\n'
             + top_html + "\n" + sections_html + "\n" + kids_html + "\n" + after_books_html)
     return _subpage("catalog", body, f"Every Book | Carrier Press",
-                    f"The whole Carrier Press catalogue: {total} titles of fiction, restored classics, "
+                    f"The whole Carrier Press catalogue: {titles} titles, {on_sale} available now, of fiction, restored classics, "
                     "books for young readers and personal finance, with this year's best sellers.",
                     keep=MOVED + ["h-" + sec["id"] for sec in D["sections"]])
 
@@ -1450,6 +1535,10 @@ def write_gifts():
     for n_, shelf in enumerate(shelves, 1):
         heading, blurb, asins = shelf[:3]
         read = shelf[3] if len(shelf) > 3 else None   # optional (label, href): a journal post for the shelf
+        # A post written ahead of its date: the link appears in the build that
+        # publishes the post (journal-publish.yml), never before.
+        if read and read[1].startswith("/blog/") and not _books._post_live(read[1][6:-5]):
+            read = None
         out += [f'<section class="gift-shelf" aria-labelledby="g-{n_}"><div class="wrap"><div class="sec-head">',
                 f'<h2 id="g-{n_}">{e(heading)}</h2><p>{e(blurb)}</p></div><div class="shelf">']
         for a in asins:
@@ -1743,8 +1832,10 @@ def write_weird():
     page = re.sub(r'<main id="main">.*</main>', lambda m: f'<main id="main">\n{body}\n</main>', page, flags=re.S)
     page = re.sub(r'<title>[^<]*</title>', lambda m: f'<title>{e(W.TITLE)}</title>', page, count=1)
     page = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + e(W.TITLE), page, count=1)
+    page = re.sub(r'(<meta name="twitter:title" content=")[^"]*', lambda m: m.group(1) + e(W.TITLE), page, count=1)
     page = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + e(W.DESC), page, count=1)
     page = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m.group(1) + e(W.DESC), page, count=1)
+    page = re.sub(r'(<meta name="twitter:description" content=")[^"]*', lambda m: m.group(1) + e(W.DESC), page, count=1)
     page = page.replace(f'<link rel="canonical" href="https://{dom}/">', f'<link rel="canonical" href="{canon}">')
     page = page.replace(f'<meta property="og:url" content="https://{dom}/">', f'<meta property="og:url" content="{canon}">')
     # The og card is the lead cover, the same image a book page offers.
@@ -1796,6 +1887,9 @@ print(f"blog: {_n} published post(s) -> blog/index.html, feed.xml")
 #   any /<slug>/app/ bundle  the exported web apps; the landing page is the entry
 #   /blog/ and /books/       listed below with their own dates
 #   /play/                   only once play_data.ITCH_URL is set, see make_play.py
+#   /reviews/<book>/         noindex (make_progress.py), dropped below. /reviews/ stays.
+#   *.epub                   this walk is index.html only. /cast/sample/ is not listed.
+#                            GitHub Pages cannot send an X-Robots-Tag header.
 _SKIP_TOP = {"support_bodies", "_patreon", "blog", "books", "vendor", "assets", ".git"}
 
 
@@ -1840,6 +1934,8 @@ import make_app_help as _app_help   # /apps/endorsed/practice/, /apps/boatready/
 _app_help.build()
 import make_guides as _guides   # /guides/, reader's guides (2026-11-27); before the sitemap
 _guides.build()
+import make_series_author as _series_author
+print("series and author: %s" % ", ".join(_series_author.build()))
 import make_officials as _officials   # /officials/<state>/ (2026-11-23); before the sitemap
 print("officials: %d state page(s) -> officials/<state>/" % len(_officials.build()))
 
@@ -1934,31 +2030,55 @@ def _digest(f):
     return hashlib.sha256(f.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
-def _page_dates(paths):
-    """{url path: lastmod} for pages whose date comes from their file content.
+def _git_lastmod(path):
+    """YYYY-MM-DD of the last commit that touched path, else HEAD's date."""
+    import subprocess
+    r = subprocess.run(["git", "log", "-1", "--format=%cs", "--", str(path)],
+                       capture_output=True, text=True)
+    day = (r.stdout or "").strip()
+    if day:
+        return day
+    r = subprocess.run(["git", "log", "-1", "--format=%cs"],
+                       capture_output=True, text=True)
+    return (r.stdout or "").strip() or datetime.date.today().isoformat()
 
-    Seeded by hand from `git log` when this was introduced, so the first build
-    did not stamp today's date on four pages that had not changed that day.
-    """
+
+def _history_deep():
+    """CI checks the repo out with depth 1, so git log would date every file
+    as that one commit. A stored date is the honest one in that case."""
+    import subprocess
+    r = subprocess.run(["git", "rev-list", "--count", "HEAD"],
+                       capture_output=True, text=True)
+    try:
+        return int((r.stdout or "0").strip()) > 1
+    except ValueError:
+        return False
+
+
+def _page_dates(paths):
+    """{url path: lastmod}. Unchanged bytes keep the stored date. A real
+    content change takes the git date when history is present."""
     try:
         state = json.loads(STATE.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         state = {}
+    deep = _history_deep()
     today = datetime.date.today().isoformat()
     out, new_state = {}, {}
     for path in paths:
-        f = pathlib.Path((path.strip("/") or ".") , "index.html")
+        f = pathlib.Path("index.html" if path == "/" else path.strip("/") + "/index.html")
         if not f.exists():
             continue
         digest = _digest(f)
         prior = state.get(path) or {}
-        # Same bytes as last time means the page did not change, whatever the
-        # calendar says. Only a real content change moves the date.
-        date = prior["lastmod"] if prior.get("sha256") == digest else today
+        if prior.get("sha256") == digest and prior.get("lastmod"):
+            date = prior["lastmod"]
+        elif deep:
+            date = _git_lastmod(f)
+        else:
+            date = today
         out[path] = date
         new_state[path] = {"sha256": digest, "lastmod": date}
-    # Sorted, so the file is stable and a diff shows a real change rather than
-    # a reordering.
     STATE.write_text(json.dumps(new_state, indent=2, sort_keys=True) + "\n",
                      encoding="utf-8")
     return out
@@ -1982,4 +2102,5 @@ def write_sitemap(posts):
         + body + "</urlset>\n", encoding="utf-8")
     return len(urls)
 
+print("measure: %d page(s) tagged" % nav.install_all())
 print(f"sitemap.xml written: {write_sitemap(_blog._load())} url(s)")

@@ -1,0 +1,131 @@
+{
+  "_note": "Keys starting with _ are ignored. Book pages are keyed by slug. home and classics are the other two priority pages. long_description is accepted and unused: it must not replace the on-page blurb. og_image is optional. Missing fields keep today's generated text.",
+  "_example": {
+    "your-book-slug": {
+      "seo_title": "Short title | Carrier Press",
+      "meta_description": "One or two sentences, 160 characters or fewer.",
+      "og_title": "Title for a share card",
+      "og_description": "Share-card description.",
+      "og_image": "https://carrierpress.com/assets/og/books/your-book-slug.jpg",
+      "long_description": "Not shown on the page. Meta copy only."
+    }
+  },
+  "ghost-stories-of-an-antiquary": {
+    "seo_title": "Ghost Stories of an Antiquary: M. R. James, Annotated",
+    "meta_description": "The complete 1904 collection, all eight M. R. James ghost stories in his own order, with an introduction, headnotes, a glossary and Lovecraft's essay.",
+    "og_title": "Ghost Stories of an Antiquary by M. R. James: Annotated Edition",
+    "og_description": "All eight stories from James's first collection, complete and in his own order, with a new introduction, headnotes, a glossary and Lovecraft's essay on James."
+  },
+  "home": {
+    "seo_title": "Carrier Press: Cozy Mysteries & Annotated Classics",
+    "meta_description": "Cozy mysteries and literary suspense by Jeffrey L. Carrier, books for young readers, and annotated editions of classic ghost, gothic and weird fiction.",
+    "og_title": "Carrier Press: Cozy Mysteries & Annotated Classics",
+    "og_description": "Jeffrey L. Carrier's cozy mysteries and literary suspense, books for young readers, and annotated editions of classic ghost, gothic and weird fiction."
+  },
+  "the-marjorie-corey-files-the-complete-series": {
+    "seo_title": "The Marjorie Corey Files: Complete Series | Carrier Press",
+    "meta_description": "All five Patchogu Island cozy mysteries in one volume: three friends inherit a coffee shop and a grandmother's trail of secrets. By Jeffrey L. Carrier.",
+    "og_title": "The Marjorie Corey Files: All Five Patchogu Island Mysteries",
+    "og_description": "All five cozy mysteries in one volume. Three friends inherit a coffee shop on North Carolina's Outer Banks, and the grandmother's secrets it was hiding."
+  },
+  "the-recipe-notebooks": {
+    "seo_title": "The Recipe Notebooks: Marjorie Corey Files, Book 2",
+    "meta_description": "A dead lawyer in the dunes, a patent worth four hundred million dollars, and recipe notebooks written in code. Book 2 of The Marjorie Corey Files.",
+    "og_title": "The Recipe Notebooks: Book 2 of The Marjorie Corey Files",
+    "og_description": "A dead lawyer in the dunes, a patent worth four hundred million dollars, and recipe notebooks written in code. An Outer Banks cozy mystery."
+  },
+  "the-pearl-ledger": {
+    "seo_title": "The Pearl Ledger: Things Left Open, Book 2",
+    "meta_description": "A maritime lawyer in Sydney reads old ship registries for the seam where the paperwork gets too tidy to be true. Literary suspense, Book 2.",
+    "og_title": "The Pearl Ledger: Book 2 of Things Left Open",
+    "og_description": "Eleni Argyros reads old ship registries for the seam where the paperwork gets too tidy to be true. Literary suspense by Jeffrey L. Carrier."
+  },
+  "more-ghost-stories-of-an-antiquary": {
+    "seo_title": "More Ghost Stories of an Antiquary: M. R. James",
+    "meta_description": "M. R. James's second and third collections, More Ghost Stories (1911) and A Thin Ghost and Others (1919), complete in one annotated volume.",
+    "og_title": "More Ghost Stories of an Antiquary by M. R. James",
+    "og_description": "Twelve stories from James's second and third collections, complete and in his order, with an introduction, headnotes and a glossary."
+  },
+  "the-king-in-yellow": {
+    "seo_title": "The King in Yellow: Chambers, Annotated Edition",
+    "meta_description": "Chambers's 1895 weird classic, all ten stories, with an introduction, headnotes, a glossary of the Yellow Mythos and 11 illustrations.",
+    "og_title": "The King in Yellow by Robert W. Chambers: Annotated Edition",
+    "og_description": "The cursed play, the Yellow Sign and the lost city of Carcosa. All ten stories, complete and unabridged, with a new introduction and notes."
+  },
+  "carcosa": {
+    "seo_title": "Carcosa: Bierce and Chambers, in Publication Order",
+    "meta_description": "The Bierce stories Chambers took Carcosa and Hali from, beside the four Yellow Sign tales, printed in publication order. Annotated edition.",
+    "og_title": "Carcosa by Ambrose Bierce and Robert W. Chambers",
+    "og_description": "Where Carcosa, Hali and Hastur came from: Bierce's stories beside Chambers's four Yellow Sign tales, in the order they were written."
+  },
+  "classics": {
+    "seo_title": "Restored & Annotated Classics: Ghost, Gothic, Weird",
+    "meta_description": "Newly set, annotated editions of classic ghost stories, gothic novels and weird fiction, each with a new introduction and notes. 34 titles.",
+    "og_title": "Restored & Annotated Classics | Carrier Press",
+    "og_description": "Newly set, annotated editions of classic ghost stories, gothic novels and weird fiction, each with a new introduction and notes."
+  },
+  "the-sea-captain-s-portrait": {
+    "meta_description": "An 1847 portrait, a lawyer dead on the ferry, and a land deed reaching back to the Civil War. Book 3 of The Marjorie Corey Files.",
+    "og_description": "An 1847 portrait, a lawyer dead on the ferry, and a land deed reaching back to the Civil War. Book 3 of The Marjorie Corey Files."
+  },
+  "the-prattler-files": {
+    "meta_description": "Sixteen issues of the island newspaper are missing, not lost but removed. Book 4 of The Marjorie Corey Files, a cozy mystery on the Outer Banks.",
+    "og_description": "Sixteen issues of the island newspaper are missing, not lost but removed. Book 4 of The Marjorie Corey Files, a cozy mystery on the Outer Banks."
+  },
+  "the-morning-table": {
+    "meta_description": "A cedar box with a false bottom and the last answer to who Grandma Knapp really was. Book 5 and the final cozy mystery in The Marjorie Corey Files.",
+    "og_description": "A cedar box with a false bottom and the last answer to who Grandma Knapp really was. Book 5 and the final cozy mystery in The Marjorie Corey Files."
+  },
+  "the-mastic-codex": {
+    "meta_description": "A Tarpon Springs archivist finds harvest dates that cannot be true, and they lead to a codex sealed for four centuries. Book 4 of Things Left Open.",
+    "og_description": "A Tarpon Springs archivist finds harvest dates that cannot be true, and they lead to a codex sealed for four centuries. Book 4 of Things Left Open."
+  },
+  "the-starlight-secret-society": {
+    "meta_description": "Three siblings follow a chain of clues across Atherton Manor to find the Sunstone from their mother's story. Book 1 of The Atherton Manor Mysteries.",
+    "og_description": "Three siblings follow a chain of clues across Atherton Manor to find the Sunstone from their mother's story. Book 1 of The Atherton Manor Mysteries."
+  },
+  "the-sfax-letters": {
+    "meta_description": "A trilingual student finds 162 old letters in Sfax-Greek and begins to translate her family's diaspora story. Book 3 of The Keystone Cycle.",
+    "og_description": "A trilingual student finds 162 old letters in Sfax-Greek and begins to translate her family's diaspora story. Book 3 of The Keystone Cycle."
+  },
+  "beneath-the-surface": {
+    "meta_description": "A drought drains Lake Halcyon and a sunken car surfaces with a body inside. Journalist Nora Sutton goes home to find out what her town agreed to forget.",
+    "og_description": "A drought drains Lake Halcyon and a sunken car surfaces with a body inside. Journalist Nora Sutton goes home to find out what her town agreed to forget."
+  },
+  "concrete-mirrors": {
+    "meta_description": "A Manhattan night photographer who believes the lens keeps him clean finds the night looking back. A noir-tinged literary novel by Jeffrey L. Carrier.",
+    "og_description": "A Manhattan night photographer who believes the lens keeps him clean finds the night looking back. A noir-tinged literary novel by Jeffrey L. Carrier."
+  },
+  "the-fortune-weaver": {
+    "meta_description": "A finance man rebuilding his life is offered one more deal in the gray space. A spare literary novel about the cost of seeing too clearly.",
+    "og_description": "A finance man rebuilding his life is offered one more deal in the gray space. A spare literary novel about the cost of seeing too clearly."
+  },
+  "stealing-first-base": {
+    "meta_description": "A multigenerational baseball crime novel about a family of signature forgers and the FBI investigation closing in on them.",
+    "og_description": "A multigenerational baseball crime novel about a family of signature forgers and the FBI investigation closing in on them."
+  },
+  "the-defects-that-pass-review": {
+    "meta_description": "A print-file manual for self-publishers on the defects that pass validation and review, drawn from a working catalogue of more than seventy titles.",
+    "og_description": "A print-file manual for self-publishers on the defects that pass validation and review, drawn from a working catalogue of more than seventy titles."
+  },
+  "seeded-for-success": {
+    "meta_description": "A plain guide for parents and grandparents on giving a child a financial head start early, with compound growth, account choices and a giving model.",
+    "og_description": "A plain guide for parents and grandparents on giving a child a financial head start early, with compound growth, account choices and a giving model."
+  },
+  "passive-income-blueprint": {
+    "meta_description": "An honest, step-by-step action plan for freelancers and side-hustlers who want income that keeps earning after the work is done, with a 30-day plan.",
+    "og_description": "An honest, step-by-step action plan for freelancers and side-hustlers who want income that keeps earning after the work is done, with a 30-day plan."
+  },
+  "the-passive-income-dividend-system": {
+    "meta_description": "A plain guide to dividend income for new investors: reading yields, checking company health, DRIPs, starter baskets, and a 30-day plan.",
+    "og_description": "A plain guide to dividend income for new investors: reading yields, checking company health, DRIPs, starter baskets, and a 30-day plan."
+  },
+  "automation-income-systems": {
+    "meta_description": "A plain, operator-focused guide to building income systems that keep working when you step away, with seven chapters, templates and a 30-day plan.",
+    "og_description": "A plain, operator-focused guide to building income systems that keep working when you step away, with seven chapters, templates and a 30-day plan."
+  },
+  "the-roebuck-bay-record": {
+    "meta_description": "A Broome-born young woman traces her family lines from Kalymnos to Western Australia. Book 5 and the concluding novel of The Keystone Cycle.",
+    "og_description": "A Broome-born young woman traces her family lines from Kalymnos to Western Australia. Book 5 and the concluding novel of The Keystone Cycle."
+  }
+}

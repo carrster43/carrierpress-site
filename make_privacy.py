@@ -83,6 +83,7 @@ SHELL = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, follow">
 <title>{name} privacy policy{title_suffix} | Carrier Press</title>
 <meta name="description" content="{summary}">
 <link rel="canonical" href="https://carrierpress.com/{path}/">
@@ -587,7 +588,7 @@ def main():
             name=app["name"],
             path=rel_path,
             title_suffix=ios["title_suffix"] if ios else "",
-            publisher=ios["publisher"] if ios else "Jeffrey L Carrier",
+            publisher=ios["publisher"] if ios else "Carrier Labs LLC",
             og=make_app_og.card_url(host),
             summary=app["summary"],
             updated=app.get("updated", UPDATED),

@@ -26,12 +26,13 @@ A page that breaks one stops the build.
 `isbn` is emitted only when a catalogue record carries one. The catalogue keys
 on ASIN, and an ASIN is not an ISBN and must never be passed off as one.
 """
-import html, json, os, re, shutil, unicodedata
+import datetime, html, json, os, re, shutil, unicodedata
 
 import commerce
 import listen
 import make_sprout
 import aplus
+import book_extras
 import merch
 import nav
 import weird_data
@@ -71,6 +72,17 @@ JOURNAL_AHEAD = {
     "the-enchanted-april": "the-enchanted-april-a-cure-for-late-february",          # 2027-02-20
     "dancers-in-the-dark": "dancers-in-the-dark-the-end-of-winter",                 # 2027-02-27
 }
+
+
+def _post_title(slug):
+    """The title of the journal post with this slug ("" when there is none)."""
+    from _md import front_matter
+    for name in os.listdir("posts"):
+        if name.endswith(".md"):
+            meta, _ = front_matter(open(os.path.join("posts", name), encoding="utf-8").read())
+            if meta.get("slug") == slug:
+                return str(meta.get("title", ""))
+    return ""
 
 
 def _journal_ahead_link(book_slug):
@@ -228,15 +240,41 @@ FORMAT_ONLY = {"paperback", "hardcover", "ebook", "kindle", "kindle edition"}
 def e(x): return html.escape(str(x), quote=True)
 
 
+def seo_overrides():
+    """Per-page head overrides. Keys starting with _ are notes and an example.
+    A missing file, or a missing field, keeps the generated text."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "seo_overrides.json")
+    if not os.path.exists(path):
+        return {}
+    data = json.load(open(path, encoding="utf-8"))
+    return {k: v for k, v in data.items() if not str(k).startswith("_") and isinstance(v, dict)}
+
+
+def warn_length(slug, title, desc):
+    """Build-time notice. It does not stop the build: approved copy can sit
+    a few characters over the search-result cutoff."""
+    if title and len(title) > 60:
+        print(f"seo warning: {slug} title is {len(title)} characters (limit 60)")
+    if desc and len(desc) > 160:
+        print(f"seo warning: {slug} description is {len(desc)} characters (limit 160)")
+
+
 # A series with its own page. books.build writes /books/<slug>/ and links the
 # book pages here. Every other series still points at its category shelf.
 SERIES_PAGES = {
     "atherton-manor": "the-atherton-manor-mysteries",
 }
+# A reading-order page that is not a /books/ page. books.build does not write these.
+SERIES_ORDER = {
+    "marjorie-corey": "/series/the-marjorie-corey-files/",
+}
 
 
 def series_path(sec):
-    """/books/<slug>/ when this series has a landing page, else ""."""
+    """The series page when there is one, else ""."""
+    ordered = SERIES_ORDER.get(sec.get("id"))
+    if ordered:
+        return ordered
     slug = SERIES_PAGES.get(sec.get("id"))
     return f"/books/{slug}/" if slug else ""
 
@@ -252,6 +290,25 @@ def shelf_url(sec):
     cat = ("classics" if sec["id"] == "classics" else "young-readers" if sec.get("kids")
            else "money" if sec.get("nonfic") else "fiction")
     return f"/{cat}/#h-{sec['id']}"
+
+
+def breadcrumb_url(sec):
+    """The real page a book breadcrumb names, with no #fragment."""
+    return shelf_url(sec).split("#", 1)[0]
+
+
+# Agatha Christie pages stay byte for byte. No translated site pages were found.
+UNTOUCHED = {"the-secret-of-chimneys", "the-murder-of-roger-ackroyd"}
+
+
+def title_count(D):
+    """Every title record. A coming-soon title counts. A series page does not."""
+    return sum(len(s["books"]) for s in D["sections"])
+
+
+def on_sale_count(D):
+    """Titles a reader can buy now."""
+    return sum(1 for s in D["sections"] for b in s["books"] if not b.get("soon"))
 
 
 def slugify(s):
@@ -501,19 +558,29 @@ def _page(D, S, b, sec, slug, siblings):
     if b.get("narrator"):
         ld["readBy"] = {"@type": "Person", "name": b["narrator"]}
     if sec["kind"] == "series":
-        ld["isPartOf"] = {"@type": "BookSeries", "name": sec["name"]}
+        part = {"@type": "BookSeries", "name": sec["name"]}
+        home = SERIES_ORDER.get(sec.get("id"))
+        if home:
+            part["url"] = f"https://{dom}{home}"
+        ld["isPartOf"] = part
         if b.get("n"):
             ld["position"] = b["n"]
+        if home and b.get("n"):
+            pub = (FORMATS["books"].get(asin) or {}).get("pub")
+            try:
+                ld["datePublished"] = datetime.datetime.strptime(pub, "%B %d, %Y").date().isoformat()
+            except (TypeError, ValueError):
+                pass
     crumbs = {
         "@context": "https://schema.org", "@type": "BreadcrumbList",
         "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Carrier Press", "item": f"https://{dom}/"},
-            {"@type": "ListItem", "position": 2, "name": sec["name"], "item": f"https://{dom}{shelf_url(sec)}"},
+            {"@type": "ListItem", "position": 2, "name": sec["name"], "item": f"https://{dom}{breadcrumb_url(sec)}"},
             {"@type": "ListItem", "position": 3, "name": title, "item": canon},
         ],
     }
 
-    body = [f'<p class="crumb"><a href="{e(shelf_url(sec))}">&larr; Back to {e(sec["name"])}</a></p>',
+    body = [f'<p class="crumb"><a href="{e(breadcrumb_url(sec))}">&larr; Back to {e(sec["name"])}</a></p>',
             '<div class="bk-in">',
             f'<div class="bk-fig"{"" if sq else " " + b3_attrs("inline", asin, title)}><div class="bk-cover"><img src="/assets/covers/{asin}.jpg" width="{w}" height="{h}" '
             f'alt="Cover of {e(title)}"></div></div>', '<div class="bk-txt">',
@@ -524,6 +591,22 @@ def _page(D, S, b, sec, slug, siblings):
         body.append(f'<p class="ser">Book {b["n"]} of <a href="{e(shelf_url(sec))}">{e(sec["name"])}</a></p>')
     elif b.get("omnibus"):
         body.append(f'<p class="ser">Every book of <a href="{e(shelf_url(sec))}">{e(sec["name"])}</a> in one volume</p>')
+    if sec.get("id") in SERIES_ORDER:
+        body.append('<p class="ser"><a href="%s">Series and reading order</a></p>' % e(SERIES_ORDER[sec["id"]]))
+    if sec.get("id") in SERIES_ORDER and not b.get("omnibus") and b.get("n"):
+        ordered = sorted((x for x in sec["books"] if x.get("n")), key=lambda x: x["n"])
+        here = next(i for i, x in enumerate(ordered) if x["a"] == asin)
+        bits = []
+        if here:
+            prev = ordered[here - 1]
+            bits.append(f'<a href="/books/{slugify(display_title(prev, sec))}/">Previous: {e(prev["t"])}</a>')
+        if here + 1 < len(ordered):
+            nxt = ordered[here + 1]
+            bits.append(f'<a href="/books/{slugify(display_title(nxt, sec))}/">Next in the series: {e(nxt["t"])}</a>')
+        if bits:
+            body.append('<p class="ser">' + " &middot; ".join(bits) + "</p>")
+    if not b.get("by"):
+        body.append('<p class="ser"><a href="/author/">About the author</a></p>')
     note = (b.get("note") or "").strip()
     if note and note.lower() not in FORMAT_ONLY:
         body.append(f'<p class="fmt">{e(note)}</p>')
@@ -594,6 +677,9 @@ def _page(D, S, b, sec, slug, siblings):
         body.append(strip)
     if asin in CORRECTIONS:
         body.append(CORRECTIONS[asin])
+    # "What readers say" and a feature panel, for the titles book_extras.json
+    # names (author 2026-12-09). Under Listen, above the publisher's pictures.
+    body += book_extras.block(slug, _post_live, _post_title)
     # "From the publisher": the title's Amazon A+ pictures, headlines and, for a
     # series, the reading-order chart (aplus.py; author approved 2026-12-05).
     body += aplus.block(slug, {sl: (display_title(rb, rs), rb["a"]) for rb, rs, sl in records(D)}, _buy_link)
@@ -638,6 +724,22 @@ def _page(D, S, b, sec, slug, siblings):
         f"{title} by {author}",
         title,
     ) if len(c) <= 65 or c == title)
+    # Head overrides. The on-page blurb is not replaced.
+    ov = seo_overrides().get(slug) or {}
+    meta_desc = (ov.get("meta_description") or "").strip() or desc
+    og_title = (ov.get("og_title") or "").strip() or f"{title} by {author}"
+    og_desc = (ov.get("og_description") or "").strip() or meta_desc
+    if (ov.get("seo_title") or "").strip():
+        page_title = ov["seo_title"].strip()
+    if (ov.get("og_image") or "").strip():
+        og_img = ov["og_image"].strip()
+        if og_img.startswith("/"):
+            og_img = f"https://{dom}{og_img}"
+    warn_length(slug, page_title, meta_desc)
+    if og_title != page_title:
+        warn_length(slug + " og:title", og_title, "")
+    if og_desc != meta_desc:
+        warn_length(slug + " og:description", "", og_desc)
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -645,24 +747,26 @@ def _page(D, S, b, sec, slug, siblings):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(page_title)}</title>
-<meta name="description" content="{e(desc)}">
+<meta name="description" content="{e(meta_desc)}">
 <link rel="canonical" href="{canon}">
 <meta property="og:type" content="book">
 <meta property="og:site_name" content="Carrier Press">
-<meta property="og:title" content="{e(title)} by {e(author)}">
-<meta property="og:description" content="{e(desc)}">
+<meta property="og:title" content="{e(og_title)}">
+<meta property="og:description" content="{e(og_desc)}">
 <meta property="og:url" content="{canon}">
 <meta property="og:image" content="{og_img}">
 <meta property="og:image:width" content="{og_w}">
 <meta property="og:image:height" content="{og_h}">
 <meta name="twitter:card" content="{tw}">
+<meta name="twitter:title" content="{e(og_title)}">
+<meta name="twitter:description" content="{e(og_desc)}">
 <link rel="icon" href="/assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/styles.css?v={CSS_V}">
 <script type="application/ld+json">{json.dumps(ld)}</script>
 <script type="application/ld+json">{json.dumps(crumbs)}</script>
 {CSS}
-<style>{listen.CSS}</style>{aplus.CSS if slug in aplus.PAGES else ''}
+<style>{listen.CSS}</style>{aplus.CSS if slug in aplus.PAGES else ''}{book_extras.CSS if slug in book_extras.PAGES else ''}
 {'' if sq else BOOK3D}
 </head>
 <body>
@@ -689,7 +793,7 @@ def _page(D, S, b, sec, slug, siblings):
   <div class="wrap">
     <div class="colophon">
       <span>Carrier Press LLC is an independent publisher in Diamondhead, Mississippi.</span>
-      <span><a href="/">All {sum(1 for s in D["sections"] for x in s["books"] if not x.get("soon"))} titles</a></span>
+      <span><a href="/">All {title_count(D)} titles</a></span>
     </div>
   </div>
 </footer>
@@ -797,7 +901,7 @@ def _series_page(D, S, sec, slug):
     cover = books[0]["a"]
     og_img = f"https://{dom}/assets/covers/{cover}.jpg"
     body = [
-        f'<p class="crumb"><a href="/young-readers/#h-{e(sec["id"])}">&larr; Back to Books for Young Readers</a></p>',
+        '<p class="crumb"><a href="/young-readers/">&larr; Back to Books for Young Readers</a></p>',
         f'<p class="eyebrow">{e(sec.get("shelf") or "")}</p>',
         f'<h1>{e(name)}</h1>',
         f'<p class="by">{e(author)}</p>',
@@ -827,6 +931,8 @@ def _series_page(D, S, sec, slug):
 <meta property="og:image:width" content="313">
 <meta property="og:image:height" content="500">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{e(name)}">
+<meta name="twitter:description" content="{e(desc)}">
 <link rel="icon" href="/assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/styles.css?v={CSS_V}">
@@ -859,7 +965,7 @@ def _series_page(D, S, sec, slug):
   <div class="wrap">
     <div class="colophon">
       <span>Carrier Press LLC is an independent publisher in Diamondhead, Mississippi.</span>
-      <span><a href="/">All {sum(1 for s in D["sections"] for x in s["books"] if not x.get("soon"))} titles</a></span>
+      <span><a href="/">All {title_count(D)} titles</a></span>
     </div>
   </div>
 </footer>
@@ -872,6 +978,7 @@ def build(D, S, root="books"):
     """Write every book page; remove pages for titles no longer in the catalogue.
     Returns the list of url paths written, for the sitemap."""
     recs = records(D)
+    book_extras.check({slug for _, _, slug in recs})
     missing = sorted(set(aplus.PAGES) - {slug for _, _, slug in recs})
     if missing:
         raise SystemExit(f"aplus: no book page for {missing}")
@@ -897,13 +1004,16 @@ def build(D, S, root="books"):
         by_sec.setdefault(r[1]["id"], []).append(r)
     paths = []
     for b, sec, slug in recs:
+        path = os.path.join(root, slug, "index.html")
+        if slug in UNTOUCHED and os.path.isfile(path):
+            paths.append(f"/{root}/{slug}/")
+            continue
         shelf = by_sec[sec["id"]]
         i = next(k for k, r in enumerate(shelf) if r[0]["a"] == b["a"])
         # The titles that follow this one on its shelf, wrapping, at most twelve:
         # every page links onward, and no page links to all thirty classics.
         siblings = [shelf[(i + k) % len(shelf)] for k in range(1, min(len(shelf), 13))]
         s = _page(D, S, b, sec, slug, siblings)
-        path = os.path.join(root, slug, "index.html")
         _guard(path, s)
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
