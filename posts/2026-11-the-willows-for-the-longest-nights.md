@@ -69,7 +69,8 @@ small French town whose people are unhurried, watchful and curiously feline.
 (1908) and *The Wendigo* (1910), with an original introduction placing Blackwood between the
 Victorian ghost story and the cosmic horror that followed him, a headnote before every story,
 a glossary of the places, peoples and beliefs the stories depend on, and Lovecraft's essay
-on Blackwood, reprinted. The text itself is never altered.
+on Blackwood, reprinted. The text itself is never altered. Discussion questions are on
+the [reader's guide](/guides/the-willows/).
 
 The hardcover is available on Amazon, and it sits on the [gift guide](/gifts/)'s ghost
 story shelf beside the two James volumes. Each copy is printed when you order it, so check
