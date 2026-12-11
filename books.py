@@ -240,6 +240,25 @@ FORMAT_ONLY = {"paperback", "hardcover", "ebook", "kindle", "kindle edition"}
 def e(x): return html.escape(str(x), quote=True)
 
 
+def seo_overrides():
+    """Per-page head overrides. Keys starting with _ are notes and an example.
+    A missing file, or a missing field, keeps the generated text."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "seo_overrides.json")
+    if not os.path.exists(path):
+        return {}
+    data = json.load(open(path, encoding="utf-8"))
+    return {k: v for k, v in data.items() if not str(k).startswith("_") and isinstance(v, dict)}
+
+
+def warn_length(slug, title, desc):
+    """Build-time notice. It does not stop the build: approved copy can sit
+    a few characters over the search-result cutoff."""
+    if title and len(title) > 60:
+        print(f"seo warning: {slug} title is {len(title)} characters (limit 60)")
+    if desc and len(desc) > 160:
+        print(f"seo warning: {slug} description is {len(desc)} characters (limit 160)")
+
+
 # A series with its own page. books.build writes /books/<slug>/ and links the
 # book pages here. Every other series still points at its category shelf.
 SERIES_PAGES = {
@@ -556,12 +575,12 @@ def _page(D, S, b, sec, slug, siblings):
         "@context": "https://schema.org", "@type": "BreadcrumbList",
         "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Carrier Press", "item": f"https://{dom}/"},
-            {"@type": "ListItem", "position": 2, "name": sec["name"], "item": f"https://{dom}{shelf_url(sec)}"},
+            {"@type": "ListItem", "position": 2, "name": sec["name"], "item": f"https://{dom}{breadcrumb_url(sec)}"},
             {"@type": "ListItem", "position": 3, "name": title, "item": canon},
         ],
     }
 
-    body = [f'<p class="crumb"><a href="{e(shelf_url(sec))}">&larr; Back to {e(sec["name"])}</a></p>',
+    body = [f'<p class="crumb"><a href="{e(breadcrumb_url(sec))}">&larr; Back to {e(sec["name"])}</a></p>',
             '<div class="bk-in">',
             f'<div class="bk-fig"{"" if sq else " " + b3_attrs("inline", asin, title)}><div class="bk-cover"><img src="/assets/covers/{asin}.jpg" width="{w}" height="{h}" '
             f'alt="Cover of {e(title)}"></div></div>', '<div class="bk-txt">',
@@ -705,6 +724,22 @@ def _page(D, S, b, sec, slug, siblings):
         f"{title} by {author}",
         title,
     ) if len(c) <= 65 or c == title)
+    # Head overrides. The on-page blurb is not replaced.
+    ov = seo_overrides().get(slug) or {}
+    meta_desc = (ov.get("meta_description") or "").strip() or desc
+    og_title = (ov.get("og_title") or "").strip() or f"{title} by {author}"
+    og_desc = (ov.get("og_description") or "").strip() or meta_desc
+    if (ov.get("seo_title") or "").strip():
+        page_title = ov["seo_title"].strip()
+    if (ov.get("og_image") or "").strip():
+        og_img = ov["og_image"].strip()
+        if og_img.startswith("/"):
+            og_img = f"https://{dom}{og_img}"
+    warn_length(slug, page_title, meta_desc)
+    if og_title != page_title:
+        warn_length(slug + " og:title", og_title, "")
+    if og_desc != meta_desc:
+        warn_length(slug + " og:description", "", og_desc)
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -712,17 +747,19 @@ def _page(D, S, b, sec, slug, siblings):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(page_title)}</title>
-<meta name="description" content="{e(desc)}">
+<meta name="description" content="{e(meta_desc)}">
 <link rel="canonical" href="{canon}">
 <meta property="og:type" content="book">
 <meta property="og:site_name" content="Carrier Press">
-<meta property="og:title" content="{e(title)} by {e(author)}">
-<meta property="og:description" content="{e(desc)}">
+<meta property="og:title" content="{e(og_title)}">
+<meta property="og:description" content="{e(og_desc)}">
 <meta property="og:url" content="{canon}">
 <meta property="og:image" content="{og_img}">
 <meta property="og:image:width" content="{og_w}">
 <meta property="og:image:height" content="{og_h}">
 <meta name="twitter:card" content="{tw}">
+<meta name="twitter:title" content="{e(og_title)}">
+<meta name="twitter:description" content="{e(og_desc)}">
 <link rel="icon" href="/assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/styles.css?v={CSS_V}">
@@ -864,7 +901,7 @@ def _series_page(D, S, sec, slug):
     cover = books[0]["a"]
     og_img = f"https://{dom}/assets/covers/{cover}.jpg"
     body = [
-        f'<p class="crumb"><a href="/young-readers/#h-{e(sec["id"])}">&larr; Back to Books for Young Readers</a></p>',
+        '<p class="crumb"><a href="/young-readers/">&larr; Back to Books for Young Readers</a></p>',
         f'<p class="eyebrow">{e(sec.get("shelf") or "")}</p>',
         f'<h1>{e(name)}</h1>',
         f'<p class="by">{e(author)}</p>',
@@ -894,6 +931,8 @@ def _series_page(D, S, sec, slug):
 <meta property="og:image:width" content="313">
 <meta property="og:image:height" content="500">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{e(name)}">
+<meta name="twitter:description" content="{e(desc)}">
 <link rel="icon" href="/assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/styles.css?v={CSS_V}">
