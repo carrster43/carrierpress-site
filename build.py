@@ -1131,6 +1131,17 @@ kids_html = ('<div class="kids-zone">\n' + kids_divider_html() + "\n"
 titles = _books.title_count(D)
 on_sale = _books.on_sale_count(D)
 total = titles
+_home_seo = _books.seo_overrides().get("home") or {}
+home_title = (_home_seo.get("seo_title") or "").strip() or "Carrier Press | Books by Jeffrey L. Carrier"
+home_desc = (_home_seo.get("meta_description") or "").strip() or (
+    f"Carrier Press publishes the fiction of Jeffrey L. Carrier, books for young readers, "
+    f"and a line of restored classics. {titles} titles in the catalogue, {on_sale} available now.")
+home_og_title = (_home_seo.get("og_title") or "").strip() or home_title
+home_og_desc = (_home_seo.get("og_description") or "").strip() or (
+    "Literary suspense, cozy mystery, books for young readers, and restored classics.")
+_books.warn_length("home", home_title, home_desc)
+if home_og_title != home_title or home_og_desc != home_desc:
+    _books.warn_length("home og", home_og_title, home_og_desc)
 # Old deep links into the home page. /#b-<asin> (journal posts, social) goes to
 # the book's own page; a moved band (/#top10, /#young, ...) goes to /catalog/.
 HOME_FWD = dict(sorted(BOOK_URL.items()))
@@ -1215,18 +1226,20 @@ HTML = f"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Carrier Press | Books by Jeffrey L. Carrier</title>
-<meta name="description" content="Carrier Press publishes the fiction of Jeffrey L. Carrier, books for young readers, and a line of restored classics. {titles} titles in the catalogue, {on_sale} available now.">
+<title>{e(home_title)}</title>
+<meta name="description" content="{e(home_desc)}">
 <link rel="canonical" href="https://{S['domain']}/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Carrier Press">
-<meta property="og:title" content="Carrier Press | Books by Jeffrey L. Carrier">
-<meta property="og:description" content="Literary suspense, cozy mystery, books for young readers, and restored classics.">
+<meta property="og:title" content="{e(home_og_title)}">
+<meta property="og:description" content="{e(home_og_desc)}">
 <meta property="og:url" content="https://{S['domain']}/">
 <meta property="og:image" content="https://{S['domain']}/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(home_og_title)}">
+<meta name="twitter:description" content="{e(home_og_desc)}">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="styles.css?v={CSS_V}">{feed_link}
@@ -1374,6 +1387,14 @@ def write_category(c):
     import re
     secs = [s for s in D["sections"] if c["test"](s)]
     n = sum(1 for s in secs for b in s["books"] if not b.get("soon"))
+    ov = _books.seo_overrides().get(c["slug"]) or {}
+    title = (ov.get("seo_title") or "").strip() or c["title"]
+    intro = (ov.get("meta_description") or "").strip() or c["intro"]
+    og_title = (ov.get("og_title") or "").strip() or title
+    og_desc = (ov.get("og_description") or "").strip() or intro
+    _books.warn_length(c["slug"], title, intro)
+    if og_title != title or og_desc != intro:
+        _books.warn_length(c["slug"] + " og", og_title, og_desc)
     body = (f'<section class="cat-hero"><div class="wrap"><p class="eyebrow">{e(c["eyebrow"])}</p>'
             f'<h1>{e(c["h1"])}</h1><p>{e(c["intro"])}</p><p class="cat-count">{n} titles</p>'
             f'</div></section>\n' + "\n".join(section(s, head=len(secs) > 1) for s in secs))
@@ -1392,10 +1413,12 @@ def write_category(c):
     canon = f"https://{S['domain']}/{c['slug']}/"
     page = HTML
     page = re.sub(r'<main id="main">.*</main>', lambda m: f'<main id="main">\n{body}\n</main>', page, flags=re.S)
-    page = re.sub(r'<title>[^<]*</title>', f'<title>{e(c["title"])}</title>', page, count=1)
-    page = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + e(c["title"]), page, count=1)
-    page = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + e(c["intro"]), page, count=1)
-    page = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m.group(1) + e(c["intro"]), page, count=1)
+    page = re.sub(r'<title>[^<]*</title>', f'<title>{e(title)}</title>', page, count=1)
+    page = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + e(og_title), page, count=1)
+    page = re.sub(r'(<meta name="twitter:title" content=")[^"]*', lambda m: m.group(1) + e(og_title), page, count=1)
+    page = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + e(intro), page, count=1)
+    page = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m.group(1) + e(og_desc), page, count=1)
+    page = re.sub(r'(<meta name="twitter:description" content=")[^"]*', lambda m: m.group(1) + e(og_desc), page, count=1)
     page = page.replace(f'<link rel="canonical" href="https://{S["domain"]}/">', f'<link rel="canonical" href="{canon}">')
     page = page.replace(f'<meta property="og:url" content="https://{S["domain"]}/">', f'<meta property="og:url" content="{canon}">')
     page = page.replace(f'<script type="application/ld+json">{json.dumps(books_ld)}</script>\n', '')
@@ -1423,8 +1446,10 @@ def _subpage(slug, body, title, desc, keep=()):
     page = re.sub(r'<main id="main">.*</main>', lambda m: f'<main id="main">\n{body}\n</main>', page, flags=re.S)
     page = re.sub(r'<title>[^<]*</title>', lambda m: f'<title>{e(title)}</title>', page, count=1)
     page = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + e(title), page, count=1)
+    page = re.sub(r'(<meta name="twitter:title" content=")[^"]*', lambda m: m.group(1) + e(title), page, count=1)
     page = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + e(desc), page, count=1)
     page = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m.group(1) + e(desc), page, count=1)
+    page = re.sub(r'(<meta name="twitter:description" content=")[^"]*', lambda m: m.group(1) + e(desc), page, count=1)
     page = page.replace(f'<link rel="canonical" href="https://{S["domain"]}/">', f'<link rel="canonical" href="{canon}">')
     page = page.replace(f'<meta property="og:url" content="https://{S["domain"]}/">', f'<meta property="og:url" content="{canon}">')
     page = re.sub(r'<script>\(function\(\)\{var m=location\.hash.*?</script>\n', '', page, flags=re.S)
@@ -1670,8 +1695,10 @@ def write_weird():
     page = re.sub(r'<main id="main">.*</main>', lambda m: f'<main id="main">\n{body}\n</main>', page, flags=re.S)
     page = re.sub(r'<title>[^<]*</title>', lambda m: f'<title>{e(W.TITLE)}</title>', page, count=1)
     page = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + e(W.TITLE), page, count=1)
+    page = re.sub(r'(<meta name="twitter:title" content=")[^"]*', lambda m: m.group(1) + e(W.TITLE), page, count=1)
     page = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + e(W.DESC), page, count=1)
     page = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m.group(1) + e(W.DESC), page, count=1)
+    page = re.sub(r'(<meta name="twitter:description" content=")[^"]*', lambda m: m.group(1) + e(W.DESC), page, count=1)
     page = page.replace(f'<link rel="canonical" href="https://{dom}/">', f'<link rel="canonical" href="{canon}">')
     page = page.replace(f'<meta property="og:url" content="https://{dom}/">', f'<meta property="og:url" content="{canon}">')
     # The og card is the lead cover, the same image a book page offers.
