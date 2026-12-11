@@ -5,7 +5,7 @@
   },
   "/apps/": {
     "lastmod": "2026-12-11",
-    "sha256": "436e92b648e5fbb647e36fe7b45dc253d802c3d1d428b52c3cd5524215e3a03b"
+    "sha256": "a70014df4a9a0f20959fed251a5c3c327e8c5f90deee7797ce59baa2f265b33c"
   },
   "/apps/bench/": {
     "lastmod": "2026-12-11",
@@ -361,7 +361,7 @@
   },
   "/audio/": {
     "lastmod": "2026-12-11",
-    "sha256": "32adf4eb622d23d76c94c40a44ca1a4d0520edfea7cfd824fb826f37092cdf4c"
+    "sha256": "54be3d0803f9491abedc5d752c6547dd35b26824f05a2b00b4b7addef9bffff3"
   },
   "/author/": {
     "lastmod": "2026-12-11",
@@ -777,7 +777,7 @@
   },
   "/contact/": {
     "lastmod": "2026-12-11",
-    "sha256": "b075727a36c27fc15d255c186302f068aaa94249948405b1f1202fc0a0f0d7e8"
+    "sha256": "476fbfeb396b72261bb1df4e2db02ba964ea9da144ccd56cf379f96a784c8805"
   },
   "/crosscheck/": {
     "lastmod": "2026-12-11",
@@ -921,11 +921,11 @@
   },
   "/immersive/": {
     "lastmod": "2026-12-11",
-    "sha256": "3f3393b90fcbbb0238966bedb961b12c76a53a5ce9501ff6b567d3245a1a3a8b"
+    "sha256": "57ae61cc92ffe840af6c2db466b1ea023b0cd7a44ee2a9c7ff527c9823c3d249"
   },
   "/labs/": {
     "lastmod": "2026-12-11",
-    "sha256": "2b84def00dcc8b84662293b77213de9f0e7841893ded689141ff9d9367aba468"
+    "sha256": "05244790de7b4fdbeacd4ab5c76d9079419a6b5185e58589424ec16fbc1fb9d6"
   },
   "/licensing/gedcompletion/": {
     "lastmod": "2026-12-11",
@@ -1205,7 +1205,7 @@
   },
   "/podcast/": {
     "lastmod": "2026-12-11",
-    "sha256": "11ead1caf6819f39961f5e367521f73b68031ff6eccff7d781cfd034c4f93a78"
+    "sha256": "5eb2318c87787626678ccd501e39618ceaa3a6c3c6f2a9bc348285a5e94ea860"
   },
   "/potluck/": {
     "lastmod": "2026-12-11",
@@ -1213,15 +1213,15 @@
   },
   "/privacy/": {
     "lastmod": "2026-12-11",
-    "sha256": "32d2b58fcb46f083f7091583e051831a380f8c71ac01a2125cabb9882908a266"
+    "sha256": "55f4f59fd7e2f3ea222fe99354d5057ddafc771d1f7805777bc60f4e5f7e0313"
   },
   "/progress/": {
     "lastmod": "2026-12-11",
-    "sha256": "7453fc6c62ac7f75dfba00767a673f5c4ae804e0d83bf373bea69ceca0092d8c"
+    "sha256": "f2ee0cd28d187122c311da3516cc4afd65fead9bf8bc1f935d92a7b60b49599c"
   },
   "/publish/": {
     "lastmod": "2026-12-11",
-    "sha256": "4bc1012b24a86206a7bf0f5348b625665ebb7325bc738b1107c6879adf4a259c"
+    "sha256": "6ca8dcb4056846b1e924692bf35453af1c44c11def7951cd595f46256ba286ac"
   },
   "/quiet/": {
     "lastmod": "2026-12-11",
@@ -1229,7 +1229,7 @@
   },
   "/reviews/": {
     "lastmod": "2026-12-11",
-    "sha256": "a9540260bd82376126f2e0eb4a3ea72bf9ae1b5ae17e4ebb389ae5d11a274b3e"
+    "sha256": "474c0cb53139364d04fca1399a85d2de09c792d5b53053a5cd377af89d0dc6e6"
   },
   "/reviews/6-000-tons-of-gold/": {
     "lastmod": "2026-12-11",
@@ -1645,11 +1645,11 @@
   },
   "/support/": {
     "lastmod": "2026-12-11",
-    "sha256": "ba47f5918ce0999c398417b1ef82b48d58090c1bc526982355dc32aee85e15f6"
+    "sha256": "ed864b2dab3d6fca01514f5c1a4e2a02246ed9808d82ca91a6d33576fb738306"
   },
   "/terms/": {
     "lastmod": "2026-12-11",
-    "sha256": "7ac87a4fa9b1564c3827e120946fa25e108824a8e45c993245cab535a7b8a7d6"
+    "sha256": "cd98a741a6eac1917b832d9ddec14919dc02a6913406b2113200e6e88bcd5592"
   },
   "/thebinder/": {
     "lastmod": "2026-12-11",
