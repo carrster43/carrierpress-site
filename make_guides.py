@@ -49,6 +49,8 @@ import copy_rules
 import nav
 
 DOMAIN = "carrierpress.com"
+# Owner rule: do not rewrite the Agatha Christie guide pages.
+CHRISTIE = {"the-secret-of-chimneys", "the-murder-of-roger-ackroyd"}
 SRC = pathlib.Path("guides_src")
 OUT = pathlib.Path("guides")
 
@@ -248,7 +250,9 @@ def build():
                       b.get("by") or D["site"]["author"]))
 
     for slug, b, sec, title, author in pages:
-        secs = _sections((SRC / (slug + ".md")).read_text(encoding="utf-8"))
+        raw = (SRC / (slug + ".md")).read_text(encoding="utf-8")
+        meta, md = _md.front_matter(raw)
+        secs = _sections(md)
         intro = [body for h, body in secs if h is None]
         qs = [(h, body) for h, body in secs if h and "question" in h.lower()]
         rest = [(h, body) for h, body in secs if h and "question" not in h.lower()]
@@ -258,15 +262,32 @@ def build():
         who = next((_who(h) for h, _ in rest if "timeline" in h.lower() and _who(h)), None)
         short = SHORT.get(slug, title)
         path = "/guides/%s/" % slug
-        page_title = _fit("%s Discussion Questions | Carrier Press" % title,
-                          "%s Discussion Questions" % title,
-                          "%s Discussion Questions | Carrier Press" % short, limit=65)
+        page_title = (meta.get("seo_title") or "").strip() or _fit(
+            "%s Discussion Questions | Carrier Press" % title,
+            "%s Discussion Questions" % title,
+            "%s Discussion Questions | Carrier Press" % short, limit=65)
         tl = " and a %s timeline" % who if who else " and a timeline"
-        desc = _fit("%d discussion questions for %s by %s, for book clubs, classrooms and solo readers,"
-                    "%s. Free to read and print." % (n, title, author, tl),
-                    "%d discussion questions for %s by %s, for book clubs and classrooms,%s." % (n, title, author, tl),
-                    "%d discussion questions for %s by %s, for book clubs and classrooms." % (n, short, author),
-                    limit=160)
+        desc = (meta.get("meta_description") or "").strip() or _fit(
+            "%d discussion questions for %s by %s, for book clubs, classrooms and solo readers,"
+            "%s. Free to read and print." % (n, title, author, tl),
+            "%d discussion questions for %s by %s, for book clubs and classrooms,%s." % (n, title, author, tl),
+            "%d discussion questions for %s by %s, for book clubs and classrooms." % (n, short, author),
+            limit=160)
+        og_title = (meta.get("og_title") or "").strip() or ("%s: discussion questions" % title)
+        # A guide written for the site, not copied from a printed Reader's Guide.
+        # Those pages must not claim the questions are in the book.
+        written = str(meta.get("written_for_page", "")).lower() == "true"
+        if written:
+            lede = (meta.get("lede") or "").strip()
+            if not lede:
+                raise SystemExit("make_guides: %s is written_for_page and has no lede" % slug)
+            lede_html = '<p class="lede">%s</p>' % _md._inline(lede)
+            box_line = "Written for this page, to go with the Carrier Press annotated edition."
+        else:
+            lede_html = ('<p class="lede">%d questions for book clubs, classrooms and solo readers, with %s, from the '
+                         'Reader\'s Guide in the Carrier Press annotated edition of <em>%s</em> by %s.</p>'
+                         % (n, ("a %s timeline" % e(who)) if who else "a timeline", e(title), e(author)))
+            box_line = "This guide is printed at the back of the Carrier Press annotated edition."
         ld = {"@context": "https://schema.org", "@graph": [
             {"@type": "WebPage", "name": "%s: discussion questions" % title, "url": "https://%s%s" % (DOMAIN, path),
              "description": desc, "publisher": {"@type": "Organization", "name": "Carrier Press LLC"},
@@ -277,13 +298,11 @@ def build():
             '<section class="wrap gd" style="padding-top:44px;padding-bottom:64px">',
             '<p class="sec-head" style="margin:0 0 10px"><span class="kicker">Reader\'s guide</span></p>',
             "<h1>%s: discussion questions</h1>" % e(title),
-            '<p class="lede">%d questions for book clubs, classrooms and solo readers, with %s, from the '
-            'Reader\'s Guide in the Carrier Press annotated edition of <em>%s</em> by %s.</p>'
-            % (n, ("a %s timeline" % e(who)) if who else "a timeline", e(title), e(author)),
+            lede_html,
             '<div class="gd-book"><img src="/assets/covers/%s.jpg" alt="" width="96" height="144" loading="lazy">'
-            '<div><p>This guide is printed at the back of the Carrier Press annotated edition.</p><div class="gd-acts">%s<a href="/books/%s/">About this edition</a>'
+            '<div><p>%s</p><div class="gd-acts">%s<a href="/books/%s/">About this edition</a>'
             '<button class="gd-print" type="button" onclick="window.print()">Print the questions</button>'
-            "</div></div></div>" % (b["a"], books._buy_link(b["a"], title), slug),
+            "</div></div></div>" % (b["a"], e(box_line), books._buy_link(b["a"], title), slug),
         ]
         bk += ["<p>%s</p>" % _md._inline(p.strip()) for i in intro for p in re.split(r"\n\s*\n", i) if p.strip()]
         bk += ['<h2 id="questions">%s</h2>' % _md._inline(qs[0][0]), q_html]
@@ -296,9 +315,18 @@ def build():
                'loading="lazy"><span>%s</span></a></li>' % (s, ob["a"], e(t)) for s, ob, _, t, _ in others]
         bk += ['</ul><p><a href="/guides/">All reader\'s guides</a></p></nav>', "</section>"]
         s = (HEAD.format(title=e(page_title), desc=e(desc), domain=DOMAIN, path=path,
-                         og_title=e("%s: discussion questions" % title), og_img=_cover(b, slug),
+                         og_title=e(og_title), og_img=_cover(b, slug),
                          ld=json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"))
              + "\n".join(bk) + FOOT.format(year=year))
+        if written:
+            s = s.replace(
+                '<meta name="twitter:card" content="summary_large_image">',
+                '<meta name="twitter:card" content="summary_large_image">\n'
+                '<meta name="twitter:title" content="%s">\n'
+                '<meta name="twitter:description" content="%s">' % (e(og_title), e(desc)),
+                1)
+        if slug in CHRISTIE:
+            continue
         _write(OUT / slug / "index.html", s)
 
     desc = ("Free discussion questions and reader's guides for %d classic novels, including The Blue Castle, "
