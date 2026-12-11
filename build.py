@@ -351,7 +351,9 @@ def featured_html():
     # {count} in the blurb resolves to the live catalogue size, spelled out. The
     # hero and meta description already derive their count; this was the one place
     # it was typed by hand, and it went stale the moment book 79 landed.
-    n = sum(1 for s in D["sections"] for b in s["books"] if not b.get("soon"))
+    # The sentence is the size of the catalogue ("N books is a lot to walk into"),
+    # so it counts every title, including one that is not on sale yet.
+    n = _books.title_count(D)
     blurb = F["blurb"].replace("{count}", spell(n)).replace("{COUNT}", spell(n).capitalize())
     out = ['<section id="start" class="featured" aria-labelledby="h-featured">',
            '<div class="wrap">', '<div class="sec-head">',
@@ -1127,7 +1129,15 @@ after_books_html = music_html() + "\n" + support_html()
 kids_html = ('<div class="kids-zone">\n' + kids_divider_html() + "\n"
              + "\n".join(section(s, HOME_LIMIT) for s in D["sections"] if s.get("kids"))
              + "\n" + comics_html() + "\n</div>")
-total = sum(1 for s in D["sections"] for b in s["books"] if not b.get("soon"))
+# Two counts, both derived from catalog.json, and they are not the same fact.
+# titles: every book record, including a coming-soon title. A series landing
+# page is not a title, and a second format of one work is not a second title.
+# on_sale: the same list without a coming-soon record. "Available now" and
+# "on sale" use on_sale. "All titles" and "the catalogue" use titles.
+# Cast's performed-book count lives in audio_data.json and is neither of these.
+titles = _books.title_count(D)
+on_sale = _books.on_sale_count(D)
+total = titles
 # Old deep links into the home page. /#b-<asin> (journal posts, social) goes to
 # the book's own page; a moved band (/#top10, /#young, ...) goes to /catalog/.
 HOME_FWD = dict(sorted(BOOK_URL.items()))
@@ -1202,7 +1212,7 @@ books_ld = {
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "The Carrier Press catalogue",
-  "numberOfItems": sum(len(sec["books"]) for sec in D["sections"]),
+  "numberOfItems": titles,
   "itemListElement": [book_ld(b, i) for i, b in enumerate(
       (b for sec in D["sections"] for b in sec["books"]), start=1)],
 }
@@ -1213,7 +1223,7 @@ HTML = f"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Carrier Press | Books by Jeffrey L. Carrier</title>
-<meta name="description" content="Carrier Press publishes the fiction of Jeffrey L. Carrier, books for young readers, and a line of restored classics. {total} titles, available now.">
+<meta name="description" content="Carrier Press publishes the fiction of Jeffrey L. Carrier, books for young readers, and a line of restored classics. {titles} titles in the catalogue, {on_sale} available now.">
 <link rel="canonical" href="https://{S['domain']}/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Carrier Press">
@@ -1360,7 +1370,7 @@ pathlib.Path("index.html").write_text(HTML, encoding="utf-8")
 # nav also lives in three hand-written or separately-templated pages and has
 # already been edited in more files each time it changed.
 nav.patch("index.html")
-print(f"index.html written: {total} titles across {len(D['sections'])} sections, "
+print(f"index.html written: {titles} titles, {on_sale} on sale, across {len(D['sections'])} sections, "
       f"{len(HTML):,} bytes")
 
 
@@ -1443,13 +1453,13 @@ def write_catalog():
     body = (f'<section class="cat-hero"><div class="wrap"><p class="eyebrow">The whole catalogue</p>'
             f'<h1>Every Carrier Press book</h1>'
             f'<p>Fiction by {e(S["author"])}, restored classics, books for young readers and '
-            f'personal finance, all available on Amazon. Start with the best sellers, or jump to a shelf.</p>'
-            f'<p class="cat-count">{total} titles &middot; '
+            f'personal finance. {on_sale} are available on Amazon. Start with the best sellers, or jump to a shelf.</p>'
+            f'<p class="cat-count">{titles} titles &middot; '
             + " &middot; ".join(f'<a href="#{a}">{e(l)}</a>' for a, l in jumps)
             + '</p></div></section>\n'
             + top_html + "\n" + sections_html + "\n" + kids_html + "\n" + after_books_html)
     return _subpage("catalog", body, f"Every Book | Carrier Press",
-                    f"The whole Carrier Press catalogue: {total} titles of fiction, restored classics, "
+                    f"The whole Carrier Press catalogue: {titles} titles, {on_sale} available now, of fiction, restored classics, "
                     "books for young readers and personal finance, with this year's best sellers.",
                     keep=MOVED + ["h-" + sec["id"] for sec in D["sections"]])
 
@@ -1719,6 +1729,12 @@ print(f"blog: {_n} published post(s) -> blog/index.html, feed.xml")
 #   any /<slug>/app/ bundle  the exported web apps; the landing page is the entry
 #   /blog/ and /books/       listed below with their own dates
 #   /play/                   only once play_data.ITCH_URL is set, see make_play.py
+#   /reviews/<book>/         noindex, follow (make_progress.py), so the check
+#                            below drops them. /reviews/ itself stays.
+#   *.epub and other files   this walk is index.html only. The Cast sample at
+#                            /cast/sample/ is not a page and is not listed.
+#                            GitHub Pages cannot send an X-Robots-Tag header,
+#                            so the file is excluded here and left otherwise alone.
 _SKIP_TOP = {"support_bodies", "_patreon", "blog", "books", "vendor", "assets", ".git"}
 
 
@@ -1819,76 +1835,72 @@ for _must in ("/labs/", "/apps/", "/audio/", "/progress/", "/reviews/", "/suppor
 BOOK_PAGES = _books.build(D, S)
 print(f"books: {len(BOOK_PAGES)} title page(s) -> books/<slug>/index.html")
 
-# ⛔ lastmod IS DERIVED FROM CONTENT, NOT FROM THE CLOCK. It used to be
-# datetime.date.today() for the homepage and every static page, on every build.
-# Two things were wrong with that. A lastmod that always reads "today" is a
-# signal a crawler learns to discount, so it did not merely fail to help, it
-# devalued the field. And it made the build unreproducible: regenerate a clean
-# checkout tomorrow and sitemap.xml changes although not one page did, which is
-# precisely the check CI needs to be able to run.
+# ⛔ lastmod IS THE GIT DATE OF THE PAGE, NOT THE CLOCK AND NOT A BUILD STAMP.
+# It used to be datetime.date.today() on every build, which a crawler learns to
+# ignore and which made a clean rebuild differ the next day. The next version
+# hashed the file and stored the first day that hash was seen in
+# sitemap_state.json. That was reproducible, but a rebuild of many pages on one
+# day stamped that day on all of them, so the field still read as a build date.
 #
-# So each page's content is hashed and the hash is remembered with the date it
-# was first seen. An unchanged page keeps its old date; a changed page takes
-# today's. The journal already did this correctly by using each post's own date,
-# and that is left alone.
-STATE = pathlib.Path("sitemap_state.json")
+# The date is now `git log -1` of the page's own file (the committed HTML,
+# which is what GitHub Pages serves). A page that did not change keeps the
+# commit that last changed it. The journal keeps each post's own date.
+# Book URLs include the series landing page; that count is not the title count.
+def _git_lastmod(path):
+    """YYYY-MM-DD of the last commit that touched path. HEAD's date if the
+    path is not in git yet (a file this build just created)."""
+    import subprocess
+    r = subprocess.run(["git", "log", "-1", "--format=%cs", "--", str(path)],
+                       capture_output=True, text=True)
+    day = (r.stdout or "").strip()
+    if day:
+        return day
+    r = subprocess.run(["git", "log", "-1", "--format=%cs"],
+                       capture_output=True, text=True)
+    return (r.stdout or "").strip() or "1970-01-01"
+
+
+def _page_file(path):
+    return pathlib.Path("index.html" if path == "/" else path.strip("/") + "/index.html")
 
 
 def _digest(f):
-    """The hash of a page, with its line endings normalised first.
-
-    NORMALISE BEFORE HASHING. The hash asks whether the content changed, and a
-    line ending is not content. git stores these files with LF and checks them
-    out with CRLF on Windows, so hashing the bytes on disk asked a different
-    question on each machine: one unchanged page hashed one way on a Windows
-    build and another on the Linux runner, and whichever ran last stamped
-    today's date on pages nobody had touched. On 2026-11-24 a single push had
-    to put such dates back by hand twice, 14 pages each time, before the
-    sitemap was honest enough to ship. Normalising makes the two machines
-    agree, and the date moves only when the page really changes.
-
-    The bytes are patched rather than read as text, so this cannot also fold
-    away an encoding difference, which WOULD be a real change.
-
-    Changing this invalidates every sha256 in sitemap_state.json at once. If it
-    ever changes again, rehash every entry in that file in the same commit and
-    leave each lastmod alone, or the next build dates the whole site today.
-    """
+    """Content hash for IndexNow. Line endings are not content: git stores LF
+    and a Windows checkout has CRLF, and the hash has to agree on both."""
     return hashlib.sha256(f.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
-def _page_dates(paths):
-    """{url path: lastmod} for pages whose date comes from their file content.
+# IndexNow (indexnow.py) diffs this file between commits. It reads sha256 only.
+# The sitemap's lastmod is the git date and does not come from here.
+STATE = pathlib.Path("sitemap_state.json")
 
-    Seeded by hand from `git log` when this was introduced, so the first build
-    did not stamp today's date on four pages that had not changed that day.
-    """
-    try:
-        state = json.loads(STATE.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        state = {}
-    today = datetime.date.today().isoformat()
-    out, new_state = {}, {}
+
+def _write_state(paths):
+    new_state = {}
     for path in paths:
-        f = pathlib.Path((path.strip("/") or ".") , "index.html")
+        f = _page_file(path)
         if not f.exists():
             continue
-        digest = _digest(f)
-        prior = state.get(path) or {}
-        # Same bytes as last time means the page did not change, whatever the
-        # calendar says. Only a real content change moves the date.
-        date = prior["lastmod"] if prior.get("sha256") == digest else today
-        out[path] = date
-        new_state[path] = {"sha256": digest, "lastmod": date}
-    # Sorted, so the file is stable and a diff shows a real change rather than
-    # a reordering.
+        new_state[path] = {"sha256": _digest(f), "lastmod": _git_lastmod(f)}
     STATE.write_text(json.dumps(new_state, indent=2, sort_keys=True) + "\n",
                      encoding="utf-8")
+
+
+def _page_dates(paths):
+    """{url path: lastmod} from the git date of each page's index.html."""
+    out = {}
+    for path in paths:
+        f = _page_file(path)
+        if not f.exists():
+            continue
+        out[path] = _git_lastmod(f)
     return out
 
 
 def write_sitemap(posts):
-    dates = _page_dates(["/"] + STATIC_PAGES + BOOK_PAGES)
+    pages = ["/"] + STATIC_PAGES + BOOK_PAGES
+    _write_state(pages)
+    dates = _page_dates(pages)
     urls = [(f"https://{S['domain']}/", dates["/"])]
     urls += [(f"https://{S['domain']}{path}", dates[path])
              for path in STATIC_PAGES + BOOK_PAGES if path in dates]

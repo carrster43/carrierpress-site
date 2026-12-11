@@ -260,7 +260,9 @@ FOOT = """</main>
 """
 
 # {n} is the number of books in audio_data.json, spelled out, so the count can
-# never go stale the way "Sixty-one" did.
+# never go stale the way "Sixty-one" did. This is the Cast shelf, not the
+# catalogue title count (books.title_count). A book with no performance is
+# not counted here, and a performance is not a second title.
 BLURB = ("{n} books performed in Cast: a narrator and a voice for every character, "
          "made right in your browser. Hear the opening of any of them before you buy.")
 
