@@ -210,7 +210,8 @@ def section(sec, limit=None, head=True):
                    f'target="_blank" rel="noopener">The complete series on Amazon</a></p>')
     home = _books.series_path(sec)
     if home:
-        out.append(f'<p class="series-link"><a href="{e(home)}">The series in reading order</a></p>')
+        label = "Series and reading order" if home.startswith("/series/") else "The series in reading order"
+        out.append(f'<p class="series-link"><a href="{e(home)}">{label}</a></p>')
     out += ['</div>',
            '<div class="shelf">']
     shown = sec["books"][:limit] if limit else sec["books"]
@@ -1150,7 +1151,7 @@ ld = {
       "logo": f"https://{S['domain']}/assets/logo-mark.png",
       "description": S["tagline"],
       "sameAs": ["https://www.tiktok.com/@carrierpress"],
-      "founder": {"@type": "Person", "name": S["author"], "url": f"https://{S['domain']}/",
+      "founder": {"@type": "Person", "name": S["author"], "url": f"https://{S['domain']}/author/",
                   "sameAs": [S["amazon_author"], S["bookbub_profile"],
                              "https://www.goodreads.com/author/show/71232009.Jeffrey_L_Carrier"]},
     },
@@ -1298,6 +1299,7 @@ HTML = f"""<!doctype html>
       <img src="assets/portrait.jpg" width="210" height="207" alt="{e(S['author'])}" loading="lazy">
       <div>{"".join(f"<p>{p}</p>" for p in BIO)}
         <p style="margin-top:22px">
+          <a class="btn btn-ink" href="/author/">About the author</a>
           <a class="btn btn-ink" href="{e(S['bookbub_profile'])}" target="_blank" rel="noopener">Follow on BookBub</a>
         </p>
       </div>
@@ -1763,6 +1765,8 @@ import make_app_help as _app_help   # /apps/endorsed/practice/, /apps/boatready/
 _app_help.build()
 import make_guides as _guides   # /guides/, reader's guides (2026-11-27); before the sitemap
 _guides.build()
+import make_series_author as _series_author
+print("series and author: %s" % ", ".join(_series_author.build()))
 import make_officials as _officials   # /officials/<state>/ (2026-11-23); before the sitemap
 print("officials: %d state page(s) -> officials/<state>/" % len(_officials.build()))
 

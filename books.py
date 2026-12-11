@@ -26,7 +26,7 @@ A page that breaks one stops the build.
 `isbn` is emitted only when a catalogue record carries one. The catalogue keys
 on ASIN, and an ASIN is not an ISBN and must never be passed off as one.
 """
-import html, json, os, re, shutil, unicodedata
+import datetime, html, json, os, re, shutil, unicodedata
 
 import commerce
 import listen
@@ -245,10 +245,17 @@ def e(x): return html.escape(str(x), quote=True)
 SERIES_PAGES = {
     "atherton-manor": "the-atherton-manor-mysteries",
 }
+# A reading-order page that is not a /books/ page. books.build does not write these.
+SERIES_ORDER = {
+    "marjorie-corey": "/series/the-marjorie-corey-files/",
+}
 
 
 def series_path(sec):
-    """/books/<slug>/ when this series has a landing page, else ""."""
+    """The series page when there is one, else ""."""
+    ordered = SERIES_ORDER.get(sec.get("id"))
+    if ordered:
+        return ordered
     slug = SERIES_PAGES.get(sec.get("id"))
     return f"/books/{slug}/" if slug else ""
 
@@ -513,9 +520,19 @@ def _page(D, S, b, sec, slug, siblings):
     if b.get("narrator"):
         ld["readBy"] = {"@type": "Person", "name": b["narrator"]}
     if sec["kind"] == "series":
-        ld["isPartOf"] = {"@type": "BookSeries", "name": sec["name"]}
+        part = {"@type": "BookSeries", "name": sec["name"]}
+        home = SERIES_ORDER.get(sec.get("id"))
+        if home:
+            part["url"] = f"https://{dom}{home}"
+        ld["isPartOf"] = part
         if b.get("n"):
             ld["position"] = b["n"]
+        if home and b.get("n"):
+            pub = (FORMATS["books"].get(asin) or {}).get("pub")
+            try:
+                ld["datePublished"] = datetime.datetime.strptime(pub, "%B %d, %Y").date().isoformat()
+            except (TypeError, ValueError):
+                pass
     crumbs = {
         "@context": "https://schema.org", "@type": "BreadcrumbList",
         "itemListElement": [
@@ -536,6 +553,22 @@ def _page(D, S, b, sec, slug, siblings):
         body.append(f'<p class="ser">Book {b["n"]} of <a href="{e(shelf_url(sec))}">{e(sec["name"])}</a></p>')
     elif b.get("omnibus"):
         body.append(f'<p class="ser">Every book of <a href="{e(shelf_url(sec))}">{e(sec["name"])}</a> in one volume</p>')
+    if sec.get("id") in SERIES_ORDER:
+        body.append('<p class="ser"><a href="%s">Series and reading order</a></p>' % e(SERIES_ORDER[sec["id"]]))
+    if sec.get("id") in SERIES_ORDER and not b.get("omnibus") and b.get("n"):
+        ordered = sorted((x for x in sec["books"] if x.get("n")), key=lambda x: x["n"])
+        here = next(i for i, x in enumerate(ordered) if x["a"] == asin)
+        bits = []
+        if here:
+            prev = ordered[here - 1]
+            bits.append(f'<a href="/books/{slugify(display_title(prev, sec))}/">Previous: {e(prev["t"])}</a>')
+        if here + 1 < len(ordered):
+            nxt = ordered[here + 1]
+            bits.append(f'<a href="/books/{slugify(display_title(nxt, sec))}/">Next in the series: {e(nxt["t"])}</a>')
+        if bits:
+            body.append('<p class="ser">' + " &middot; ".join(bits) + "</p>")
+    if not b.get("by"):
+        body.append('<p class="ser"><a href="/author/">About the author</a></p>')
     note = (b.get("note") or "").strip()
     if note and note.lower() not in FORMAT_ONLY:
         body.append(f'<p class="fmt">{e(note)}</p>')
