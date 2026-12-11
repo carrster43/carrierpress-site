@@ -150,6 +150,31 @@ def add_holo(s):
     return s.replace("</head>", HOLO + "\n</head>")
 
 
+# Analytics. The script does not load Google until the visitor allows it, and
+# it records retailer_click on Amazon, Gumroad, and Cast without changing the
+# link. Christie pages are left untouched.
+MEASURE = '<script src="/assets/measure.js" defer></script>'
+NO_MEASURE = (
+    "books/the-secret-of-chimneys/",
+    "books/the-murder-of-roger-ackroyd/",
+    "reviews/the-secret-of-chimneys/",
+    "reviews/the-murder-of-roger-ackroyd/",
+    "guides/the-secret-of-chimneys/",
+    "guides/the-murder-of-roger-ackroyd/",
+)
+
+
+def add_measure(s, path):
+    rel = pathlib.Path(path).as_posix()
+    if any(bit in rel for bit in NO_MEASURE):
+        return s
+    if MEASURE in s:
+        return s
+    if s.count("</head>") != 1:
+        raise SystemExit("nav.py: expected exactly one </head> in %s" % path)
+    return s.replace("</head>", MEASURE + "\n</head>")
+
+
 # THE FOOTER ROW. The links that left the menu, just above the copyright line of
 # every page this module patches. Rebuilt each time, so it cannot drift.
 FOOT_MORE = re.compile(r'\n?[ \t]*<nav class="foot-more"[^>]*>.*?</nav>', re.S)
@@ -238,6 +263,7 @@ def patch(path):
     out = s[:main.start()] + new_nav + s[main.end():]
     out = add_toggle(out)
     out = add_holo(out)
+    out = add_measure(out, path)
     out = foot_more(out)
     out = foot_legal(out, path)
     out = season(out, path)
