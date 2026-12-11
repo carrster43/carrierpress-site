@@ -1875,32 +1875,56 @@ def _digest(f):
 STATE = pathlib.Path("sitemap_state.json")
 
 
-def _write_state(paths):
-    new_state = {}
+def _history_deep():
+    """True when git can see past this commit. CI checks the repo out with
+    depth 1, and `git log` then dates every file as that one commit. A stored
+    date is the honest one in that case."""
+    import subprocess
+    r = subprocess.run(["git", "rev-list", "--count", "HEAD"],
+                       capture_output=True, text=True)
+    try:
+        return int((r.stdout or "0").strip()) > 1
+    except ValueError:
+        return False
+
+
+def _dates_and_state(paths):
+    """{url path: lastmod}, and write sitemap_state.json for IndexNow.
+
+    An unchanged page keeps the date already stored. That date was taken from
+    `git log` on a full clone. A shallow CI checkout must not replace it with
+    the checkout commit's date. A changed page takes the git date when history
+    is present, and today's date only when it is not.
+    """
+    try:
+        prior = json.loads(STATE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        prior = {}
+    deep = _history_deep()
+    today = datetime.date.today().isoformat()
+    out, new_state = {}, {}
     for path in paths:
         f = _page_file(path)
         if not f.exists():
             continue
-        new_state[path] = {"sha256": _digest(f), "lastmod": _git_lastmod(f)}
+        digest = _digest(f)
+        old = prior.get(path) or {}
+        if old.get("sha256") == digest and old.get("lastmod"):
+            date = old["lastmod"]
+        elif deep:
+            date = _git_lastmod(f)
+        else:
+            date = today
+        out[path] = date
+        new_state[path] = {"sha256": digest, "lastmod": date}
     STATE.write_text(json.dumps(new_state, indent=2, sort_keys=True) + "\n",
                      encoding="utf-8")
-
-
-def _page_dates(paths):
-    """{url path: lastmod} from the git date of each page's index.html."""
-    out = {}
-    for path in paths:
-        f = _page_file(path)
-        if not f.exists():
-            continue
-        out[path] = _git_lastmod(f)
     return out
 
 
 def write_sitemap(posts):
     pages = ["/"] + STATIC_PAGES + BOOK_PAGES
-    _write_state(pages)
-    dates = _page_dates(pages)
+    dates = _dates_and_state(pages)
     urls = [(f"https://{S['domain']}/", dates["/"])]
     urls += [(f"https://{S['domain']}{path}", dates[path])
              for path in STATIC_PAGES + BOOK_PAGES if path in dates]
