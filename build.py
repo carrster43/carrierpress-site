@@ -352,7 +352,7 @@ def featured_html():
     # {count} in the blurb resolves to the live catalogue size, spelled out. The
     # hero and meta description already derive their count; this was the one place
     # it was typed by hand, and it went stale the moment book 79 landed.
-    n = sum(1 for s in D["sections"] for b in s["books"] if not b.get("soon"))
+    n = _books.title_count(D)
     blurb = F["blurb"].replace("{count}", spell(n)).replace("{COUNT}", spell(n).capitalize())
     out = ['<section id="start" class="featured" aria-labelledby="h-featured">',
            '<div class="wrap">', '<div class="sec-head">',
@@ -1128,7 +1128,9 @@ after_books_html = music_html() + "\n" + support_html()
 kids_html = ('<div class="kids-zone">\n' + kids_divider_html() + "\n"
              + "\n".join(section(s, HOME_LIMIT) for s in D["sections"] if s.get("kids"))
              + "\n" + comics_html() + "\n</div>")
-total = sum(1 for s in D["sections"] for b in s["books"] if not b.get("soon"))
+titles = _books.title_count(D)
+on_sale = _books.on_sale_count(D)
+total = titles
 # Old deep links into the home page. /#b-<asin> (journal posts, social) goes to
 # the book's own page; a moved band (/#top10, /#young, ...) goes to /catalog/.
 HOME_FWD = dict(sorted(BOOK_URL.items()))
@@ -1203,7 +1205,7 @@ books_ld = {
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "The Carrier Press catalogue",
-  "numberOfItems": sum(len(sec["books"]) for sec in D["sections"]),
+  "numberOfItems": titles,
   "itemListElement": [book_ld(b, i) for i, b in enumerate(
       (b for sec in D["sections"] for b in sec["books"]), start=1)],
 }
@@ -1214,7 +1216,7 @@ HTML = f"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Carrier Press | Books by Jeffrey L. Carrier</title>
-<meta name="description" content="Carrier Press publishes the fiction of Jeffrey L. Carrier, books for young readers, and a line of restored classics. {total} titles, available now.">
+<meta name="description" content="Carrier Press publishes the fiction of Jeffrey L. Carrier, books for young readers, and a line of restored classics. {titles} titles in the catalogue, {on_sale} available now.">
 <link rel="canonical" href="https://{S['domain']}/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Carrier Press">
@@ -1362,7 +1364,7 @@ pathlib.Path("index.html").write_text(HTML, encoding="utf-8")
 # nav also lives in three hand-written or separately-templated pages and has
 # already been edited in more files each time it changed.
 nav.patch("index.html")
-print(f"index.html written: {total} titles across {len(D['sections'])} sections, "
+print(f"index.html written: {titles} titles, {on_sale} on sale, across {len(D['sections'])} sections, "
       f"{len(HTML):,} bytes")
 
 
@@ -1445,13 +1447,13 @@ def write_catalog():
     body = (f'<section class="cat-hero"><div class="wrap"><p class="eyebrow">The whole catalogue</p>'
             f'<h1>Every Carrier Press book</h1>'
             f'<p>Fiction by {e(S["author"])}, restored classics, books for young readers and '
-            f'personal finance, all available on Amazon. Start with the best sellers, or jump to a shelf.</p>'
-            f'<p class="cat-count">{total} titles &middot; '
+            f'personal finance. {on_sale} are available on Amazon. Start with the best sellers, or jump to a shelf.</p>'
+            f'<p class="cat-count">{titles} titles &middot; '
             + " &middot; ".join(f'<a href="#{a}">{e(l)}</a>' for a, l in jumps)
             + '</p></div></section>\n'
             + top_html + "\n" + sections_html + "\n" + kids_html + "\n" + after_books_html)
     return _subpage("catalog", body, f"Every Book | Carrier Press",
-                    f"The whole Carrier Press catalogue: {total} titles of fiction, restored classics, "
+                    f"The whole Carrier Press catalogue: {titles} titles, {on_sale} available now, of fiction, restored classics, "
                     "books for young readers and personal finance, with this year's best sellers.",
                     keep=MOVED + ["h-" + sec["id"] for sec in D["sections"]])
 
@@ -1721,6 +1723,9 @@ print(f"blog: {_n} published post(s) -> blog/index.html, feed.xml")
 #   any /<slug>/app/ bundle  the exported web apps; the landing page is the entry
 #   /blog/ and /books/       listed below with their own dates
 #   /play/                   only once play_data.ITCH_URL is set, see make_play.py
+#   /reviews/<book>/         noindex (make_progress.py), dropped below. /reviews/ stays.
+#   *.epub                   this walk is index.html only. /cast/sample/ is not listed.
+#                            GitHub Pages cannot send an X-Robots-Tag header.
 _SKIP_TOP = {"support_bodies", "_patreon", "blog", "books", "vendor", "assets", ".git"}
 
 
@@ -1861,31 +1866,55 @@ def _digest(f):
     return hashlib.sha256(f.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
-def _page_dates(paths):
-    """{url path: lastmod} for pages whose date comes from their file content.
+def _git_lastmod(path):
+    """YYYY-MM-DD of the last commit that touched path, else HEAD's date."""
+    import subprocess
+    r = subprocess.run(["git", "log", "-1", "--format=%cs", "--", str(path)],
+                       capture_output=True, text=True)
+    day = (r.stdout or "").strip()
+    if day:
+        return day
+    r = subprocess.run(["git", "log", "-1", "--format=%cs"],
+                       capture_output=True, text=True)
+    return (r.stdout or "").strip() or datetime.date.today().isoformat()
 
-    Seeded by hand from `git log` when this was introduced, so the first build
-    did not stamp today's date on four pages that had not changed that day.
-    """
+
+def _history_deep():
+    """CI checks the repo out with depth 1, so git log would date every file
+    as that one commit. A stored date is the honest one in that case."""
+    import subprocess
+    r = subprocess.run(["git", "rev-list", "--count", "HEAD"],
+                       capture_output=True, text=True)
+    try:
+        return int((r.stdout or "0").strip()) > 1
+    except ValueError:
+        return False
+
+
+def _page_dates(paths):
+    """{url path: lastmod}. Unchanged bytes keep the stored date. A real
+    content change takes the git date when history is present."""
     try:
         state = json.loads(STATE.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         state = {}
+    deep = _history_deep()
     today = datetime.date.today().isoformat()
     out, new_state = {}, {}
     for path in paths:
-        f = pathlib.Path((path.strip("/") or ".") , "index.html")
+        f = pathlib.Path("index.html" if path == "/" else path.strip("/") + "/index.html")
         if not f.exists():
             continue
         digest = _digest(f)
         prior = state.get(path) or {}
-        # Same bytes as last time means the page did not change, whatever the
-        # calendar says. Only a real content change moves the date.
-        date = prior["lastmod"] if prior.get("sha256") == digest else today
+        if prior.get("sha256") == digest and prior.get("lastmod"):
+            date = prior["lastmod"]
+        elif deep:
+            date = _git_lastmod(f)
+        else:
+            date = today
         out[path] = date
         new_state[path] = {"sha256": digest, "lastmod": date}
-    # Sorted, so the file is stable and a diff shows a real change rather than
-    # a reordering.
     STATE.write_text(json.dumps(new_state, indent=2, sort_keys=True) + "\n",
                      encoding="utf-8")
     return out
