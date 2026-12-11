@@ -151,6 +151,73 @@ def add_holo(s):
     return s.replace("</head>", HOLO + "\n</head>")
 
 
+# Google Analytics 4. Consent defaults run before gtag.js. Google applies the
+# region list. The banner is shown to everyone who has not chosen yet.
+# Christie book, review, and guide pages are not tagged.
+GA_ID = "G-7NC9NMW1P3"
+CONSENT_KEY = "cp-consent"
+GA_REGIONS = (
+    "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR",
+    "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK",
+    "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH",
+)
+_GA_SKIP_DIRS = {"vendor", "assets", "support_bodies", ".git"}
+_GA_SKIP_SLUGS = {"the-secret-of-chimneys", "the-murder-of-roger-ackroyd"}
+
+
+def _ga_snippet():
+    regions = ",".join("'%s'" % c for c in GA_REGIONS)
+    return (
+        "<script>\n"
+        "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}\n"
+        "gtag('consent','default',{'ad_storage':'denied','analytics_storage':'denied',"
+        "'ad_user_data':'denied','ad_personalization':'denied','region':[%s]});\n"
+        "gtag('consent','default',{'ad_storage':'granted','analytics_storage':'granted',"
+        "'ad_user_data':'granted','ad_personalization':'granted'});\n"
+        "try{var cs=localStorage.getItem('%s');if(cs==='granted'||cs==='denied'){"
+        "gtag('consent','update',{'ad_storage':cs,'analytics_storage':cs,"
+        "'ad_user_data':cs,'ad_personalization':cs});}}catch(e){}\n"
+        "gtag('js',new Date());\n"
+        "gtag('config','%s',{allow_google_signals:false,allow_ad_personalization_signals:false});\n"
+        "</script>\n"
+        "<script async src=\"https://www.googletagmanager.com/gtag/js?id=%s\"></script>\n"
+        "<script src=\"/assets/measure.js\" defer></script>\n"
+    ) % (regions, CONSENT_KEY, GA_ID, GA_ID)
+
+
+def skip_measure(path):
+    p = pathlib.Path(path)
+    if any(part in _GA_SKIP_DIRS for part in p.parts):
+        return True
+    if p.parts and p.parts[0] in {"books", "reviews", "guides"}:
+        if any(slug in p.parts for slug in _GA_SKIP_SLUGS):
+            return True
+    return False
+
+
+def add_measure(s, path):
+    if skip_measure(path) or GA_ID in s:
+        return s
+    if "<head>" not in s:
+        return s
+    return s.replace("<head>", "<head>\n" + _ga_snippet(), 1)
+
+
+def install_all(root="."):
+    root = pathlib.Path(root)
+    files = list(root.glob("**/index.html")) + list(root.glob("blog/**/*.html"))
+    n = 0
+    for f in files:
+        if not f.is_file() or skip_measure(f):
+            continue
+        s = f.read_text(encoding="utf-8", errors="replace")
+        out = add_measure(s, f)
+        if out != s:
+            f.write_text(out, encoding="utf-8")
+            n += 1
+    return n
+
+
 # THE FOOTER ROW. The links that left the menu, just above the copyright line of
 # every page this module patches. Rebuilt each time, so it cannot drift.
 FOOT_MORE = re.compile(r'\n?[ \t]*<nav class="foot-more"[^>]*>.*?</nav>', re.S)
@@ -244,6 +311,7 @@ def patch(path):
     out = s[:main.start()] + new_nav + s[main.end():]
     out = add_toggle(out)
     out = add_holo(out)
+    out = add_measure(out, path)
     out = foot_more(out, path)
     out = foot_legal(out, path)
     out = season(out, path)

@@ -1965,4 +1965,5 @@ def write_sitemap(posts):
         + body + "</urlset>\n", encoding="utf-8")
     return len(urls)
 
+print("measure: %d page(s) tagged" % nav.install_all())
 print(f"sitemap.xml written: {write_sitemap(_blog._load())} url(s)")
