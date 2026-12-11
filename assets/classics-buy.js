@@ -66,7 +66,7 @@
       ["cb-title", "cb-cover-title"].forEach(function (i) { text(i, t); });
       text("cb-by", by ? "by " + by : ""); text("cb-cover-by", by);
       $("cb-cover").className = "cb-cover" + (t.length > 34 ? " long" : "");
-      document.title = t + ", ebook, $3.99 | Carrier Press";
+      document.title = t + ", ebook, $7.99 | Carrier Press";
     }
     function only(id) { ["cb-wait", "cb-yes", "cb-country", "cb-no", "cb-closed"].forEach(function (x) { show(x, x === id); }); }
     if (!n) { name("Pick a classic first", ""); only("cb-no"); return; }

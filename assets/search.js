@@ -67,7 +67,7 @@
   // PD_MAX caps the made when you buy list. SALE_MAX is its own, larger cap: a broad word
   // ("ghost") should list the titles a visitor can buy today, most read first,
   // and past the cap a "more" link opens the full list.
-  var PD_MAX = 8, SALE_MAX = 20, PD_SHARD = 500, SALE_ALL = "/classics/#readers-editions", PRICE = "$3.99";
+  var PD_MAX = 8, SALE_MAX = 20, PD_SHARD = 500, SALE_ALL = "/classics/#readers-editions", PRICE = "$7.99";
   // Words the index leaves out (the index builder's stop list), plus one letter words, so
   // "World War I" asks only for "world" and "war".
   var STOP = {};
@@ -228,7 +228,7 @@
     });
   }
 
-  // "Hardcover $23.99" -> the format small, then the amount; "$3.99" as it is.
+  // "Hardcover $23.99" -> the format small, then the amount; "$7.99" as it is.
   // Two parts so a phone can stack them and leave the title its width.
   function price(p) {
     var cut = p.lastIndexOf(" ");

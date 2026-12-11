@@ -90,7 +90,7 @@ introduction to bring you in.<span id="cb-order"> We make it to order, starting 
 <p class="cp-box" id="cb-have" hidden>You already have this one. <a id="cb-have-link" href="/classics/your-book/">Open your book</a>.</p>
 <div class="cp-box" id="cb-wait"><p class="cp-fine" role="status">Checking that we can make this one beautifully&hellip;</p></div>
 <div class="cp-box" id="cb-yes" hidden>
-<p class="cp-price"><strong id="cb-price">$3.99</strong> <span id="cb-when">EPUB, DRM free</span></p>
+<p class="cp-price"><strong id="cb-price">$7.99</strong> <span id="cb-when">EPUB, DRM free</span></p>
 <p><a class="go" id="cb-buy" href="/classics/" rel="nofollow">Buy the ebook</a></p>
 <p class="cp-fine">Pay at Gumroad, then watch your book being made. We email it to you as well.</p>
 <p class="cp-fine">If we cannot make this one well, your money comes straight back, all of it, without your asking.</p>
@@ -127,7 +127,7 @@ YOURS = """<section class="cp-x" id="yb" aria-labelledby="yb-h"><div class="wrap
 <p class="cp-fine">It is one EPUB file. Open it in Apple Books, Kobo or Google Play Books, or send it to your Kindle with Amazon's Send to Kindle. We have emailed it to you too. Keep this page: it gives you a fresh download whenever you want one.</p>
 <div class="cp-list yb-more" id="yb-more" hidden><h2>This book, in further editions</h2><ul id="yb-more-list"></ul></div>
 <div class="cp-list"><h2>What to read next</h2><ul>
-<li><a href="/">Find another classic</a>Thousands of books, $3.99 each, made for you while you wait.</li>
+<li><a href="/">Find another classic</a>Thousands of books, $7.99 each, made for you while you wait.</li>
 <li><a href="/classics/">Our annotated classics</a>In paperback and hardcover, with notes and new introductions.</li>
 </ul></div></div>
 <div id="yb-back" hidden>
