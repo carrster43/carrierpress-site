@@ -30,8 +30,13 @@
   }
   function done(n) { var s = shelf(); if (s[n]) { s[n].done = 1; keep(s); } }
   function gate(path) { return fetch("/__gate/classics/" + path, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
-  /* f "cast": the Cast edition (author 2026-12-11, $14.99), its own Gumroad product. */
-  function buyUrl(n, o, f) { return "/__gate/classics/buy?book=" + lib(n) + "&o=" + o + (f === "cast" ? "&f=cast" : ""); }
+  /* f "cast": the Cast edition (author 2026-12-11, $14.99), its own Gumroad product.
+     f "pb" / "hc": a paperback or hardcover printed and posted in the US (author 2026-12-11),
+     priced by the book's thickness; the gate picks the product. */
+  var FORMATS = { cast: 1, pb: 1, hc: 1 };
+  var KIND = { pb: "paperback", hc: "hardcover" };
+  function buyUrl(n, o, f) { return "/__gate/classics/buy?book=" + lib(n) + "&o=" + o + (FORMATS[f] ? "&f=" + f : ""); }
+  function money(c) { return "$" + (c / 100).toFixed(2); }
   function yours(n, o) { return "/classics/your-book/?b=" + n + "&o=" + o; }
   function $(id) { return document.getElementById(id); }
   function show(id, on) { var e = $(id); if (e) e.hidden = !on; }
@@ -86,7 +91,7 @@
       $("cb-cover").className = "cb-cover" + (t.length > 34 ? " long" : "");
       document.title = t + ", ebook, $7.99 | Carrier Press";
     }
-    function only(id) { ["cb-wait", "cb-yes", "cb-country", "cb-no", "cb-closed"].forEach(function (x) { show(x, x === id); }); show("cb-cast", false); }
+    function only(id) { ["cb-wait", "cb-yes", "cb-country", "cb-no", "cb-closed"].forEach(function (x) { show(x, x === id); }); show("cb-cast", false); show("cb-print", false); }
     if (!n) { name("Pick a classic first", ""); only("cb-no"); return; }
     // The title from our own index, never from the link, so a crafted link
     // cannot put words on this page. The rank in an old link may have moved.
@@ -122,12 +127,23 @@
         arm(c, n, "cast");
         show("cb-cast", true);
       }
+      // Paperback and hardcover: only when the gate offers them for this book here.
+      if (f.print && f.print.pb && f.print.hc) {
+        ["hc", "pb"].forEach(function (k) {
+          var b = $("cb-" + k + "-buy");
+          b.textContent = "Buy the " + KIND[k] + ", " + money(f.print[k]);
+          b.href = buyUrl(n, "", k);
+          arm(b, n, k);
+        });
+        text("cb-print-what", "Paperback or hardcover, 6 by 9 inches, about " + f.print.pages + " pages");
+        show("cb-print", true);
+      }
     }).catch(function () { only("cb-closed"); }); })();
     // Somebody coming back from the checkout, or who bought this before.
     function mine() {
       var o = shelf()[n];
       if (o) gate("order?b=" + lib(n) + "&o=" + o.o).then(function (s) {
-        if (s.state === "making" || s.state === "ready") { $("cb-have-link").href = yours(n, o.o); show("cb-have", true); }
+        if (/^(making|ready|printing|shipped)$/.test(s.state)) { $("cb-have-link").href = yours(n, o.o); show("cb-have", true); }
       }).catch(function () {});
     }
     mine();
@@ -143,7 +159,7 @@
       var k = Object.keys(s).sort(function (a, b) { return (s[b].t || 0) - (s[a].t || 0); })[0];
       if (k && number(k)) { n = number(k); o = s[k].o; }
     } else if (!shelf()[n]) { var mine = shelf(); mine[n] = { o: o, t: Date.now() }; keep(mine); }
-    var STATES = ["yb-none", "yb-pay", "yb-make", "yb-ready", "yb-back", "yb-lost"];
+    var STATES = ["yb-none", "yb-pay", "yb-make", "yb-print", "yb-ready", "yb-back", "yb-lost"];
     function only(id) { STATES.forEach(function (x) { show(x, x === id); }); }
     if (!n || !o) { only("yb-none"); return; }
     $("yb-again").href = buyUrl(n, o);
@@ -159,9 +175,21 @@
         show("yb-slow", Date.now() - began > 600000);
         only("yb-pay"); return wait(Date.now() - began < 180000 ? 3000 : 10000);
       }
+      var kind = KIND[s.format];
+      if (s.state === "printing" || s.state === "shipped") {
+        var sent = s.state === "shipped", t0 = (s.tracking || [])[0] || {}, url = (t0.urls || [])[0];
+        head(sent ? "Your " + kind + " is on its way" : "Your " + kind + " is being printed", "");
+        show("yb-print-at", !sent); show("yb-print-sent", sent);
+        var tr = $("yb-track"), ok = typeof url === "string" && /^https:\/\//.test(url);
+        if (ok) tr.href = url;
+        show("yb-track", ok);
+        text("yb-track-no", !ok && t0.id ? "Tracking number" + (t0.carrier ? " (" + t0.carrier + ")" : "") + ": " + t0.id : "");
+        done(n); only("yb-print"); return sent ? null : wait(30 * 60000);
+      }
       if (s.state === "making") {
-        head("We are making your book", "Payment received, thank you. Stay here, or go: it will come to your email too.");
+        head(kind ? "We are getting your " + kind + " ready for the printer" : "We are making your book", "Payment received, thank you. Stay here, or go: we will email you as well.");
         var at = s.stages.indexOf(s.stage);
+        if (kind && at < 0) at = s.stages.length;      // the pages are made; now the printer's files
         [].forEach.call($("yb-steps").children, function (li, i) { li.className = i < at ? "ok" : i === at ? "now" : ""; });
         text("yb-clock", s.seconds > 150 ? "This one is taking longer than most. We are still on it." : "");
         only("yb-make"); return wait(2500);
@@ -184,7 +212,7 @@
         done(n); only("yb-ready"); return wait(24 * 3600 * 1000);     // a page left open gets a fresh link
       }
       head(s.state === "refunding" ? "Your money is on its way back" : "We have refunded you in full", "");
-      ["build", "country", "book"].forEach(function (w) { show("yb-why-" + w, (s.why || "build") === w); });
+      ["build", "country", "book", "print", "address"].forEach(function (w) { show("yb-why-" + w, (s.why || "build") === w); });
       done(n); only("yb-back");
       if (s.state === "refunding") wait(10000);
     }
