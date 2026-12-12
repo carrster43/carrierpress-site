@@ -67,7 +67,10 @@
   // PD_MAX caps the made when you buy list. SALE_MAX is its own, larger cap: a broad word
   // ("ghost") should list the titles a visitor can buy today, most read first,
   // and past the cap a "more" link opens the full list.
-  var PD_MAX = 8, SALE_MAX = 20, PD_SHARD = 500, SALE_ALL = "/classics/#readers-editions", PRICE = "$7.99";
+  var PD_MAX = 8, SALE_MAX = 20, PD_SHARD = 500, SALE_ALL = "/classics/#readers-editions", PRICE = "$7.99",
+    // Every classic also comes as a Cast edition (author 2026-12-11, "Yes, $14.99").
+    CAST = "Cast edition $14.99";
+  function formats(by, ebook) { return (by ? by + " \u00b7 " : "") + "Ebook " + ebook + " or " + CAST; }
   // Words the index leaves out (the index builder's stop list), plus one letter words, so
   // "World War I" asks only for "world" and "war".
   var STOP = {};
@@ -144,7 +147,8 @@
       // record file. Only the made when you buy rows do.
       var saleItems = sale.slice(0, SALE_MAX).map(function (r, i) {
         var s = onSale[r];
-        return { id: "ss-f" + i, k: "Sale", t: s[4], s: s[5], p: "$" + Number(s[1]).toFixed(2),
+        var ebook = "$" + Number(s[1]).toFixed(2);
+        return { id: "ss-f" + i, k: "Sale", t: s[4], s: formats(s[5], ebook), p: "From " + ebook,
                  i: "/assets/classics/" + s[0] + ".jpg", u: "/classics/" + s[2] + "/" };
       });
       ranks.forEach(function (r) { need[Math.floor(r / PD_SHARD)] = 1; });
@@ -155,7 +159,7 @@
         pairs.forEach(function (p) { byShard[p[0]] = p[1]; });
         return { sale: saleItems, saleTotal: sale.length, items: ranks.map(function (r, i) {
           var rec = byShard[Math.floor(r / PD_SHARD)][r % PD_SHARD];
-          return { id: "ss-p" + i, k: "Classic", t: rec[1], s: rec[2], p: PRICE,
+          return { id: "ss-p" + i, k: "Classic", t: rec[1], s: formats(rec[2], PRICE), p: "From " + PRICE,
                    u: "/classics/book/?b=" + rec[0] + "&r=" + r };
         }) };
       }, function () {

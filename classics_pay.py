@@ -95,6 +95,11 @@ introduction to bring you in.<span id="cb-order"> We make it to order, starting 
 <p class="cp-fine">Pay at Gumroad, then watch your book being made. We email it to you as well.</p>
 <p class="cp-fine">If we cannot make this one well, your money comes straight back, all of it, without your asking.</p>
 </div>
+<div class="cp-box" id="cb-cast" hidden>
+<p class="cp-price"><strong id="cb-cast-price">$14.99</strong> <span>Cast edition: every character has a voice</span></p>
+<p><a class="go" id="cb-cast-buy" href="/classics/" rel="nofollow">Buy the Cast edition</a></p>
+<p class="cp-fine">Hear the whole book performed, a different voice for each character, right in your browser in Cast. The EPUB comes with it.</p>
+</div>
 <div class="cp-box" id="cb-country" hidden><p>This book is not for sale where you are yet. Copyright runs longer in some countries than others, and we keep to yours.</p>
 <p><a href="/classics/">See the classics you can read today</a>.</p></div>
 <div class="cp-box" id="cb-no" hidden><p>This is not one we can offer, but there are thousands more we can. <a href="/">Search for another book</a>.</p></div>
@@ -123,6 +128,8 @@ YOURS = """<section class="cp-x" id="yb" aria-labelledby="yb-h"><div class="wrap
 <div id="yb-make" hidden><ol class="yb-steps" id="yb-steps"><li>Fetching the text</li><li>Setting the pages</li><li>Writing your introduction</li><li>Drawing the cover</li><li>Checking every page</li></ol>
 <p class="cp-fine">Most books take a minute or two. <span id="yb-clock"></span></p></div>
 <div id="yb-ready" hidden>
+<p id="yb-cast" hidden><a class="go" id="yb-cast-go" href="/cast/app/">Hear it in Cast</a></p>
+<p class="cp-fine" id="yb-cast-note" hidden>Every character has a voice of their own. The voices are made in your browser, so the first time takes a minute while they download.</p>
 <p><a class="go" id="yb-get" href="/classics/">Download your book</a></p>
 <p class="cp-fine">It is one EPUB file. Open it in Apple Books, Kobo or Google Play Books, or send it to your Kindle with Amazon's Send to Kindle. We have emailed it to you too. Keep this page: it gives you a fresh download whenever you want one.</p>
 <div class="cp-list yb-more" id="yb-more" hidden><h2>This book, in further editions</h2><ul id="yb-more-list"></ul></div>

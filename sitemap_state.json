@@ -1,7 +1,7 @@
 {
   "/": {
     "lastmod": "2026-12-11",
-    "sha256": "f315590437f178b13e3c776c6e80cb9431702204b9acb364d949c74a378e8db9"
+    "sha256": "4aa9d5611c4e2d3d3958874ac03d8018629c83de9b4cb013be78ecd5ed12add1"
   },
   "/apps/": {
     "lastmod": "2026-12-11",
@@ -777,259 +777,259 @@
   },
   "/classics/a-doll-s-house/": {
     "lastmod": "2026-12-11",
-    "sha256": "30a8ea95afc70da820188ada40b2a854d4dbf2313b589400d78f169a4b8ca3b9"
+    "sha256": "a6e6455b22755f3f43994e0ba134fdd75c25c544a777f254616ae8fad9f778ea"
   },
   "/classics/a-modest-proposal/": {
     "lastmod": "2026-12-11",
-    "sha256": "a3a77d30e4a38340d98f5811d6a897173d9f0b983c1b100e14f99f3de6e0031f"
+    "sha256": "6de6c1c330400050ba0cd0cc3c10f08aeb9d6c1dda5738cb24536ee21b30e333"
   },
   "/classics/a-study-in-scarlet/": {
     "lastmod": "2026-12-11",
-    "sha256": "957b5bd433aeea9f900aadc05f0f265876e31d5cdf05d3fdfbb4fc866e9ba409"
+    "sha256": "c837c35cc17bf661afc3acc95bd18232b6bc392d35ded4645a60158864a8f1cb"
   },
   "/classics/a-young-man-s-story/": {
     "lastmod": "2026-12-11",
-    "sha256": "2f3301e694742b4366028c09d29f0a9bf8a5ab82c5f201128f54d47fd6e23ed0"
+    "sha256": "4122f5fc32f36803c1ad11a31a92996cd242b78d6f311690024aaca6fc0afd9c"
   },
   "/classics/anne-of-green-gables/": {
     "lastmod": "2026-12-11",
-    "sha256": "956a4a08cd39bd38261d426a0a8d185d914b539c32f903a2a8294acf1134dfd3"
+    "sha256": "c5ad39f7df9ee226360b899ed50ed9f2bff3f2eae3258d4d16feb85c9efa6ca5"
   },
   "/classics/barry-locke-half-back/": {
     "lastmod": "2026-12-11",
-    "sha256": "977ba5e261d46d0bb74bb1671b08b9fcf62392020a82582ed63757f3061c8dfe"
+    "sha256": "3d28c03067c474dfc3defb285f2042e46ec7eff79418bfab5de8136330eaa176"
   },
   "/classics/beyond-good-and-evil/": {
     "lastmod": "2026-12-11",
-    "sha256": "e18b4d8ccf9abfc02c71682d41886332806fba6c03da04fbe3aba6e1e4128269"
+    "sha256": "c6615b905482179d5133d5b11b4173be38fcf9986ee66e6fbb8cba0d53c5860f"
   },
   "/classics/borrowed-feathers/": {
     "lastmod": "2026-12-11",
-    "sha256": "c03a8b65538ccbb2d92f3205d8c8f95ad444b32e190ed21c0da05c7d4324d0e4"
+    "sha256": "4586bdff0b25c5c1da437a11aeefaf71054cbacb4b0d03c7c2e4f447f5955e6f"
   },
   "/classics/carmen/": {
     "lastmod": "2026-12-11",
-    "sha256": "3388ec5e0125a1d47e2afd1706c31d9a1f81ac26d53edaf2c0715c62ebf13700"
+    "sha256": "fcf81b44d52ea71a5faa5c8c297c4d52f086610be90c06441935adfca64ed58d"
   },
   "/classics/carmilla/": {
     "lastmod": "2026-12-11",
-    "sha256": "7c3fcb5a3777374640c70af518db51fc84dd6a3d00da4acfb39808bf5ccc18af"
+    "sha256": "276d4ccf1263dfbc7fcdb7788e5497760a8cc6a2d27a9c9af047b0e35561584a"
   },
   "/classics/changeling-and-other-stories/": {
     "lastmod": "2026-12-11",
-    "sha256": "536e3b4997741c63e7574b676754ded0fab629662752f9ccafd4e4fbab5e4f8b"
+    "sha256": "2d762ebb6afcac06e4b06326c83abf29b397a26c9005f7f2fa7c56ad7e44edf6"
   },
   "/classics/claribel/": {
     "lastmod": "2026-12-11",
-    "sha256": "a0d444ecb77ae18db03a2c679248b6c4a3c0bc0cbad82b945dffa155397d924c"
+    "sha256": "87aa276df1a721de1a67c8ff34c1381c457e308917bb80ca07f5592ac9a0b3d9"
   },
   "/classics/cranford/": {
     "lastmod": "2026-12-11",
-    "sha256": "5830efb5a6551145d45cbd3122ab555fdc967617548b821f8d980b4264f09105"
+    "sha256": "10b09ec6d44e9c793774874a3f082ac9d6badf42c2a0b1641b2b7125f6f4695c"
   },
   "/classics/democracy-false-or-true/": {
     "lastmod": "2026-12-11",
-    "sha256": "dde4b780f448311dc5a2f84e862445630545c379ba27b479726ba93a113dfaf5"
+    "sha256": "efd89a17cae599b6cc1884c3f0d05ef0bcb17b66a6898ce54ef88b6fb1af6afb"
   },
   "/classics/dracula/": {
     "lastmod": "2026-12-11",
-    "sha256": "47280cd4596531a47bc0a31d2da20046ee032b6b9eb1202a3ce44863a60d7658"
+    "sha256": "d1d0aa7d2c332249b2102f0935556eb20a8e8f8b5840ab167d4197a3ebc63c10"
   },
   "/classics/emma/": {
     "lastmod": "2026-12-11",
-    "sha256": "4a01163dc2734edb01be50f7feffa60e41702fe80fe0fd726fe2219298a41a22"
+    "sha256": "f4a3e7d41df17cd103d978bcf7e0b225dab8db039c06a3da17f8ba8963b71d1c"
   },
   "/classics/frankenstein/": {
     "lastmod": "2026-12-11",
-    "sha256": "47bc5638631996fbe3fe3c0e874573f2d22259c77db2b4de68f5fa35d72dc41b"
+    "sha256": "3e31ee28d06fc256cb9b598e996a583f830ad316565a00d341fd52fc8e15d1e3"
   },
   "/classics/grateful-peter-s-new-year-s-gift/": {
     "lastmod": "2026-12-11",
-    "sha256": "f4fde34ee8d46274acf05fcbfd07f29f68ed48974ddd67a457363521fbd21414"
+    "sha256": "c425cccae65226f374ec73b0778fe0eacb1df3b571845aa5aa04b5190ab21628"
   },
   "/classics/great-expectations/": {
     "lastmod": "2026-12-11",
-    "sha256": "c436ac17fcdef41a51156f1c62fc81c9b4c09326c05d0b6f9901e0e9dfc44a6d"
+    "sha256": "5eddbc4264b191cd77927db8cb0b2cacccd9c4da1b22d537f00523dc713f0f85"
   },
   "/classics/jane-eyre/": {
     "lastmod": "2026-12-11",
-    "sha256": "e24bd6c22f9d32745fabc8d7870981d6c00bd3c60c91cc82fba48fafe2ed6c3d"
+    "sha256": "d8b273c36053a114fcdb844c01c2b235c035c5c883c5d42121dbda453c78f1d9"
   },
   "/classics/joan-and-co/": {
     "lastmod": "2026-12-11",
-    "sha256": "8f2f9d26a96855f8a51f2def14dbcad3cc35607061194ae2b6d27f29efee0b00"
+    "sha256": "194aadd1ef25735328865559f43ec3d07902c901f78203ba448180060533b106"
   },
   "/classics/middlemarch/": {
     "lastmod": "2026-12-11",
-    "sha256": "8d56685c4ade506f464fae4a05496801b5661273b528ed5c926a07cb834c925e"
+    "sha256": "f0f478bfcbb2457a06e8902e576526448bbdfaf185a734aef003f02464bc89a0"
   },
   "/classics/moby-dick/": {
     "lastmod": "2026-12-11",
-    "sha256": "7d4a6a95bbcce4e7f9c6bec991e83e8aec7c3c98e622e7a7e587c3c367067311"
+    "sha256": "e21b5830e14c1174ec3152830c13104716d260726dbcdbe0db1cad2cdeb0466e"
   },
   "/classics/narrative-of-the-life-of-frederick-douglass/": {
     "lastmod": "2026-12-11",
-    "sha256": "22b45e6eb4f74d6890eb477a1890239b0c1879684be4da8e3eb2bd147623f9c8"
+    "sha256": "485c7222c286390d8f19c916d8792d7484a768c04530d8794221e850f35a76f3"
   },
   "/classics/peter-pan/": {
     "lastmod": "2026-12-11",
-    "sha256": "0dd1fa88aa0b89e8be4971a05c96f91e571fa3ca4ecbe5b5fa95d798cb73cf8c"
+    "sha256": "5c75a380f8af7260b022f88fc14d2e8cd3bec54b2428fa389d7d217dca5b13c8"
   },
   "/classics/pride-and-prejudice/": {
     "lastmod": "2026-12-11",
-    "sha256": "e95470e20d7e509d8cd8ba1b44570ddd4f78f28e455726947edb73c337082efb"
+    "sha256": "fccf127a4d262fdea44438fba6f1339aa5a057b54893a3d3692bb83d9ec35c01"
   },
   "/classics/romeo-and-juliet/": {
     "lastmod": "2026-12-11",
-    "sha256": "7e18c41722a883cd80bad8dc5f20ccc201c336fdf1d53573a4fb28c39a83780a"
+    "sha256": "619afa0b495fc842ba8ca792e316a4dba3f100787e49b37ae2365c14417bc8bc"
   },
   "/classics/second-treatise-of-government/": {
     "lastmod": "2026-12-11",
-    "sha256": "8b15c4515197758bf90c45db7693465ba91592202e100ce32d862003aa9f79b2"
+    "sha256": "ab1526e3ec163006bf44e0d49110d5aa212349b0af658c6d3cc3cf939e99cede"
   },
   "/classics/sense-and-sensibility/": {
     "lastmod": "2026-12-11",
-    "sha256": "760e0276d7b0341751750d762ab4bbf1dc130941cdaeb1b42e361102fc4741cc"
+    "sha256": "fcec2a65547e05b20b8d4763e36f3e2b31632b63c3655a49569f35196069e8a7"
   },
   "/classics/the-adventures-of-ferdinand-count-fathom/": {
     "lastmod": "2026-12-11",
-    "sha256": "f041f9f263c33a5c932b218a2bddfeb2c6b26108afd777409840bcd5c6b9507e"
+    "sha256": "4693a2ea3826f066d21d59409bbb031c46962993f1ed0bc408c0df26c499ebb9"
   },
   "/classics/the-adventures-of-roderick-random/": {
     "lastmod": "2026-12-11",
-    "sha256": "6309dbf9aafd99361d7653e66acf2e6fd4b40edd2526b4f3e5bd947e73ef0ee2"
+    "sha256": "8a7f63b67ab7589bd6fc09a904af695a1be1cadb564bb8d8d6a9b7cc852f2c4e"
   },
   "/classics/the-adventures-of-sherlock-holmes/": {
     "lastmod": "2026-12-11",
-    "sha256": "c25b7109408dbb2220f806291eddec06303676f9ad36c758ef4abde40e11b7c0"
+    "sha256": "17553cff6e6f1faf6603e067e7e9f65fe5c2d2a71331546856fe3a5d8ac9440e"
   },
   "/classics/the-call-of-cthulhu/": {
     "lastmod": "2026-12-11",
-    "sha256": "e36adbc78b93537cbb5b9af26bdac2a3ae15120e51fa4561a82c1016f53217a6"
+    "sha256": "f147f172974dc818a4f7b5bdd32eeea8938ed432d57092c72378a8e0b5b9c902"
   },
   "/classics/the-cask-of-amontillado/": {
     "lastmod": "2026-12-11",
-    "sha256": "c1b2eff6e13cd4809c2abcb703269fc7c7e80b4d68feddba212bc674ea5220cf"
+    "sha256": "08b340173273acae0703cf8e8bc649c6ee3e091f22e72cf3af22af3fdaf9061f"
   },
   "/classics/the-confessions-of-saint-augustine/": {
     "lastmod": "2026-12-11",
-    "sha256": "66e2a93968b3b7b50ccfb194715891896330a11cc70f095dd753292714566c26"
+    "sha256": "e77529b1aeb8695c3ea0ecefbf0c9fee5ab6a9babd509c3b063f23972289c9df"
   },
   "/classics/the-dangerous-game/": {
     "lastmod": "2026-12-11",
-    "sha256": "2d70b9e73e4574516b16515cfbd390e9c28ce2b5ab10daba23e7d3775d7681a4"
+    "sha256": "6d270cc677e0321f54680d8d4836ee6f02a51900837d3c19be887e593e86704e"
   },
   "/classics/the-expedition-of-humphry-clinker/": {
     "lastmod": "2026-12-11",
-    "sha256": "308b3af6fa9f7ab19edc011c354fc2a18a2306c33ab2c014b8ba7a282d66a091"
+    "sha256": "56056fc44f6ed43e1545f520d8934119d5ccdeb4fe76bab20dec093d22c2a21d"
   },
   "/classics/the-great-gatsby/": {
     "lastmod": "2026-12-11",
-    "sha256": "c67c6937b14c1f7d8f48abc20e86eee6ebefcc70f1b6692080e63992bd40299a"
+    "sha256": "cd440fb0e30230bf41779210ff658d40ddd3e4ab758e2309011bc946925a0cb7"
   },
   "/classics/the-happiness-of-hazelbrook/": {
     "lastmod": "2026-12-11",
-    "sha256": "df234c63bc18ec5b767d41fcd65ff83dfea99474f3e43e069abd12e7e954d159"
+    "sha256": "19b971c91f0823c37d5642071fa5d5b0162a9aaa02049ce55ec588a86edf465c"
   },
   "/classics/the-hound-of-the-baskervilles/": {
     "lastmod": "2026-12-11",
-    "sha256": "fa16b0f364e6c86d288f42ef159b43a7649461178580faf8420d1a33b575f38f"
+    "sha256": "986ccc937a2323c958ff2f825144c79589f86d080e9e0abc8864b378f8b6a89a"
   },
   "/classics/the-importance-of-being-earnest/": {
     "lastmod": "2026-12-11",
-    "sha256": "72751e35575404de5b765e7aef588a4ca27c1fde3a19a9361c29408e66adebda"
+    "sha256": "d6f612d1e87f1c86edd64df89e5eef1f6e64585e08988e43d3379f731d9faa6c"
   },
   "/classics/the-innocence-of-father-brown/": {
     "lastmod": "2026-12-11",
-    "sha256": "5722e8be5049dc999d2a21974ff82169f23536e52045697173719df9e4382646"
+    "sha256": "36bc667d2e46e66ec67799500ec703717287cb6808900264bc824a5c0742ff84"
   },
   "/classics/the-legend-of-sleepy-hollow/": {
     "lastmod": "2026-12-11",
-    "sha256": "34dcf8dc93f5c969a87d794d277f537f86bd975ac2efd5a78bd47f4e3ee71531"
+    "sha256": "8e9597fbd598f3fa99f5655c6ad349d47902a510cb3e7e8d66aba495cffb454b"
   },
   "/classics/the-memoirs-of-sherlock-holmes/": {
     "lastmod": "2026-12-11",
-    "sha256": "2608b8cf653ab806d4629755a4dc8252dfbc6c5571010e0b794b2178574c8d4e"
+    "sha256": "b30f2388370bc7af5d7ee067b02a42665cd8a268b6eb9c73054bf334f194d593"
   },
   "/classics/the-odyssey/": {
     "lastmod": "2026-12-11",
-    "sha256": "1e6f4ee962ea8588aff137107f188d885f524a85586228b6349d9cc5627b2bdf"
+    "sha256": "8677c93862ab506740ba048c28ba3bc31278819490170b8cbc53fc59ecf5ddec"
   },
   "/classics/the-old-lady-flies/": {
     "lastmod": "2026-12-11",
-    "sha256": "61bc83a32e09ce3daa067dce62bbee918c12fa45b4b1dd64e57d8d5888407a89"
+    "sha256": "04aa28b78f84f909833b3dd89e9ec5fe4e21594d081077afffa64d66ee8da9c5"
   },
   "/classics/the-picture-of-dorian-gray/": {
     "lastmod": "2026-12-11",
-    "sha256": "f3ca7bc4901a0a3db9695e403034711038ebe1797cfb1d7776c98f48be8a0294"
+    "sha256": "dbf7172dd503889409156a924f7ba182631c88f9efd37ccaec1647a633ad23db"
   },
   "/classics/the-prince/": {
     "lastmod": "2026-12-11",
-    "sha256": "b3c48a875b484947e2a07df555cae9ee26f95ede12cbf09552813ac724890e93"
+    "sha256": "5cbbd201eb1b814469a78f9cb7f8e61c5932f33b23bb1a6287c37557c4361c76"
   },
   "/classics/the-republic/": {
     "lastmod": "2026-12-11",
-    "sha256": "c48f932cb7fa97a5c5a7fd379feec905895f6c8b9167ba32f2f3765abdd4ab31"
+    "sha256": "b1753fbb2fe65f8224663fdf02933a60a38a1015dd2a69cae26afed5efa3fd48"
   },
   "/classics/the-secret-of-father-brown/": {
     "lastmod": "2026-12-11",
-    "sha256": "5e119b642ccb60b2cc5ca040cca4ffd7ff96dd0580ca87e15bdc9b0442545d78"
+    "sha256": "c0a4e1b648d9d111a356e16415abffcf4b0d0eab3a8bd732418c0aee4035a224"
   },
   "/classics/the-servant-s-behaviour-book/": {
     "lastmod": "2026-12-11",
-    "sha256": "240600b7225e0a2fd6417fd1b36c3d04ebbf69aca853f57e549f85462c2e62f7"
+    "sha256": "8d3c94700f8b54042723cfcdd2b2057f92eee3552ae3905a4563958bf340d94f"
   },
   "/classics/the-strange-case-of-dr-jekyll-and-mr-hyde/": {
     "lastmod": "2026-12-11",
-    "sha256": "20bde117a0700de31ea14b5d5f3bbe2863cae82f74f15b1347aa04f3643a6511"
+    "sha256": "00b5ac4ec10c172bc42c7ae5cce9f03af3a7e9204531d49c7b3b9681a3c0b6a1"
   },
   "/classics/the-string-of-pearls/": {
     "lastmod": "2026-12-11",
-    "sha256": "3760c7f7184be811306c99ddc159f13bf23f09b50b73f8524578e40340c2a586"
+    "sha256": "591e7e85a70a5cb7ec9dbc89650f835205ebcfb6e0ee7d4002cf912ea76b9d5d"
   },
   "/classics/the-trouble-at-pinelands/": {
     "lastmod": "2026-12-11",
-    "sha256": "b300cd0f62deee39cc0e88f1c5cd60dfa9ec6bcdb469a7d0eccdb641fcda103e"
+    "sha256": "f2d6cfa4c8d1a7cf3adbce682e62347acae2a3180f9cf51f048ba103213d3fc0"
   },
   "/classics/the-turn-of-the-screw/": {
     "lastmod": "2026-12-11",
-    "sha256": "5f2b1aa0cc586310fc356410a1bf17a6de189cfe7fec480adf08dc89ae9f40ff"
+    "sha256": "feedc0d2b43b4ff27e7a994a289680c6786c23eff1ef73df4f4f483c33f7be8d"
   },
   "/classics/the-wonderful-wizard-of-oz/": {
     "lastmod": "2026-12-11",
-    "sha256": "84809fd58828c9c62e099dbb2959e8e8cdea752c9e8aa588c1c886206c411a17"
+    "sha256": "6531cde34dbde310bac194928a804637e47295c2acb5f06e0a176fe05b35efc1"
   },
   "/classics/the-yellow-wallpaper/": {
     "lastmod": "2026-12-11",
-    "sha256": "b5d01856432f19a624a90591b1ae301380e397ee3376a731e95e0d346e0714e2"
+    "sha256": "c2d022e3d4740c769fa8f6a10a5223f75e19d1e52db76b7335498f44eb6426c2"
   },
   "/classics/three-sevens/": {
     "lastmod": "2026-12-11",
-    "sha256": "305a9dbf7ff6a8515dd42118dd52f3b4a0bf6d18c2988b7fbee5a3fc39ab77b4"
+    "sha256": "beab049097add2b090203ec68a0b3d7c471a5445ab47d8802efdc881de6b9e79"
   },
   "/classics/thus-spake-zarathustra/": {
     "lastmod": "2026-12-11",
-    "sha256": "700974d70597d425f546fe5d5484c44833a135375aa244eb3d99275ae5dfbf8d"
+    "sha256": "bc7ee2f47e10d223762a12497bf1b7f6cdf64413cb880a4c3c29660e58aa1050"
   },
   "/classics/tom-jones/": {
     "lastmod": "2026-12-11",
-    "sha256": "ceb9ca3e4649c3363d295c192dd34e83b4e32fd7e235b1d774f5f0248cf478f2"
+    "sha256": "50bc5d375cf42d4912aeee2e583970c92fac09bf893e87500fb8f4c0e18823a5"
   },
   "/classics/twenty-years-after/": {
     "lastmod": "2026-12-11",
-    "sha256": "f995c3494a02d2ddf5b22e1251faa5de1c6ae514e6e728ea3b939bbe11a20711"
+    "sha256": "c3339fc5f6ccbc663ee197267c503a595c87090a9ea9530e70f94de29f4b23ea"
   },
   "/classics/walden-and-on-the-duty-of-civil-disobedience/": {
     "lastmod": "2026-12-11",
-    "sha256": "b54ba025b8c2a559ce95d75b49a92770d765e78550aed1d594f891e5c7a69819"
+    "sha256": "390c00d3be5c2e5baf914196725ae7e04c5a51920c4f1dcc88a27944ad6b25cb"
   },
   "/classics/war-and-peace/": {
     "lastmod": "2026-12-11",
-    "sha256": "ed883818cdf5bf8be85e83778d590e2ed30a1747069fb8825131198b7375decc"
+    "sha256": "4769943444327909f5c5f46ea0cac1017d77286c228390866717ca6a1d3aaaec"
   },
   "/classics/wuthering-heights/": {
     "lastmod": "2026-12-11",
-    "sha256": "97e15c2db945ba4c41aa59fec712210b4d636d82fdb045165e361fb21b603d7c"
+    "sha256": "e34d54de8592dd20400dc16d236a7a8ea74d4f48372a1f992d45d70708f37c19"
   },
   "/conceptionzodiac/": {
     "lastmod": "2026-12-10",

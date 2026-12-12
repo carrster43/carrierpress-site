@@ -20,16 +20,18 @@
     return btoa(String.fromCharCode.apply(null, a)).replace(/\+/g, "-").replace(/\//g, "_");
   }
   /* One open order per book: pressing Buy twice must not lose the first. */
-  function orderFor(n) {
+  function orderFor(n, f) {
     var s = shelf(), o = s[n];
-    if (!o || o.done) o = { o: secret() };
+    f = f || "ebook";
+    if (!o || o.done || (o.f || "ebook") !== f) o = { o: secret(), f: f };
     o.t = Date.now();
     s[n] = o; keep(s);
     return o.o;
   }
   function done(n) { var s = shelf(); if (s[n]) { s[n].done = 1; keep(s); } }
   function gate(path) { return fetch("/__gate/classics/" + path, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
-  function buyUrl(n, o) { return "/__gate/classics/buy?book=" + lib(n) + "&o=" + o; }
+  /* f "cast": the Cast edition (author 2026-12-11, $14.99), its own Gumroad product. */
+  function buyUrl(n, o, f) { return "/__gate/classics/buy?book=" + lib(n) + "&o=" + o + (f === "cast" ? "&f=cast" : ""); }
   function yours(n, o) { return "/classics/your-book/?b=" + n + "&o=" + o; }
   function $(id) { return document.getElementById(id); }
   function show(id, on) { var e = $(id); if (e) e.hidden = !on; }
@@ -41,10 +43,10 @@
      goes to the buyer's page. On a phone, and inside the browsers social apps
      carry, two tabs are one too many: the checkout opens here, and the buyer
      comes back by the link on the receipt or in the email. */
-  function arm(a, n) {
+  function arm(a, n, f) {
     a.addEventListener("click", function (ev) {
-      var o = orderFor(n);
-      a.href = buyUrl(n, o);
+      var o = orderFor(n, f);
+      a.href = buyUrl(n, o, f);
       if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
       var desk = window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches;
       if (!desk) { a.removeAttribute("target"); return; }
@@ -56,7 +58,23 @@
   /* ---------- a title already made: /classics/<slug>/ ---------- */
   [].forEach.call(document.querySelectorAll('a.go[href^="/__gate/classics/buy?book="]'), function (a) {
     var n = number(new URL(a.href, location.href).searchParams.get("book"));
-    if (n) arm(a, n);
+    if (!n) return;
+    arm(a, n);
+    // The Cast edition beside it, only when the gate sells it for this book here.
+    gate("offer?book=" + lib(n)).then(function (f) {
+      if (!f.ok || !f.cast || !a.parentNode) return;
+      var p = document.createElement("p"), c = document.createElement("a");
+      c.className = "go"; c.rel = "nofollow"; c.href = buyUrl(n, "", "cast");
+      c.textContent = "Buy the Cast edition, $" + (f.cast / 100).toFixed(2);
+      p.appendChild(c);
+      var note = document.createElement("p");
+      note.className = "cp-fine";
+      note.textContent = "Every character has a voice of their own, performed in your browser in Cast. The EPUB comes with it.";
+      var at = a.parentNode.nodeName === "P" ? a.parentNode : a;
+      at.parentNode.insertBefore(note, at.nextSibling);
+      at.parentNode.insertBefore(p, at.nextSibling);
+      arm(c, n, "cast");
+    }).catch(function () {});
   });
 
   /* ---------- any classic: /classics/book/ ---------- */
@@ -68,7 +86,7 @@
       $("cb-cover").className = "cb-cover" + (t.length > 34 ? " long" : "");
       document.title = t + ", ebook, $7.99 | Carrier Press";
     }
-    function only(id) { ["cb-wait", "cb-yes", "cb-country", "cb-no", "cb-closed"].forEach(function (x) { show(x, x === id); }); }
+    function only(id) { ["cb-wait", "cb-yes", "cb-country", "cb-no", "cb-closed"].forEach(function (x) { show(x, x === id); }); show("cb-cast", false); }
     if (!n) { name("Pick a classic first", ""); only("cb-no"); return; }
     // The title from our own index, never from the link, so a crafted link
     // cannot put words on this page. The rank in an old link may have moved.
@@ -96,6 +114,14 @@
       a.href = buyUrl(n, "");
       arm(a, n);
       only("cb-yes");
+      if (f.cast) {
+        var cd = (f.cast / 100).toFixed(2), c = $("cb-cast-buy");
+        text("cb-cast-price", "$" + cd);
+        c.textContent = "Buy the Cast edition, $" + cd;
+        c.href = buyUrl(n, "", "cast");
+        arm(c, n, "cast");
+        show("cb-cast", true);
+      }
     }).catch(function () { only("cb-closed"); }); })();
     // Somebody coming back from the checkout, or who bought this before.
     function mine() {
@@ -141,8 +167,11 @@
         only("yb-make"); return wait(2500);
       }
       if (s.state === "ready") {
-        head("Your book is ready", "");
         $("yb-get").href = s.link;
+        var cast = typeof s.cast === "string" && s.cast.indexOf("https://carrierpress.com/cast/app/classic?") === 0;
+        if (cast) $("yb-cast-go").href = s.cast;
+        show("yb-cast", cast); show("yb-cast-note", cast);
+        head(cast ? "Your Cast edition is ready" : "Your book is ready", "");
         var list = $("yb-more-list"), ed = s.editions || [];
         list.textContent = "";
         ed.forEach(function (x) {
