@@ -3,7 +3,7 @@ title: The King in Yellow, the play you must not read
 date: 2026-12-12
 slug: the-king-in-yellow-the-play-you-must-not-read
 summary: Robert W. Chambers's 1895 book about a play that ruins its readers, where to start in it, and why it is the gift for the weird fiction reader on your list.
-draft: true
+draft: false
 ---
 
 Every December there is one name on the list that is hard to buy for. They have read
