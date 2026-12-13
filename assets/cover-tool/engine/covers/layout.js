@@ -141,6 +141,12 @@ export function spaced(d, f, size, text, cx, y, fill, track = 0.22) {
 /** Paragraph lines of a width (ragged right). */
 export function paragraph(f, text, size, max) { return greedy(f, words(text), size, max, 0); }
 
+/** Roman numerals for volume numbers (I, II, III ...). */
+const ROMAN = [[1000, "M"], [900, "CM"], [500, "D"], [400, "CD"], [100, "C"], [90, "XC"], [50, "L"], [40, "XL"], [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]];
+export const roman = (n) => { let s = ""; for (const [v, r] of ROMAN) while (n >= v) { s += r; n -= v; } return s; };
+/** "VOLUME I OF III" for { n: 1, of: 3 }: the same words the plain wrap prints. */
+export const volumeLine = ({ n, of }) => `Volume ${roman(n)} of ${roman(of)}`.toUpperCase();
+
 /** The title before any colon or semicolon: for the spine and the back, where room is short. */
 export const shortTitle = (t) => { const s = String(t).split(/[:;]/)[0].replace(/[,\s]+$/, "").trim(); return s.length >= 3 ? s : String(t); };
 
@@ -153,7 +159,7 @@ export function standardBack(d, P, book, c) {
   let y = s.y0 + 52 * u;
   if (book.blurbHead) { d.text(f.italic, 11 * u, book.blurbHead, cx, y, accent, { align: "centre" }); y += 22 * u; }
   // The foot: title, edition line, the house. Kept clear of a barcode box when asked.
-  const short = shortTitle(book.title);
+  const short = book.volume ? `${shortTitle(book.title)}, Volume ${roman(book.volume.n)} of ${roman(book.volume.of)}` : shortTitle(book.title);
   const ft = fit(f.serif, short, s.w - 2 * pad, 32 * u, { start: 12 * u, least: 8 * u, maxLines: 2, lead: 1.2 });
   const footTop = s.y1 - (book.barcode ? 1.35 * PT * u : 0) - 38 * u - ft.height;
   if (book.blurb) {
@@ -192,7 +198,7 @@ export function standardBack(d, P, book, c) {
 export function standardSpine(d, S, book, c) {
   if (!S || !book.spineText) return;
   const T = c.T, f = c.f, sp = T.spine || {};
-  const font = c.pick(sp.font || "caps", book.title + " " + (book.author || "")), upper = sp.upper !== false, ink = sp.ink || T.ink;
+  const font = c.pick(sp.font || "caps", book.title + " " + (book.author || "") + (book.volume ? "\u00b7" : "")), upper = sp.upper !== false, ink = sp.ink || T.ink;
   const room = S.w - 2 * S.clear;
   if (room < 0.1 * PT) return;
   const ink1 = (text) => {
@@ -200,7 +206,8 @@ export function standardSpine(d, S, book, c) {
     for (const gl of shape(font, text, font.upm).glyphs) for (const cmd of font.outline(gl.g)) for (let i = 2; i < cmd.length; i += 2) { y0 = Math.min(y0, cmd[i]); y1 = Math.max(y1, cmd[i]); }
     return y0 < y1 ? [y0 / font.upm, y1 / font.upm] : [0, 0.7];
   };
-  const title = upper ? shortTitle(book.title).toUpperCase() : shortTitle(book.title), author = book.author ? (upper ? book.author.toUpperCase() : book.author) : "";
+  const vol = book.volume ? `  \u00b7  ${roman(book.volume.n)}` : ""; // a set reads I, II, III down the shelf
+  const title = (upper ? shortTitle(book.title).toUpperCase() : shortTitle(book.title)) + vol, author = book.author ? (upper ? book.author.toUpperCase() : book.author) : "";
   const length = S.s.y1 - S.s.y0;
   const markRoom = room >= 0.22 * PT && book.mark ? room + 8 * S.u : 0;
   const tr = (s) => (upper ? 0.08 * s : 0);

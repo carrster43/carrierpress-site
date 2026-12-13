@@ -4,7 +4,7 @@
 // diamond divider, the italic edition line at the foot, the CP ring on the spine) so a shelf of
 // them reads as one house. Every size is in points on a 6 inch face, times u (layout.js).
 import { path } from "./draw.js";
-import { fit, block, spaced } from "./layout.js";
+import { fit, block, spaced, volumeLine } from "./layout.js";
 import * as art from "./art.js";
 
 const cap = (f) => f.capHeight / f.upm;
@@ -28,7 +28,14 @@ function stack(d, c, box, book, o) {
   if (a) block(d, af, a, cx, y, o.authorInk || o.ink);
   return { top: o.top ?? box.y0, bottom: y + (a ? a.height : 0) };
 }
-const edition = (d, c, P, book, y, fill, size = 13) => book.edition && d.text(c.f.italic, size * c.u, book.edition, P.cx, y, fill, { align: "centre" });
+/** The edition line at the foot of a front; for one volume of a set, "VOLUME I OF III" under it. */
+function edition(d, c, P, book, y, fill, size = 13) {
+  if (!book.edition) return;
+  if (book.volume) {
+    d.text(c.f.italic, size * c.u, book.edition, P.cx, y - 15 * c.u, fill, { align: "centre" });
+    spaced(d, c.f.caps, 8.5 * c.u, volumeLine(book.volume), P.cx, y, fill, 0.2);
+  } else d.text(c.f.italic, size * c.u, book.edition, P.cx, y, fill, { align: "centre" });
+}
 const series = (d, c, P, book, y, fill, size = 8.5, font = "caps") => book.series && spaced(d, c.f[font], size * c.u, book.series, P.cx, y, fill);
 
 export const TEMPLATES = {
@@ -72,7 +79,8 @@ export const TEMPLATES = {
       d.fill(art.crescent(P.cx - 3 * u, my, 15 * u), bone);
       for (const [dx, dy, r] of [[-38, -10, 2.2], [34, -22, 1.6], [44, 14, 1.3], [-50, 22, 1.1]]) d.fill(art.star(path(), P.cx + dx * u, my + dy * u, r * u, 4, 0.35), bone);
       stack(d, c, { x0: ax0 + 26 * u, x1: ax1 - 26 * u, y0: spring + 6 * u, y1: ay1 - 52 * u }, book, { title: "caps", upper: true, track: 0.1, ink: bone, accent: red, size: 44, least: 20, author: "italic", authorUpper: false, authorTrack: 0, authorSize: 17, maxLines: 5, lead: 1.12 });
-      if (book.edition) spaced(d, c.f.caps, 8.5 * u, book.edition, P.cx, ay1 - 24 * u, [196, 72, 70], 0.2);
+      if (book.edition) spaced(d, c.f.caps, 8.5 * u, book.edition, P.cx, ay1 - (book.volume ? 36 : 24) * u, [196, 72, 70], 0.2);
+      if (book.volume) spaced(d, c.f.caps, 8.5 * u, volumeLine(book.volume), P.cx, ay1 - 20 * u, [196, 72, 70], 0.2);
     },
     back: { ink: [222, 208, 184], accent: [190, 60, 60] },
     spine: { font: "caps", upper: true, ink: [222, 208, 184], accent: [190, 60, 60] },
@@ -145,7 +153,7 @@ export const TEMPLATES = {
       if (book.subtitle) { const sb = fit(c.f.italic, book.subtitle, rx * 1.3, 30 * u, { start: 13 * u, least: 9 * u, maxLines: 2 }); block(d, c.f.italic, sb, P.cx, cy + t.height / 2 + 4 * u, T.cream); }
       let y = cy + ry + 30 * u;
       if (book.author) { const a = fit(c.f.caps, book.author, s.w - 40 * u, 36 * u, { start: 15 * u, least: 9 * u, maxLines: 2, upper: true, track: 0.14, lead: 1.3 }); block(d, c.f.caps, a, P.cx, y, rose); y += a.height; }
-      d.fill(art.vine(s.x0 + 30 * u, s.x1 - 30 * u, s.y1 - 40 * u, 5 * u, u, -1), rose);
+      d.fill(art.vine(s.x0 + 30 * u, s.x1 - 30 * u, s.y1 - (book.volume ? 56 : 40) * u, 5 * u, u, -1), rose);
       edition(d, c, P, book, s.y1 - 8 * u, rose);
     },
     spine: { font: "italic", upper: false, ink: [252, 243, 238], accent: [252, 243, 238], ground: [139, 54, 84] },
@@ -225,7 +233,7 @@ export const TEMPLATES = {
       const qy = s.y0 + 24 * u + 74 * u;
       d.fill(art.quill(P.cx, qy, 50 * u), T.ink).fill(art.quillBarbs(P.cx, qy, 50 * u, u), T.paper);
       stack(d, c, { x0: s.x0 + 30 * u, x1: s.x1 - 30 * u, y0: qy + 64 * u, y1: s.y1 - 60 * u }, book, { title: "italic", ink: T.ink, accent: T.ink, size: 44, least: 20, authorInk: T.text, maxLines: 4, lead: 1.1, lift: 10, authorSize: 13 });
-      d.fill(art.fleuron(P.cx, s.y1 - 46 * u, 9 * u), T.ink);
+      d.fill(art.fleuron(P.cx, s.y1 - (book.volume ? 62 : 46) * u, 9 * u), T.ink);
       edition(d, c, P, book, s.y1 - 16 * u, T.ink, 12);
     },
     back: { ink: [40, 34, 46], accent: [70, 54, 116] },
