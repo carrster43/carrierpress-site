@@ -37,6 +37,14 @@
   var KIND = { pb: "paperback", hc: "hardcover" };
   function buyUrl(n, o, f) { return "/__gate/classics/buy?book=" + lib(n) + "&o=" + o + (FORMATS[f] ? "&f=" + f : ""); }
   function money(c) { return "$" + (c / 100).toFixed(2); }
+  /* A long book is printed as a set of volumes (author 2026-12-12), sent together in one parcel. */
+  var COUNT = ["", "", "two", "three", "four", "five", "six"];
+  function setWords(p) {
+    var n = p.vols || 1;
+    if (n < 2) return { label: "", size: "about " + p.pages + " pages" };
+    var w = COUNT[n] || String(n);
+    return { label: " set (" + w + " volumes)", size: "the complete book in " + w + " volumes, about " + p.pages + " pages in all" };
+  }
   function yours(n, o) { return "/classics/your-book/?b=" + n + "&o=" + o; }
   function $(id) { return document.getElementById(id); }
   function show(id, on) { var e = $(id); if (e) e.hidden = !on; }
@@ -81,10 +89,11 @@
         para("cp-fine", "Every character has a voice of their own, performed in your browser in Cast. The EPUB comes with it.");
       }
       if (f.print && f.print.pb && f.print.hc) {
-        button("hc", "Buy the hardcover, " + money(f.print.hc));
-        button("pb", "Buy the paperback, " + money(f.print.pb));
-        para("cp-fine", "A copy for your shelf, printed just for you: 6 by 9 inches, about " + f.print.pages +
-          " pages, set in EB Garamond on cream paper. Shipping is free in the United States, and most copies arrive in two to three weeks.");
+        var set = setWords(f.print);
+        button("hc", "Buy the hardcover" + set.label + ", " + money(f.print.hc));
+        button("pb", "Buy the paperback" + set.label + ", " + money(f.print.pb));
+        para("cp-fine", "A copy for your shelf, printed just for you: 6 by 9 inches, " + set.size +
+          ", set in EB Garamond on cream paper. Shipping is free in the United States, and most copies arrive in two to three weeks.");
       }
       var after = at;
       add.forEach(function (node) { after.parentNode.insertBefore(node, after.nextSibling); after = node; });
@@ -138,13 +147,14 @@
       }
       // Paperback and hardcover: only when the gate offers them for this book here.
       if (f.print && f.print.pb && f.print.hc) {
+        var set = setWords(f.print);
         ["hc", "pb"].forEach(function (k) {
           var b = $("cb-" + k + "-buy");
-          b.textContent = "Buy the " + KIND[k] + ", " + money(f.print[k]);
+          b.textContent = "Buy the " + KIND[k] + set.label + ", " + money(f.print[k]);
           b.href = buyUrl(n, "", k);
           arm(b, n, k);
         });
-        text("cb-print-what", "Paperback or hardcover, 6 by 9 inches, about " + f.print.pages + " pages");
+        text("cb-print-what", "Paperback or hardcover, 6 by 9 inches, " + set.size);
         show("cb-print", true);
       }
     }).catch(function () { only("cb-closed"); }); })();
