@@ -65,20 +65,29 @@
     var n = number(new URL(a.href, location.href).searchParams.get("book"));
     if (!n) return;
     arm(a, n);
-    // The Cast edition beside it, only when the gate sells it for this book here.
+    // The Cast edition and the printed copies beside it, only when the gate
+    // sells them for this book here (print: US visitors, books within the page tiers).
     gate("offer?book=" + lib(n)).then(function (f) {
-      if (!f.ok || !f.cast || !a.parentNode) return;
-      var p = document.createElement("p"), c = document.createElement("a");
-      c.className = "go"; c.rel = "nofollow"; c.href = buyUrl(n, "", "cast");
-      c.textContent = "Buy the Cast edition, $" + (f.cast / 100).toFixed(2);
-      p.appendChild(c);
-      var note = document.createElement("p");
-      note.className = "cp-fine";
-      note.textContent = "Every character has a voice of their own, performed in your browser in Cast. The EPUB comes with it.";
-      var at = a.parentNode.nodeName === "P" ? a.parentNode : a;
-      at.parentNode.insertBefore(note, at.nextSibling);
-      at.parentNode.insertBefore(p, at.nextSibling);
-      arm(c, n, "cast");
+      if (!f.ok || !a.parentNode) return;
+      var at = a.parentNode.nodeName === "P" ? a.parentNode : a, add = [];
+      function para(cls, txt) { var p = document.createElement("p"); if (cls) p.className = cls; if (txt) p.textContent = txt; add.push(p); return p; }
+      function button(f2, label) {
+        var c = document.createElement("a");
+        c.className = "go"; c.rel = "nofollow"; c.href = buyUrl(n, "", f2); c.textContent = label;
+        para("").appendChild(c); arm(c, n, f2);
+      }
+      if (f.cast) {
+        button("cast", "Buy the Cast edition, " + money(f.cast));
+        para("cp-fine", "Every character has a voice of their own, performed in your browser in Cast. The EPUB comes with it.");
+      }
+      if (f.print && f.print.pb && f.print.hc) {
+        button("hc", "Buy the hardcover, " + money(f.print.hc));
+        button("pb", "Buy the paperback, " + money(f.print.pb));
+        para("cp-fine", "A copy for your shelf, printed just for you: 6 by 9 inches, about " + f.print.pages +
+          " pages, set in EB Garamond on cream paper. Shipping is free in the United States, and most copies arrive in two to three weeks.");
+      }
+      var after = at;
+      add.forEach(function (node) { after.parentNode.insertBefore(node, after.nextSibling); after = node; });
     }).catch(function () {});
   });
 
