@@ -436,7 +436,7 @@ released under the Carrier Press imprint on Amazon and through IngramSpark to bo
 <p class="lede">Add audio, video, a website or a magazine feature when you want the book to reach further.</p>
 <p>We read every inquiry ourselves and take on only the books we believe we can publish well, so not every
 manuscript is accepted.</p>
-<nav class="jump" aria-label="On this page"><a href="#promises">Our promises</a><a href="#package">The publishing package</a><a href="#complete">The complete package</a><a href="#addons">Add-on packages</a><a href="#books">Our books</a><a href="#how">How it works</a><a href="#faq">Questions</a><a href="#inquire">Send an inquiry</a></nav>
+<nav class="jump" aria-label="On this page"><a href="#promises">Our promises</a><a href="#package">The publishing package</a><a href="#complete">The complete package</a><a href="#addons">Add-on packages</a><a href="#books">Our books</a><a href="#how">How it works</a><a href="#faq">Questions</a><a href="#inquire">Send an inquiry</a><a href="/publish/cover-tool/">Free cover maker</a></nav>
 
 <h2 id="promises">Our promises to authors</h2>
 <ul class="grid core">{cards(PROMISES)}</ul>

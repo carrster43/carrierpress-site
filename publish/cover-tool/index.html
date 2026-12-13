@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{'ad_storage':'denied','analytics_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','region':['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+gtag('consent','default',{'ad_storage':'granted','analytics_storage':'granted','ad_user_data':'granted','ad_personalization':'granted'});
+try{var cs=localStorage.getItem('cp-consent');if(cs==='granted'||cs==='denied'){gtag('consent','update',{'ad_storage':cs,'analytics_storage':cs,'ad_user_data':cs,'ad_personalization':cs});}}catch(e){}
+gtag('js',new Date());
+gtag('config','G-7NC9NMW1P3',{allow_google_signals:false,allow_ad_personalization_signals:false});
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7NC9NMW1P3"></script>
+<script src="/assets/measure.js" defer></script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Book Cover Maker | Carrier Press</title>
+<meta name="description" content="Make a book cover free: pick a design, add your title and picture, and download a KDP ready ebook cover and a paperback wrap with the spine sized to your page count. Drawn in your browser.">
+<link rel="canonical" href="https://carrierpress.com/publish/cover-tool/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Carrier Press">
+<meta property="og:title" content="Free Book Cover Maker">
+<meta property="og:description" content="Make a book cover free: pick a design, add your title and picture, and download a KDP ready ebook cover and a paperback wrap with the spine sized to your page count. Drawn in your browser.">
+<meta property="og:url" content="https://carrierpress.com/publish/cover-tool/">
+<meta property="og:image" content="https://carrierpress.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="/styles.css">
+<style>
+.pg{padding:48px 0 72px}
+.pg h1{font-family:var(--serif);font-size:clamp(2rem,4vw,2.8rem);margin:0 0 12px;color:var(--ink)}
+.pg h2{font-family:var(--serif);font-size:1.6rem;margin:56px 0 8px;color:var(--ink)}
+.pg p{line-height:1.65;max-width:70ch;color:var(--ink-soft);margin:0 0 14px}
+.pg .lede{font-size:1.12rem;color:var(--ink)}
+.small{font-family:var(--sans);font-size:13px;color:var(--muted)}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;font-family:var(--sans);font-size:14px}
+.jump a{border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--ink);text-decoration:none;background:var(--card)}
+.jump a:hover{border-color:var(--gold)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0 0;max-width:70ch}
+.steps li{counter-increment:s;position:relative;padding:0 0 14px 40px;line-height:1.6;color:var(--ink-soft)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;
+  background:var(--gold-bright);color:#1a1a2e;font:600 13px/26px var(--sans);text-align:center}
+.steps b{color:var(--ink)}
+form.inq{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:24px;margin:18px 0 0;max-width:760px}
+.inq fieldset{border:0;padding:0;margin:0 0 22px}
+.inq legend{font-family:var(--serif);font-size:1.2rem;color:var(--ink);margin:0 0 10px;padding:0}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.f{display:flex;flex-direction:column;gap:6px;margin:0 0 14px;font-family:var(--sans);font-size:14px;color:var(--ink)}
+.f small{color:var(--muted);font-size:12.5px}
+.inq input[type=text],.inq input[type=email],.inq input[type=url],.inq input[type=number],.inq select,.inq textarea{
+  font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line);
+  border-radius:6px;padding:10px 12px;width:100%;box-sizing:border-box}
+.inq textarea{min-height:130px;resize:vertical;line-height:1.5}
+.inq input:focus,.inq select:focus,.inq textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.req{color:var(--gold)}
+.agree{display:flex;gap:10px;align-items:flex-start;font-family:var(--sans);font-size:14px;color:var(--ink);margin:0 0 18px}
+.agree input{margin-top:3px;accent-color:var(--gold)}
+.send{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.faq{max-width:760px;margin:12px 0 0}
+.faq details{border-bottom:1px solid var(--line);padding:12px 0}
+.faq summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.faq details p{margin:10px 0 0}
+.inq input[type=file]{font:inherit;font-size:15px;color:var(--ink)}
+@media (max-width:560px){form.inq{padding:18px 16px}.who{flex-direction:column}}
+.ct [hidden]{display:none!important}
+.pg .eyebrow a{color:var(--muted);text-decoration:none}
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,420px);gap:28px;align-items:start;margin:28px 0 0}
+.ct-form{margin:0;max-width:none}
+.ct-side{position:sticky;top:16px}
+.ct-tabs{display:flex;gap:6px;margin:0 0 10px;font-family:var(--sans)}
+.ct-tabs button{flex:1;font:600 14px var(--sans);padding:8px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer}
+.ct-tabs button[aria-selected=true]{border-color:var(--gold);background:var(--paper-2)}
+.ct-stage{position:relative;background:var(--paper-2);border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;justify-content:center;min-height:300px}
+.ct-stage canvas{max-width:100%;height:auto;box-shadow:0 6px 22px rgba(0,0,0,.28);border-radius:2px;background:#fff}
+.ct-status{position:absolute;left:0;right:0;bottom:2px;text-align:center;margin:0}
+.ct-note{min-height:1.2em;margin:10px 0}
+.ct-dl{display:flex;flex-direction:column;gap:10px}
+.ct-dl .btn{width:100%;text-align:center;justify-content:center}
+.ct-dl .btn span{display:block;font-weight:400;font-size:12.5px;opacity:.8}
+.ct-designs,.ct-scenes{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px}
+.ct-pick{border:2px solid transparent;border-radius:6px;padding:3px;background:none;cursor:pointer;font:12px/1.3 var(--sans);color:var(--ink-soft);text-align:center}
+.ct-pick canvas{width:100%;height:auto;display:block;border-radius:2px;box-shadow:0 2px 8px rgba(0,0,0,.2);margin:0 0 4px}
+.ct-pick[aria-checked=true]{border-color:var(--gold);color:var(--ink)}
+.ct-pick:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.ct-size{font-family:var(--sans);font-size:14px;color:var(--ink);background:var(--paper-2);border-radius:6px;padding:10px 12px;margin:4px 0 0}
+.ct-gate{border:1px solid var(--line);border-radius:10px;padding:24px;max-width:440px;background:var(--card);color:var(--ink)}
+.ct-gate::backdrop{background:rgba(10,10,20,.55)}
+.ct-gate h2{font-family:var(--serif);font-size:1.4rem;margin:0 0 8px}
+.ct-gate input{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);width:100%;box-sizing:border-box}
+.ct-gate-err{color:#b3261e}
+.ct-cta{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:8px;padding:6px 24px 18px;margin:56px 0 0;max-width:760px}
+.ct-cta h2{margin-top:18px}
+@media (max-width:860px){.ct{grid-template-columns:1fr}.ct-side{position:static;order:-1}}
+</style>
+<script src="/assets/xr/holo.js" defer></script>
+</head>
+<body data-season="holiday">
+<a class="skip" href="#main">Skip to content</a>
+<a class="season-bar" href="/gifts/"><span class="sb-star" aria-hidden="true">&#10022;</span><span>Holiday gift guide<span class="sb-long">: a book for everyone on your list</span></span><span class="sb-go">Shop gifts<span aria-hidden="true"> &#8594;</span></span></a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="/">
+      <img class="mark-dark" src="/assets/logo-mark-small.png" alt="" width="34" height="24">
+      <img class="mark-light" src="/assets/logo-mark-light-small.png" alt="" width="34" height="24">
+      <span>Carrier Press</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="/gifts/">Gifts</a>
+      <a href="/fiction/">Fiction</a>
+      <a href="/young-readers/">Young Readers</a>
+      <a href="/classics/">Classics</a>
+      <a href="/money/">Money</a>
+      <a href="/audio/">Audio</a>
+      <a href="/podcast/">Podcast</a>
+      <a href="/blog/">Journal</a>
+      <a href="/sprout/">Sprout</a>
+      <a href="/publish/">Publish With Us</a>
+      <a href="/#about">About</a>
+      <a class="nav-cta" href="/#free">Free Sample</a>
+    </nav>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <script>(function(){var d=document.documentElement,h=document.currentScript.closest(".site-head"),b=h.querySelector(".nav-toggle"),n=h.querySelector(".nav");d.classList.add("navjs");function set(o){h.classList.toggle("nav-open",o);b.setAttribute("aria-expanded",o)}b.addEventListener("click",function(){set(!h.classList.contains("nav-open"))});n.addEventListener("click",function(e){if(e.target.closest("a"))set(false)});d.addEventListener("keydown",function(e){if(e.key==="Escape")set(false)})})();</script>
+  </div>
+</header>
+
+<main id="main" class="pg">
+<div class="wrap">
+<p class="eyebrow small"><a href="/publish/">Publish With Us</a></p>
+<h1>Make your book cover, free</h1>
+<p class="lede">Type your title, pick a design, and download a cover made for Amazon KDP: the ebook front and the full paperback wrap, with the spine sized to your page count and paper. Everything is drawn right here in your browser, so your words and your pictures never leave your computer.</p>
+<nav class="jump" aria-label="On this page"><a href="#maker">Make your cover</a><a href="#how">How it works</a><a href="#faq">Questions</a><a href="/publish/#inquire">Want us to publish it?</a></nav>
+
+<section id="maker" class="ct" aria-label="Cover maker">
+<form class="ct-form inq" id="ct-form" autocomplete="off" novalidate>
+  <fieldset>
+    <legend>Your book</legend>
+    <label class="f"><span>Title <span class="req">*</span></span><input type="text" name="title" value="The Lighthouse Keeper's Daughter" maxlength="140" required></label>
+    <label class="f">Subtitle <small>Optional</small><input type="text" name="subtitle" value="A Gulf Coast Mystery" maxlength="140"></label>
+    <label class="f"><span>Your name, as it goes on the cover <span class="req">*</span></span><input type="text" name="author" value="Jordan Ellis" maxlength="80" required></label>
+    <label class="f">Genre <small>Picks a design to start from. You can change it below.</small><select name="genre" id="ct-genre"></select></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Design</legend>
+    <div class="ct-designs" id="ct-designs" role="radiogroup" aria-label="Cover design"></div>
+    <p class="small" id="ct-about"></p>
+  </fieldset>
+
+  <fieldset id="ct-picture-set">
+    <legend>Picture</legend>
+    <div class="ct-scenes" id="ct-scenes" role="radiogroup" aria-label="Picture"></div>
+    <label class="f ct-up">Or use your own picture <small>JPEG or PNG. It stays on your computer; the cover is drawn here in your browser.</small><input type="file" id="ct-file" accept="image/jpeg,image/png,image/webp"></label>
+    <p class="small" id="ct-file-note" hidden></p>
+    <div class="row" id="ct-focus" hidden>
+      <label class="f">Move the picture left or right<input type="range" name="fx" min="0" max="100" value="50"></label>
+      <label class="f">Move the picture up or down<input type="range" name="fy" min="0" max="100" value="50"></label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Back cover</legend>
+    <label class="f">Back cover text <small>Your description. About 100 to 150 words fits a 6 x 9 back nicely.</small><textarea name="blurb" maxlength="1400">When the light on Cat Island goes dark for the first time in ninety years, Maren Doucet rows out alone to find out why. What she finds in the keeper's log will change everything her family believed about the night her grandfather vanished.</textarea></label>
+    <label class="agree"><input type="checkbox" name="barcode" checked> Leave room for the barcode (KDP and IngramSpark print it for you, lower right of the back)</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Paperback size</legend>
+    <div class="row">
+      <label class="f">Trim size, inches<select name="trim" id="ct-trim"></select></label>
+      <label class="f">Page count<input type="number" name="pages" value="284" min="24" max="828" step="1" inputmode="numeric"></label>
+      <label class="f">Paper<select name="paper" id="ct-paper"></select></label>
+    </div>
+    <label class="f">Spine width, inches <small>Leave empty and we work it out from KDP's paper thickness. Type a width to match another printer's template.</small><input type="number" name="spine" min="0" max="3" step="0.001" placeholder="worked out for you"></label>
+    <p class="ct-size" id="ct-size"></p>
+  </fieldset>
+</form>
+
+<div class="ct-side">
+  <div class="ct-tabs" role="tablist">
+    <button type="button" role="tab" aria-selected="true" data-view="front">Ebook front</button>
+    <button type="button" role="tab" aria-selected="false" data-view="wrap">Paperback wrap</button>
+  </div>
+  <div class="ct-stage" id="ct-stage"><canvas id="ct-canvas" width="360" height="576" aria-label="Cover preview"></canvas><p class="ct-status small" id="ct-status">Loading the type&hellip;</p></div>
+  <p class="small ct-note" id="ct-note"></p>
+  <div class="ct-dl">
+    <button type="button" class="btn btn-ink" id="ct-dl-ebook">Download ebook cover <span>JPEG, 1600 x 2560</span></button>
+    <button type="button" class="btn" id="ct-dl-print">Download paperback cover <span>Print PDF with bleed</span></button>
+  </div>
+  <p class="small" id="ct-dl-status" role="status"></p>
+</div>
+</section>
+
+<dialog id="ct-gate" class="ct-gate" aria-labelledby="ct-gate-h">
+  <form method="dialog" id="ct-gate-form">
+    <h2 id="ct-gate-h">Where should we send your welcome?</h2>
+    <p>Your cover is ready. Enter your email and the download starts right away.</p>
+    <label class="f">Your email<input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label>
+    <p class="small">We will send a short welcome with tips for getting your book ready, and now and then news of Carrier Press author services. Every email has an unsubscribe link. The list is kept by MailerLite, the mailing service Carrier Press uses, and holds your email and nothing else.</p>
+    <p class="small ct-gate-err" id="ct-gate-err" hidden>Please check the email address.</p>
+    <div class="send"><button class="btn btn-ink" type="submit" value="go">Download my cover</button><button class="btn" type="button" id="ct-gate-cancel">Not now</button></div>
+  </form>
+</dialog>
+
+<h2 id="how">How it works</h2>
+<ol class="steps">
+  <li><b>Type your book's details.</b> Title, subtitle, your name, the back cover text, trim size and page count.</li>
+  <li><b>Pick a design and a picture.</b> Eleven designs, six drawn scenes, or your own picture. The preview changes as you type.</li>
+  <li><b>Download.</b> The ebook front is a 1600 x 2560 JPEG, the size Amazon recommends. The paperback cover is one PDF with back, spine and front, 0.125 inch bleed on every side, the type embedded, and every word kept safely inside the trim and clear of the spine folds.</li>
+  <li><b>Upload it to KDP.</b> Choose "Upload a cover you already have" and pick the PDF. KDP shows it on your book before you publish.</li>
+</ol>
+
+<h2 id="faq">Questions</h2>
+<div class="faq">
+  <details><summary>Is it really free?</summary><p>Yes. No account, no watermark, no charge. We ask for your email at download so we can stay in touch with authors who are getting a book ready.</p></details>
+  <details><summary>Can I sell books with a cover I make here?</summary><p>Yes. The designs, the drawn scenes and the typefaces (all under the SIL Open Font License, which allows covers for books you sell) are free for commercial use, with no credit owed. If you upload a picture, it needs to be yours to use: your own photo, or one licensed for book covers.</p></details>
+  <details><summary>Where do my words and pictures go?</summary><p>Nowhere. The cover is drawn by code running in this page, on your computer. Your title, text and pictures are never uploaded. The only thing sent anywhere is the email you type at download.</p></details>
+  <details><summary>How is the spine width worked out?</summary><p>From your page count and KDP's published paper thickness: 0.002252 inch a page on white paper, 0.0025 on cream, 0.002347 on premium colour. The full cover is two trims, the spine, and 0.125 inch bleed on each side. KDP prints spine text on books of 80 pages and up, so the spine stays plain below that.</p></details>
+  <details><summary>Will it work for IngramSpark?</summary><p>The ebook front is ready for IngramSpark as it is. For print, IngramSpark builds each cover on its own template for your ISBN, with its own spine width and CMYK colour, so download their free cover template, type their spine width into the box above, and convert the PDF to CMYK before you upload. Or let us handle it: getting covers through IngramSpark is part of our publishing package.</p></details>
+  <details><summary>Can I make a hardcover?</summary><p>This maker does paperbacks and ebooks. Hardcover case wraps are part of our <a href="/publish/">publishing package</a>, along with editing, typesetting and ISBNs.</p></details>
+</div>
+
+<div class="ct-cta">
+  <h2>Want the whole book done?</h2>
+  <p>Carrier Press publishes authors under our imprint: editorial review, copyedit, typesetting, ISBNs for every format, a custom cover, and release on Amazon and IngramSpark.</p>
+  <p><a class="btn btn-ink" href="/publish/#inquire">Tell us about your book</a></p>
+</div>
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <nav class="foot-more" aria-label="More from Carrier Press"><span>More from Carrier Press</span><a href="/author/">The author</a><a href="/shop/">Shop</a><a href="/guides/">Reader's guides</a><a href="/apps/">Apps</a><a href="/labs/">Labs</a><a href="/progress/">Progress</a><a href="/reviews/">Reviews</a><a href="/support/">Support</a><a href="https://carrierlabs.org/">Cast</a></nav>
+    <nav class="foot-legal" aria-label="Privacy, terms and contact"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a></nav>
+    <div class="colophon">
+      <span>&copy; 2026 Jeffrey L. Carrier. All rights reserved.</span>
+      <span><a href="/">Carrier Press LLC</a>, Diamondhead, Mississippi.</span>
+    </div>
+  </div>
+</footer>
+<script type="module" src="/assets/cover-tool/app.js"></script>
+</body>
+</html>

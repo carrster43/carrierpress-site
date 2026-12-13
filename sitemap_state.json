@@ -1481,7 +1481,11 @@
   },
   "/publish/": {
     "lastmod": "2026-12-11",
-    "sha256": "0bec0820b3d52fdb1fae79cd9da5bbd173ff48832180121f0a7030cc85f3e2be"
+    "sha256": "eae2b196e139a2f160f2546afa35399ed4b04edce94db8234a22a6b78fd558e7"
+  },
+  "/publish/cover-tool/": {
+    "lastmod": "2026-12-12",
+    "sha256": "ccfa13d0095f08b757499dfd6be772c27039e7d47c55ae652411ddbad891d681"
   },
   "/quiet/": {
     "lastmod": "2026-12-10",
