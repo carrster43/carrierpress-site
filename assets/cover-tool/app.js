@@ -9,7 +9,8 @@ import { AUTHOR_TEMPLATES, AUTHOR_GENRES, SCENES, TRIMS, KDP, paperbackCover, au
 
 // The mailing list form that cover maker sign ups go to (a MailerLite form action URL,
 // https://assets.mailerlite.com/jsonp/<account>/forms/<form>/subscribe). Empty: no email is sent.
-const LEAD_FORM = "";
+// Double opt in is on: MailerLite sends the author one confirmation email.
+const LEAD_FORM = "https://assets.mailerlite.com/jsonp/2504319/forms/206744539194459194/subscribe"; // "Cover maker download", group "Cover maker authors"
 const REMEMBER = "cp-cover-email"; // set once an email is given, so the next download goes straight through
 
 const FONT_FILES = {
