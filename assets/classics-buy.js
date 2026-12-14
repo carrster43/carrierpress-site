@@ -92,8 +92,8 @@
         var set = setWords(f.print);
         button("hc", "Buy the hardcover" + set.label + ", " + money(f.print.hc));
         button("pb", "Buy the paperback" + set.label + ", " + money(f.print.pb));
-        para("cp-fine", "A copy for your shelf, printed just for you: 6 by 9 inches, " + set.size +
-          ", set in EB Garamond on cream paper. Shipping is free in the United States, and most copies arrive in two to three weeks.");
+        para("cp-fine", "A copy for your shelf, printed just for you: " + (f.print.size || "6 by 9 inches") + ", " + set.size +
+          ", set in EB Garamond on cream paper. Shipping is added at checkout" + (f.print.ship ? ", from " + money(f.print.ship) : "") + ", at the speed you choose. Standard mail arrives in about two to three weeks.");
       }
       var after = at;
       add.forEach(function (node) { after.parentNode.insertBefore(node, after.nextSibling); after = node; });
@@ -154,7 +154,8 @@
           b.href = buyUrl(n, "", k);
           arm(b, n, k);
         });
-        text("cb-print-what", "Paperback or hardcover, 6 by 9 inches, " + set.size);
+        text("cb-print-what", "Paperback or hardcover, " + (f.print.size || "6 by 9 inches") + ", " + set.size);
+        text("cb-print-ship", "Shipping is added at checkout" + (f.print.ship ? ", from " + money(f.print.ship) : "") + ", at the speed you choose. Standard mail arrives in about two to three weeks.");
         show("cb-print", true);
       }
     }).catch(function () { only("cb-closed"); }); })();

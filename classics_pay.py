@@ -101,7 +101,7 @@ introduction to bring you in.<span id="cb-order"> We make it to order, starting 
 <p class="cp-fine">Hear the whole book performed, a different voice for each character, right in your browser in Cast. The EPUB comes with it.</p>
 </div>
 <div class="cp-box" id="cb-print" hidden>
-<p class="cp-price"><strong>A copy for your shelf</strong> <span id="cb-print-what">Paperback or hardcover, 6 by 9 inches</span></p>
+<p class="cp-price"><strong>A copy for your shelf</strong> <span id="cb-print-what">Paperback or hardcover</span></p>
 <p class="cp-fine">This edition exists only for the reader who orders it. Nothing sits in a warehouse: your copy is printed for you, with your book's own cover, and mailed to your door.</p>
 <p><a class="go" id="cb-hc-buy" href="/classics/" rel="nofollow">Buy the hardcover</a></p>
 <p><a class="go" id="cb-pb-buy" href="/classics/" rel="nofollow">Buy the paperback</a></p>
@@ -109,7 +109,7 @@ introduction to bring you in.<span id="cb-order"> We make it to order, starting 
 <li>Set in EB Garamond, a classic book face, on cream paper that is easy on the eyes.</li>
 <li>The new introduction, then the complete book, nothing shortened, with a contents page that carries real page numbers.</li>
 <li>A matte cover in the Carrier Press Reader's Edition design. On the hardcover it is printed right onto the boards, so there is no jacket to tear.</li>
-<li>Shipping is free anywhere in the United States. Most copies arrive in two to three weeks.</li>
+<li id="cb-print-ship">Shipping is added at checkout, at the speed you choose. Standard mail arrives in about two to three weeks.</li>
 </ul>
 </div>
 <div class="cp-box" id="cb-country" hidden><p>This book is not for sale where you are yet. Copyright runs longer in some countries than others, and we keep to yours.</p>
@@ -140,7 +140,7 @@ YOURS = """<section class="cp-x" id="yb" aria-labelledby="yb-h"><div class="wrap
 <div id="yb-make" hidden><ol class="yb-steps" id="yb-steps"><li>Fetching the text</li><li>Setting the pages</li><li>Writing your introduction</li><li>Drawing the cover</li><li>Checking every page</li></ol>
 <p class="cp-fine">Most books take a minute or two. <span id="yb-clock"></span></p></div>
 <div id="yb-print" hidden>
-<p id="yb-print-at">Your copy is at the printer, made just for you. Printing and posting take about two to three weeks, and we will email you the moment it ships.</p>
+<p id="yb-print-at">Your copy is at the printer, made just for you. Printing takes about three to five business days, then it is posted at the speed you chose, and we will email you the moment it ships.</p>
 <p id="yb-print-sent" hidden>It has been printed and posted. <a id="yb-track" href="/" target="_blank" rel="noopener">Follow your parcel</a><span id="yb-track-no"></span></p>
 <p class="cp-fine">Something wrong with your copy when it comes? Write to <a href="/contact/">Carrier Press</a> and we will put it right.</p>
 <div class="cp-list"><h2>What to read next</h2><ul>
