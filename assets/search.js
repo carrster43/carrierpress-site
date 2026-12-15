@@ -70,6 +70,7 @@
   var PD_MAX = 8, SALE_MAX = 20, PD_SHARD = 500, SALE_ALL = "/classics/#readers-editions", PRICE = "$7.99",
     // Every classic also comes as a Cast edition (author 2026-12-11, "Yes, $14.99").
     CAST = "Cast edition $14.99";
+  // by: the author, or for a book with none "translated by ..." and the like (a record's fourth part).
   function formats(by, ebook) { return (by ? by + " \u00b7 " : "") + "Ebook " + ebook + " or " + CAST; }
   // Words the index leaves out (the index builder's stop list), plus one letter words, so
   // "World War I" asks only for "world" and "war".
@@ -159,7 +160,7 @@
         pairs.forEach(function (p) { byShard[p[0]] = p[1]; });
         return { sale: saleItems, saleTotal: sale.length, items: ranks.map(function (r, i) {
           var rec = byShard[Math.floor(r / PD_SHARD)][r % PD_SHARD];
-          return { id: "ss-p" + i, k: "Classic", t: rec[1], s: formats(rec[2], PRICE), p: "From " + PRICE,
+          return { id: "ss-p" + i, k: "Classic", t: rec[1], s: formats(rec[2] || rec[3], PRICE), p: "From " + PRICE,
                    u: "/classics/book/?b=" + rec[0] + "&r=" + r };
         }) };
       }, function () {

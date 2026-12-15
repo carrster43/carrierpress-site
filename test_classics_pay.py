@@ -62,9 +62,13 @@ class PayFirst(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which("node"), "needs node")
     def test_an_empty_author_from_the_gate_never_blanks_the_page(self):
-        def shown(gate, index, last):
+        def shown(gate, index, last, credit=None, index_credit=None):
             offer = {"ok": True, "title": "Emma", "author": gate, "ready": True, "price": 799}
             recs = [[1, "Emma: A Novel", index]]
+            if credit:
+                offer["credit"] = credit
+            if index_credit:
+                recs[0].append(index_credit)
             out = subprocess.run(["node", "-e", BOOK_PAGE, os.path.join(HERE, "assets", "classics-buy.js"),
                                   json.dumps(offer), json.dumps(recs), last], capture_output=True, text=True, timeout=60)
             self.assertEqual(out.returncode, 0, out.stderr)
@@ -75,6 +79,9 @@ class PayFirst(unittest.TestCase):
             # The gate has one: it wins. Nobody has one: nothing is claimed.
             self.assertEqual(shown("Jane Austen", "J. Austen", last), ["Emma", "by Jane Austen", "Jane Austen"], last)
             self.assertEqual(shown("", "", last), ["Emma", "", ""], last)
+            # No author, but a translator: said as it is, from either answer, and never on the cover.
+            for pair in (("translated by J. Hall", None), (None, "translated by J. Hall")):
+                self.assertEqual(shown("", "", last, *pair), ["Emma", "translated by J. Hall", ""], last)
 
     def test_the_buyers_page_measures_nothing(self):
         page = _read(self.PAGES[1])
@@ -97,6 +104,19 @@ class PayFirst(unittest.TestCase):
             self.assertNotRegex(re.sub(r"<[^>]+>", "", _main(_read(p))), "[–—]")
         text = [t for t in re.findall(r"<p[^>]*>.*?</p>", _main(_read(self.PAGES[0])), re.S) if "JavaScript" not in t]
         self.assertIn("Claude (Anthropic)", text[-1])
+
+    def test_a_translator_is_never_shown_as_the_author(self):
+        recs, k = {}, 0
+        while os.path.exists(os.path.join(HERE, "pd", "r", "%d.json" % k)):
+            recs.update((r[0], r) for r in json.loads(_read("pd", "r", "%d.json" % k)))
+            k += 1
+        self.assertEqual(recs[43][2:], ["", "translated by J. Lesslie Hall"])      # Beowulf
+        for r in recs.values():
+            if len(r) > 3:
+                self.assertEqual(r[2], "", r)         # an author or a credit, never both
+                self.assertRegex(r[3], r"^(attributed to|translated by|with commentary by|with work by|"
+                                       r"original introduction by|originally illustrated by) \S", r)
+        self.assertIn("formats(rec[2] || rec[3], PRICE)", _read("assets/search.js"))
 
     def test_the_index_is_whole(self):
         meta = json.loads(_read("pd", "meta.json"))
