@@ -113,11 +113,18 @@
     if (!n) { name("Pick a classic first", ""); only("cb-no"); return; }
     // The title from our own index, never from the link, so a crafted link
     // cannot put words on this page. The rank in an old link may have moved.
-    var at = r >= 0 ? Math.floor(r / 500) : 0, known = false;
+    var at = r >= 0 ? Math.floor(r / 500) : 0, known = false, title = "", by = "";
+    // The gate's title and author win, whichever answer lands first. An answer
+    // with no author never takes away a name we already have.
+    function heard(t, a, gates) {
+      if (gates) { known = true; title = t; by = a || by; }
+      else { if (!known) title = t; by = by || a || ""; }
+      name(title, by);
+    }
     (function next(tries) {
       if (!tries.length) return;
       fetch("/pd/r/" + tries[0] + ".json").then(function (x) { return x.ok ? x.json() : []; }).catch(function () { return []; }).then(function (recs) {
-        for (var i = 0; i < recs.length; i++) if (recs[i][0] === n) { if (!known) name(recs[i][1], recs[i][2]); return; }
+        for (var i = 0; i < recs.length; i++) if (recs[i][0] === n) { heard(recs[i][1], recs[i][2]); return; }
         next(tries.slice(1));
       });
     })([at, at - 1, at + 1].filter(function (x) { return x >= 0; }));
@@ -125,8 +132,8 @@
     // made is never sold. Usually a second or two; past twelve we stop waiting.
     var asked = 0;
     (function ask() { gate("offer?book=" + lib(n)).then(function (f) {
-      if (f.checking && ++asked < 10) { if (f.title) { known = true; name(f.title, f.author); } setTimeout(ask, 1200); return; }
-      if (f.title) { known = true; name(f.title, f.author); }
+      if (f.title) heard(f.title, f.author, true);
+      if (f.checking && ++asked < 10) { setTimeout(ask, 1200); return; }
       if (!f.ok) { only(f.reason === "country" ? "cb-country" : f.reason === "closed" ? "cb-closed" : "cb-no"); return; }
       var d = (f.price / 100).toFixed(2);
       text("cb-price", "$" + d);

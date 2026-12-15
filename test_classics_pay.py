@@ -7,6 +7,8 @@ Standard library only.
 import json
 import os
 import re
+import shutil
+import subprocess
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -19,6 +21,24 @@ def _read(*parts):
 
 def _main(page):
     return re.search(r'<main id="main">.*</main>', page, re.S).group(0)
+
+
+# Runs assets/classics-buy.js on a pretend book page and prints the title and author it shows.
+# argv: the script, what the gate says, what the index says, and which of the two answers last.
+BOOK_PAGE = r"""
+const [file, offer, rec, last] = process.argv.slice(1);
+const ids = {}, el = () => ({ textContent: "", hidden: false, addEventListener() {} });
+globalThis.document = { getElementById: (i) => (/^yb/.test(i) ? null : (ids[i] = ids[i] || el())), querySelectorAll: () => [], title: "" };
+globalThis.location = { search: "?b=1&r=0", href: "https://carrierpress.com/classics/book/?b=1&r=0" };
+globalThis.localStorage = { getItem: () => null, setItem() {} };
+globalThis.addEventListener = () => {};
+globalThis.fetch = (u) => new Promise((ok) => {
+  const gate = u.startsWith("/__gate/");
+  setTimeout(() => ok({ ok: true, json: async () => JSON.parse(gate ? offer : rec) }), gate === (last === "gate") ? 40 : 1);
+});
+new Function(require("fs").readFileSync(file, "utf8"))();
+setTimeout(() => console.log(JSON.stringify([ids["cb-title"].textContent, ids["cb-by"].textContent, ids["cb-cover-by"].textContent])), 150);
+"""
 
 
 class PayFirst(unittest.TestCase):
@@ -39,6 +59,22 @@ class PayFirst(unittest.TestCase):
             page = _read(p)
             for i in set(re.findall(r'"(%s(?:-[a-z]+)*)"' % prefix, js)):
                 self.assertIn('id="%s"' % i, page, "%s wants #%s" % (p, i)) if not i.endswith("-why") else None
+
+    @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_an_empty_author_from_the_gate_never_blanks_the_page(self):
+        def shown(gate, index, last):
+            offer = {"ok": True, "title": "Emma", "author": gate, "ready": True, "price": 799}
+            recs = [[1, "Emma: A Novel", index]]
+            out = subprocess.run(["node", "-e", BOOK_PAGE, os.path.join(HERE, "assets", "classics-buy.js"),
+                                  json.dumps(offer), json.dumps(recs), last], capture_output=True, text=True, timeout=60)
+            self.assertEqual(out.returncode, 0, out.stderr)
+            return json.loads(out.stdout)
+        for last in ("gate", "index"):
+            # The gate has no author: the index's stays, whichever answer lands last.
+            self.assertEqual(shown("", "Jane Austen", last), ["Emma", "by Jane Austen", "Jane Austen"], last)
+            # The gate has one: it wins. Nobody has one: nothing is claimed.
+            self.assertEqual(shown("Jane Austen", "J. Austen", last), ["Emma", "by Jane Austen", "Jane Austen"], last)
+            self.assertEqual(shown("", "", last), ["Emma", "", ""], last)
 
     def test_the_buyers_page_measures_nothing(self):
         page = _read(self.PAGES[1])
