@@ -251,14 +251,34 @@ def where(t):
             "Sold everywhere else. Your country is checked when you press Buy." % _list(names))
 
 
-def _short(text, limit=155):
-    """The longest run of whole sentences that fits, for a meta description."""
-    out = ""
-    for sent in re.split(r"(?<=[.?!])\s+", text.strip()):
-        if len(out) + len(sent) + 1 > limit:
+# A period after one of these does not end a sentence.
+_ABBR = r"(?<!\bMr\.)(?<!\bMrs\.)(?<!\bDr\.)(?<!\bSt\.)"
+
+
+def _short(text, tail, limit=160):
+    """The meta description: the blurb's own opening first, then `tail`.
+
+    Google shows about 155 characters, so the title's own words lead (the house
+    order on /books/ pages since 2026-11-20) and the edition line follows when
+    it fits. Until 2026-12-16 the edition line led, and a first sentence too
+    long to sit behind it was dropped, so 28 pages said only "Reader's Edition
+    ebook, $7.99." A first sentence over the limit, or the one after an opening
+    too short to say anything ("St. Petersburg, 1805."), is cut at a word, with
+    an ellipsis, never dropped and never reworded."""
+    def cut(x):
+        return x[:limit - 3].rsplit(" ", 1)[0].rstrip(",;:") + "..."
+    sents = re.split(_ABBR + r"(?<=[.?!])\s+", text.strip())
+    if len(sents[0]) > limit:
+        return cut(sents[0])
+    out = sents[0]
+    room = limit - len(tail) - 1
+    for sent in sents[1:]:
+        if len(out) + 1 + len(sent) > room:
             break
-        out = (out + " " + sent).strip()
-    return out or text[:limit].rsplit(" ", 1)[0]
+        out += " " + sent
+    if len(out) + 1 + len(tail) < 70 and len(text) > limit:
+        return cut(text.strip())
+    return out + " " + tail if len(out) <= room else out
 
 
 CSS = """<style>
@@ -290,7 +310,7 @@ def _page(S, t, siblings, total):
     canon = "https://%s%s" % (dom, page_url(slug))
     img = "https://%s%s" % (dom, t["thumb"])
     price = money(t["price"])
-    desc = _short("Reader's Edition ebook, %s. %s" % (price, t["blurb"]))
+    desc = _short(t["blurb"], "Reader's Edition ebook, %s." % price)
     page_title = next(c for c in (
         "%s by %s, Reader's Edition Ebook | Carrier Press" % (title, author),
         "%s by %s, Reader's Edition Ebook" % (title, author),
