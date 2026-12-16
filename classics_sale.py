@@ -261,7 +261,7 @@ def _short(text, tail, limit=160):
     Google shows about 155 characters, so the title's own words lead (the house
     order on /books/ pages since 2026-11-20) and the edition line follows when
     it fits. Until 2026-12-16 the edition line led, and a first sentence too
-    long to sit behind it was dropped, so 28 pages said only "Reader's Edition
+    long to sit behind it was dropped, so 26 pages said only "Reader's Edition
     ebook, $7.99." A first sentence over the limit, or the one after an opening
     too short to say anything ("St. Petersburg, 1805."), is cut at a word, with
     an ellipsis, never dropped and never reworded."""
