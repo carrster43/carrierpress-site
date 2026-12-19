@@ -3,7 +3,7 @@ title: The Secret of Chimneys, a house full of guests
 date: 2026-12-19
 slug: the-secret-of-chimneys-a-house-full-of-guests
 summary: Agatha Christie's 1925 country house caper, with a reluctant host, a stolen throne and a body in the night, for the week the guests arrive.
-draft: true
+draft: false
 ---
 
 This is the week the house fills up. The spare room is made, the extra chairs come down from
