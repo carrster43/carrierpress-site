@@ -1520,8 +1520,8 @@
     "sha256": "4fc410e95099078643173d52ff26bcb5dacc7d664ad4627517bf85b3f9172f4a"
   },
   "/sprout/": {
-    "lastmod": "2026-12-11",
-    "sha256": "5274737ac3bc0ce9e0d7316a4b99dd1416a4e5216091134171e4fd8e95bd6775"
+    "lastmod": "2026-12-19",
+    "sha256": "6d8b00cc86835d4eaddf301207e6414f0cedb4af5ae140b5fc55f3467616d28a"
   },
   "/sprout/1/": {
     "lastmod": "2026-12-11",
@@ -1536,8 +1536,12 @@
     "sha256": "d416abdc9916901afa357de09c7a3d0fad5b3c9d08d7584e77aaf36220b7f54f"
   },
   "/sprout/4/": {
-    "lastmod": "2026-12-11",
-    "sha256": "de1cf08d9579400f24e11530b13aab56ae4f1d112f5ac3f4fe4e494e790cce7a"
+    "lastmod": "2026-12-19",
+    "sha256": "bde995c9cfd699fb2c913d24ffbcacb07d62f35d425907027e58c6cfa33a9ddd"
+  },
+  "/sprout/5/": {
+    "lastmod": "2026-12-19",
+    "sha256": "71b40255c45b5fc8a7855008c0092bd55b5f7fd26e9c8e85c79c89fa560dc761"
   },
   "/stuck/": {
     "lastmod": "2026-12-10",
