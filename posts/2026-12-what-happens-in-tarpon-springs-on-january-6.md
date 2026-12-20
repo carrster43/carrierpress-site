@@ -3,7 +3,7 @@ title: What happens in Tarpon Springs on January 6
 date: 2026-12-20
 slug: what-happens-in-tarpon-springs-on-january-6
 summary: A reader's guide to Epiphany in Tarpon Springs, Florida, from the Divine Liturgy to the dive at Spring Bayou, and the novel that puts you inside the day.
-draft: true
+draft: false
 ---
 
 A white dove rises over the water. A cross goes into it. And a line of young men goes in
