@@ -237,14 +237,16 @@ SEASONS = {
                          "likes to be unsettled, adventures for young readers, and mysteries to "
                          "read by the fire. Every book here is available on Amazon, and the "
                          "hardcovers wrap well. Each one is printed when you order it, so check "
-                         "the delivery date Amazon shows at checkout.",
+                         "the delivery date Amazon shows at checkout. The Christmas ghost stories "
+                         "also have Kindle editions you can start reading tonight.",
                    # Holiday shelves (staged 2026-11-21, overnight run 2). Every claim is
                    # from the book's own catalog.json description; every pick has a live
                    # hardcover in formats.json.
                    shelves=[
                        ("A ghost story for Christmas",
                         "M. R. James wrote these to read aloud to friends at Christmas, and the "
-                        "habit has never quite died. Blackwood's river island belongs beside them.",
+                        "habit has never quite died. Blackwood's river island belongs beside them. "
+                        "Each Kindle edition is ready to read tonight.",
                         ["B0HH3CJRRW", "B0HL24L2L3", "B0HGTD7VBZ"],
                         ("Read: M. R. James and the ghost story at Christmas",
                          "/blog/m-r-james-ghost-stories-for-christmas.html")),
@@ -438,6 +440,9 @@ HOLIDAY_CODE = holiday_code_on(TODAY)
 # so every gift has its print price and its Buy on Amazon button. An entry is an
 # ASIN, or (ASIN, title) where the shelf title is ambiguous out of its series.
 # A gift season may replace the title, heading, intro and shelves (its `gifts`).
+# Christmas lead editions (through 25 December): Kindle purchase links on /gifts/.
+# Catalog ASINs; books.kindle_asin() reads the Kindle ASIN from formats.json.
+CHRISTMAS_KINDLE = ("B0HH3CJRRW", "B0HL24L2L3", "B0HGTD7VBZ")
 GIFTS_TITLE = "Book Gift Ideas for Every Reader | Carrier Press"
 GIFTS_H1 = "A book for everyone on your list"
 GIFTS_INTRO = ("Mysteries to read in one sitting, cosmic horror for the friend who likes to be "
