@@ -495,7 +495,8 @@ any other network, including layer 2 networks, cannot be recovered.</p>
 <div class="btns" style="margin-top:16px"><a class="btn" href="/free/">Get the free sample</a></div>""")
 
     return page("support", "Support the press",
-                "Every way to support Carrier Press directly, once or every month.",
+                "Every way to support Carrier Press directly: buy a book or an app, leave a review, "
+                "or give once or every month.",
                 "\n".join(b))
 
 

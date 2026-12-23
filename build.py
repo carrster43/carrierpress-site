@@ -1516,7 +1516,7 @@ def write_catalog():
             + top_html + "\n" + sections_html + "\n" + kids_html + "\n" + after_books_html)
     return _subpage("catalog", body, f"Every Book | Carrier Press",
                     f"The whole Carrier Press catalogue: {titles} titles, {on_sale} available now, of fiction, restored classics, "
-                    "books for young readers and personal finance, with this year's best sellers.",
+                    "books for young readers and personal finance.",
                     keep=MOVED + ["h-" + sec["id"] for sec in D["sections"]])
 
 
@@ -1566,7 +1566,9 @@ def write_gifts():
                    f'<a href="/apps/">See the apps</a> &middot; <a href="/cast/">See Cast</a></p></div></section>')
     out.append(f'<section><div class="wrap"><p class="see-all"><a href="/catalog/">Browse all {total} books</a>'
                f' &middot; <a href="/#threads">Back to the home page</a></p></div></section>')
-    return _subpage("gifts", "\n".join(out), title, intro)
+    # Google shows about 155 characters, so the search description is the intro's
+    # own first sentence; the whole intro stays on the page.
+    return _subpage("gifts", "\n".join(out), title, intro.split(". ")[0].rstrip(".") + ".")
 
 
 print(f"catalog: {write_catalog()}")

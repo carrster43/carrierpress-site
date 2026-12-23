@@ -37,7 +37,7 @@ INBOX = "publish@carrierpress.com"
 OUT = pathlib.Path("publish/index.html")
 TITLE = "Publish with Carrier Press"
 DESC = ("Editorial review, copyedit, typesetting, ISBNs for every format including large print, and release on Amazon and IngramSpark "
-        "under the Carrier Press imprint, with audiobook, podcast, video, website and magazine add-ons.")
+        "under the Carrier Press imprint.")
 
 # THE FORMATS. Every edition is its own ISBN (author 2026-11-20: charge per
 # ISBN, discount for taking every format including large print). The ISBNs come

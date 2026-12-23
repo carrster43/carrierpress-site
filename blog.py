@@ -141,7 +141,8 @@ def build(S):
     if not items:
         items = '<p>The first post is being written.</p>'
     open("blog/index.html", "w", encoding="utf-8").write(
-        _head(S, "Journal", "Notes from Carrier Press, once a month.",
+        _head(S, "Journal", "The Carrier Press journal: what is being written, what has just shipped, and what the "
+              "research turned up about the books and their stories.",
               f"https://{S['domain']}/blog/", "website",
               {"@context": "https://schema.org", "@type": "Blog",
                "name": "Carrier Press journal",

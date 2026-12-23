@@ -115,8 +115,8 @@ FOOT = """</main>
 </html>
 """
 
-DESC = ("Posters, canvas, note cards and tees made from Carrier Press book covers and lines: "
-        "The King in Yellow, The Willows, The Golem and more. Printed to order and shipped to you.")
+DESC = ("Posters, canvas, note cards and tees made from Carrier Press book covers: "
+        "The King in Yellow, The Willows, The Golem and more. Printed to order.")
 
 
 def build():

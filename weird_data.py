@@ -25,7 +25,7 @@ CARCOSA = "B0HGG934BB"
 TITLE = "Classic Weird Fiction and Cosmic Horror Books | Carrier Press"
 H1 = "Classic weird fiction and cosmic horror, restored"
 DESC = ("Start with The King in Yellow, then Carcosa. Annotated editions of Chambers, "
-        "Machen, Blackwood, M. R. James, Radcliffe and more, in paperback, hardcover and Kindle.")
+        "Machen, Blackwood, M. R. James and Radcliffe, in paperback, hardcover and Kindle.")
 EYEBROW = "Weird fiction and cosmic horror"
 
 INTRO = [

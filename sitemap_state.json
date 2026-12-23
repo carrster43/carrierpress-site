@@ -765,7 +765,7 @@
   },
   "/catalog/": {
     "lastmod": "2026-12-11",
-    "sha256": "c2660b048b6c13679962d52ba939f8b18a6ca98eb36343312e22cf02c66b26f4"
+    "sha256": "f0190f917936c02714f602c7ba07e0630dd63c6dd7e83954a364c2fad3feea95"
   },
   "/channelmarks/": {
     "lastmod": "2026-12-10",
@@ -1037,7 +1037,7 @@
   },
   "/contact/": {
     "lastmod": "2026-12-11",
-    "sha256": "536140937c5d2aaf5f667889601cf8bef820b1dcceb91fa2bf526c0d9300aa2d"
+    "sha256": "f0b7143c1e835d177883d721a33c66df98f978182d64b18e9bc7d2f6290d329e"
   },
   "/crosscheck/": {
     "lastmod": "2026-12-10",
@@ -1084,8 +1084,8 @@
     "sha256": "465da75f10b86da5c7cc3bc2fd8ccc2390831c19397215ca22fef536e3d728e9"
   },
   "/gifts/": {
-    "lastmod": "2026-12-11",
-    "sha256": "40ae522c05a232c4af66f7514140f8d7641d19c9c02dad96c0cb88805f99bcdb"
+    "lastmod": "2026-12-20",
+    "sha256": "ab10bc13861252b5430561dd0218a7f5a473cfe1480a5c16183128a154cb8e07"
   },
   "/guides/": {
     "lastmod": "2026-12-11",
@@ -1480,8 +1480,8 @@
     "sha256": "eb13d214873e797116cecf5019b2e274239e8be7b6cb50668bcab053d16c6c98"
   },
   "/publish/": {
-    "lastmod": "2026-12-11",
-    "sha256": "eae2b196e139a2f160f2546afa35399ed4b04edce94db8234a22a6b78fd558e7"
+    "lastmod": "2026-12-13",
+    "sha256": "05a3a814f13b9c52793ebf176837268b857dc0a4437d4f39f0c990029e5dca98"
   },
   "/publish/cover-tool/": {
     "lastmod": "2026-12-13",
@@ -1509,7 +1509,7 @@
   },
   "/shop/": {
     "lastmod": "2026-12-11",
-    "sha256": "74470d31db1bc4f8904c18ccfbcc85aca0ff25229f1728d6e84b0efaa0f58bff"
+    "sha256": "23cf111d80027b9a3223360d495914b61be3e1011a5a32a80d240f8d3877784a"
   },
   "/soleledger/": {
     "lastmod": "2026-12-10",
@@ -1520,8 +1520,8 @@
     "sha256": "4fc410e95099078643173d52ff26bcb5dacc7d664ad4627517bf85b3f9172f4a"
   },
   "/sprout/": {
-    "lastmod": "2026-12-19",
-    "sha256": "6d8b00cc86835d4eaddf301207e6414f0cedb4af5ae140b5fc55f3467616d28a"
+    "lastmod": "2026-12-18",
+    "sha256": "8e3589c12fccccba5b2596e6fee6132277a43995bbf1c48646295a72424d4402"
   },
   "/sprout/1/": {
     "lastmod": "2026-12-11",
@@ -1549,7 +1549,7 @@
   },
   "/support/": {
     "lastmod": "2026-12-11",
-    "sha256": "8e7aab90de14e04b5c5be56b3b6cf0a13c806bee1435b49ca96de0c2dbe6eaf4"
+    "sha256": "08e6c8e6ff5f00614fd680f61748893270e9dfd530d4ca81393ce9c49750056a"
   },
   "/terms/": {
     "lastmod": "2026-12-12",
@@ -1581,7 +1581,7 @@
   },
   "/weird-fiction/": {
     "lastmod": "2026-12-11",
-    "sha256": "253576c0883a4560289e9e533c744165bf2251c9de3f07bb57f9c8403b78eaf0"
+    "sha256": "66ca294afef63911f75c33d8e3b5cb37310c22c554d1b80d606256f0e162b026"
   },
   "/weird-fiction/the-king-in-yellow/": {
     "lastmod": "2026-12-11",

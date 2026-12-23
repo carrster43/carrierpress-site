@@ -303,7 +303,7 @@ def build(S, issues):
     else:
         lead, backs = "<p>The first issue is being written.</p>", ""
     _write(f"{root}/index.html",
-           _head(S, D.NAME, D.TAGLINE, base, "website",
+           _head(S, D.NAME, D.SEARCH_DESC, base, "website",
                       {"@context": "https://schema.org", "@type": "Periodical",
                        "name": D.NAME, "description": D.TAGLINE, "url": base,
                        "publisher": {"@type": "Organization", "name": S["title"]}})

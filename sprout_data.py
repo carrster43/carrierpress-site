@@ -19,6 +19,9 @@ automations, so they do not spend the free plan's 3-automation allowance.
 NAME = "Sprout"
 PATH = "sprout"                      # carrierpress.com/sprout/
 TAGLINE = "What grew this week at Carrier Press and Carrier Labs."
+# The search description of /sprout/. Not shown on the page.
+SEARCH_DESC = ("Sprout is the free Friday email from Carrier Press and Carrier Labs: new books, new apps, "
+               "and what is on the bench, in a five minute read.")
 CADENCE = "Every Friday"
 
 # MailerLite account (same as the picker). ML_FORM: None until the author
