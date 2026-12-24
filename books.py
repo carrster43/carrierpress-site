@@ -181,6 +181,14 @@ def buy_label(fmt):
     return "Buy the hardcover" if fmt == "Hardcover" else "Buy on Amazon"
 
 
+def kindle_asin(asin):
+    """The Kindle edition ASIN from formats.json, or None when the title has none."""
+    for f in (FORMATS["books"].get(asin) or {}).get("formats", []):
+        if f.get("f") == "Kindle" and f.get("asin"):
+            return f["asin"]
+    return None
+
+
 def _buy_link(asin, title, label=None):
     """The Amazon button. label: one wording for every cell of a row (the A+
     series chart), where "Buy the hardcover" next to "Buy on Amazon" reads as
@@ -191,7 +199,7 @@ def _buy_link(asin, title, label=None):
             f'aria-label="{e(fmt)}, {e(title)}, on Amazon">{e(label or fmt)}</a>')
 
 
-def other_formats_html(asin, title, page="", cls="alt-buy"):
+def other_formats_html(asin, title, page="", cls="alt-buy", gifts=False):
     """The line under every hardcover button (author 2026-11-20): the ebook from
     our own direct sales, Listen now in the Cast app (the book's player), and the book's
     podcast episode and video (to their rows in the Listen section of `page`,
@@ -199,7 +207,9 @@ def other_formats_html(asin, title, page="", cls="alt-buy"):
     shows only where it exists: an ebook needs its commerce.EBOOKS product, or
     else its EPUB in the Access Books tier (commerce.ACCESS_EBOOKS); never a KDP
     Select or US-only title, an audiobook needs a Cast performance. No
-    prices, like the rest of the site. "" when the book has neither."""
+    prices, like the rest of the site. "" when the book has neither.
+    gifts=True uses the /gifts/ labels: Access is a monthly membership, and
+    Cast plays the free opening until a license key opens the full performance."""
     links = []
     eb = commerce.EBOOKS.get(asin)
     direct_ok = asin not in commerce.KDP_SELECT and asin not in commerce.NEVER_DIRECT
@@ -209,12 +219,22 @@ def other_formats_html(asin, title, page="", cls="alt-buy"):
     elif asin in commerce.ACCESS_EBOOKS and direct_ok:
         # No single-book product yet: the ebook comes with Carrier Press Access
         # (Books tier). The label says so, so nobody expects a one-book checkout.
-        links.append(f'<a href="{e(commerce.ACCESS_URL)}" target="_blank" rel="noopener" '
-                     f'aria-label="Read the ebook of {e(title)} with Carrier Press Access, Books tier">Ebook, with Access</a>')
+        if gifts:
+            links.append(f'<a href="{e(commerce.ACCESS_URL)}" target="_blank" rel="noopener" '
+                         f'aria-label="Read the ebook of {e(title)} with a Carrier Press Access monthly membership">'
+                         f'Ebook with Access membership</a>')
+        else:
+            links.append(f'<a href="{e(commerce.ACCESS_URL)}" target="_blank" rel="noopener" '
+                         f'aria-label="Read the ebook of {e(title)} with Carrier Press Access, Books tier">Ebook, with Access</a>')
     c = listen.CAST.get(asin)
     if c:
-        links.append(f'<a href="{e(listen.cast_listen_url(c))}" '
-                     f'aria-label="Listen now to {e(title)} in the Cast app">Listen now in Cast</a>')
+        if gifts:
+            links.append(f'<a href="{e(listen.cast_listen_url(c))}" '
+                         f'aria-label="Hear the free opening of {e(title)} in Cast. The full performance needs a license key.">'
+                         f'Hear the opening in Cast</a>')
+        else:
+            links.append(f'<a href="{e(listen.cast_listen_url(c))}" '
+                         f'aria-label="Listen now to {e(title)} in the Cast app">Listen now in Cast</a>')
     if listen.episode(asin) or listen.member(asin):
         links.append(f'<a href="{e(page)}#ls-podcast" '
                      f'aria-label="The podcast episode on {e(title)}">Podcast</a>')

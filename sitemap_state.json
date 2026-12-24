@@ -1,370 +1,370 @@
 {
   "/": {
-    "lastmod": "2026-12-15",
+    "lastmod": "2026-12-24",
     "sha256": "4bccf5c25d04ada46e583c917d3178213bbabcc79882e79302562c4d289ca477"
   },
   "/apps/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "77dd7212ee89d9cc8707be677fb3535140f5b205cca1702dbd62d86a0affb91e"
   },
   "/apps/bench/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "caae68c85e7dea0f46f13b44aa0e7a23a20a20be0e2ee8e639eee5ca135abcc1"
   },
   "/apps/boatready/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "0dfe7877b33f9c466850280ac0cabe54bb8a3a98743d6084bc249194f89c1ee6"
   },
   "/apps/boatready/requirements/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "875b7309759b4aaabf4dfbd699f1ac3b2f5cf0a04cd6b120b768f45ed1b10c92"
   },
   "/apps/boatready/requirements/16-to-26-feet/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "03418ecf7b7717e7cb56a0104c4a6950cb77d388b4f4314f6576aa91c5932b93"
   },
   "/apps/boatready/requirements/26-to-40-feet/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "365c8527ea618389b09a55a1cb6de37895c037c3e3a8216e281056a1f651e757"
   },
   "/apps/boatready/requirements/40-to-65-feet/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "f7b298709bbe302b5e0ec4f7fbaa051e978353268d9b458df20792d75c5e8c19"
   },
   "/apps/boatready/requirements/kayak-and-canoe/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "575aefe7fe398a38ab001949155bf9f42fa497e82fdea389cc3523b77e1e9656"
   },
   "/apps/boatready/requirements/under-16-feet/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "11ffa9aac5f0376ed026b5b141c72a912f84cecccad3bb00daffc153eec6c107"
   },
   "/apps/cancelled/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "fda5bfa2a1e4b914ee6d4648c683a1660614895bacb32c8b8e0a793fdceeb255"
   },
   "/apps/cancelled/help/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "52fa394b4a2d829926b352180908a3016deaabff5eccfa39b6e1b361a46ed947"
   },
   "/apps/cancelled/help/annual-subscriptions/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "3440a92a86f349625770dc2d7b19a698d1d6f11960de68e0eb97b520b9f31c60"
   },
   "/apps/cancelled/help/statement-charge-names/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "0a7c3862200aefcde0fe0a4ca862252ec34ef66f421116ed4fb3682615da8731"
   },
   "/apps/cancelled/help/still-charged-after-canceling/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "b80ba062b7c9450d5b77ce4edd916e31840294365dad4534af4081960613ffce"
   },
   "/apps/cast/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "74f0c4d018d19563d6e1e17d35ae8bb6df47a8a0892f2a35918ea633852a9a16"
   },
   "/apps/cast/help/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "22772d1d5f1fd9a0680d5040bdd522c380f9fd21be6cb2bd6ba60713619533a6"
   },
   "/apps/cast/help/books-with-a-voice-for-each-character/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "c1db4ff287525d63961930f1b7c8b914ae1f8cf6aa037252e59b540c8acb808d"
   },
   "/apps/cast/help/how-character-voices-work/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "63590ddae4102b9717eca9cf1325ed8570840598dcd3469cc9acc63a05646b18"
   },
   "/apps/cast/help/read-an-epub-aloud/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "dba10a67b10cad513ab8504af7ba357b65177090c48877098a921b314f27061a"
   },
   "/apps/conceptionzodiac/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "f2bd3822fdf663544d0cfbda67aeede46ac4e8d643b2cd85d510d91dbab79941"
   },
   "/apps/crosscheck/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "fb8cda6ec1b17a3022ce0f47d7f942162851f69c0913f417f20741f0f7b9fefa"
   },
   "/apps/downpour/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "78370703350ec78e8d45493eb021fa58ee6b3c128d2ab374c71cc2c8691c4358"
   },
   "/apps/endorsed/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "3af69273d2cb3edcdf62089dc2bea8efea8d8804426476f4ba3fa242957f6193"
   },
   "/apps/endorsed/practice/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "116a0bbb3454a95dae5f7b6fe2ebbbe88aa3676318ed78b9ff27252ff6c37488"
   },
   "/apps/endorsed/practice/air-brakes/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "58f07bd12b4394b67a673bc9ced215e7506b7e6166c35d8ecbc8c6e5cc781846"
   },
   "/apps/endorsed/practice/animal-transport/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "43a7e18ef50bc2ad765546d11be642963536e9eba586d7f9938d8395f9e5f839"
   },
   "/apps/endorsed/practice/armored-transport/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "8dca460cc161ea0917e48763a2aca63ed0524e9a0bbb8f19a5ace36b2fc76054"
   },
   "/apps/endorsed/practice/captain-oupv/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "b6ebad4b91cd3deed6dcffc8130f701909fe27671c688cf5f001be3c4909e509"
   },
   "/apps/endorsed/practice/cdl-general/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "e9d14ac03c42ee42bb7cb079217ad1b0ac9ebf269312501b395ff4d258977198"
   },
   "/apps/endorsed/practice/combination/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "314a805baf002da5a3860576254b02467cf31017c7f00976e5a82bf2a61909cc"
   },
   "/apps/endorsed/practice/doubles-triples/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "2def1f65778d0904f173201395f3367bf30399923465206f54fd898e54d06ed6"
   },
   "/apps/endorsed/practice/drone-107/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "54db12e35017d2498430ccaab44badd9f47e783e0f874ef044384a1b062a257b"
   },
   "/apps/endorsed/practice/federal-fleet/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "9a6847ae45c70cac9d1ba3fe3e15e6e0d4f3b78e7f142e9d74c6259a40d7f608"
   },
   "/apps/endorsed/practice/fema-nims-ics/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "07af8d1887314ccb099f3923fe94e6ab1c2c89e17cb02d325d017a75a784d422"
   },
   "/apps/endorsed/practice/hazmat/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "f89cd18fa409c1ae5406bf5dc3a8cadeca6473a4f306dfc24f5930c35eb8df39"
   },
   "/apps/endorsed/practice/limo/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "a5edf27e64b47a2bd5e4c65093cfabd93e1b3619c88813755f1bd74c93ac04f1"
   },
   "/apps/endorsed/practice/medical-courier/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "873bddb7f5a5aecda72d86f659c88eca8dce531c6a23a8a054116bde862582e2"
   },
   "/apps/endorsed/practice/passenger/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "f7cb5dc2b36bef6809aff58239bb4dcba2fb2db4944c6d3ae63526807c248815"
   },
   "/apps/endorsed/practice/private-pilot/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "cc2c8e8b0663550da8cdbf9ccb56cbd2d51740cf57fa30e714198865014f69c2"
   },
   "/apps/endorsed/practice/rail-engineer-conductor/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "7c8e312dd442a3f4dc075b1727c588bb96529688a8ec20496d75f570d7671a95"
   },
   "/apps/endorsed/practice/school-bus/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "0b0341b333fafa6a5a75fdf18fd0027df156d27b2241156acdc2eadb6736032e"
   },
   "/apps/endorsed/practice/tank/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "6abde132e92c1b3e1d58d2a48ad6b9d7aa10b9ffad6e56ea73b7be8e8413ed61"
   },
   "/apps/endorsed/practice/twic/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "c3bdb435815876d71659e6e4dd33a64edbb5dba41886c33dff5ebf77428a8e63"
   },
   "/apps/firstday/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "20049220dd2fda538014e13ca8fa865c9e6452b738425ee5a79bdea5b834f914"
   },
   "/apps/flare/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "e36893cc49cc66c9bb7f6a7de76fea685e5cf7c91b458bf3ef847ecc210ecdf1"
   },
   "/apps/fluenthour/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "7796db26680214b252a5028d462b2b9fe874eb1480a6847c64936a700ffd250e"
   },
   "/apps/gedcompletion/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "77ec27871eba2aea346c4125106217ededfab540578f8f5c9f799f2f44616a83"
   },
   "/apps/handoff/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "9a168e5f764506dafbc671633096a0d50e54b4c226328eeb83ccb77ba8a98789"
   },
   "/apps/homeroom/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "2e1867bc4de88a7780d55f9926318a0dc521a9d96a3b7f8f5a72e8fa345aa28e"
   },
   "/apps/pantry/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "87facbf16d3cfc80ba000bf52f67367e2c13624fe2fb8e16738c62d0ddee7483"
   },
   "/apps/pantry/help/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "d3374bbc8acc2282ad2f020e6ab0214863c9a15b2a8030ef02b5010c85894f6f"
   },
   "/apps/pantry/help/best-by-vs-use-by/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "cba8b1a63569c113e076758f6cf1345130c79fa024b71ecdc7aaaee2aa433a08"
   },
   "/apps/pantry/help/cut-food-waste/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "cc6977bed3bda6bc5807deaacf556400611b8a08c8ddcb8e16fb3addfaf90e53"
   },
   "/apps/pantry/help/first-in-first-out/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "09583ffc89af7f4a5af920f82781116599e65f62ca67c88607e4c16e255bb52c"
   },
   "/apps/papertrail/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "a1b1c8b149d2d21fca8b8fb159c9df5f3ef3ea3821e13eb405a1d97f3918cfd4"
   },
   "/apps/papertrail/help/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "ac5a49cbb84fd8018c2793a9e228dec15ae4da35e11add3eee10f3f1ce43982e"
   },
   "/apps/papertrail/help/home-records-to-keep/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "7c1595afc2c713ec8299b1f31d120aed50b170b6ae3b43125d9da28779b0fb56"
   },
   "/apps/papertrail/help/how-long-to-keep-receipts/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "e2c55f5d76c3ecf2618f13416808da886a874606558b3a8333554688b7ecba95"
   },
   "/apps/papertrail/help/warranty-claim/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "b823f9cd26d81d97b20ccaab48bb362a23b057eb0538e1c167461aacfe99fda7"
   },
   "/apps/permitpath/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "881c83e138e2466ac81239abb969566f969cb71f4898c2e40f68e18224640e05"
   },
   "/apps/pillproof/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "c043da349336e131b34ffffbaccf30d927f89e9c77596fe50d231e5c2d37b259"
   },
   "/apps/planfinder/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "1168fcbcd47be36736f67c0943c684da423bed03343b7e2a5947d4e3e208e091"
   },
   "/apps/potluck/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "8d5dfc55376ca1f223671011bface24ba2cb769ac5ad3d7f011d7e14cd30c451"
   },
   "/apps/quiet/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "13bb4fe008d9fad9a78b97b7ff14d9556886662261a7b09247bb51d3a9b54e3b"
   },
   "/apps/quiet/help/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "f48d0239bcd57dd191779e59504aa419eccf8207e4ad7e6340cd115f078c47f7"
   },
   "/apps/quiet/help/back-up-a-private-journal/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "8edc61511a2cd38c2469ee780d7c01a0634b565ddbbe76f6371dd8e46d0bba89"
   },
   "/apps/quiet/help/daily-journal-habit/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "cf4c4451e0ae6fca3c532fa318d1a60e8ede68bd132a058cce0ca61676f62a4e"
   },
   "/apps/quiet/help/journal-prompts/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "67157c860690a134de0d1ee0504c0bd45972bb30bb38f070f2daad7987ba2427"
   },
   "/apps/soleledger/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "2effc5c168421290bc95fc624347275c12cd7bb8e07f28e1968404c1e01f18d5"
   },
   "/apps/soleledger/help/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "26c5cea30a4722a05f6503c5342852a23a04cf34a1cdb43961534ca3e1f1d8dc"
   },
   "/apps/soleledger/help/1099-does-not-match/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "9384bf82562ae1c7e5e3bd20f5b5de7cfcb89c299707bdef48aa9b59faf48fcc"
   },
   "/apps/soleledger/help/landlord-records/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "088ce1483c8ff6a2b3dbfb0be5aaa466b3a446e5cb838ecce37f763e8ede5312"
   },
   "/apps/soleledger/help/schedule-c-records/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "de14adcbff4953d7ca8098ee94cc62e5e765952bf4d247f7f975ba3173df5db8"
   },
   "/apps/spellbright/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "e39011ac6c505c8ecca53a16548613b1bcf8b23a3ec5e607ab17a2e7e1e9e319"
   },
   "/apps/stuck/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "c8295740dc033a469445a170902059758063e275bf60db491b6770863ffc74f8"
   },
   "/apps/thebinder/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "53d85652f40b68e25538a1adeca5af35fe8127b23b9bff49e948126ab6ceba78"
   },
   "/apps/threshold/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "606f59a36616770d053e4e66cddb21636e3578cdb2a217860199a78ca1e10a1d"
   },
   "/apps/throughthegate/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "cb0e1664974d52619f6544dc784c0b183981ae8aedcfd7c1d5938dcac6c4f334"
   },
   "/apps/tradedesk/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "4f19fffaba00a7f727d2fca95641eb5ea0f33c7f53a1bab6029de2a4fdceb056"
   },
   "/apps/tradedesk/help/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "9b0466b689b6cd47efd541009ed380699fef027cf578c69c1ec63e333e789b5e"
   },
   "/apps/tradedesk/help/change-orders/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "b50f30625905a229470e9c8a8a10c6fcd9e08fd60e817b8b287329cdeabf34e0"
   },
   "/apps/tradedesk/help/job-records/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "ed28cbce24a7d784cc54b5ef9b3128ac81a2f8bad84d83e7a50321ba3b020435"
   },
   "/apps/tradedesk/help/scope-of-work/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "8339f38bb74d9128fa6d6fdb6220cb483643613b21f27e2216cf11d3f0b9454e"
   },
   "/apps/vetpocket/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "871025077a86e60405a2df257d563200735c760d9c8b5b251844401c85f523f6"
   },
   "/apps/vetpocket/help/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "02ce6d9a790b019373daa52c1d2e86cd09bc8f42f7d242d01313b9e4678af03f"
   },
   "/apps/vetpocket/help/boarding-groomer-new-vet/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "0fa0594264b9c06db056aef42063b1f95c930a53ecef5969c3b392f3ad1bf94c"
   },
   "/apps/vetpocket/help/track-vaccinations/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "9bd053e064372c7b80cd8d5ec4ce323a0162d1dcee8c3724036dfa874a935445"
   },
   "/apps/waitlist/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "b114ae881e57b0140689eff7f29728391968153891f9e2d68698824e53fd0c41"
   },
   "/apps/whoserves/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "8c07e7fbac67460b923d9c7953435eb16dd0890778d0978b94921015c69cdeb9"
   },
   "/audio/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "5fa5c351b549733f34455324ef8cefe3ae141d77a2e1283d13cf66c132c4ce6d"
   },
   "/author/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "f2296bc58aa936b043332ccf990e7cfcc2e966d0e93505b1ebac7edbacad2eca"
   },
   "/bench/": {
@@ -376,259 +376,259 @@
     "sha256": "cb36339ea325052b042ba92a68349e7a6210a5a41a09a32b2b943a4ac3ea4758"
   },
   "/books/6000-tons-of-gold/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "b808a8add026f9da95ac82ad996b2270bafb7d6450ce27ba079b6716deaa8494"
   },
   "/books/a-honeymoon-in-space/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "01739ef45e8d4c6560d2978ee584ea4dcc5dbbf68de06a52f8779daf6f469e0c"
   },
   "/books/a-new-history-of-blue-beard/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "029a1319dc7d8380fa7f26f847e2538119a60313669008060cbabd1de5234ab6"
   },
   "/books/ai-income-streams/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "579479a6e9beb65e8bc36397f113583f0d16e948cc53147281c346aca928337e"
   },
   "/books/all-about-feelings/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "460a2e8dd8143b0549a88b918b882d40629c242b676a110922965e5a466e6323"
   },
   "/books/artful-anticks/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "6bf37af4d4315d6298ecdc3e30bd555acee091e00896e6e03228934c6311da03"
   },
   "/books/automation-income-systems/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "9d77bd3f342f06b8b347a99b3220729c03f608721165bf7fdb87062dc6e7e85c"
   },
   "/books/beneath-the-surface/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "1420f7e1b5b2cc405d25ba42d656ce528e194894082a14fe53b216bd76411fcc"
   },
   "/books/can-such-things-be/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "e9095b8bcb162b57f173e88aae810dd44053616db0780e8c02f28aaed05cd47c"
   },
   "/books/carcosa/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "785d1c5dbb517c3cc0787515c4f217e1dfb59ed0c760f3efe8917022d8d1a957"
   },
   "/books/concrete-mirrors/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "8bcf163f2828c1bde599ad6e8fab3f88311290c3fcafad80c78fcbac20c51542"
   },
   "/books/dancers-in-the-dark/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "98ab14e518eaa823937d3065c340e47ddb538cdccdb1e5c78ac072fed9d46880"
   },
   "/books/digital-gold-rush/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "74b294df8fd82281bc0d56cf9f30c0e371e2a82ce73e16ba52cd5e11285819b6"
   },
   "/books/dr-mabuse-the-gambler/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "d59a8b854570895bc0f692b87b92393f306aa983c642ec95dcbd1f236e44a709"
   },
   "/books/father-brown/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "4a5f0b6e07eef19e39f833837f978a621dd2c56ff383374a3082eaf46583dfd2"
   },
   "/books/ghost-stories-of-an-antiquary/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "fb5aaf0c34e3511383fb60cdc5edbb6d33dccc6ffdf2ad731faebfe16dd93a7a"
   },
   "/books/letters-for-cash/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "d26e153135dc0e4408da0dbd54d5514fe77fd708110d897ef499e18e8ab65138"
   },
   "/books/more-ghost-stories-of-an-antiquary/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "8c7e39112d0b634cecbd8350ef90c23668affeb89b31fa1661d4920a9776d13b"
   },
   "/books/mrs-kehoe/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "a233f129c79514b904061e489d9adad388c82a0aea94d525168a03694446ad33"
   },
   "/books/one-minute-past-noon/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "364fd6d9b47f8419a0b978f18ee646acd088e78dde04a251ad77344f86cc8de0"
   },
   "/books/passive-income-blueprint/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "722496086979e3af98c991e59ea7b06f14c709cc985dba5c5e4623d87a249055"
   },
   "/books/portal-park/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "df5a1484572dc09b96eb395214a3af642cfee732f54ea26a1b28921be5ab5577"
   },
   "/books/safe-online-projects-for-kids/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "de815de9842b7763c65fef29e16bd349e18773f5aa2bc0c0f36d9a198d8c0f1f"
   },
   "/books/seeded-for-success/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "b21e1ce4d3b47f3cb69d477606787bd6441ff84f7efb5eb7bf242c22b6e5c507"
   },
   "/books/side-hustle-junior/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "572ab7632321e1eebe5814f37a743e90659d74fe26ede7c324c9a983fd321305"
   },
   "/books/sky-islands-save-file/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "e7d314cb0549c95f21e720247ad3da718024200a3c6755498d749dfa324623d6"
   },
   "/books/static-orchard/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "0644c382dcbc02ab7b963a51286cb388752cf2fe462e03f2a702582d43b9a3ca"
   },
   "/books/stealing-first-base/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "6bcb7bd2cbeb562b681254e042ef5bc1ba9b62b4910caed30d41e5dcf3072497"
   },
   "/books/sweeney-todd-volume-one/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "b605aaa9de8cce82a217f849d42296baf30aef1b2faf6812937f63c816523f78"
   },
   "/books/sweeney-todd-volume-two/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "6a3e8ca5a6e4b17b7f6b914bbc792da5acd8fe19c2e647efe73e9373de34907f"
   },
   "/books/the-adventures-of-tom-sawyer/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "3805f41ad0f95b789fafff73a71b984c37628b1e0a730751f41e4c061bffdf9d"
   },
   "/books/the-animate-and-the-inanimate/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "9da5821c93866837e32aa021bdb0cbfa29e8dbe6cb09de07d80657c3fe21c530"
   },
   "/books/the-atherton-manor-mysteries/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "46dc18192745badf2995b1705504476d96b111d4d01176610351612c1abab127"
   },
   "/books/the-between-badge/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "062d4b61b19ab16e33d2a0847d8fa971bc1fd91a879f6fb8be27aef3cb3d18c2"
   },
   "/books/the-billionaire-s-legacy-game/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "0d7f379c73a3e65b8dc93add23988586ab1001d0e281421b6eb716f8e8c5f247"
   },
   "/books/the-blue-castle/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "b1c83ec4b729e931276ade5ed23b338ad57b05aec5c969c8161d6ef35f8614ed"
   },
   "/books/the-broken-save/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "262036c5b6bcf220299c45686c1eda4968ede4baffff8f2041bc4c7dd5e11745"
   },
   "/books/the-call-of-cthulhu-and-other-mythos-tales/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "018bb1e4718a71f1dc3d9b38e10cf61ad5630284fb12481944404b0b4e3d99f1"
   },
   "/books/the-defects-that-pass-review/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "bdb63ca8e36e78f41b60e1af3542decd09345ad690030c8ee8f5440382ccda37"
   },
   "/books/the-digital-founders/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "cd1157a79f86061c53c150fa9cbc22dbc6e306b6e8e4110f5e4676c7473eaeb0"
   },
   "/books/the-drosos-ledger/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "a915c82229eb7b497c7b9993d283b02d2a5c91a1bec71a5fc94e8ed64854a041"
   },
   "/books/the-enchanted-april/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "19707203d9c59728d8b783a6c74495acd94d338298a667b47fc3c505448a5d02"
   },
   "/books/the-extraordinary-adventures-of-arsene-lupin/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "5567c62d1061fdfaa21f74c66cd81f0934943c98193cc60bbcf5bde95d9c2a1f"
   },
   "/books/the-first-build/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "ee36813d2d9e6ccfcdeb79dfcdec86c6b96686b0698d8dc3cb8b5e65df6ce8c9"
   },
   "/books/the-first-flicker/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "d2898bb95f98addd512732aaace2de47959df93818dc098effc256b724695ca1"
   },
   "/books/the-fortune-weaver/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "934fc5e269f5e91ad110c464d5a13d17ba03f5b213473de53bd34bb4345c0176"
   },
   "/books/the-frost-cave-reset/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "92ab2dad03fae967a2a01ae43567ed3827fd866669d9db586026136d0fb41ad7"
   },
   "/books/the-golem/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "ebc1d098d9cfe6e9c52baeb52fb5a8137a9240e180379c784245b46436632347"
   },
   "/books/the-great-god-pan/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "e6e64f71c17af100a0cda329a5941b95041416346c5c775d96de2fe9c4a90ea1"
   },
   "/books/the-green-mummy/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "3d5e5fb45da1a12bad288acae65880919ab5259cbbac9a1df2a1aff14e6560af"
   },
   "/books/the-growing-fortune/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "bbd0d25f6b971550dbd45650c7f3071196fdc60a611eacd65cecdabe452f0992"
   },
   "/books/the-hudson-creek-record/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "22b77354f1def40bea0527c1e6450df97d3945c4dafda776403589e87a6603cd"
   },
   "/books/the-king-in-yellow/": {
-    "lastmod": "2026-12-13",
+    "lastmod": "2026-12-24",
     "sha256": "9e66b6e3e2a7323a6d6c97f2ed9a1383e4bdbcab14ea0ee9747f67d1d7f70d1e"
   },
   "/books/the-last-adviser/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "2c9c4267ad8cd1eb7443a34204c668c518a1b9eda61547fe92518a6b5de8faa9"
   },
   "/books/the-laughing-willow/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "4342cd2e71c7b7cbbc6092e8b6ae1c6af10a4ca2dcabda87347b1c6e17848098"
   },
   "/books/the-loop-that-spoke/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "827fc64a17bb4867fcdb9907dbc31df19506b2d66eeff98bb0ad500dcc16ed23"
   },
   "/books/the-man-who-robbed-the-bank-of-england/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "063693295bdc9dff0323fb4e08ac4acf8c31d7b029b5d420e0dd2f509c56c3fd"
   },
   "/books/the-man-who-was-thursday/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "652eab7cd940b9c0ed3dc224e6ffaa83f0b6652db5b41b6a7f2363922074465b"
   },
   "/books/the-marjorie-corey-files-the-complete-series/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "e3092d6aad9a54fc13ce7321f3acb050e500ae0c21fa8f1fa26e4818ba70a5e6"
   },
   "/books/the-mastic-codex/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "de291329ef4c51d4193ac4d4629e351cd1c967a9b7816002d08b4d496255249b"
   },
   "/books/the-mech-workshop-machine/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "ad7532a43b6b2f8768ed47c9eab739a84235afdaa6be056a6d2a87dc045f9106"
   },
   "/books/the-monk/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "3faf165a3e4efad0c55387ff49fe69b82a9b478a6b28a6f598cf8f9626a06b61"
   },
   "/books/the-morning-table/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "5ef33bbc7e252bb7168350bb9b30b14ab7c2e6158ef3f130cfd4044f7e79e874"
   },
   "/books/the-moving-line/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "09633fcd30455b914b68e2dfd8238c75989556806fa2fa5c877fa48e557b57b1"
   },
   "/books/the-murder-of-roger-ackroyd/": {
@@ -636,59 +636,59 @@
     "sha256": "2d7e76e3d77aeaea45fd3cd4781349d9f491f517d10d37f4719e4a9410ea2ea7"
   },
   "/books/the-music-of-the-spheres/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "dc6a7cc86a2fee3a273f0456f5aa347c1c2efbebd3c2ccb3c4f4f88d6b9a2594"
   },
   "/books/the-mysteries-of-udolpho/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "284ce7a36b2f44be7fe3dba450b928eb0ad1feaeffc084e5233af2326e6484c1"
   },
   "/books/the-mystery-of-choice/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "261e611f817abd8c70d965222d19242e5c4dc07d4838261d009b1d65415c6ba2"
   },
   "/books/the-noise-floor/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "4dff9c7b4d1a66d6a9574f0fe4706b6fc50e851729e9756bb299a52de8ce9b68"
   },
   "/books/the-passive-income-dividend-system/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "fc835bb8569cd157072ed2e78c4b569f0116c427ecf01aa4d0301a385f4140a5"
   },
   "/books/the-pearl-ledger/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "09886170a8b229c97a27437f45f186fb0529a99f54cab14c977628ab10793348"
   },
   "/books/the-pencil-under-the-bench/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "0cd3fe2b46373cd70779b79251beadf327306a4f411ce464857df646aed17d7c"
   },
   "/books/the-prattler-files/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "19885e436a98046c4b467b40dc0278dfc101fdd803ee0c5aba4d5eabb747c16a"
   },
   "/books/the-recipe-notebooks/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "223d206e41e5aaa0c9b36e5c822a3dd177a7cac21639f8d67445e9d4d5ac32bb"
   },
   "/books/the-roebuck-bay-record/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "b5b6629d0aeda760151ebf7696be4ecc01e9999eff3a7c82a6cd772a21722b2f"
   },
   "/books/the-runaway-crate/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "9c26dfe07105f510b246881df458712056428e0af7fdd59231349069262afda6"
   },
   "/books/the-science-of-getting-rich/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "c95a6ecb22ff7e227829d7fd610a81b5339d703f548b294e76ea7123432214fd"
   },
   "/books/the-sea-captain-s-portrait/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "75c2ec51be283a5ecf7d1a7faebeb3298567e47a3a4b42327374dd0087fc26d3"
   },
   "/books/the-second-shooter/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "7144422e393ddbdae6f25236a6221f4b99d4af8de409d54742b7b526e58183e8"
   },
   "/books/the-secret-of-chimneys/": {
@@ -696,63 +696,63 @@
     "sha256": "8c7d24bf98188724ab5818de434d0179f292a30e8ad26b790c2fd1b383ad4370"
   },
   "/books/the-seven-plates/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "19dfba4c4df4eb7ffbc73593e4a60d98566c61ec78b3717c9cd75a3871afe3e1"
   },
   "/books/the-sfax-letters/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "ef9315f09f89b03a6325d67f83eefbe03c3f2663107216ef3a095a270e7910f1"
   },
   "/books/the-sixth-cache/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "eb7e939a1e162d76fd52db918998ace362174d75c28c57022f602d35836e7ae9"
   },
   "/books/the-sponge-cache/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "93dde0687a6999db15fcd24b060440b34ed428849145617eeae343b640e70760"
   },
   "/books/the-starlight-secret-society/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "5d842ba5ac12afb4b671bdb753b52abc646ed78a0ed33748d2896c53efab647a"
   },
   "/books/the-startup-club/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "35472f31805c90aa1da23f04d1c5d8479d268b9fdd71c261229511bbc7f81a62"
   },
   "/books/the-sterling-conspiracy/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "96aa344c05b6dd71bf436a27e7ea60649500bdc08ba22a71b23be08e01b77ae4"
   },
   "/books/the-surprise-book/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "9a2f4c4e1471dcf6a7a3d54907d2f0442b41a8bce1580405f7e766bf81e324c9"
   },
   "/books/the-three-impostors/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "e40fd00329892ece04077febfbe89d8aff69ef93efb9c1c7a90a680cf92fc375"
   },
   "/books/the-tower-on-the-highest-hill/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "f8974469f751ff5dc13213756d4e78e665d33473a33885ac42297ffc62f3fc17"
   },
   "/books/the-willows/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "9961394e2c649ed4bc5ad0712970d19d03cbc9e073d8afdb8b323a1fe54104f5"
   },
   "/books/twelve-minutes-on-river-road/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "bfa6f81970f24295b5f8d5db43806892a2f2381db25f5c67e3bd660f3a8f1660"
   },
   "/books/who-wants-to-be-greek-audiobook-edition/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "e1f982b0276cda10b68866cf9c42ce9ee422dcec4614ec29025fde71a8156217"
   },
   "/books/who-wants-to-be-greek-english-narrative-edition/": {
-    "lastmod": "2026-12-20",
+    "lastmod": "2026-12-24",
     "sha256": "6115aec40209c310efe9547b0204d50281b323d79f8406087b22975a48a75c55"
   },
   "/books/who-wants-to-be-greek-greek-bilingual-edition/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "7e4e22a4c86a0a83473ec1419f1795f1dc2e76d1dc11a15fd5c3b33952c3ec9e"
   },
   "/cancelled/": {
@@ -764,7 +764,7 @@
     "sha256": "0ad3cd168975133141f262c536f4ff336c0dbcebbadca5c67169fb4889856822"
   },
   "/catalog/": {
-    "lastmod": "2026-12-23",
+    "lastmod": "2026-12-24",
     "sha256": "bfa8e23c3a434b000cd4d886876c9cdf54a7058452f311b9211d788574cd15eb"
   },
   "/channelmarks/": {
@@ -772,263 +772,263 @@
     "sha256": "644a0cbe54c221ed1f6f7b67ec15b21c042908961037ee0a63cbe58f16beca33"
   },
   "/classics/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "6930b8bb8c457e04c20e63c7d95b6e2f8e9b0b35bfa178591cca4930c4555df3"
   },
   "/classics/a-doll-s-house/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "3930201c18cea14b4e22e512b809f0de0f8f89d4cceea1e1001058c1f2e4131d"
   },
   "/classics/a-modest-proposal/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "b5bcaacb48667d8d811f58742d2210a29f16830dcc2188cf099fd74bfb14f115"
   },
   "/classics/a-study-in-scarlet/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "a01bc9af41c1d98b51793758402c1c73f3f2d1fa5bc921d044c467d7ddaf3cde"
   },
   "/classics/a-young-man-s-story/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "0b6bb39e4200a9a0ff056085b741a39776da093a8a18c481e0cb3039ad044fa0"
   },
   "/classics/anne-of-green-gables/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "f783cf66b8ad739040a4deaed9444e45e33a8bf5ecf9739e0653dc36d2a24614"
   },
   "/classics/barry-locke-half-back/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "07fe89dcc96620b08f326070a0ef28f5d4d2b409b43115bdf2dffbf16a9770b4"
   },
   "/classics/beyond-good-and-evil/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "9f2a7ce1cf9d1e91e4b318dce5559a202bc9afaaaf608a793cc779d6392dc69c"
   },
   "/classics/borrowed-feathers/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "2a6f92bf54f2428adad9f4d42b391381baca7848785171187517fd4ce3c2ecec"
   },
   "/classics/carmen/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "b7fde7a64f62b980f029832c32c251316bc614de671f40b376379d60a0b1a077"
   },
   "/classics/carmilla/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "cb12e6ed6baed12b89d57123a40ea3a9b7f7280e96d243a410b141f9e97939f9"
   },
   "/classics/changeling-and-other-stories/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "928e3b4ff1f5cb281d77c052a8b3746a0bf2a60041833910b63d9edf8569da02"
   },
   "/classics/claribel/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "19c1f315e7fe47fb16e06d3579a07266e0de88518dee26900dd753eb3b019f0c"
   },
   "/classics/cranford/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "eb24d982b7fc5a9d72ce42e334020ee9f1d2d8f31963d8b7e814d2e6307d59c1"
   },
   "/classics/democracy-false-or-true/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "1386877c19c87b0875b39f55c45a91539b0e2167bca4b2fb8d130dc4a82f6a5f"
   },
   "/classics/dracula/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "e9b2c4d3d0de3691aca5ed54c643450741525efabefd9fcc42ad588266e0270a"
   },
   "/classics/emma/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "d64f03edce99651635052c7cbc3fa91901d4c3c2c7bbb8e72130eae0158b3a2f"
   },
   "/classics/frankenstein/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "31a72ea46c9a3204a4e794b420098a120bf5b140237b10d462afb98f7c642c38"
   },
   "/classics/grateful-peter-s-new-year-s-gift/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "736a1bd9c91793554f6dba69c24ac50081bc74401a0c2de8f5f77b5a70a8a14c"
   },
   "/classics/great-expectations/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "e503bbcf077cfcdc484bad835a4fb75757b7df04e889009a61f66773dd22ef1e"
   },
   "/classics/jane-eyre/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "fa60d9b5638c62c2d778c9c9181aaa763d12c73f61f7553e7bb5376f654aa2d5"
   },
   "/classics/joan-and-co/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "8da430e3f07c529d9560d7bd0b20b1fd5a46668be5ddb58e1838038c89d96b91"
   },
   "/classics/middlemarch/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "a813b9763c8f4dcb14eec5df2c7edd6a3f349ce4abd25a5a6500db912af24e05"
   },
   "/classics/moby-dick/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "7f5bd945bb3533f99ba11563a49b617572769d441f672493106374f5dad02fe0"
   },
   "/classics/narrative-of-the-life-of-frederick-douglass/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "a904dfc947532466ee51760bdd6ec52efd222290d379576a7bcb3e2cb98f4108"
   },
   "/classics/peter-pan/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "22c678f78fbecf189eb87d37af86e33b10b4865e620e0b1689b964cbcd512093"
   },
   "/classics/pride-and-prejudice/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "6157338d7069aa433bbe3d6192bc62bc52024002e9e1a6eb3f9acb970d0e1a12"
   },
   "/classics/romeo-and-juliet/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "3898f38f5b6e9b1f5fcbc6dafff64743c2ca1ea9fa4a6b1864b41beecae9d2f6"
   },
   "/classics/second-treatise-of-government/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "8b97c893fb2aa9edc6fadb30d2ebf09f7977faebf4a1545d95c64c7795171ca4"
   },
   "/classics/sense-and-sensibility/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "c7d79e5401abd9d46c21eb2eaaab4f025cf0d36195d062be28f7cd66810f228e"
   },
   "/classics/the-adventures-of-ferdinand-count-fathom/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "ef6d386592b42803096f3fc7bfe402a8705712ab8ee90d78f17c66317fba5722"
   },
   "/classics/the-adventures-of-roderick-random/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "778c67e28502fb7c5827961c077493c77fac87d561beb30baf7e04eb3cff94ee"
   },
   "/classics/the-adventures-of-sherlock-holmes/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "ab3d84518d50a2b388ecf50a4a8ac21a9470d995e3fb4d1fde98c2166474861f"
   },
   "/classics/the-call-of-cthulhu/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "1c0178a0af225f665142e15026618c8432272f6fd282462ff766962effcf4c05"
   },
   "/classics/the-cask-of-amontillado/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "269eab9fba04c6b657041873741646c8c504560ed95a4963ccece98b631cce72"
   },
   "/classics/the-confessions-of-saint-augustine/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "635d79769b4ef63a127a5779832dcb78c820d27241f1c35c738ee4eb77fb95fc"
   },
   "/classics/the-dangerous-game/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "d1400282caca6cb9f9260d33df6bb9534571e340d88511f70a9260d3eeb8920f"
   },
   "/classics/the-expedition-of-humphry-clinker/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "0dd0e5b72445eaa136d4162a1e63c82abcfd627f1a01b33398e6208b3b19e8dc"
   },
   "/classics/the-great-gatsby/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "3f628502cb5e26d6a255eda55c4cd1094095bc6deffa526bcf0ce774faa5ed93"
   },
   "/classics/the-happiness-of-hazelbrook/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "d166d8ab4b2a9fc60f7fd4e5344eeda7c78c5188a023950bbe1fdf2455011577"
   },
   "/classics/the-hound-of-the-baskervilles/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "03e109e90e13f2eb6d34b76a47aa348019e12add001082ed69ce88836c4b9883"
   },
   "/classics/the-importance-of-being-earnest/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "7c45f75da53ef10f4f62e01468f5a6696609dc1238e316104109c15e9e59787a"
   },
   "/classics/the-innocence-of-father-brown/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "0811facb9b6cdf7322d08935256d8e98a9676b80555f88296c6abd0c1c73801d"
   },
   "/classics/the-legend-of-sleepy-hollow/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "805152fed695c179d240f414d12d28877ed6abcca516072b6b69f2bafbd87086"
   },
   "/classics/the-memoirs-of-sherlock-holmes/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "bed67a414eb6ef4c7089c864e3db9e0eabbbb69ed27e14b0479bb6188b633a16"
   },
   "/classics/the-odyssey/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "87dbc41fab86103fbd00e846fb5785612710339bd1d3d3ca5662a619e33df90d"
   },
   "/classics/the-old-lady-flies/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "ce92afa68eb3181165a9f64106c2802e32f2e55d080d624a3050e74e3e9cc534"
   },
   "/classics/the-picture-of-dorian-gray/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "73bb8d2f45ff28a024699e93b100936c373062a07e887839826a9d600509a6ba"
   },
   "/classics/the-prince/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "0931a91d35abcfbf874878fc61a712723b303b7f6b758dc9065030191723f0b6"
   },
   "/classics/the-republic/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "cf7a9f7df9c7a9cd250337c01eba8c3940c1cd397f35db0debb2ebc0afda34a6"
   },
   "/classics/the-secret-of-father-brown/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "2dabdae148ae927ff438b4b8fdac69ae0689752e8c1e596b0eff96a5178533d4"
   },
   "/classics/the-servant-s-behaviour-book/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "3b66916d863c250486a4d178d5faf2c286c8e55df4e23eea2a25601b73f4525c"
   },
   "/classics/the-strange-case-of-dr-jekyll-and-mr-hyde/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "78cea121667c0e26a2d7052fa42fadfb84e425d2114471d0f4197393d63a51ba"
   },
   "/classics/the-string-of-pearls/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "667a31c2b5c4c3e6cb8e7274d97adc3d55bb3db2a663aa6d63904b4abd039335"
   },
   "/classics/the-trouble-at-pinelands/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "92af2a9e25b2a8ec400e355c5d58787ccc9dc734155d56d5c29e378ef4ae00e3"
   },
   "/classics/the-turn-of-the-screw/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "745e139be9c9cd3a40b047af9617b4fa764d6a48634608d6abc29bdf857f63b4"
   },
   "/classics/the-wonderful-wizard-of-oz/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "f5d6b3983e49d9388c8387b5983aadd42217de80223cbb30b315d227061f6638"
   },
   "/classics/the-yellow-wallpaper/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "d3e5d986b0fec9018ef209faf4ec4e645de6d610aad39387dbfb892455719fdf"
   },
   "/classics/three-sevens/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "05e95ee6bd6b28e7c0f3e115a6378147cc393c3ad9fa57871a7682c6ade236cd"
   },
   "/classics/thus-spake-zarathustra/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "0efebea53205fc0343dc83298855437f48b98f11ada593a7e03ce7efb08296dd"
   },
   "/classics/tom-jones/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "c1cc48122b2b83024fa4869d5b9022a4b809becd651b8dba0be6d924cd899772"
   },
   "/classics/twenty-years-after/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "a593c768e7f253efe6a553f926960e04c824aa04796bd64c75eaf68ef24290e6"
   },
   "/classics/walden-and-on-the-duty-of-civil-disobedience/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "8f726f1a608a25ca5d8f07fb9d53535f27601b8ac98a8e5a5c95cd930f312b44"
   },
   "/classics/war-and-peace/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "948736a7a2e04393e42887f88ec0d5ad11da75496e6fe047fbd388f3f6498c61"
   },
   "/classics/wuthering-heights/": {
-    "lastmod": "2026-12-16",
+    "lastmod": "2026-12-24",
     "sha256": "f6b32de6baf01881ef9a7b6ce9afe9aa8dd54c9fa5bb37fecee202e9b55f8c2c"
   },
   "/conceptionzodiac/": {
@@ -1036,7 +1036,7 @@
     "sha256": "8b7794d35260b5b94b637f5f6af3bf9f12a65636b32ebabe8db178eb946473b3"
   },
   "/contact/": {
-    "lastmod": "2026-12-23",
+    "lastmod": "2026-12-24",
     "sha256": "caed55a2f648d6f78a048214c88bc04bfbf497081d8ca0e7e928d25687471e90"
   },
   "/crosscheck/": {
@@ -1052,11 +1052,11 @@
     "sha256": "dc8fdbf5ef13a074e86ec2c032b90655177dc946bdd299911ebca2fcea531292"
   },
   "/fair/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "6b3b54cd2a1d0dabece19deb0cd16bc3286be10c1739eb742b00a57070f82943"
   },
   "/fiction/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "522c456023893ffe760ce818e74079cbe102ac2c80a5f3dc12ab8bb6529f9b8d"
   },
   "/firstday/": {
@@ -1076,7 +1076,7 @@
     "sha256": "cdf29b2cd60d87ebf782783628d158f706fcb34b000aad296330054a7414396b"
   },
   "/free/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "70e8bb309295a825ad910fff37e9ae835b717b47c17f9b71bcaf66f46546fcb0"
   },
   "/gedcompletion/": {
@@ -1084,87 +1084,87 @@
     "sha256": "465da75f10b86da5c7cc3bc2fd8ccc2390831c19397215ca22fef536e3d728e9"
   },
   "/gifts/": {
-    "lastmod": "2026-12-23",
-    "sha256": "15994c78ef627cc55ab9cc9d366a213b34bf39c3dfbf8a918ad1a476b842bb8d"
+    "lastmod": "2026-12-24",
+    "sha256": "d0ff82271cb487e7af85540f72ae8be5d66a8c4b56d78271bb7134b063a265ea"
   },
   "/guides/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "ba200a58ccb02242928698d6d1b0b507a1c7c65d8a1c1739a1ef87aad3d028c9"
   },
   "/guides/a-honeymoon-in-space/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "939c32815b515def6979a72c0bf574f5aa9104690d800a2e0c37c2af0759df87"
   },
   "/guides/carcosa/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "9e1a054a1149dbe1b00088e95df57a37f1cb01200f5f56ed0278dc6905d4dabb"
   },
   "/guides/dancers-in-the-dark/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "8a5cc5d8ac9044df3d0cf660d3773bc8ca93a39c44321e46ea1725f09602c01b"
   },
   "/guides/father-brown/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "aa38578528ee9f1470f9711db2e03059ea71776d457888911c73f92715df4377"
   },
   "/guides/ghost-stories-of-an-antiquary/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "94fc9b62a6d954b4ab5f884c823c0e1bde0d402593b3438dfdd75ff3db745063"
   },
   "/guides/sweeney-todd-volume-two/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "9f1ab9bf4214ded158851857225896a087b529aba7da1198f7b91e384332515b"
   },
   "/guides/the-blue-castle/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "2ff6b39eede2a8d31ccbc89e68700539fcea52f880d3aab5dfab877e63ea889a"
   },
   "/guides/the-enchanted-april/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "efa7fff19c0e22ac104206dc51206bbca66fe599c3551d6e8ca7985b6dba5d7e"
   },
   "/guides/the-extraordinary-adventures-of-arsene-lupin/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "d6b6212d2fd6f5f5b3246732c1f1778bab3b8f593a55dc07b13b48fede74fe32"
   },
   "/guides/the-golem/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "49ee2090b77f393f29fd898e05507c70807d2b50458c83ef0d837d960d081cb1"
   },
   "/guides/the-great-god-pan/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "30074617e1749aaa9de039deab2ee5f550367963f1e8aa815095c70b8ae31a2a"
   },
   "/guides/the-green-mummy/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "aee3040eb6c7dd6de940ee765aed683a6464f0e769194096bc48b088ba4bb55b"
   },
   "/guides/the-king-in-yellow/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "826126e29db8a87b6810eb9cf092acee8e065ed6b7bded656f6e1dc14b429a93"
   },
   "/guides/the-man-who-was-thursday/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "60ec974b400c0fa9b835cda0c222525a947aeb48a082fa84027b0eab24f85033"
   },
   "/guides/the-monk/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "bf93930a191fe2c8132b2964638eb579843dc9a6d160bd5def2c35ee088ffc9d"
   },
   "/guides/the-murder-of-roger-ackroyd/": {
-    "lastmod": "2026-12-07",
+    "lastmod": "2026-12-11",
     "sha256": "8f985c8bceef672a0901a11ff9ac419d5a62467a40a8c42a99a084f7dfb3e29c"
   },
   "/guides/the-mysteries-of-udolpho/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "c38cebb2cf9dccdea2de21b5311f747b188fa143f898d6e247e313c868b6fcdc"
   },
   "/guides/the-secret-of-chimneys/": {
-    "lastmod": "2026-12-07",
+    "lastmod": "2026-12-11",
     "sha256": "11930def09556575ededf6b6fb7af45290366a4cf43fa4a5286da9621180824b"
   },
   "/guides/the-willows/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "4534100be2eef8fc6cc0ae164758677aa22583c6fe9f169dda2bf0bddcaa5079"
   },
   "/handoff/": {
@@ -1180,11 +1180,11 @@
     "sha256": "17233043df7792d493338cae6a1468e99c4801e5971aa393584aaa8230d4ad91"
   },
   "/immersive/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "49180dd8bf817da704412a2454610ee4c9675ece42a9c924c20dfb1c79067c4c"
   },
   "/labs/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "e4e1964a0f4d5cd2bdb26fee9839c95d41745d27ffffb8adf37e520b8f4c9d5e"
   },
   "/licensing/gedcompletion/": {
@@ -1204,7 +1204,7 @@
     "sha256": "d0fe069739b60ad2e7673e2f7dc99adc5ac3d768e30cd276cda06721dae08e84"
   },
   "/money/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "076ea52112127465ab19eed3e3a311919a6e4a8fb0dda1eec5fc4bbde68a80d5"
   },
   "/nightwatch/": {
@@ -1212,231 +1212,231 @@
     "sha256": "130dffd2f18e9f11d0252475a86389976cf9cb784bcfaf48aa3b3a6a18be9eb4"
   },
   "/officials/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "33fe24e0bf956df6ec675267008099fd80c0b8a4d8cf7638bfd268f20a4ee932"
   },
   "/officials/alabama/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "504743459cc478a5953fc1cccea918e7016eace7fa28838a259940b5252c63db"
   },
   "/officials/alaska/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "898bd38a5c462f8d91f1d62c8c589b48ff1b8db58fd48a7ab051f271511353e2"
   },
   "/officials/american-samoa/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "b2037fa09325f1dd8ab24b2d7b5685c231ac5e7947eaff5b975c37efe4184809"
   },
   "/officials/arizona/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "c6bc7c5113f5a01761c3f60bc6df99180bef29fad3ce9c4b0325f6d55a01f7a5"
   },
   "/officials/arkansas/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "902db95c2ed3805f4900ffd6aa3dfc8825034ae841a9b46ed3f0f7d63294c7f1"
   },
   "/officials/california/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "9dfa7b8679c3faa70ca8d638cc123aeb241dbdafd44e933271aaead9ff4f2a72"
   },
   "/officials/colorado/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "343cb6ccfed1e3b3a4290a8149b26af9e14d944c4d9369bb4d43ad8a49923eb2"
   },
   "/officials/connecticut/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "264d7d7224819099bc2a84d65ecbf4e21f146ad73895e5e8dd4e8fed5a2be6b1"
   },
   "/officials/delaware/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "2cf2a9d03f5d1b109d3390a6b34e72dd128cfe387a83ff836d462815562c3609"
   },
   "/officials/district-of-columbia/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "2f86e3e67c085697512544f10515030c52490556a8236955f87182b65b2b8027"
   },
   "/officials/florida/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "d8f0c11eff32d58cbb82f36ec73d75bbeff0699ac20cd4856fae6825d3519675"
   },
   "/officials/georgia/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "a77e70ee7424e020c695b5659d832ed3bbbaae3b483348e78d140b46244690ae"
   },
   "/officials/guam/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "4fc5f2b6abb4108b8445aba387856cc4124c0dfdd64c0b4d57c3bfbe5c106f17"
   },
   "/officials/hawaii/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "867beab26e3223e56dffc58807c4636186a7398c8a91ca347d86d2b30da0d7b7"
   },
   "/officials/idaho/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "a35c903aeb5d133ae776886cb3dd9c00dd76f7993f1ab27702bb82b5ecda93fc"
   },
   "/officials/illinois/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "88a1bfc3994d038292f5ad21a1ab50d88eee435847e2b38c65732bf81ff9770c"
   },
   "/officials/indiana/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "4cb32ef162bf3fc8b05faf18be08ea8d338233cb991754c852e7743f9dd36b6e"
   },
   "/officials/iowa/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "93e9c41cb88ad27d4eb01b0248e24aff4a4d0f72f5c11221026af5c5c07f73a4"
   },
   "/officials/kansas/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "c01702aa8dfe0c6c2d18c6dc88e53e042fbbf6898fe7f1bcc62fd5e6aa433051"
   },
   "/officials/kentucky/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "f381741e6aab6c422afaa9bebe93d25877c8f8f85607659abf43a0ea84d4ed48"
   },
   "/officials/louisiana/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "53bf4fc450b93efe54ea47c3fa67ecb1d6869231ee241b7f2f81fc10c693e33d"
   },
   "/officials/maine/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "04c60de7f0a4c31062cdd65d7db48be8b40c901b500c0c047e03d2f4b64decaa"
   },
   "/officials/maryland/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "882db0f38cd73d0c1fb3a06c7a5a255055eaa5315901e8ee3848f427a3344f6e"
   },
   "/officials/massachusetts/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "5aa9349a7708f0725bad70a96bc6024c44a5bf6be771a9f0fbed5734e77b55cd"
   },
   "/officials/michigan/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "703dc0ea6e8083fcddbfe613a111660933afe9a4a05404c7e849dc61d2afa354"
   },
   "/officials/minnesota/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "7a150d944de7bb9cd93cd680cc250220a907d9f2bd16803fb2f51d7db7504c98"
   },
   "/officials/mississippi/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "0d2a5d14c04ed15d0ab855acf191cb4264f3bd5b8b55748505d8d2272f1bae1e"
   },
   "/officials/missouri/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "eed350cac9a532eb7d403753056d52af349a8563e95eac7e9f1a5fdef49373e7"
   },
   "/officials/montana/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "0d95f44df52662cbeb6d014ad64520a7ef7a174dd399f4fc50d67eb7ac38bfe3"
   },
   "/officials/nebraska/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "2d8b0d9a8aebb20a380f313d2b3814a5ea864cf7d3bb499c1ed2b2e93cd9a11d"
   },
   "/officials/nevada/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "c5971ea1a64f5c2b40538a0bab34d0eafd3b303e3b21d7ba55804fe02ba87058"
   },
   "/officials/new-hampshire/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "cd344461ae6f532ecf66f1be4ac0da309461235452eff6cc48d9fd8734a0aa03"
   },
   "/officials/new-jersey/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "2564aa3fea9111f68ae78692f96b4c3a178ac1df5f10f2fb59371823a97cd6f7"
   },
   "/officials/new-mexico/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "76b7bfb34fa4ed9ab360de5d65a52c7c8890896b9513ee458a92643980bb4130"
   },
   "/officials/new-york/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "db8e2a859b6c8cfdc098d37e0c0872b888252b62a231b8fb1f3b728a87260e34"
   },
   "/officials/north-carolina/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "588eb2328410c28633a14941b8c2ffce54f0942b1cfdf0dbd889a03f072e1f51"
   },
   "/officials/north-dakota/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "a39ec3feb51f18ea208fdc9976b6c504083431f546faf0502476815dfe1effaf"
   },
   "/officials/northern-mariana-islands/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "0d2a1eaffa0d1ee1593f2d70dc6889b7dcf1f7c34c50fdb019b70dbe242c38ec"
   },
   "/officials/ohio/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "6c0744370184f1a2b8e380124162c56f1f16bd1d9f770f590898f63a53758a3d"
   },
   "/officials/oklahoma/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "2aca3ab5df630a5b321abf5c432ddf2ac52a349ec0d0a307a4b6b00545520ef1"
   },
   "/officials/oregon/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "d4314f753751fad5de8f85f85a26a8289490ac189307c71e60ea0e40ab849086"
   },
   "/officials/pennsylvania/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "502532fe0f3ca35e55b403b45ebe1fa518e8dc5770b9bce8804c1238a152ab4d"
   },
   "/officials/puerto-rico/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "dcfea50467818a4d9a8c73c58f13b6ff7f21c7c74d4f91097bd383d32f478801"
   },
   "/officials/rhode-island/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "b838b5c1af076c09694b2450e2adfe05564213ead8d1c53be238fe60112ef6ad"
   },
   "/officials/south-carolina/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "a712be966fdb0a2bd9351573313893cc77e24d4f145aaef911b583083d9a7052"
   },
   "/officials/south-dakota/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "211f289a9e3218e9fdbb56ba3273c043008c3f06f570a10f5a31969e5bbab21a"
   },
   "/officials/tennessee/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "61b3e3ef90dd548713843072a0809b4533c120c09a062e5e3f3319509de15ef5"
   },
   "/officials/texas/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "d86fad94845dbf5aabc58a5a23caff3d16576e6838bce990a0f224caf0cf63e1"
   },
   "/officials/u-s-virgin-islands/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "3cecc72ae50ef7d55c79b7fe73d8d78a1b8fe112e859e4d81b8078859c60bae0"
   },
   "/officials/utah/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "faea04fb47c39fddd80250a6a80889f8df06871eb44d61635f94344f96949da9"
   },
   "/officials/vermont/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "2edc9da127ab534e6b45328ba8ed221e3bc305e69bb7a8a9000d9a22fb36610d"
   },
   "/officials/virginia/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "869f521171dcefe9f25483304861cde4afa330240d13ce656ef36ee123f13510"
   },
   "/officials/washington/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "61c7d7e0566a9ec99413de18fff15c1ee6e61b4c612022ed47027d9148e0283e"
   },
   "/officials/west-virginia/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "a4b63cd8ec45d46a0eeadcb2259efc51b665b37d622579b8d0ea8e171a8c3179"
   },
   "/officials/wisconsin/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "3d92b945cbbc6908d088e74fd4d8b628a0a3c83adbfcdd947a4836dca3d24953"
   },
   "/officials/wyoming/": {
-    "lastmod": "2026-12-22",
+    "lastmod": "2026-12-24",
     "sha256": "0552ae2e6dd13e21945ec40387470a578232c5c00044d176ab7f0801517567ae"
   },
   "/pantry/": {
@@ -1452,7 +1452,7 @@
     "sha256": "524609b9430861d024c9fdf3589402b258c157cad7474ba1b785342b1bdf7ae4"
   },
   "/pick/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "25b485f9dba15fcb1ce9c6d2f78bc22d3fbb94a04e225aa0f1c36b6bd6efd328"
   },
   "/pillproof/": {
@@ -1464,7 +1464,7 @@
     "sha256": "a1160cdcccc0126a4e7113ad654f98b3def1bf6231cb95cd0f650ad161efc9da"
   },
   "/podcast/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "f99942348fcf4466d632a572a6a4f146e5427429c0a01fd07581e30597092970"
   },
   "/potluck/": {
@@ -1472,19 +1472,19 @@
     "sha256": "d9e7fcfd2ddcc2076387b3cf23f541433dcc8ba03882474739a8202fd84615cc"
   },
   "/privacy/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "81df40565e9c9beaf58211108d42061b004be0610e283744de364278b4eb06c6"
   },
   "/progress/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "f34407f8b7bad896110029918e0f4ae6db3f634f5f53ba43c61e6262dd81af66"
   },
   "/publish/": {
-    "lastmod": "2026-12-23",
+    "lastmod": "2026-12-24",
     "sha256": "00669f89aaf5b6495e5cd617eef55aab3cb20046e532ed326adf8c6dbdc9100e"
   },
   "/publish/cover-tool/": {
-    "lastmod": "2026-12-13",
+    "lastmod": "2026-12-24",
     "sha256": "46c4d7de187c25fa90ab52e29c5ead0ca32ddc4bbfb6b9cd94f22f4e4d487583"
   },
   "/quiet/": {
@@ -1492,23 +1492,23 @@
     "sha256": "2657452a69aa8f48ad0e488152e147b406a892f11494cd55356efe7658d94d85"
   },
   "/reviews/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "5c66a6165439c560da44287a0302d0b58b2da811b6620820d9ad494e31c830a5"
   },
   "/reviews/the-murder-of-roger-ackroyd/": {
-    "lastmod": "2026-12-09",
+    "lastmod": "2026-12-11",
     "sha256": "e23b3befe612b9f1e523d5c36a789f7e52af1cc60cd5e8b2d893de109c42f6ff"
   },
   "/reviews/the-secret-of-chimneys/": {
-    "lastmod": "2026-12-09",
+    "lastmod": "2026-12-11",
     "sha256": "fab7528bb154d674918e69b91a6cb2261d3106804a568f6b7926d8e5ba202ed0"
   },
   "/series/the-marjorie-corey-files/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "0d78d39600956e240d76e060588c2d5ebcbaf3c106e1232b03f103b7c348ab86"
   },
   "/shop/": {
-    "lastmod": "2026-12-23",
+    "lastmod": "2026-12-24",
     "sha256": "5e24090c369c8e8424d9301e2530f18e822d7f5c4a84bcc53ec8d2c5aba8952a"
   },
   "/soleledger/": {
@@ -1520,27 +1520,27 @@
     "sha256": "4fc410e95099078643173d52ff26bcb5dacc7d664ad4627517bf85b3f9172f4a"
   },
   "/sprout/": {
-    "lastmod": "2026-12-23",
+    "lastmod": "2026-12-24",
     "sha256": "43ba9e5d22a35db156527be779f48e7c71e6edb5130494b26c12ca6e138fe63c"
   },
   "/sprout/1/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "34331a51de501b3726a17a77bec87f8b5a26bf0d3912ccab2ad3fc088ccb8f52"
   },
   "/sprout/2/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "fb5377e218df3f828c1c9a3c0d6c89440cae44a9e5bef397686fe71f10efeed4"
   },
   "/sprout/3/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "de53af11b9d90f2f2a8daf1da9b26f4aecb1e5625f6bdc73ed91986edae83b52"
   },
   "/sprout/4/": {
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-24",
     "sha256": "e960b19d5ba68635c0f23db3d10e220c51a8a81169b7aa096ae3a7311b21c929"
   },
   "/sprout/5/": {
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-24",
     "sha256": "7e14c622aa4e1c783b83904347024917372258ec2a1cfbc68601c09642f6ca9e"
   },
   "/stuck/": {
@@ -1548,11 +1548,11 @@
     "sha256": "d5aa0a70f1f457537bcd98dcefbd475635d809c97b10e20669c86010823df276"
   },
   "/support/": {
-    "lastmod": "2026-12-23",
+    "lastmod": "2026-12-24",
     "sha256": "50de08b4ab64ab25e88e71ec03b32f749422e4c49931844c233401c7132e21af"
   },
   "/terms/": {
-    "lastmod": "2026-12-14",
+    "lastmod": "2026-12-24",
     "sha256": "fdc7acf0e1c65ad312cbc90602d4f43ddc81803eed91e8abc60b112812961a2a"
   },
   "/thebinder/": {
@@ -1580,23 +1580,23 @@
     "sha256": "5b77cd67e3c15fc071767e91a73f5c0f2d0581d2f63b1a72e046d3144c02a413"
   },
   "/weird-fiction/": {
-    "lastmod": "2026-12-23",
+    "lastmod": "2026-12-24",
     "sha256": "a0e8a3ee6cfe5158ca70b30cc706303795fd5c74328ffafef86838e89df3cd11"
   },
   "/weird-fiction/the-king-in-yellow/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "0faedcad46881ac92e32d6ec9f34a0eede5412ced4ceea6be52f51db3636d781"
   },
   "/weird-fiction/the-king-in-yellow/carcosa/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "b39abd0a03de8ee65086b31bdcc4f7f3f86a79a216d9a7aeeea5c891aa11c73e"
   },
   "/weird-fiction/the-king-in-yellow/reading-order/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "ed8347b3b3afa0ef75ed00c3ed5bc5037ba1a045e744bc199b6052a3c3e6765e"
   },
   "/weird-fiction/the-king-in-yellow/the-yellow-sign/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "5bc6a3e9f622e3e90300b34f6f0a09ab32b3a88886d833d33ef64181bd471d80"
   },
   "/whoserves/": {
@@ -1604,7 +1604,7 @@
     "sha256": "0e43cd2195a67315de8945591f9964519491e76798b289e91c936837dc0c11d9"
   },
   "/young-readers/": {
-    "lastmod": "2026-12-11",
+    "lastmod": "2026-12-24",
     "sha256": "9dd80bd46a3c7940e046c928283a22da7b6438b736b4d001596c7f790c5ea8ef"
   }
 }

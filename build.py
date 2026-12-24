@@ -79,7 +79,7 @@ def _lbl(asin):
     return _books.buy_label(_books.print_edition(asin)[0])
 
 
-def book_card(b, kind, anchor=True):
+def book_card(b, kind, anchor=True, gifts=False):
     asin = b["a"]
     page = BOOK_URL[asin]
     bits = []
@@ -136,13 +136,29 @@ def book_card(b, kind, anchor=True):
     fmt, buy_asin, _ = _books.print_edition(asin)
     url = AMZ.format(buy_asin)
     label = _books.buy_label(fmt)
+    # Christmas lead editions on /gifts/: a tagged Kindle purchase link beside
+    # the hardcover, for a reader who wants the book tonight. ASINs come from
+    # formats.json, the same source as the Kindle row on each book page.
+    kindle = ""
+    review_asin = asin
+    if gifts and asin in H.CHRISTMAS_KINDLE:
+        k_asin = _books.kindle_asin(asin)
+        if not k_asin:
+            raise SystemExit(f"gift guide: {asin} has no Kindle ASIN in formats.json")
+        kindle = (f'<a class="buy" href="{AMZ.format(k_asin)}" target="_blank" rel="noopener" '
+                  f'aria-label="Read {e(b["t"])} now on Kindle, on Amazon">Read now on Kindle</a>')
+        # Catalog ASIN is the paperback for The Willows and the Kindle for the
+        # two James titles. Review the Kindle edition on this shelf so a reader
+        # who bought it tonight lands on the listing they actually have.
+        review_asin = k_asin
     bits.append(f'<p class="actions">'
                 f'<a class="buy" href="{url}" target="_blank" rel="noopener" '
                 f'aria-label="{e(label)}, {e(b["t"])}, on Amazon">{e(label)}</a>'
-                f'<a class="rev" href="{REVIEW.format(asin)}" target="_blank" rel="noopener" '
+                f'{kindle}'
+                f'<a class="rev" href="{REVIEW.format(review_asin)}" target="_blank" rel="noopener" '
                 f'aria-label="Leave a review of {e(b["t"])} on Amazon">Leave a review</a></p>')
     # Ebook direct and the Cast audiobook, under the hardcover (author 2026-11-20).
-    bits.append(_books.other_formats_html(asin, b["t"], BOOK_URL[asin]))
+    bits.append(_books.other_formats_html(asin, b["t"], BOOK_URL[asin], gifts=gifts))
     bits.append('</div></article>')
     return "".join(bits)
 
@@ -1522,8 +1538,9 @@ def write_catalog():
 
 def write_gifts():
     """/gifts/: the gift guide (home_data.GIFTS). One shelf per kind of reader,
-    every card from book_card(), so each gift has its print price and its Buy on
-    Amazon button. It stays up between seasons; a gift season may give it its own
+    every card from book_card(..., gifts=True), so each gift has its Buy on
+    Amazon button, and the Christmas lead editions also have a Kindle link.
+    It stays up between seasons; a gift season may give it its own
     title, heading, intro and shelves (home_data.SEASONS `gifts`)."""
     G = (H.SEASON or {}).get("gifts") or {}
     title, h1, intro = (G.get("title", H.GIFTS_TITLE), G.get("h1", H.GIFTS_H1),
@@ -1550,7 +1567,7 @@ def write_gifts():
             if name:
                 card["t"] = name
                 card.pop("omnibus", None)
-            out.append(book_card(card, "group", anchor=False))
+            out.append(book_card(card, "group", anchor=False, gifts=True))
         out += ['</div>']
         if read:
             out.append(f'<p class="see-all"><a href="{e(read[1])}">{e(read[0])}</a></p>')
