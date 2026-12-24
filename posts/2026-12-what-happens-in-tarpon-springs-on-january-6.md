@@ -28,8 +28,8 @@ At the bayou the Archbishop of America blesses the waters. The Gospel of the day
 Then a white dove is released, a sign of the descent of the Holy Spirit.
 
 After the dove comes the cross. The Archbishop casts it into the bayou, a white wooden cross
-by press accounts, and the young men dive. They are young Orthodox Christian men aged 16 to
-18. The one diver who retrieves the cross is considered blessed for the entire year.
+by press accounts, and the young men dive. They are young Orthodox Christian men ages
+16 to 18. The one diver who retrieves the cross is considered blessed for the entire year.
 
 Thousands come to watch. When the dive is over, the day turns to the Glendi, the celebration
 that follows: food, music and dancing.
