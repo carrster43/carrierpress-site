@@ -780,7 +780,7 @@ def _page(D, S, b, sec, slug, siblings):
     </a>
     <nav class="nav" aria-label="Main">
 {nav.block().lstrip(chr(10))}
-      <a class="nav-cta" href="/#free">Free Sample</a>
+      <a class="nav-cta" href="/free/">Free Sample</a>
     </nav>
   </div>
 </header>
@@ -952,7 +952,7 @@ def _series_page(D, S, sec, slug):
     </a>
     <nav class="nav" aria-label="Main">
 {nav.block().lstrip(chr(10))}
-      <a class="nav-cta" href="/#free">Free Sample</a>
+      <a class="nav-cta" href="/free/">Free Sample</a>
     </nav>
   </div>
 </header>

@@ -422,7 +422,7 @@ def _page(S, t, siblings, total):
     </a>
     <nav class="nav" aria-label="Main">
 {nav.block().lstrip(chr(10))}
-      <a class="nav-cta" href="/#free">Free Sample</a>
+      <a class="nav-cta" href="/free/">Free Sample</a>
     </nav>
   </div>
 </header>

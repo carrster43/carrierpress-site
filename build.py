@@ -1290,7 +1290,7 @@ HTML = f"""<!doctype html>
       <a href="/classics/">Classics</a>{journal_nav}
       <a href="#about">About</a>
       <a href="/labs/">Labs</a>
-      <a class="nav-cta" href="#free">Free Sample</a>
+      <a class="nav-cta" href="/free/">Free Sample</a>
     </nav>
   </div>
 </header>
@@ -1365,7 +1365,7 @@ HTML = f"""<!doctype html>
       <div>
         <h4>Read</h4>
         <ul>
-          <li><a href="#free">Free sample</a></li>
+          <li><a href="/free/">Free sample</a></li>
           <li><a href="/catalog/">Every book</a></li>
           <li><a href="/gifts/">Gift guide</a></li>
           <li><a href="{e(S['amazon_author'])}" target="_blank" rel="noopener">All books on Amazon</a></li>
