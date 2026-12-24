@@ -53,7 +53,7 @@ def _head(S, title, desc, canon, og_type="article", ld=None):
       <a href="/fiction/">Fiction</a>
       <a href="/classics/">Classics</a>
       <a href="/blog/">Journal</a>
-      <a class="nav-cta" href="/#free">Free Sample</a>
+      <a class="nav-cta" href="/free/">Free Sample</a>
     </nav>
   </div>
 </header>
