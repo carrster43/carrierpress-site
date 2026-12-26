@@ -1,7 +1,7 @@
 {
   "/": {
-    "lastmod": "2026-12-24",
-    "sha256": "4bccf5c25d04ada46e583c917d3178213bbabcc79882e79302562c4d289ca477"
+    "lastmod": "2026-12-26",
+    "sha256": "5658b56d8e581a37923b3e9151482d540eb9f10835362b73209ac8bd2b202cb5"
   },
   "/apps/": {
     "lastmod": "2026-12-24",
@@ -1084,8 +1084,8 @@
     "sha256": "465da75f10b86da5c7cc3bc2fd8ccc2390831c19397215ca22fef536e3d728e9"
   },
   "/gifts/": {
-    "lastmod": "2026-12-24",
-    "sha256": "d0ff82271cb487e7af85540f72ae8be5d66a8c4b56d78271bb7134b063a265ea"
+    "lastmod": "2026-12-26",
+    "sha256": "a6cba33fe461dd10d48a251b0992ca7b9d7f18902f8348b5a748dc28195e4872"
   },
   "/guides/": {
     "lastmod": "2026-12-24",
@@ -1520,8 +1520,8 @@
     "sha256": "4fc410e95099078643173d52ff26bcb5dacc7d664ad4627517bf85b3f9172f4a"
   },
   "/sprout/": {
-    "lastmod": "2026-12-24",
-    "sha256": "43ba9e5d22a35db156527be779f48e7c71e6edb5130494b26c12ca6e138fe63c"
+    "lastmod": "2026-12-26",
+    "sha256": "cc649f825007fffc71f3bb5004621967997697ddc37093649b9c8812bb9b88e7"
   },
   "/sprout/1/": {
     "lastmod": "2026-12-24",
@@ -1540,8 +1540,12 @@
     "sha256": "e960b19d5ba68635c0f23db3d10e220c51a8a81169b7aa096ae3a7311b21c929"
   },
   "/sprout/5/": {
-    "lastmod": "2026-12-24",
-    "sha256": "7e14c622aa4e1c783b83904347024917372258ec2a1cfbc68601c09642f6ca9e"
+    "lastmod": "2026-12-26",
+    "sha256": "125b8bf945182779967d80801c26192fd427d5a95119dba545cc619ad85cf6cf"
+  },
+  "/sprout/6/": {
+    "lastmod": "2026-12-26",
+    "sha256": "13f1ae77dbaada37076b271d6b98a0582d054e8e6b7b861de695f07be9d34447"
   },
   "/stuck/": {
     "lastmod": "2026-12-10",
