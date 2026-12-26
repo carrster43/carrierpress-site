@@ -3,7 +3,7 @@ title: The Mysteries of Udolpho, the long book for the quiet week
 date: 2026-12-26
 slug: the-mysteries-of-udolpho-for-the-quiet-week
 summary: Ann Radcliffe's The Mysteries of Udolpho, the Gothic novel Austen's Catherine Morland could not put down, and why the week after Christmas suits it.
-draft: true
+draft: false
 ---
 
 Boxing Day belongs to [Father Brown](/blog/the-flying-stars-a-christmas-crime.html). The days
