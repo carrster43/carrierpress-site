@@ -1,6 +1,62 @@
 {
  "episodes": [
   {
+   "slug": "the-king-in-yellow",
+   "asin": "B0H7W7VY7S",
+   "book": "The King in Yellow",
+   "runtime": "21:29",
+   "title": "The Mind Virus Behind True Detective"
+  },
+  {
+   "slug": "carcosa",
+   "asin": "B0HGG934BB",
+   "book": "Carcosa",
+   "runtime": "22:47",
+   "title": "How Hastur Became Cosmic Horror"
+  },
+  {
+   "slug": "lovecraft-volume-one",
+   "asin": "B0HQ55DVX2",
+   "book": "The Call of Cthulhu and Other Mythos Tales",
+   "runtime": "21:44",
+   "title": "How Lovecraft Built Cosmic Horror"
+  },
+  {
+   "slug": "dr-mabuse-the-gambler",
+   "asin": "B0H7LYK2QQ",
+   "book": "Dr. Mabuse the Gambler",
+   "runtime": "22:06",
+   "title": "The Uncensored Return of Dr. Mabuse"
+  },
+  {
+   "slug": "one-minute-past-noon",
+   "asin": "B0HHJSF9SP",
+   "book": "One Minute Past Noon",
+   "runtime": "19:02",
+   "title": "The 1920 Bombing Wall Street Erased"
+  },
+  {
+   "slug": "mrs-kehoe",
+   "asin": "B0HMK4LL3B",
+   "book": "Mrs. Kehoe",
+   "runtime": "18:52",
+   "title": "The Seven Words of Nellie Kehoe"
+  },
+  {
+   "slug": "the-starlight-secret-society",
+   "asin": "B0H483NLCV",
+   "book": "The Starlight Secret Society",
+   "runtime": "21:27",
+   "title": "Puzzle Design in The Starlight Secret Society"
+  },
+  {
+   "slug": "the-blue-castle",
+   "asin": "B0H7QFWVXG",
+   "book": "The Blue Castle",
+   "runtime": "20:36",
+   "title": "L.M. Montgomery's Hidden Masterpiece The Blue Castle"
+  },
+  {
    "slug": "twelve-minutes-on-river-road",
    "asin": "B0HHJK9GMT",
    "book": "Twelve Minutes on River Road",

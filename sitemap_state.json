@@ -413,7 +413,7 @@
   },
   "/books/carcosa/": {
     "lastmod": "2026-12-24",
-    "sha256": "785d1c5dbb517c3cc0787515c4f217e1dfb59ed0c760f3efe8917022d8d1a957"
+    "sha256": "018b2a39ed223df4626dab2c32009e9affc0838225d562b131054af7d855f664"
   },
   "/books/concrete-mirrors/": {
     "lastmod": "2026-12-24",
@@ -429,7 +429,7 @@
   },
   "/books/dr-mabuse-the-gambler/": {
     "lastmod": "2026-12-24",
-    "sha256": "d59a8b854570895bc0f692b87b92393f306aa983c642ec95dcbd1f236e44a709"
+    "sha256": "ad91d0af8941c0bfd817194c9ff8b32095c1b89dc37e3686a8d4fafcb691483d"
   },
   "/books/father-brown/": {
     "lastmod": "2026-12-24",
@@ -449,11 +449,11 @@
   },
   "/books/mrs-kehoe/": {
     "lastmod": "2026-12-24",
-    "sha256": "a233f129c79514b904061e489d9adad388c82a0aea94d525168a03694446ad33"
+    "sha256": "81e71c7f5cb06da3f4aa549598dfb1c4c93f563fc0ac567198075904f17c5781"
   },
   "/books/one-minute-past-noon/": {
     "lastmod": "2026-12-24",
-    "sha256": "364fd6d9b47f8419a0b978f18ee646acd088e78dde04a251ad77344f86cc8de0"
+    "sha256": "4535c0557c6d5f0e21211895d4b1f46c9394bc106293566a7d8b9805fa5a6d41"
   },
   "/books/passive-income-blueprint/": {
     "lastmod": "2026-12-24",
@@ -517,7 +517,7 @@
   },
   "/books/the-blue-castle/": {
     "lastmod": "2026-12-24",
-    "sha256": "b1c83ec4b729e931276ade5ed23b338ad57b05aec5c969c8161d6ef35f8614ed"
+    "sha256": "592d35b8492f01276fcc4f39141a6ae7031b2e80b9dcd68b88f0e8a397f49e00"
   },
   "/books/the-broken-save/": {
     "lastmod": "2026-12-24",
@@ -525,7 +525,7 @@
   },
   "/books/the-call-of-cthulhu-and-other-mythos-tales/": {
     "lastmod": "2026-12-24",
-    "sha256": "018bb1e4718a71f1dc3d9b38e10cf61ad5630284fb12481944404b0b4e3d99f1"
+    "sha256": "8811193ed6715bb59f2f23d781aa2b257b35f537ce1b321d3c14fff43fb8a486"
   },
   "/books/the-defects-that-pass-review/": {
     "lastmod": "2026-12-24",
@@ -585,7 +585,7 @@
   },
   "/books/the-king-in-yellow/": {
     "lastmod": "2026-12-24",
-    "sha256": "9e66b6e3e2a7323a6d6c97f2ed9a1383e4bdbcab14ea0ee9747f67d1d7f70d1e"
+    "sha256": "7ef7fd421905510bae49fc9892006c6bb1055cd3ad0b8ee5152cf5e31b37c057"
   },
   "/books/the-last-adviser/": {
     "lastmod": "2026-12-24",
@@ -713,7 +713,7 @@
   },
   "/books/the-starlight-secret-society/": {
     "lastmod": "2026-12-24",
-    "sha256": "5d842ba5ac12afb4b671bdb753b52abc646ed78a0ed33748d2896c53efab647a"
+    "sha256": "9dca597e33c15b371621b74d0ac5002fa3f11eac37063a9e140d12df2e4d0f02"
   },
   "/books/the-startup-club/": {
     "lastmod": "2026-12-24",
@@ -1465,7 +1465,7 @@
   },
   "/podcast/": {
     "lastmod": "2026-12-24",
-    "sha256": "f99942348fcf4466d632a572a6a4f146e5427429c0a01fd07581e30597092970"
+    "sha256": "d53e14e59a2e56993f4d9dc90f87c8d1762de3f87095c4e945a00d5b1604bcc3"
   },
   "/potluck/": {
     "lastmod": "2026-12-10",

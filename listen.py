@@ -44,26 +44,9 @@ AMZ = commerce.AMZ_URL   # tag lives in commerce.AMZ_TAG; empty until approved
 # asin, audio file stem under /podcast/audio/, episode title, runtime, book title.
 # `amazon` is set only for a book with no /books/ page yet, so the episode can
 # still link somewhere real. Runtimes are afinfo's, rounded down to the second.
-EPISODES = [
-    dict(asin="B0H7W7VY7S", file="the-king-in-yellow", book="The King in Yellow",
-         title="The Mind Virus Behind True Detective", runtime="21:29"),
-    dict(asin="B0HGG934BB", file="carcosa", book="Carcosa",
-         title="How Hastur Became Cosmic Horror", runtime="22:47"),
-    dict(asin="B0HQ55DVX2", file="lovecraft-volume-one",
-         book="The Call of Cthulhu and Other Mythos Tales",
-         title="How Lovecraft Built Cosmic Horror", runtime="21:44"),
-    dict(asin="B0H7LYK2QQ", file="dr-mabuse-the-gambler", book="Dr. Mabuse the Gambler",
-         title="The Uncensored Return of Dr. Mabuse", runtime="22:06"),
-    dict(asin="B0HHJSF9SP", file="one-minute-past-noon", book="One Minute Past Noon",
-         title="The 1920 Bombing Wall Street Erased", runtime="19:02"),
-    dict(asin="B0HMK4LL3B", file="mrs-kehoe", book="Mrs. Kehoe",
-         title="The Seven Words of Nellie Kehoe", runtime="18:52"),
-    dict(asin="B0H483NLCV", file="the-starlight-secret-society",
-         book="The Starlight Secret Society",
-         title="Puzzle Design in The Starlight Secret Society", runtime="21:27"),
-    dict(asin="B0H7QFWVXG", file="the-blue-castle", book="The Blue Castle",
-         title="L.M. Montgomery's Hidden Masterpiece The Blue Castle", runtime="20:36"),
-]
+# Empty since 2026-12-26: the eight that were free until November 30 are members'
+# episodes now (author, 2026-12-26), first in podcast_members.json.
+EPISODES = []
 
 # Episodes made or being made, not yet published here.
 SOON = []
@@ -92,7 +75,7 @@ def _free_offer():
 
 # Members' episodes (author 2026-11-06): Books and All Access tiers of Carrier
 # Press Access. The audio lives in the gate's bundles, never in this public repo;
-# make_member_episodes.py writes this file. The 8 EPISODES above stay free.
+# make_member_episodes.py writes this file. No episode is free.
 _MEMBERS = pathlib.Path("podcast_members.json")
 MEMBERS = json.loads(_MEMBERS.read_text()) if _MEMBERS.exists() else {"episodes": [], "coming": []}
 SPOILER_NOTE = "It may discuss the plot, so you may want to read the book first."

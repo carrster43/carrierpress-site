@@ -26,6 +26,10 @@ GROUPS = {"novel", "kids", "money", "classic"}
 # as written without AI. The author lifted it: "that is two different mediums".
 # The book stays AI-free; the episode is a separate, labelled AI conversation.
 NO_AI_HOLD = set()
+# Free until 2026-11-30, members' episodes since 2026-12-26 (author).
+OFFER_ENDED = ("the-king-in-yellow", "carcosa", "lovecraft-volume-one",
+               "dr-mabuse-the-gambler", "one-minute-past-noon", "mrs-kehoe",
+               "the-starlight-secret-society", "the-blue-castle")
 
 
 def runtime(path):
@@ -40,7 +44,12 @@ def main():
     by_slug = {slug: b for b, _sec, slug in books.records(catalog)}
     free = {ep["asin"] for ep in listen.EPISODES} | {s["asin"] for s in listen.SOON}
     BUNDLE.mkdir(parents=True, exist_ok=True)
-    episodes, coming, left_out = [], [], []
+    # The eight whose free offer ended 2026-11-30 keep their own titles and stay
+    # first. Their queue rows are older than the slug rule, so carry them over.
+    kept = [ep for ep in listen.MEMBERS["episodes"] if ep["slug"] in OFFER_ENDED]
+    assert len(kept) == len(OFFER_ENDED), "an episode from the ended offer is missing"
+    free |= {ep["asin"] for ep in kept}
+    episodes, coming, left_out = kept, [], []
     for r in rows:
         b = by_slug.get(r["slug"])
         if not b or b["a"] in free or b.get("soon"):
