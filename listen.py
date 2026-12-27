@@ -166,15 +166,15 @@ def price(cents):
 # Carrier_Labs_LLC/PODCASTS/studio/<folder>/<slug>/video.mp4. The web copy here is re-encoded (crf 28, faststart)
 # to stay small. Same rule as the podcast: free only as a labelled limited-time offer, else members only.
 VIDEOS = [
-    dict(asin="B0H7W7VY7S", file="the-king-in-yellow", title="The King in Yellow, in seven minutes", runtime="6:55"),
-    # Author 2026-11-18: the six below join on the same free-until-Nov-30 offer as their podcasts.
-    dict(asin="B0HGG934BB", file="carcosa", title="Carcosa, in nine minutes", runtime="9:22"),
-    dict(asin="B0HQ55DVX2", file="lovecraft-volume-one",
+    # The first seven were free until 2026-11-30, members' videos since 2026-12-26 (author).
+    dict(asin="B0H7W7VY7S", file="the-king-in-yellow", members=True, title="The King in Yellow, in seven minutes", runtime="6:55"),
+    dict(asin="B0HGG934BB", file="carcosa", members=True, title="Carcosa, in nine minutes", runtime="9:22"),
+    dict(asin="B0HQ55DVX2", file="lovecraft-volume-one", members=True,
          title="The Call of Cthulhu and Other Mythos Tales, in seven minutes", runtime="6:46"),
-    dict(asin="B0H7LYK2QQ", file="dr-mabuse-the-gambler", title="Dr. Mabuse the Gambler, in eight minutes", runtime="8:25"),
-    dict(asin="B0HHJSF9SP", file="one-minute-past-noon", title="One Minute Past Noon, in seven minutes", runtime="7:00"),
-    dict(asin="B0HMK4LL3B", file="mrs-kehoe", title="Mrs. Kehoe, in six minutes", runtime="6:04"),
-    dict(asin="B0H483NLCV", file="the-starlight-secret-society",
+    dict(asin="B0H7LYK2QQ", file="dr-mabuse-the-gambler", members=True, title="Dr. Mabuse the Gambler, in eight minutes", runtime="8:25"),
+    dict(asin="B0HHJSF9SP", file="one-minute-past-noon", members=True, title="One Minute Past Noon, in seven minutes", runtime="7:00"),
+    dict(asin="B0HMK4LL3B", file="mrs-kehoe", members=True, title="Mrs. Kehoe, in six minutes", runtime="6:04"),
+    dict(asin="B0H483NLCV", file="the-starlight-secret-society", members=True,
          title="The Starlight Secret Society, in six minutes", runtime="6:04"),
     # Author 2026-11-18 "members only". Regenerated the same day after the first versions were held
     # (see below); both v2 frame-checked: no 1893, no invented names, no wrong date.
