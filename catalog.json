@@ -1135,13 +1135,6 @@
             "All feelings can be talked about.",
             "And every child deserves a safe place to understand what is happening inside."
           ]
-        },
-        {
-          "t": "Letters for Cash",
-          "a": "B0GWYMSCLL",
-          "desc": [
-            "Writing letters for cash can be a fun and profitable side hustle. It involves participating in sweepstakes and contests that offer cash prizes for submitting handwritten letters. While it may not make you rich overnight, it can provide a steady stream of extra income with minimal effort."
-          ]
         }
       ],
       "kids": true
@@ -1229,6 +1222,13 @@
             "Skeptics of AI hype who want a grounded, practical, honest treatment of what these tools actually do",
             "Jeffrey L. Carrier writes for working operators, not aspiring ones. He brings a Department of Defense engineering and communications systems background to a domain that often rewards salesmanship over substance. His framing is the opposite of motivational: pick a customer you can actually meet with this week, pick a tool you can start using today, pick a deliverable you can ship in two weeks. Then ship it.",
             "For readers of The 100 Dollar Startup, Naval Ravikant's Almanack, and Tiago Forte's Building a Second Brain."
+          ]
+        },
+        {
+          "t": "Letters for Cash",
+          "a": "B0GWYMSCLL",
+          "desc": [
+            "Writing letters for cash can be a fun and profitable side hustle. It involves participating in sweepstakes and contests that offer cash prizes for submitting handwritten letters. While it may not make you rich overnight, it can provide a steady stream of extra income with minimal effort."
           ]
         }
       ]

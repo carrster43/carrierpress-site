@@ -1,7 +1,7 @@
 {
   "/": {
-    "lastmod": "2026-12-26",
-    "sha256": "5658b56d8e581a37923b3e9151482d540eb9f10835362b73209ac8bd2b202cb5"
+    "lastmod": "2026-12-28",
+    "sha256": "259b70ff57e188b146238514d09105b1eb736f8c096817c7e04dee44a7219ace"
   },
   "/apps/": {
     "lastmod": "2026-12-24",
@@ -68,8 +68,8 @@
     "sha256": "22772d1d5f1fd9a0680d5040bdd522c380f9fd21be6cb2bd6ba60713619533a6"
   },
   "/apps/cast/help/books-with-a-voice-for-each-character/": {
-    "lastmod": "2026-12-24",
-    "sha256": "c1db4ff287525d63961930f1b7c8b914ae1f8cf6aa037252e59b540c8acb808d"
+    "lastmod": "2026-12-28",
+    "sha256": "e94c9c500f4a9daeaad51301a8ecc19232c316d0c86013629fcf893e3857a174"
   },
   "/apps/cast/help/how-character-voices-work/": {
     "lastmod": "2026-12-24",
@@ -360,8 +360,8 @@
     "sha256": "8c07e7fbac67460b923d9c7953435eb16dd0890778d0978b94921015c69cdeb9"
   },
   "/audio/": {
-    "lastmod": "2026-12-24",
-    "sha256": "5fa5c351b549733f34455324ef8cefe3ae141d77a2e1283d13cf66c132c4ce6d"
+    "lastmod": "2026-12-28",
+    "sha256": "73c0f6aabdf86b71d7c076f7cfdae303f3e9d536e18caf2759036c564b7e9beb"
   },
   "/author/": {
     "lastmod": "2026-12-24",
@@ -388,20 +388,20 @@
     "sha256": "029a1319dc7d8380fa7f26f847e2538119a60313669008060cbabd1de5234ab6"
   },
   "/books/ai-income-streams/": {
-    "lastmod": "2026-12-24",
-    "sha256": "579479a6e9beb65e8bc36397f113583f0d16e948cc53147281c346aca928337e"
+    "lastmod": "2026-12-28",
+    "sha256": "330ec10d05f65c78612fa41618c1d75e5dd85a0bff23632b4d3e7384bba4ed88"
   },
   "/books/all-about-feelings/": {
-    "lastmod": "2026-12-24",
-    "sha256": "460a2e8dd8143b0549a88b918b882d40629c242b676a110922965e5a466e6323"
+    "lastmod": "2026-12-28",
+    "sha256": "1f1fb1deef5f37a8826264c426991fad45971a4212ee0cd31c9307bdb7d9853b"
   },
   "/books/artful-anticks/": {
     "lastmod": "2026-12-24",
     "sha256": "6bf37af4d4315d6298ecdc3e30bd555acee091e00896e6e03228934c6311da03"
   },
   "/books/automation-income-systems/": {
-    "lastmod": "2026-12-24",
-    "sha256": "9d77bd3f342f06b8b347a99b3220729c03f608721165bf7fdb87062dc6e7e85c"
+    "lastmod": "2026-12-28",
+    "sha256": "bdf61a7ba7829879deeaf8f366716d84a5ebaa8583ff57a465801e8433d2cf4b"
   },
   "/books/beneath-the-surface/": {
     "lastmod": "2026-12-24",
@@ -424,8 +424,8 @@
     "sha256": "98ab14e518eaa823937d3065c340e47ddb538cdccdb1e5c78ac072fed9d46880"
   },
   "/books/digital-gold-rush/": {
-    "lastmod": "2026-12-24",
-    "sha256": "74b294df8fd82281bc0d56cf9f30c0e371e2a82ce73e16ba52cd5e11285819b6"
+    "lastmod": "2026-12-28",
+    "sha256": "396f25be2a5414cddb0728968547df05fcb4c61460a62254a7c855f32f63f712"
   },
   "/books/dr-mabuse-the-gambler/": {
     "lastmod": "2026-12-26",
@@ -440,8 +440,8 @@
     "sha256": "fb5aaf0c34e3511383fb60cdc5edbb6d33dccc6ffdf2ad731faebfe16dd93a7a"
   },
   "/books/letters-for-cash/": {
-    "lastmod": "2026-12-24",
-    "sha256": "d26e153135dc0e4408da0dbd54d5514fe77fd708110d897ef499e18e8ab65138"
+    "lastmod": "2026-12-28",
+    "sha256": "bb7d0cc739010e836893991daca10565785f15dc472f8e9a254f1e06a7457fe8"
   },
   "/books/more-ghost-stories-of-an-antiquary/": {
     "lastmod": "2026-12-24",
@@ -456,24 +456,24 @@
     "sha256": "773769318feb4a27fb1c1b2dcb15d222c41d42c2422b2b6a578b1f2b7c83ec3d"
   },
   "/books/passive-income-blueprint/": {
-    "lastmod": "2026-12-24",
-    "sha256": "722496086979e3af98c991e59ea7b06f14c709cc985dba5c5e4623d87a249055"
+    "lastmod": "2026-12-28",
+    "sha256": "6e0467ad8f0c694016d07eabd0d6e8a00f987cac18a692491f791742c7acb601"
   },
   "/books/portal-park/": {
     "lastmod": "2026-12-24",
     "sha256": "df5a1484572dc09b96eb395214a3af642cfee732f54ea26a1b28921be5ab5577"
   },
   "/books/safe-online-projects-for-kids/": {
-    "lastmod": "2026-12-24",
-    "sha256": "de815de9842b7763c65fef29e16bd349e18773f5aa2bc0c0f36d9a198d8c0f1f"
+    "lastmod": "2026-12-28",
+    "sha256": "b2979ad282b45ea15f832678afcba402eba8aa749fb66895f3794f7a04de0347"
   },
   "/books/seeded-for-success/": {
-    "lastmod": "2026-12-24",
-    "sha256": "b21e1ce4d3b47f3cb69d477606787bd6441ff84f7efb5eb7bf242c22b6e5c507"
+    "lastmod": "2026-12-28",
+    "sha256": "5e8c8f40886718a33809300dc1bdd21f10d792e93aac98e59bbcac7ed0e07e95"
   },
   "/books/side-hustle-junior/": {
-    "lastmod": "2026-12-24",
-    "sha256": "572ab7632321e1eebe5814f37a743e90659d74fe26ede7c324c9a983fd321305"
+    "lastmod": "2026-12-28",
+    "sha256": "87f3d8d37feb09a9f74e591f4c3e81f6796af83639aa00d887876a3c8ec3abc9"
   },
   "/books/sky-islands-save-file/": {
     "lastmod": "2026-12-24",
@@ -512,8 +512,8 @@
     "sha256": "062d4b61b19ab16e33d2a0847d8fa971bc1fd91a879f6fb8be27aef3cb3d18c2"
   },
   "/books/the-billionaire-s-legacy-game/": {
-    "lastmod": "2026-12-24",
-    "sha256": "0d7f379c73a3e65b8dc93add23988586ab1001d0e281421b6eb716f8e8c5f247"
+    "lastmod": "2026-12-28",
+    "sha256": "9db7bf17e856e6daa24ececce0bce4840b2f9e6e26d2dc24929faee4787c89b8"
   },
   "/books/the-blue-castle/": {
     "lastmod": "2026-12-24",
@@ -532,8 +532,8 @@
     "sha256": "bdb63ca8e36e78f41b60e1af3542decd09345ad690030c8ee8f5440382ccda37"
   },
   "/books/the-digital-founders/": {
-    "lastmod": "2026-12-24",
-    "sha256": "cd1157a79f86061c53c150fa9cbc22dbc6e306b6e8e4110f5e4676c7473eaeb0"
+    "lastmod": "2026-12-28",
+    "sha256": "5346520924e462f3b422a22dac4e5b36dfec521639c30fdc0aea459d3aefa7a1"
   },
   "/books/the-drosos-ledger/": {
     "lastmod": "2026-12-24",
@@ -576,8 +576,8 @@
     "sha256": "3d5e5fb45da1a12bad288acae65880919ab5259cbbac9a1df2a1aff14e6560af"
   },
   "/books/the-growing-fortune/": {
-    "lastmod": "2026-12-24",
-    "sha256": "bbd0d25f6b971550dbd45650c7f3071196fdc60a611eacd65cecdabe452f0992"
+    "lastmod": "2026-12-28",
+    "sha256": "ade31cb577c15c42e7999fe79b38b12aebcd15c259460015687a8b84871376b8"
   },
   "/books/the-hudson-creek-record/": {
     "lastmod": "2026-12-24",
@@ -652,8 +652,8 @@
     "sha256": "4dff9c7b4d1a66d6a9574f0fe4706b6fc50e851729e9756bb299a52de8ce9b68"
   },
   "/books/the-passive-income-dividend-system/": {
-    "lastmod": "2026-12-24",
-    "sha256": "fc835bb8569cd157072ed2e78c4b569f0116c427ecf01aa4d0301a385f4140a5"
+    "lastmod": "2026-12-28",
+    "sha256": "5ec26b54a85fad979052374fd555a1af60685f953e730dc83df543f161c001ff"
   },
   "/books/the-pearl-ledger/": {
     "lastmod": "2026-12-24",
@@ -716,8 +716,8 @@
     "sha256": "0e7dc8a0132f3dfb85e7158a99b5dfa47fde2f45379f7118fa5148d7f871aad0"
   },
   "/books/the-startup-club/": {
-    "lastmod": "2026-12-24",
-    "sha256": "35472f31805c90aa1da23f04d1c5d8479d268b9fdd71c261229511bbc7f81a62"
+    "lastmod": "2026-12-28",
+    "sha256": "7660c874769550cf2de3b17a484c93fb5b3dae3c5527e3eec1991e3634335a44"
   },
   "/books/the-sterling-conspiracy/": {
     "lastmod": "2026-12-24",
@@ -764,8 +764,8 @@
     "sha256": "0ad3cd168975133141f262c536f4ff336c0dbcebbadca5c67169fb4889856822"
   },
   "/catalog/": {
-    "lastmod": "2026-12-24",
-    "sha256": "bfa8e23c3a434b000cd4d886876c9cdf54a7058452f311b9211d788574cd15eb"
+    "lastmod": "2026-12-28",
+    "sha256": "62ae7bf300b6154e7bc0d140e40f001969e985ecb063d4adfc7115f212e7a6d6"
   },
   "/channelmarks/": {
     "lastmod": "2026-12-10",
@@ -1052,8 +1052,8 @@
     "sha256": "dc8fdbf5ef13a074e86ec2c032b90655177dc946bdd299911ebca2fcea531292"
   },
   "/fair/": {
-    "lastmod": "2026-12-24",
-    "sha256": "6b3b54cd2a1d0dabece19deb0cd16bc3286be10c1739eb742b00a57070f82943"
+    "lastmod": "2026-12-28",
+    "sha256": "8c70b64e929621d1355a739c8bf1de2391ade7864931d89df746d84183139df8"
   },
   "/fiction/": {
     "lastmod": "2026-12-24",
@@ -1076,16 +1076,16 @@
     "sha256": "cdf29b2cd60d87ebf782783628d158f706fcb34b000aad296330054a7414396b"
   },
   "/free/": {
-    "lastmod": "2026-12-24",
-    "sha256": "70e8bb309295a825ad910fff37e9ae835b717b47c17f9b71bcaf66f46546fcb0"
+    "lastmod": "2026-12-28",
+    "sha256": "33cf2f14cecf5dc4c96624328328757fade89343ec15570c328d49c1248e6724"
   },
   "/gedcompletion/": {
     "lastmod": "2026-12-10",
     "sha256": "465da75f10b86da5c7cc3bc2fd8ccc2390831c19397215ca22fef536e3d728e9"
   },
   "/gifts/": {
-    "lastmod": "2026-12-26",
-    "sha256": "a6cba33fe461dd10d48a251b0992ca7b9d7f18902f8348b5a748dc28195e4872"
+    "lastmod": "2026-12-28",
+    "sha256": "735f875137d7c69167be6470f649ce1f9e61582253ff4e6efe771a4c731e6b0f"
   },
   "/guides/": {
     "lastmod": "2026-12-24",
@@ -1180,8 +1180,8 @@
     "sha256": "17233043df7792d493338cae6a1468e99c4801e5971aa393584aaa8230d4ad91"
   },
   "/immersive/": {
-    "lastmod": "2026-12-24",
-    "sha256": "49180dd8bf817da704412a2454610ee4c9675ece42a9c924c20dfb1c79067c4c"
+    "lastmod": "2026-12-28",
+    "sha256": "df4cef4d0a86d0ffb2331cc98fa255396edff69e2ddf74cadfa1a1475b7f33f9"
   },
   "/labs/": {
     "lastmod": "2026-12-24",
@@ -1204,8 +1204,8 @@
     "sha256": "d0fe069739b60ad2e7673e2f7dc99adc5ac3d768e30cd276cda06721dae08e84"
   },
   "/money/": {
-    "lastmod": "2026-12-24",
-    "sha256": "076ea52112127465ab19eed3e3a311919a6e4a8fb0dda1eec5fc4bbde68a80d5"
+    "lastmod": "2026-12-28",
+    "sha256": "ce7c6a49a1690adbcc9670a28a7383e1840528db63cca90364ebe522c87e92dc"
   },
   "/nightwatch/": {
     "lastmod": "2026-12-10",
@@ -1476,8 +1476,8 @@
     "sha256": "81df40565e9c9beaf58211108d42061b004be0610e283744de364278b4eb06c6"
   },
   "/progress/": {
-    "lastmod": "2026-12-24",
-    "sha256": "f34407f8b7bad896110029918e0f4ae6db3f634f5f53ba43c61e6262dd81af66"
+    "lastmod": "2026-12-28",
+    "sha256": "71a6f0137ae13eae32291a1d8c5ebac24a3a3bed223ceeaa50cb34945f242364"
   },
   "/publish/": {
     "lastmod": "2026-12-24",
@@ -1492,8 +1492,8 @@
     "sha256": "2657452a69aa8f48ad0e488152e147b406a892f11494cd55356efe7658d94d85"
   },
   "/reviews/": {
-    "lastmod": "2026-12-24",
-    "sha256": "5c66a6165439c560da44287a0302d0b58b2da811b6620820d9ad494e31c830a5"
+    "lastmod": "2026-12-28",
+    "sha256": "ad9c49c55f7ef48b73056f4a5df43df27937faa2f605389173f44d8483fa49b6"
   },
   "/reviews/the-murder-of-roger-ackroyd/": {
     "lastmod": "2026-12-11",
@@ -1608,7 +1608,7 @@
     "sha256": "0e43cd2195a67315de8945591f9964519491e76798b289e91c936837dc0c11d9"
   },
   "/young-readers/": {
-    "lastmod": "2026-12-24",
-    "sha256": "9dd80bd46a3c7940e046c928283a22da7b6438b736b4d001596c7f790c5ea8ef"
+    "lastmod": "2026-12-28",
+    "sha256": "0b164be979bc9a9e9dc0c5f71386cd48b8b239c18c11dbe34b0374b63ab50bd1"
   }
 }
