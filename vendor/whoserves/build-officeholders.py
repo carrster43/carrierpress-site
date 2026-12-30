@@ -307,6 +307,35 @@ def legislators():
     return out, missing
 
 
+def recorded_change_seats(published_path):
+    """Seats already named in changes.json, which a scheduled turnover may change."""
+    here = os.path.dirname(os.path.abspath(published_path))
+    for candidate in (os.path.join(here, "changes.json"), "whoserves/data/changes.json", "data/changes.json"):
+        if os.path.exists(candidate):
+            with open(candidate) as f:
+                return {row.get("seat") for row in json.load(f).get("changes", []) if row.get("seat")}
+    return set()
+
+
+def guard_refusal(previous, seats, recorded):
+    """Why this publish must be refused, or None.
+
+    Both limits stay. A seat already recorded in changes.json is left out of
+    the change count, so a turnover we have dated does not look like an outage.
+    A seat that is not recorded still counts.
+    """
+    if len(seats) < len(previous) * 0.95:
+        return f"REFUSED: {len(seats)} seats against {len(previous)} last time"
+    names = lambda hs: sorted(h.get("name", "") for h in hs)
+    changed = sum(
+        1 for k in set(previous) | set(seats)
+        if k not in recorded and names(previous.get(k, [])) != names(seats.get(k, []))
+    )
+    if changed > len(previous) * 0.10:
+        return f"REFUSED: {changed} of {len(previous)} seats changed at once"
+    return None
+
+
 def publish_json(seats, today, path, senate_read=None, congress=None):
     """Write the payload the app fetches at launch (lib/live.ts), or refuse.
 
@@ -322,13 +351,12 @@ def publish_json(seats, today, path, senate_read=None, congress=None):
         with open(path) as f:
             previous = json.load(f).get("seats", {})
     if previous:
+        refusal = guard_refusal(previous, seats, recorded_change_seats(path))
+        if refusal:
+            sys.exit(refusal)
         names = lambda hs: sorted(h.get("name", "") for h in hs)
         changed = sum(1 for k in set(previous) | set(seats)
                       if names(previous.get(k, [])) != names(seats.get(k, [])))
-        if len(seats) < len(previous) * 0.95:
-            sys.exit(f"REFUSED: {len(seats)} seats against {len(previous)} last time")
-        if changed > len(previous) * 0.10:
-            sys.exit(f"REFUSED: {changed} of {len(previous)} seats changed at once")
         print(f"{changed} seats changed since the last published copy")
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     with open(path, "w") as f:

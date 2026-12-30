@@ -40,7 +40,11 @@ def apply(now: datetime | None = None) -> bool:
         holders = list(seats.get(seat) or [])
         resolved = wc.resolve_seat_holders(holders, seat, now, changes)
         if change.get("vacant") and wc.is_effective(change, now):
-            resolved = [{"vacant": True, "src": (holders[0].get("src") if holders else "openstates")}]
+            # A vacancy record has no end date. Once the source names a
+            # successor, keep that person instead of forcing the seat empty.
+            named = [h for h in holders if h.get("name") and not h.get("vacant")]
+            if not named:
+                resolved = [{"vacant": True, "src": (holders[0].get("src") if holders else "openstates")}]
         if resolved != holders:
             seats[seat] = resolved
             dirty = True

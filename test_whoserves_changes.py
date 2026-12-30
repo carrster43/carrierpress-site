@@ -140,5 +140,46 @@ class VolusiaDateTests(unittest.TestCase):
         self.assertEqual(wc.displayed_name(self.change, at), "Nancy Miller")
 
 
+class RefreshGuard(unittest.TestCase):
+    def builder(self):
+        import importlib.util
+        path = pathlib.Path(__file__).resolve().parent / "vendor" / "whoserves" / "build-officeholders.py"
+        spec = importlib.util.spec_from_file_location("build_officeholders", path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+
+    def seats(self, n, prefix="rep:xx:"):
+        return {f"{prefix}{i}": [{"name": f"Holder {i}"}] for i in range(n)}
+
+    def test_recorded_turnover_does_not_trip_the_ten_percent_limit(self):
+        mod = self.builder()
+        previous = self.seats(100)
+        seats = self.seats(100)
+        recorded = set()
+        for i in range(20):
+            seats[f"rep:xx:{i}"] = [{"name": f"Successor {i}"}]
+            recorded.add(f"rep:xx:{i}")
+        self.assertIsNone(mod.guard_refusal(previous, seats, recorded))
+
+    def test_unrecorded_turnover_still_trips_the_ten_percent_limit(self):
+        mod = self.builder()
+        previous = self.seats(100)
+        seats = self.seats(100)
+        for i in range(20):
+            seats[f"rep:xx:{i}"] = [{"name": f"Successor {i}"}]
+        refusal = mod.guard_refusal(previous, seats, set())
+        self.assertIsNotNone(refusal)
+        self.assertIn("REFUSED", refusal)
+
+    def test_seat_count_drop_over_five_percent_is_still_refused(self):
+        mod = self.builder()
+        previous = self.seats(100)
+        seats = self.seats(90)
+        refusal = mod.guard_refusal(previous, seats, set(previous))
+        self.assertIsNotNone(refusal)
+        self.assertIn("90 seats", refusal)
+
+
 if __name__ == "__main__":
     unittest.main()

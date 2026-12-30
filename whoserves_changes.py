@@ -149,7 +149,10 @@ def resolve_seat_holders(holders: list[dict], seat: str, now: datetime, changes:
     for change in records:
         index = change.get("holderIndex")
         if index is None:
-            index = next((i for i, h in enumerate(out) if h.get("name") in (change["oldName"], change["newName"])), None)
+            index = next((
+                i for i, h in enumerate(out)
+                if (h.get("name") or "") in (change["oldName"], change["newName"])
+            ), None)
         if index is None:
             if is_effective(change, now) and change["newName"]:
                 out.append(apply_to_holder(None, change, now) or {})
