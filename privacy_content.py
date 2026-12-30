@@ -1172,10 +1172,17 @@ APPS["handoff"] = dict(
     # the settlement record is named, the daily count is per parent, and invite
     # links carry the code after a # (gate object.js custody_changes, settlements,
     # party_writes; api.js #join=).
-    updated="30 November 2026",
+    # 7 December 2026: this page is the browser policy. The iPhone app has its
+    # own page at /handoff/privacy/iphone/. Live web details newer than that
+    # draft, including the invite # fragment, stay.
+    updated="7 December 2026",
     name="Handoff",
-    summary="What Handoff keeps for a shared custody arrangement, what the other parent can see, and what an export contains, on the phone and in a browser.",
+    summary="What Handoff keeps in a browser for a shared custody arrangement, what the other parent can see, and how the web version is paid.",
     body="""
+<p>This page describes Handoff in a browser at carrierpress.com/handoff/app.
+The iPhone app has its own policy:
+<a href="/handoff/privacy/iphone/">Handoff for iPhone</a>.</p>
+
 <p>Handoff holds a co-parenting calendar, the expenses between two households, and
 a message log that can be exported. This policy explains what is kept
 and, above all, who else can see it.</p>
@@ -1183,22 +1190,26 @@ and, above all, who else can see it.</p>
 <h2>The other parent sees the shared record. Assume everything is on the record.</h2>
 
 <p>This is the part that matters most, so it is here rather than at the bottom.
-When you join an arrangement, the other party sees the custody days, the expenses
-and every message in the log. That is the point of the app.</p>
+When you join an arrangement, the other parent sees the custody days, the expenses
+and every message in the log. That is the point of the app. Write every message
+as though it may be read back later.</p>
 
-<p>Messages cannot be edited or deleted once sent, by you or by them. That is
-deliberate, because a log that either side could quietly revise would be worthless
-in the situation it exists for. <strong>Write every message as though it will be
-read aloud in a courtroom, because it may be.</strong></p>
+<p>Messages cannot be edited or deleted once sent, by you, by them, or by us on
+request. That is deliberate, because a log that either side could quietly revise
+would be worthless in the situation it exists for. <strong>Write every message as
+though it will be read aloud in a courtroom, because it may be.</strong></p>
+
+<p>An expense and the answer to it stay as they were recorded. A calendar day can
+be set again. The earlier entry is kept: who the child was with, the reason, who
+set it, and when. Both of you can see every version, and an export prints them.
+Changing your display name changes only what you write after it.</p>
 
 <h2>What the other parent sees of you</h2>
 
 <p>The display name you choose, beside your messages and expenses and in any
-export. <strong>Your email address is never shown to them</strong>, because an
-email address is a way to contact you and this app is not a way to get one. Until
-you set a display name, the other parent and any export show you as "Unnamed
-parent". Nothing else from your account, such as your subscription, is visible to
-them.</p>
+export. Each parent is known to the record by a random number, never an email
+address. Until you set a display name, the other parent and any export show you
+as "Unnamed parent".</p>
 
 <h2>What an export contains</h2>
 
@@ -1211,58 +1222,17 @@ used.</p>
 <h2>This is information about children</h2>
 
 <p>An arrangement names the children it concerns and records where they are on
-which days. We ask for as little as the app can work with: a name and, where a
-schedule needs it, a date of birth. There is no photograph, no school record and
+which days. We ask for as little as the app can work with: a first name and, if
+one is given, a date of birth. There is no photograph, no school record and
 no location tracking of any kind. Children have no account here, we never contact
 them, and nothing about them is used for advertising in any form.</p>
 
-<h2>What is stored</h2>
+<h2>What the web version holds</h2>
 
-<ul>
-  <li><strong>Your email address</strong>, and whether your subscription is active.</li>
-  <li><strong>The arrangement</strong>, the parties in it and the invites sent.</li>
-  <li><strong>The children</strong> it concerns, and the custody days recorded.</li>
-  <li><strong>Every message</strong> in the log, with the time it was sent.</li>
-  <li><strong>Every expense</strong>: what it was for, the amount, and how it splits.</li>
-</ul>
-
-<h2>What is not stored</h2>
-
-<p>No password, because there is not one. Signing in is by a code sent to your
-email address. No location, no phone number, no court file, no order document and
-no payment card details.</p>
-
-<h2>Who else is involved</h2>
-
-<p><strong>Supabase</strong> hosts the database and sends the sign in codes.
-<strong>RevenueCat</strong> sits between the app and the app store and tracks
-whether your subscription is active, receiving the purchase events and an
-identifier for your account. <strong>Apple</strong> handles the payment itself;
-card details go to Apple and never to us. Nothing in your arrangement is sent to a
-language model, and none of it reaches any of the three. We do not sell any of it and we do not send it to advertisers.</p>
-
-<h2>Deleting it</h2>
-
-<p>Deleting your account removes your own profile. <strong>It does not erase the
-shared arrangement</strong>, because the other party's copy of a joint record is
-not yours to delete, and a message log that vanished when one side left would
-defeat its purpose. Your messages remain in the log they were sent to, with your
-display name as it was when you wrote them. The expenses you raised remain too,
-labelled the same way, never with your email address.</p>
-
-<p>Each of your messages also keeps the random account number it was sealed with.
-The log's tamper check is built over that number, and it is what lets the other
-parent prove the record was not altered. Once your account is deleted, it is not
-linked to any email address or account.</p>
-
-<h2>The web version</h2>
-
-<p>Handoff in a browser, at carrierpress.com/handoff/app, has no account, no email
-address and no sign in. Everything above about accounts, sign in codes, Supabase,
-RevenueCat, payments through Apple and receipt photographs is about the phone app.
-On the web, the shared record is held by a small server of ours on Cloudflare,
-one separate store for each arrangement, so that both parents see the same record
-and neither of them holds it.</p>
+<p>Handoff in a browser has no account, no email address and no sign in. The
+shared record is held by a small server of ours on Cloudflare, one separate
+store for each arrangement, so that both parents see the same record and neither
+of them holds it.</p>
 
 <p><strong>What our server holds for each arrangement:</strong></p>
 
@@ -1295,6 +1265,13 @@ no phone number, no location and no payment details. Receipt photographs are not
 kept on the web. Payments are processed by Gumroad, and Handoff never receives or
 stores your card.</p>
 
+<h2>How the web version is paid</h2>
+
+<p>Payments for the browser version are processed by Gumroad. Handoff never
+receives or stores your card. The parent who starts the arrangement pays with
+their key. The other parent joins with the invite and pays nothing to read or
+add. A key of their own is needed only to export.</p>
+
 <p><strong>Two cookies, both HttpOnly,</strong> so scripts on the page cannot read
 them. The <strong>key pass</strong> says this browser holds a current Handoff key:
 when you paste your license key on this app's page, our server asks Gumroad whether
@@ -1326,6 +1303,11 @@ as a text file. Once you send it to someone, it is theirs. Anyone can check one 
 carrierpress.com/handoff/verify/, which runs in their own browser and sends nothing
 anywhere.</p>
 
+<p>The hash chain shows messages were not altered after they were sealed. It does
+not show the words are true. Timestamps are our server's clock. An export states
+the message count and the final hash because a cut-off tail is not visible from
+the chain alone.</p>
+
 <p><strong>No AI, no advertising, no analytics of its own.</strong> Nothing either of you writes
 is sent to a language model, and Handoff adds no tracking script of its own to any page.
 carrierpress.com is served through Cloudflare, which handles your IP address and each
@@ -1345,6 +1327,125 @@ because the other parent's copy of a joint record is not yours to delete. An
 arrangement nobody is left in is erased, everything in it. <strong>Forget this
 browser</strong> only clears the party cookie there; your place and the record are
 untouched, and your recovery code brings you back.</p>
+""",
+)
+
+# ── Handoff, iPhone-only ────────────────────────────────────────────────────
+# Draft of 7 December 2026 from Handoff. StoreKit / App Store only: no Gumroad,
+# no license keys, no web checkout. Emitted to /handoff/privacy/iphone/ by
+# make_privacy.IOS_PAGES, which is the URL the iPhone app opens.
+APPS["handoff-iphone"] = dict(
+    name="Handoff",
+    updated="7 December 2026",
+    summary="What the Handoff iPhone app keeps for a shared custody arrangement, what the other parent can see, and what stays on this iPhone.",
+    body="""
+<p>This page is only about the iPhone app. It does not describe any other way of
+paying for Handoff.</p>
+
+<h2>The record belongs to both of you</h2>
+
+<p>When you join an arrangement, the other parent sees the custody days, the
+expenses, and every message. Messages cannot be edited or deleted by either of
+you, or by us on request. Neither of you can remove the other. Closing your
+account does not delete the shared record.</p>
+
+<p>Your email address is never shown to the other parent. Until you set a display
+name, they see "Unnamed parent".</p>
+
+<h2>What the iPhone app collects</h2>
+
+<ul>
+  <li>Your email address, used to sign you in with a code. Ordinary accounts do
+  not have a password.</li>
+  <li>The display name you choose.</li>
+  <li>Children's first names, and a date of birth only if you enter one.</li>
+  <li>Messages, with the time and the name they were written under, and the
+  hashes that link each one to the one before.</li>
+  <li>Expenses: what they were for, the amount, the share asked, and whether the
+  other parent agreed. This version does not collect receipt photographs, and it
+  does not ask for the camera or the photo library.</li>
+  <li>Custody days: which parent a child is with, and a reason when you add
+  one.</li>
+  <li>Whether your subscription is active, and when the current period ends. The
+  other parent is not shown your billing details.</li>
+  <li>Your timezone, so a reminder can use your own calendar.</li>
+</ul>
+
+<p>Handoff does not collect location, and it does not use the data for
+advertising or tracking.</p>
+
+<h2>On this iPhone</h2>
+
+<p>Sign-in is kept in the iPhone keychain. A small note for the App Store rating
+prompt stays on the device: how often something went well, the last two days it
+did, and the app version last asked. It does not leave the phone.</p>
+
+<p>If you allow calendar access, Handoff looks for a calendar named Handoff,
+creates it if needed, and adds all-day custody events there. It reads that
+calendar so a changed day replaces its event instead of adding a second one. The
+event title is the child's name and who they are with. The note is the reason,
+if you wrote one. Those events stay on this iPhone.</p>
+
+<p>If you turn on notifications, Handoff saves a reminder on this iPhone for the
+evening before a custody day. It can also alert you to a new message or an
+expense request when iOS runs a background check. iOS chooses when that check
+runs. The alert does not include the message text or the amount.</p>
+
+<h2>Where it goes</h2>
+
+<p>The shared record is stored with Supabase, which also sends the sign-in
+codes.</p>
+
+<p>Subscriptions are sold through the App Store. RevenueCat sits between the app
+and Apple and tracks whether your subscription is active. It receives purchase
+events and an identifier for your account. Apple charges your Apple ID. Card
+details go to Apple and never to us.</p>
+
+<p>An export is built on your iPhone and leaves through the share sheet, to
+whoever you send it to.</p>
+
+<p>Nothing you write is sent to a language model. We do not sell the record and
+we do not send it to advertisers.</p>
+
+<h2>What the tamper check does and does not prove</h2>
+
+<p>Each message is hashed with the one before it. Removing, altering, or
+reordering a message breaks the hashes after it. Either of you can run the check
+in the app.</p>
+
+<p>The check does not say the words are true. Timestamps are our server's clock,
+not an independent timestamping authority. The chain by itself cannot prove that
+messages after the last one shown were left off. An export states the message
+count and the final hash so the other parent can compare.</p>
+
+<h2>Payment</h2>
+
+<p>Handoff Parent is an auto-renewable subscription from the parent who starts
+the arrangement: $14.99 a month or $143.99 a year in the US, or the price Apple
+shows for your storefront. The parent who is invited is included and is not
+asked to subscribe.</p>
+
+<p>Reading and adding are not gated. After a three-day trial, export requires
+that subscription. If it lapses, both parents can still read and add. Export
+pauses until the subscription is current again.</p>
+
+<h2>Deleting your account</h2>
+
+<p>Account, then Leave and delete my account. That removes your sign-in and your
+profile. The shared log, expenses, and calendar stay for the other parent, with
+your display name on what you wrote. Messages keep the account number they were
+sealed with, because that number is part of the hash. After deletion it is not
+linked to your email. If nobody is left in the arrangement, the arrangement is
+removed.</p>
+
+<h2>Children</h2>
+
+<p>Handoff is for parents and carers. Children do not have accounts. Information
+about a child comes from you.</p>
+
+<h2>Changes</h2>
+
+<p>Material changes will be told in the app before they take effect.</p>
 """,
 )
 

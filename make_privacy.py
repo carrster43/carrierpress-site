@@ -61,12 +61,21 @@ WEB_REVISED = {
 }
 
 # iOS-only policies, keyed by the privacy_content.py entry. They write to
-# <host>/privacy/ios/ and never to <host>/privacy/, so a web page in
-# WEB_REVISED stays as it is. Rewrite just the iPhone page with:
+# <host>/privacy/ios/ by default, and never to <host>/privacy/, so a web page
+# in WEB_REVISED stays as it is. An entry may set `path` when the app already
+# opens a different URL (Handoff opens /handoff/privacy/iphone). Rewrite just
+# the iPhone page with:
 #   python3 make_privacy.py --force cast-ios
+#   python3 make_privacy.py --force handoff-iphone
 IOS_PAGES = {
     "cast-ios": {
         "host": "cast",
+        "title_suffix": " (iPhone)",
+        "publisher": "Carrier Labs LLC",
+    },
+    "handoff-iphone": {
+        "host": "handoff",
+        "path": "handoff/privacy/iphone",
         "title_suffix": " (iPhone)",
         "publisher": "Carrier Labs LLC",
     },
@@ -165,6 +174,9 @@ APPS = {}
 NO_ACCOUNT = {
     "boatready", "cancelled", "cast", "channelmarks", "conceptionzodiac",
     "downpour", "whoserves", "nightwatch", "quiet", "spellbright",
+    # Handoff's /handoff/privacy/ page is the browser policy (7 December 2026).
+    # The iPhone app has its own page at /handoff/privacy/iphone/.
+    "handoff",
     # Permit Path, 2026-12-07: folded into Who Serves. The page no longer
     # describes a sign-in, so "On your phone" would be a claim the rewrite
     # removed. Not WEB_REVISED: that list skips regeneration, and this entry
@@ -205,7 +217,7 @@ unless you send it, and the app is not told whether you did.</p>
 # Their own body says how the support link works in a browser.
 # Permit Path, 2026-12-07: same reason as NO_ACCOUNT. The rating section would
 # put the App Store prompt back onto a page that no longer describes one.
-NO_RATING_SECTION = {"downpour", "spellbright", "permitpath"}
+NO_RATING_SECTION = {"downpour", "spellbright", "permitpath", "handoff"}
 
 # The bulk of the copy lives in privacy_content.py so this file stays small
 # enough to review as a generator rather than as a document. Entries defined
@@ -557,7 +569,7 @@ def main():
             continue
         ios = IOS_PAGES.get(slug)
         host = ios["host"] if ios else slug
-        rel_path = f"{host}/privacy/ios" if ios else f"{slug}/privacy"
+        rel_path = (ios.get("path") or f"{host}/privacy/ios") if ios else f"{slug}/privacy"
         out_dir = os.path.join(HERE, *rel_path.split("/"))
         out = os.path.join(out_dir, "index.html")
         if slug in folds.FOLDED and not ios:
@@ -612,7 +624,8 @@ def main():
         if s in WEB_REVISED:
             print(f"kept   {s}/privacy/ (web revision of 2026-12-07; not regenerated)")
         elif s in IOS_PAGES:
-            print(f"kept   {IOS_PAGES[s]['host']}/privacy/ios/ (exists; --force to rewrite)")
+            kept = IOS_PAGES[s].get("path") or f"{IOS_PAGES[s]['host']}/privacy/ios"
+            print(f"kept   {kept}/ (exists; --force to rewrite)")
         else:
             print(f"kept   {s}/privacy/ (exists; --force to rewrite)")
     print(f"\n{len(written)} written, {len(skipped)} kept")
