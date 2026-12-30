@@ -70,6 +70,9 @@ jobs:
       - name: Pay first classics has no email form and no dead ends
         run: python3 -m unittest test_classics_pay -v
 
+      - name: English Cast title 36 stays off sale while its switch is on
+        run: python3 -m unittest test_greek_cast_buy -v
+
       - name: Support bodies obey the house rules
         # Already written, never run by anything. Catches a price or a trial
         # length in copy, an em dash, a disallowed tag, an unclosed tag, and a
