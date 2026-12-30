@@ -48,6 +48,7 @@ import check_links
 import folds
 import make_app_og
 import page_ld
+import planfinder_copy
 
 DOMAIN = "carrierpress.com"
 BODIES = pathlib.Path("support_bodies")
@@ -156,6 +157,8 @@ UPDATED_OVERRIDE = {
     # written pages. It is not in folds.FOLDED, which would replace them with
     # redirect stubs.
     "permitpath": "7 December 2026",
+    # Plan Finder support: who loads the plans, and the temporary sign-in notice.
+    "planfinder": "30 December 2026",
 }
 
 # Flare's support page is copied from the Flare repo (site/flare/index.html at
@@ -274,6 +277,8 @@ def build(slug):
         return None, f"{slug}: body must begin <!-- name: X | blurb: Y -->"
     name, blurb = m.group(1).strip(), m.group(2).strip()
     body = raw[m.end():].strip()
+    if slug == "planfinder":
+        body = planfinder_copy.with_support_signin_notice(body)
     if len(blurb) > 200:
         return None, f"{slug}: blurb is {len(blurb)} chars, keep it under 200"
     # Four apps have no privacy page on this domain yet. Linking one anyway
@@ -345,6 +350,7 @@ if __name__ == "__main__":
             ok += 1
             page_ld.patch(out)   # head-only search metadata (2026-11-20)
             print(f"  {out}")
+    planfinder_copy.sync_privacy()
     print(f"{ok} page(s) written")
     for b in bad:
         print(f"  SKIPPED  {b}")

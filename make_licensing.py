@@ -101,8 +101,8 @@ PLANFINDER = dict(
          "out of pocket figure, side by side for every plan in the county."),
         ("Medicines checked plan by plan", "Each plan says whether it covers each medicine, needs prior approval, "
          "or charges a share of the price instead of a fixed amount."),
-        ("Doctors checked against the network", "Each plan says how many of the client's doctors it lists, with a "
-         "standing reminder to confirm with the practice."),
+        ("Doctor network data", "Provider network data is not currently loaded, so Plan Finder cannot check "
+         "which doctors are in a plan's network. Confirm each doctor and plan with the practice."),
         ("Your agency's name on it", "Your agency name, colour and phone number on the comparison your client sees."),
         ("Seats for your whole team", "One licence covers the agents you invite. An admin adds and removes them."),
         ("Never locked out mid-appointment", "If a payment is late, your agents keep access while it is sorted out, "
@@ -114,7 +114,7 @@ PLANFINDER = dict(
         'taking four medicines. It shows the two plans with no monthly premium being disqualified: one does not cover a '
         'medicine, the other has no drug coverage at all.</p>'
         '<p><a class="btn btn-gold" href="%s" target="_blank" rel="noopener">Open the sample comparison</a></p>'
-        '<p>Every comparison carries these lines, word for word, where your client reads them:</p>'
+        '<p>The sample comparison carries these lines, word for word:</p>'
         '<ul class="grid">%s</ul>'
         % (PF_DEMO, "".join('<li><b>%s</b><span>%s</span></li>' % (e(h), e(t)) for h, t in PF_SCREEN))),
     includes_h="What a licence includes",
@@ -155,8 +155,8 @@ PLANFINDER = dict(
         ("Where does the plan data come from?", "From the plan files CMS publishes each year, loaded for the counties you "
          "serve. The comparison tells the client it covers the plans your agency loaded, which may not be every plan in "
          "the area."),
-        ("Does it check provider networks?", "It shows how many of the client's doctors a plan lists, and always tells "
-         "the client to confirm with the practice, because provider directories are often wrong."),
+        ("Does it check provider networks?", "Provider network data is not currently loaded, so Plan Finder cannot check "
+         "which doctors are in a plan's network. Confirm each doctor and plan with the practice."),
         ("How is it priced?", "Per agency, by the number of agent seats. Tell us your team size in the form and we send "
          "a written quote."),
     ],
