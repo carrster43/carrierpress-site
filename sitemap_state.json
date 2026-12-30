@@ -768,8 +768,8 @@
     "sha256": "62ae7bf300b6154e7bc0d140e40f001969e985ecb063d4adfc7115f212e7a6d6"
   },
   "/channelmarks/": {
-    "lastmod": "2026-12-10",
-    "sha256": "644a0cbe54c221ed1f6f7b67ec15b21c042908961037ee0a63cbe58f16beca33"
+    "lastmod": "2026-12-11",
+    "sha256": "0cf890dcc050e9c3d511f290f36033534158e7166bf2d7a52a54bd98b50b9850"
   },
   "/classics/": {
     "lastmod": "2026-12-24",
@@ -1185,7 +1185,7 @@
   },
   "/labs/": {
     "lastmod": "2026-12-24",
-    "sha256": "e4e1964a0f4d5cd2bdb26fee9839c95d41745d27ffffb8adf37e520b8f4c9d5e"
+    "sha256": "62c634b3536cda88170c0aaec7bb1699f52b958dca970e78dfdf314ef795896b"
   },
   "/licensing/gedcompletion/": {
     "lastmod": "2026-11-22",
@@ -1468,8 +1468,8 @@
     "sha256": "d53e14e59a2e56993f4d9dc90f87c8d1762de3f87095c4e945a00d5b1604bcc3"
   },
   "/potluck/": {
-    "lastmod": "2026-12-10",
-    "sha256": "d9e7fcfd2ddcc2076387b3cf23f541433dcc8ba03882474739a8202fd84615cc"
+    "lastmod": "2026-12-11",
+    "sha256": "504e57b3e7723ae6fb83d6db13ca4229c92f616be1169e17b7e778e937563d9d"
   },
   "/privacy/": {
     "lastmod": "2026-12-24",
@@ -1488,8 +1488,8 @@
     "sha256": "46c4d7de187c25fa90ab52e29c5ead0ca32ddc4bbfb6b9cd94f22f4e4d487583"
   },
   "/quiet/": {
-    "lastmod": "2026-12-10",
-    "sha256": "2657452a69aa8f48ad0e488152e147b406a892f11494cd55356efe7658d94d85"
+    "lastmod": "2026-12-11",
+    "sha256": "a2d0036f37ecfc5b57b0a1d3c2092d504d1ced7126693165f403377bf6f3b90d"
   },
   "/reviews/": {
     "lastmod": "2026-12-28",
@@ -1604,8 +1604,8 @@
     "sha256": "5bc6a3e9f622e3e90300b34f6f0a09ab32b3a88886d833d33ef64181bd471d80"
   },
   "/whoserves/": {
-    "lastmod": "2026-12-10",
-    "sha256": "0e43cd2195a67315de8945591f9964519491e76798b289e91c936837dc0c11d9"
+    "lastmod": "2026-12-11",
+    "sha256": "2dc055b9ba1fe027457948958cf69b706931602b160753cf6c7c3fa5738eade7"
   },
   "/young-readers/": {
     "lastmod": "2026-12-28",
