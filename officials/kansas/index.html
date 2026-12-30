@@ -113,7 +113,7 @@ gtag('config','G-7NC9NMW1P3',{allow_google_signals:false,allow_ad_personalizatio
 <li class="seat" data-seat="rep:ks:4" data-index="0" data-name="Ron Estes"><p class="role">District 4</p><p class="who"><a href="https://clerk.house.gov/members/E000298" rel="noopener">Ron Estes</a></p><p class="meta">Republican &middot; since 3 January 2025 &middot; (202) 225-6216</p><p class="meta">2234 Rayburn House Office Building, Washington, DC 20515</p><p class="src">Source: the Clerk of the House, checked 2026-12-28</p></li>
 </ul>
 <h2>The state legislature</h2>
-<p class="sub">164 seats in all: 40 in the upper chamber and 124 in the lower. They are not listed here because the ones that matter to you are the two or three whose districts cover your address, and that is the question Who Serves answers.</p>
+<p class="sub">165 seats in all: 40 in the upper chamber and 125 in the lower. They are not listed here because the ones that matter to you are the two or three whose districts cover your address, and that is the question Who Serves answers.</p>
 <div class="cta">
 <h2>Your exact address</h2>
 <p>This page is the whole state. Who Serves takes one address and returns only the districts and offices that cover it, including the state legislative seats left off above, and when each one is next up for election.</p>
@@ -144,13 +144,14 @@ function apply(changes){
   var cards=[].slice.call(document.querySelectorAll(".seat[data-seat]"));
   changes.forEach(function(change){
     var at=instant(change);
-    if(!isFinite(at)) return;
+    if(!change.current && !isFinite(at)) return;
     cards.forEach(function(card){
       if(card.getAttribute("data-seat")!==change.seat) return;
       if(change.holderIndex!=null && String(change.holderIndex)!==card.getAttribute("data-index")) return;
       var current=card.getAttribute("data-name")||"";
       if(change.holderIndex==null && current && current!==change.oldName && current!==change.newName) return;
-      var showNew=now>=at;
+      if(change.current && current && current!==change.oldName && current!==change.newName) return;
+      var showNew=change.current || now>=at;
       var name=showNew?change.newName:change.oldName;
       if(!showNew && current===change.newName) name=change.oldName;
       if(showNew && current===change.oldName) name=change.newName;

@@ -157,13 +157,14 @@ function apply(changes){
   var cards=[].slice.call(document.querySelectorAll(".seat[data-seat]"));
   changes.forEach(function(change){
     var at=instant(change);
-    if(!isFinite(at)) return;
+    if(!change.current && !isFinite(at)) return;
     cards.forEach(function(card){
       if(card.getAttribute("data-seat")!==change.seat) return;
       if(change.holderIndex!=null && String(change.holderIndex)!==card.getAttribute("data-index")) return;
       var current=card.getAttribute("data-name")||"";
       if(change.holderIndex==null && current && current!==change.oldName && current!==change.newName) return;
-      var showNew=now>=at;
+      if(change.current && current && current!==change.oldName && current!==change.newName) return;
+      var showNew=change.current || now>=at;
       var name=showNew?change.newName:change.oldName;
       if(!showNew && current===change.newName) name=change.oldName;
       if(showNew && current===change.oldName) name=change.newName;

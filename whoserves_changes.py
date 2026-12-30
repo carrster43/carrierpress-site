@@ -48,7 +48,8 @@ def load_changes(path: pathlib.Path | None = None) -> list[dict]:
 def validate_change(raw: dict, index: int = 0) -> dict:
     if not isinstance(raw, dict):
         raise ChangeError("change %d is not an object" % index)
-    missing = [key for key in REQUIRED if not str(raw.get(key) or "").strip()]
+    required = ("seat", "timeZone", "sourceUrl") if raw.get("current") else REQUIRED
+    missing = [key for key in required if not str(raw.get(key) or "").strip()]
     if missing:
         raise ChangeError("change %d missing %s" % (index, ", ".join(missing)))
     if "oldName" not in raw or "newName" not in raw:
@@ -62,7 +63,8 @@ def validate_change(raw: dict, index: int = 0) -> dict:
         ZoneInfo(str(raw["timeZone"]))
     except ZoneInfoNotFoundError as exc:
         raise ChangeError("change %d unknown timeZone %s" % (index, raw["timeZone"])) from exc
-    effective_instant(raw)
+    if not raw.get("current"):
+        effective_instant(raw)
     return raw
 
 
@@ -84,6 +86,10 @@ def effective_instant(change: dict) -> datetime:
 def is_effective(change: dict, now: datetime) -> bool:
     if now.tzinfo is None:
         raise ChangeError("now must be timezone-aware")
+    # A current correction has no start date. It applies now, and stops once
+    # the source names someone other than the old holder or this correction.
+    if change.get("current"):
+        return True
     return now.astimezone(timezone.utc) >= effective_instant(change)
 
 
@@ -125,8 +131,18 @@ def apply_to_holder(holder: dict | None, change: dict, now: datetime) -> dict | 
 
 def changes_for_seat(changes: list[dict], seat: str) -> list[dict]:
     matched = [c for c in changes if c.get("seat") == seat]
-    matched.sort(key=effective_instant)
+    matched.sort(key=lambda c: (0, datetime.min.replace(tzinfo=timezone.utc)) if c.get("current") else (1, effective_instant(c)))
     return matched
+
+
+def _superseded(holder: dict | None, change: dict) -> bool:
+    """True when a current correction should stop because a later holder is recorded."""
+    if not change.get("current"):
+        return False
+    name = (holder or {}).get("name") or ""
+    if not name:
+        return False
+    return name not in (change.get("oldName") or "", change.get("newName") or "")
 
 
 def resolve_holder(holder: dict | None, seat: str, now: datetime, changes: list[dict] | None = None) -> dict | None:
@@ -160,6 +176,8 @@ def resolve_seat_holders(holders: list[dict], seat: str, now: datetime, changes:
                 out.append({"name": change["oldName"]})
             continue
         if index >= len(out):
+            continue
+        if _superseded(out[index], change):
             continue
         updated = apply_to_holder(out[index], change, now)
         if updated is None:

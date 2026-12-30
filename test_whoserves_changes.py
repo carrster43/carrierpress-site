@@ -140,6 +140,56 @@ class VolusiaDateTests(unittest.TestCase):
         self.assertEqual(wc.displayed_name(self.change, at), "Nancy Miller")
 
 
+class LegislatureChanges(unittest.TestCase):
+    def show(self, seat, when):
+        holders = wc.resolve_seat_holders(
+            list(__import__("json").loads(
+                (__import__("pathlib").Path(__file__).resolve().parent / "whoserves" / "data" / "officeholders.json").read_text()
+            )["seats"].get(seat) or []),
+            seat,
+            when,
+            wc.load_changes(),
+        )
+        return [h.get("name") or "" for h in holders]
+
+    def test_three_states_switch_at_local_midnight(self):
+        cases = [
+            ("sldl:nc:105", "America/New_York", "2027-01-01", "Tricia Cotham", "Ken McCool"),
+            ("sldu:ne:10", "America/Chicago", "2027-01-06", "Wendy DeBoer", "Cindy Johnson"),
+            ("sldl:ak:5", "America/Anchorage", "2027-01-19", "Louise Stutes", "Kathy C. Simpler"),
+        ]
+        for seat, zone, day, old, new in cases:
+            start = datetime.fromisoformat(day + "T00:00:00").replace(tzinfo=ZoneInfo(zone))
+            before = start.timestamp() - 1
+            self.assertEqual(self.show(seat, datetime.fromtimestamp(before, tz=ZoneInfo(zone))), [old])
+            self.assertEqual(self.show(seat, start), [new])
+
+    def test_iowa_texas_and_carolina_sequences(self):
+        now = datetime(2026, 12, 30, 18, 0, tzinfo=ZoneInfo("America/Chicago"))
+        self.assertEqual(self.show("sldu:ia:11", now), ["Sinikka Waugh"])
+        self.assertEqual(self.show("sldu:ia:11", datetime(2027, 1, 2, 0, 0, tzinfo=ZoneInfo("America/Chicago"))), ["Hollie Arlene Zajicek"])
+        self.assertEqual(self.show("sldu:tx:14", now), [""])
+        eastern = datetime(2026, 12, 30, 18, 0, tzinfo=ZoneInfo("America/New_York"))
+        self.assertEqual(self.show("sldu:nc:4", eastern), [""])
+        self.assertEqual(self.show("sldu:nc:4", datetime(2027, 1, 1, 0, 0, tzinfo=ZoneInfo("America/New_York"))), ["Jessica (Jess) Rivera"])
+
+    def test_vermont_changes_only_the_member_who_left(self):
+        before = datetime(2027, 1, 5, 23, 59, 59, tzinfo=ZoneInfo("America/New_York"))
+        after = datetime(2027, 1, 6, 0, 0, 0, tzinfo=ZoneInfo("America/New_York"))
+        self.assertEqual(self.show("sldl:vt:addison_1", before), ["Amy Sheldon", "Robin Scheu"])
+        self.assertEqual(self.show("sldl:vt:addison_1", after), ["MIKE ROY", "Robin Scheu"])
+
+    def test_current_correction_stops_when_a_later_holder_is_recorded(self):
+        changes = [c for c in wc.load_changes() if c["seat"] == "sldu:tx:14"]
+        shown = wc.resolve_seat_holders(
+            [{"name": "Later Holder"}],
+            "sldu:tx:14",
+            datetime(2026, 12, 30, 18, 0, tzinfo=ZoneInfo("America/Chicago")),
+            changes,
+        )
+        self.assertEqual(shown[0]["name"], "Later Holder")
+
+
 class RefreshGuard(unittest.TestCase):
     def builder(self):
         import importlib.util
