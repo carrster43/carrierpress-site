@@ -768,8 +768,8 @@
     "sha256": "62ae7bf300b6154e7bc0d140e40f001969e985ecb063d4adfc7115f212e7a6d6"
   },
   "/channelmarks/": {
-    "lastmod": "2026-12-11",
-    "sha256": "0cf890dcc050e9c3d511f290f36033534158e7166bf2d7a52a54bd98b50b9850"
+    "lastmod": "2026-12-30",
+    "sha256": "28683812eab75909cd8c6e4e1420de6c7e953d5088da028f842dbd60dfaa9e4c"
   },
   "/classics/": {
     "lastmod": "2026-12-24",
@@ -1184,8 +1184,8 @@
     "sha256": "df4cef4d0a86d0ffb2331cc98fa255396edff69e2ddf74cadfa1a1475b7f33f9"
   },
   "/labs/": {
-    "lastmod": "2026-12-24",
-    "sha256": "62c634b3536cda88170c0aaec7bb1699f52b958dca970e78dfdf314ef795896b"
+    "lastmod": "2026-12-30",
+    "sha256": "1d1d84b3bf25836fe96ab4e8c4a23763a37e7abc0b42d4a4d5d854cec86b4a44"
   },
   "/licensing/gedcompletion/": {
     "lastmod": "2026-11-22",
@@ -1468,12 +1468,12 @@
     "sha256": "d53e14e59a2e56993f4d9dc90f87c8d1762de3f87095c4e945a00d5b1604bcc3"
   },
   "/potluck/": {
-    "lastmod": "2026-12-11",
-    "sha256": "504e57b3e7723ae6fb83d6db13ca4229c92f616be1169e17b7e778e937563d9d"
+    "lastmod": "2026-12-30",
+    "sha256": "06280c1c0b59ba0dd68dd3985a518d9761569b3c17ae1e2f9ba7a70478571e38"
   },
   "/privacy/": {
     "lastmod": "2026-12-24",
-    "sha256": "81df40565e9c9beaf58211108d42061b004be0610e283744de364278b4eb06c6"
+    "sha256": "237191f817d8121c43d660a404283a934890c6bb0a6d1a4fb681d74fe45b4edd"
   },
   "/progress/": {
     "lastmod": "2026-12-28",
@@ -1488,8 +1488,8 @@
     "sha256": "46c4d7de187c25fa90ab52e29c5ead0ca32ddc4bbfb6b9cd94f22f4e4d487583"
   },
   "/quiet/": {
-    "lastmod": "2026-12-11",
-    "sha256": "a2d0036f37ecfc5b57b0a1d3c2092d504d1ced7126693165f403377bf6f3b90d"
+    "lastmod": "2026-12-30",
+    "sha256": "25d4d4f831baa3091a9b57fc462a104326b92a297638df30fe1f06eeef097e70"
   },
   "/reviews/": {
     "lastmod": "2026-12-28",
@@ -1604,8 +1604,8 @@
     "sha256": "5bc6a3e9f622e3e90300b34f6f0a09ab32b3a88886d833d33ef64181bd471d80"
   },
   "/whoserves/": {
-    "lastmod": "2026-12-11",
-    "sha256": "2dc055b9ba1fe027457948958cf69b706931602b160753cf6c7c3fa5738eade7"
+    "lastmod": "2026-12-30",
+    "sha256": "09f9a4d1a86ad4fb11583899ab5cbf9d503e30d29aa4742d94589794d40fefa3"
   },
   "/young-readers/": {
     "lastmod": "2026-12-28",

@@ -10,10 +10,40 @@ drift between privacy, support, and labs pages.
 WEB_GA_PARAGRAPH = (
     "<p>The pages on carrierpress.com outside the app also count visits with "
     "Google Analytics 4. In the European Economic Area, the United Kingdom, "
+    "and Switzerland, it sets no cookies unless you choose Accept. Everywhere "
+    "else, it sets cookies unless you choose Reject. Either way, Google "
+    "receives some information about the visit, such as the page address, the "
+    "browser type, and clicks on links to stores. Google Signals and ad "
+    "personalization are turned off.</p>"
+)
+
+# Previous shared wording. Pages must not keep it.
+OLD_WEB_GA_PARAGRAPH = (
+    "<p>The pages on carrierpress.com outside the app also count visits with "
+    "Google Analytics 4. In the European Economic Area, the United Kingdom, "
     "and Switzerland that count stays off until you choose Accept. Everywhere "
     "else it is on until you choose Reject. When the count is on, Google sets "
     "cookies and receives the page address. Google Signals and ad "
     "personalization are turned off.</p>"
+)
+
+PRIVACY_GA_PARAGRAPH = (
+    "<p>The same pages also count visits with Google Analytics 4. In the "
+    "European Economic Area, the United Kingdom, and Switzerland, it sets no "
+    "cookies unless you choose Accept. Everywhere else, it sets cookies unless "
+    "you choose Reject. The banner is how you choose, and the choice is saved "
+    "in this browser. Either way, Google receives some information about the "
+    "visit, such as the page address, the browser type, and clicks on links to "
+    "stores. Google Signals and ad personalization are turned off.</p>"
+)
+
+OLD_PRIVACY_GA_PARAGRAPH = (
+    "<p>The same pages also count visits with Google Analytics 4. In the "
+    "European Economic Area, the United Kingdom, and Switzerland that count "
+    "stays off until you choose Accept. Everywhere else it is on until you "
+    "choose Reject. The banner is how you choose, and the choice is saved in "
+    "this browser. When the count is on, Google sets cookies and receives the "
+    "page address. Google Signals and ad personalization are turned off.</p>"
 )
 
 
