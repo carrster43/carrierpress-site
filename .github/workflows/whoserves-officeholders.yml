@@ -75,6 +75,10 @@ jobs:
       - name: Rebuild the list from the public sources
         run: |
           python3 vendor/whoserves/build-officeholders.py --json whoserves/data/officeholders.json
+          # The builder copies the sources as they stand. Dated changes live
+          # in changes.json, which this job never rewrites. Re-apply them so a
+          # refresh cannot show a successor early or drop a recorded vacancy.
+          python3 apply_published_changes.py
           cp whoserves/data/officeholders.json homerule/data/officeholders.json
 
       - name: Rebuild the voting record and its official recording links
@@ -83,16 +87,31 @@ jobs:
         run: |
           python3 vendor/whoserves/build-record.py --json whoserves/data/record.json --cache vendor/whoserves/cache/committee-meetings.json
 
+      - name: Rebuild the officials pages from the refreshed list
+        # The weekly job used to publish officeholders.json and stop. The
+        # generated /officials/ pages print that file's retrievedAt, so the
+        # next push that ran test.yml failed "committed pages match what the
+        # generators produce" until a later rebuild. Rebuild here, in the
+        # same commit as the data, rather than loosening that check.
+        run: |
+          python3 make_apps.py
+          python3 make_audio.py
+          python3 make_privacy.py
+          python3 make_support.py
+          python3 make_immersive.py
+          python3 nav.py
+          python3 build.py
+
       - name: Publish if anything changed
         run: |
           git add -N vendor/whoserves/cache/ whoserves/data/record.json
-          if git diff --quiet -- whoserves/data/officeholders.json whoserves/data/record.json vendor/whoserves/cache/; then
+          if git diff --quiet -- whoserves/data/officeholders.json whoserves/data/record.json vendor/whoserves/cache/ officials sitemap.xml sitemap_state.json; then
             echo "No change since the last published copy."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add whoserves/data/officeholders.json homerule/data/officeholders.json whoserves/data/record.json vendor/whoserves/cache/
+          git add whoserves/data/officeholders.json homerule/data/officeholders.json whoserves/data/record.json vendor/whoserves/cache/ officials sitemap.xml sitemap_state.json
           git commit -m "Who Serves officeholders and record: weekly refresh $(date -u +%F)"
           # The record build takes about 25 minutes, long enough for another
           # push to land on main. Replay this data commit on top before pushing.

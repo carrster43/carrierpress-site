@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "changes": [
+    {
+      "seat": "county:fl:volusia:governing_body_member",
+      "seatLabel": "At-Large",
+      "place": "FL / Volusia County",
+      "oldName": "Jake Johansson",
+      "newName": "Nancy Miller",
+      "effectiveAt": "2027-01-01T00:00:00",
+      "timeZone": "America/New_York",
+      "sourceUrl": "https://app.enhancedvoting.com/results/public/api/elections/volusia-county-fl/2026GeneralElection/data",
+      "dateSourceUrl": "https://library.municode.com/fl/volusia_county/codes/code_of_ordinances?nodeId=PTICH_ARTIIILEBROUCO_S303.4TE",
+      "note": "Official 2026 general election results: Nancy Miller 118,142, Mike Poniatowski 90,191. Charter sec. 303.4: the term begins the first day of January after election. Johansson remains State Senator for District 8."
+    },
+    {
+      "seat": "county:fl:volusia:governing_body_member",
+      "seatLabel": "District 1",
+      "place": "FL / Volusia County",
+      "oldName": "Don Dempsey",
+      "newName": "Wendy Anderson",
+      "effectiveAt": "2027-01-01T00:00:00",
+      "timeZone": "America/New_York",
+      "sourceUrl": "https://app.enhancedvoting.com/results/public/api/elections/volusia-county-fl/2026GeneralElection/data",
+      "dateSourceUrl": "https://library.municode.com/fl/volusia_county/codes/code_of_ordinances?nodeId=PTICH_ARTIIILEBROUCO_S303.4TE",
+      "note": "Official 2026 general election results: Wendy Anderson 24,791, Don Dempsey 17,065. Charter sec. 303.4: the term begins the first day of January after election."
+    },
+    {
+      "seat": "county:fl:volusia:governing_body_member",
+      "seatLabel": "District 5",
+      "place": "FL / Volusia County",
+      "oldName": "David Santiago",
+      "newName": "J. David Sosa",
+      "effectiveAt": "2027-01-01T00:00:00",
+      "timeZone": "America/New_York",
+      "sourceUrl": "https://app.enhancedvoting.com/results/public/api/elections/volusia-county-fl/2026GeneralElection/data",
+      "dateSourceUrl": "https://library.municode.com/fl/volusia_county/codes/code_of_ordinances?nodeId=PTICH_ARTIIILEBROUCO_S303.4TE",
+      "note": "Official 2026 general election results: J. David Sosa 18,643, David Santiago 18,137. Charter sec. 303.4: the term begins the first day of January after election."
+    },
+    {
+      "seat": "sldu:fl:39",
+      "place": "FL",
+      "oldName": "",
+      "newName": "",
+      "vacant": true,
+      "effectiveAt": "2026-12-30T00:00:00",
+      "timeZone": "America/New_York",
+      "sourceUrl": "https://www.flsenate.gov/Senators",
+      "note": "The Florida Senate 2026-2028 roster lists District 39 as Vacant. The published officeholder file had no record for that district."
+    }
+  ]
+}
