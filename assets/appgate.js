@@ -58,6 +58,17 @@
   }
 
   function unseed() {
+    // Conception Zodiac is free and does not use a key. carrierPressLicense is
+    // one shared record for carrierpress.com: it holds a key and a product
+    // ("own" or "access"), and it does not say which app wrote it. This page
+    // cannot tell that the record belongs to Conception Zodiac alone, and it
+    // must not send the key anywhere to find out. Leave the shared record.
+    // An Access key is another app's key and has to survive here too.
+    if (slug === "conceptionzodiac") {
+      drop("unlocked:conceptionzodiac");
+      drop("unlocked:conceptionzodiac:access");
+      return;
+    }
     (RECORDS[slug] || []).forEach(drop);
     drop("unlocked:" + slug); drop("unlocked:" + slug + ":access");
     if (slug === "cast") drop("web.books");
@@ -100,7 +111,9 @@
     post("/__gate/forget", { slug: slug }).then(function () {
       unseed();
       if (!forgetOnly) { openBox.hidden = true; if (form) form.hidden = false; }
-      say("Your key is gone from this browser.", false);
+      say(slug === "conceptionzodiac"
+        ? "This app's unlock notes and cookie are gone from this browser."
+        : "Your key is gone from this browser.", false);
     }).catch(function () { say("That did not go through. Please try again.", true); });
   });
 

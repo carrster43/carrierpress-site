@@ -70,6 +70,11 @@ jobs:
       - name: Pay first classics has no email form and no dead ends
         run: python3 -m unittest test_classics_pay -v
 
+      - name: Conception Zodiac forget leaves another app's key
+        # Loads the real assets/appgate.js and clicks Remove. Node is on the
+        # runner already; the test uses only the standard library plus node.
+        run: python3 -m unittest test_appgate_forget -v
+
       - name: Support bodies obey the house rules
         # Already written, never run by anything. Catches a price or a trial
         # length in copy, an em dash, a disallowed tag, an unclosed tag, and a

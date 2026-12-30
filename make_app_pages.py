@@ -267,7 +267,8 @@ def gate_form(slug):
     if slug == "conceptionzodiac":
         # Held copy: the new web build does not check or send a pasted key.
         # The paste field is gone so this page does not keep sending keys.
-        # Remove my key stays, and still asks /__gate/forget to clear the old cookie.
+        # Remove my key stays. It clears this app's cookie and unlock notes, and
+        # leaves the shared carrierPressLicense record, which may belong to another app.
         return ('<style>.gate-bought{color:#fff;font-size:14px;font-weight:600;margin:0 0 8px}'
                 '.gate-bought-note{color:rgba(255,255,255,.9);font-size:14px;line-height:1.5;margin:10px 0 0}</style>'
                 '<div class="gate" id="gate" data-slug="conceptionzodiac" data-forget-only="1">'
