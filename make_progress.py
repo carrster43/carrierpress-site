@@ -420,9 +420,9 @@ what readers are picking up this month, and what is coming next.</p>
     # id, so it is named apart: ads have not started there.
     b.append("""<p>Every book and app here is paid for by the people who use them. No investors,
 no grants and no publisher advances: just people who buy the work and, now and then, choose to support it.
-Two apps are free to use and carry a promo for Carrier Press books and apps: Spellbright, the word game for
-children, between games, and Conception Zodiac below a result. Turning the promos off is the
-only thing sold in them. Who Serves is free to use too; ads have not started there, and a key bought now
+Spellbright, the word game for children, is free to use and carries a promo for Carrier Press books and apps
+between games. Turning the promos off is the only thing sold in it. Conception Zodiac is free to use, and it
+shows no ads. Who Serves is free to use too; ads have not started there, and a key bought now
 keeps them off from the day they do.</p>
 <h3>What support pays for</h3>
 <ul class="rows">

@@ -264,6 +264,21 @@ def hero_button(url, label, sub=""):
 
 def gate_form(slug):
     """The paywall itself: assets/appgate.js sends the key to the server gate."""
+    if slug == "conceptionzodiac":
+        # Held copy: the new web build does not check or send a pasted key.
+        # The paste field is gone so this page does not keep sending keys.
+        # Remove my key stays, and still asks /__gate/forget to clear the old cookie.
+        return ('<style>.gate-bought{color:#fff;font-size:14px;font-weight:600;margin:0 0 8px}'
+                '.gate-bought-note{color:rgba(255,255,255,.9);font-size:14px;line-height:1.5;margin:10px 0 0}</style>'
+                '<div class="gate" id="gate" data-slug="conceptionzodiac" data-forget-only="1">'
+                '<p class="gate-bought">Already bought a key?</p>'
+                '<div class="gate-open"><a href="/conceptionzodiac/app/">Open the app</a>'
+                '<button type="button" class="gate-forget">Remove my key from this browser</button></div>'
+                '<p class="gate-bought-note">A key from an earlier purchase is not needed. '
+                'The app shows every result without it. Pasting a key does not change what you can see, '
+                'and the app does not check it or send it.</p>'
+                '<p class="gate-note" role="status"></p></div>'
+                '<script src="/assets/appgate.js" defer></script>')
     return ('<div class="gate" id="gate" data-slug="%s">'
             '<form novalidate><label for="gate-key">Already have a key?</label>'
             '<div class="gate-row"><input id="gate-key" name="key" autocomplete="off" spellcheck="false" '
@@ -603,6 +618,10 @@ def offer_ld(slug, c):
     ad-supported app the app itself is free to open and the Gumroad product only
     removes the ads, so the price is 0 and the $2.99 is not the price of entry.
     """
+    if slug == "conceptionzodiac" and c.get("web"):
+        return {"@type": "Offer", "price": "0", "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock",
+                "url": "https://%s/apps/%s/" % (DOMAIN, slug)}
     if not (c.get("web") and c.get("buy") and c.get("buy_price")):
         return None
     if slug in apps_data.AD_SUPPORTED:
@@ -801,7 +820,7 @@ def page(app):
     if gated:
         # The App Store's price and trial have no place on a page selling the web key.
         # Spellbright (2026-11-22): the free game comes first in its own price line.
-        price = c.get("page_price") or c["buy_price"]
+        price = c.get("page_price") or c.get("buy_price")
         tag = c.get("price_note") or ("Renews until you cancel." if c.get("sub") else "One payment, not a subscription.")
     elif c.get("buy") and c.get("buy_price") and not c.get("web_only"):
         # Two prices on one page must never read as a contradiction.
@@ -828,7 +847,7 @@ def page(app):
         more.append((c["web"], "Already have a key?", c["key_hint"]))
     more += c.get("extra", [])
     more += offers[1:]
-    if commerce.ACCESS_URL and slug in commerce.ACCESS_APPS:
+    if commerce.ACCESS_URL and slug in commerce.ACCESS_APPS and slug != "conceptionzodiac":
         more.append((commerce.ACCESS_URL, "Carrier Press Access",
                      c.get("access_note") or "this and the other web apps with one key, %s" % commerce.ACCESS_PRICE))
     if commerce.TIP_URL and slug not in NO_TIP:
@@ -953,6 +972,11 @@ def page(app):
                    "promo for Carrier Press books and apps now and then. Turning the promos off is "
                    "the only thing sold in it. A tip says thank you and helps pay for the "
                    "time behind the next update, and the next app."
+                   % e(app["name"]))
+        elif slug == "conceptionzodiac":
+            ask = ("%s is made by Carrier Labs LLC, with no investors. It is free to use. "
+                   "A tip says thank you and helps pay for the time behind the next update, "
+                   "and the next app."
                    % e(app["name"]))
         elif slug == "whoserves":
             # Who Serves (2026-11-30, HomeRule R17 H14): the app shows no promo and

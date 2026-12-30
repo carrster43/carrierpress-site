@@ -1,11 +1,11 @@
 {
   "/": {
     "lastmod": "2026-12-28",
-    "sha256": "259b70ff57e188b146238514d09105b1eb736f8c096817c7e04dee44a7219ace"
+    "sha256": "7b00aadfe55eca1d0c9dcf776fd66915c48acef3e83730b3fe0d5dc4a6ddd37b"
   },
   "/apps/": {
     "lastmod": "2026-12-24",
-    "sha256": "77dd7212ee89d9cc8707be677fb3535140f5b205cca1702dbd62d86a0affb91e"
+    "sha256": "244f7eda1084a002bbd4196c2f8c424fe2038f6d657e38797b1cbf2b4fef5130"
   },
   "/apps/bench/": {
     "lastmod": "2026-12-24",
@@ -81,7 +81,7 @@
   },
   "/apps/conceptionzodiac/": {
     "lastmod": "2026-12-24",
-    "sha256": "f2bd3822fdf663544d0cfbda67aeede46ac4e8d643b2cd85d510d91dbab79941"
+    "sha256": "d018d125a8eab9e7341d6972f73bbf789aa599ccc2e5e0c2f6358b3bae7537a7"
   },
   "/apps/crosscheck/": {
     "lastmod": "2026-12-24",
@@ -1032,8 +1032,8 @@
     "sha256": "f6b32de6baf01881ef9a7b6ce9afe9aa8dd54c9fa5bb37fecee202e9b55f8c2c"
   },
   "/conceptionzodiac/": {
-    "lastmod": "2026-12-10",
-    "sha256": "8b7794d35260b5b94b637f5f6af3bf9f12a65636b32ebabe8db178eb946473b3"
+    "lastmod": "2026-12-11",
+    "sha256": "d4bae67b85ec0dd3aa2555f205cb04cd2d6165f7713d7d0e4d134f9845739f40"
   },
   "/contact/": {
     "lastmod": "2026-12-24",
@@ -1185,7 +1185,7 @@
   },
   "/labs/": {
     "lastmod": "2026-12-24",
-    "sha256": "e4e1964a0f4d5cd2bdb26fee9839c95d41745d27ffffb8adf37e520b8f4c9d5e"
+    "sha256": "117990fc688e3c2e4971471e8c44c2c22ec75067fec29f08fbd0eedf69a0f402"
   },
   "/licensing/gedcompletion/": {
     "lastmod": "2026-11-22",
@@ -1477,7 +1477,7 @@
   },
   "/progress/": {
     "lastmod": "2026-12-28",
-    "sha256": "71a6f0137ae13eae32291a1d8c5ebac24a3a3bed223ceeaa50cb34945f242364"
+    "sha256": "4148fa824c69fe04b1dac3cfcb020385592f29ccef81773f4c5082cd480f857c"
   },
   "/publish/": {
     "lastmod": "2026-12-24",

@@ -91,14 +91,15 @@ APPS = [
     ),
 
             dict(n=41, slug="conceptionzodiac", headline="The other sign.", name="Conception Zodiac",
-         blurb="The sign overhead at conception rather than at birth. A pure calculation, with no account and no database, and the birthday you enter never leaves your device.",
-         # Free with ads on the web since 2026-11-22 (author: "Who Serves and
-         # Zodiac ... all free, but they got to watch the ad videos"). The
-         # $7.99 key now only turns the ads off (commerce.py).
-         status="build", shape="once", price="Free, or $7.99 once with no promos", free_label="Free to use",
-         free="Everything, for as many birthdays as you like, with no sign up and no time limit: the birth sign, the conception sign, the others it could be, the weeks that settle it, a line to share, and people saved by name so a family is one tap each. A promo for Carrier Press books and apps may show below a result.",
+         blurb="The sign overhead at conception rather than at birth. A pure calculation, with no account and no database. The birthday you enter stays in your browser.",
+         # Free on the web, with no ads and no key, once the held web build is
+         # live. Until that build ships, do not merge the copy that says so.
+         status="build", shape="once", price="Free to use",
+         tag="Everything is free, for any birthday, with no account. The app shows no ads, and there is nothing to buy to see a result.",
+         free_label="Free to use",
+         free="Everything, for as many birthdays as you like, with no sign up and no time limit: the birth sign, the conception sign, the others it could be, the weeks that settle it, a line to share, and people saved by name so a family is one tap each.",
          note="",
-         limits="It names a sign, never a date, and it is for curiosity, not medical advice. On the web, the birthdays you type stay in that browser. Without a key, the page loads Google's ad script, and Google receives the usual ad request; the ads are not personalised, and no birthday goes with it. A key turns the ads off in any browser you paste it into, without paying again, though saved people stay in the browser that saved them. Jeffrey L. Carrier makes it, and support@carrierpress.com reaches him."),
+         limits="It names a sign, never a date, and it is for curiosity, not medical advice. On the web, the birthdays you type stay in that browser. The page does not load an ad script. A key from an earlier purchase is not checked and is not sent. Saved people stay in the browser that saved them. Jeffrey L. Carrier makes it, and support@carrierpress.com reaches him."),
 
     # Downpour, added 2026-09-25. WEB ONLY since 2026-10-16 (his call, after
     # the 10-14 App Store 4.3 rejection): sold on Gumroad at $14.99 once for
@@ -575,14 +576,16 @@ GATED_APPS = ("endorsed", "boatready", "whoserves", "conceptionzodiac", "cancell
 # the key only turns the ads off, and it is entered on the key page.
 # Potluck (author 2026-11-22): a sample street opens free; the key opens the
 # organiser's real street, and is entered on the key page.
-# Who Serves and Conception Zodiac (author 2026-11-22): free with ads on the
-# web; the key only turns the ads off, and it is entered on the key page.
+# Who Serves (author 2026-11-22): free with ads on the web; the key only turns
+# the ads off, and it is entered on the key page.
+# Conception Zodiac stays free to open. The held web build shows no ads and
+# does not use a key; its landing page keeps Remove my key for an older cookie.
 FREE_TO_OPEN = {"crosscheck", "spellbright", "potluck", "whoserves", "conceptionzodiac"}
 # Free apps that carry the promo slot (author 2026-11-22: "free apps ... got to
 # watch the ad videos"; author 2026-11-25: no third party ads until the Google
 # publisher account is resolved, so the slot shows our own books and apps). Their
 # pages never say "no advertising", and never say the promos pay for the app.
-AD_SUPPORTED = {"spellbright", "whoserves", "conceptionzodiac"}
+AD_SUPPORTED = {"spellbright", "whoserves"}
 
 
 def free_tier_rule(app):
