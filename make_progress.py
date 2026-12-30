@@ -512,6 +512,7 @@ SHARE = ("I just left an honest review for a Carrier Press book. Small presses l
 def reviews():
     from urllib.parse import quote
     cat = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
+    book_urls = books.url_for(cat)
     seen, shelves, n = set(), [], 0
     for sec in cat["sections"]:
         items = []
@@ -521,12 +522,17 @@ def reviews():
                 continue
             seen.add(a)
             sub = f'Book {bk["n"]}, {sec["name"]}' if bk.get("n") else (bk.get("by") or "")
+            # Hidden Kindle buy: send "See it" to our book page, not the Kindle listing.
+            if books.hide_kindle_buy(a):
+                see = (f'<a class="btn" href="{book_urls[a]}">See it</a>')
+            else:
+                see = (f'<a class="btn" href="{AMZ.format(a)}" target="_blank" rel="noopener">See it on Amazon</a>')
             items.append(
                 f'<li data-q="{e((bk["t"] + " " + sec["name"] + " " + bk.get("by", "")).lower())}">'
                 f'<img src="/assets/covers/{a}.jpg" alt="" loading="lazy" decoding="async" width="48" height="77">'
                 f'<span class="t">{e(bk["t"])}' + (f'<small>{e(sub)}</small>' if sub else "") + '</span>'
                 f'<span class="btns"><a class="btn p" href="{REVIEW.format(a)}" target="_blank" rel="noopener">Write a review</a>'
-                f'<a class="btn" href="{AMZ.format(a)}" target="_blank" rel="noopener">See it on Amazon</a></span></li>')
+                f'{see}</span></li>')
         if items:
             n += len(items)
             shelves.append(f'<section data-shelf><h3 class="shelf-h">{e(sec["name"])}</h3>'

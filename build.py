@@ -134,8 +134,6 @@ def book_card(b, kind, anchor=True, gifts=False):
         bits.append('</div></article>')
         return "".join(bits)
     fmt, buy_asin, _ = _books.print_edition(asin)
-    url = AMZ.format(buy_asin)
-    label = _books.buy_label(fmt)
     # Christmas lead editions on /gifts/: a tagged Kindle purchase link beside
     # the hardcover, for a reader who wants the book tonight. ASINs come from
     # formats.json, the same source as the Kindle row on each book page.
@@ -151,9 +149,14 @@ def book_card(b, kind, anchor=True, gifts=False):
         # two James titles. Review the Kindle edition on this shelf so a reader
         # who bought it tonight lands on the listing they actually have.
         review_asin = k_asin
+    buy = ""
+    if buy_asin and not _books.hide_kindle_buy(buy_asin) and not _books.hide_hardcover_buy(buy_asin):
+        url = AMZ.format(buy_asin)
+        label = _books.buy_label(fmt)
+        buy = (f'<a class="buy" href="{url}" target="_blank" rel="noopener" '
+               f'aria-label="{e(label)}, {e(b["t"])}, on Amazon">{e(label)}</a>')
     bits.append(f'<p class="actions">'
-                f'<a class="buy" href="{url}" target="_blank" rel="noopener" '
-                f'aria-label="{e(label)}, {e(b["t"])}, on Amazon">{e(label)}</a>'
+                f'{buy}'
                 f'{kindle}'
                 f'<a class="rev" href="{REVIEW.format(review_asin)}" target="_blank" rel="noopener" '
                 f'aria-label="Leave a review of {e(b["t"])} on Amazon">Leave a review</a></p>')
@@ -1067,10 +1070,12 @@ def threads_html():
                    f'style="max-width:190px;margin:0 auto">'
                    f'<img src="assets/covers/{t["a"]}.jpg" width="313" height="500" '
                    f'loading="lazy" decoding="async" alt=""></a>')
-            buy = AMZ.format(_books.print_edition(t["a"])[1])
-            actions = (f'<a class="btn btn-gold" href="{buy}" target="_blank" rel="noopener" '
-                       f'aria-label="{e(_lbl(t["a"]))}, {e(title)}, on Amazon">{e(_lbl(t["a"]))}</a>'
-                       f'<a class="next" href="{e(nhref)}">{e(nlabel)}</a>')
+            buy_asin = _books.print_edition(t["a"])[1]
+            buy = ""
+            if buy_asin and not _books.hide_kindle_buy(buy_asin) and not _books.hide_hardcover_buy(buy_asin):
+                buy = (f'<a class="btn btn-gold" href="{AMZ.format(buy_asin)}" target="_blank" rel="noopener" '
+                       f'aria-label="{e(_lbl(t["a"]))}, {e(title)}, on Amazon">{e(_lbl(t["a"]))}</a>')
+            actions = f'{buy}<a class="next" href="{e(nhref)}">{e(nlabel)}</a>'
         elif kind == "feature":
             for a in t["covers"]:
                 if a not in index:
@@ -1093,10 +1098,12 @@ def threads_html():
             art = (f'<a class="thread-art" href="{title_href}" tabindex="-1" aria-hidden="true">'
                    f'<img src="assets/covers/{t["a"]}.jpg" width="313" height="500" '
                    f'loading="lazy" decoding="async" alt=""></a>')
-            buy = AMZ.format(_books.print_edition(t["a"])[1])
-            actions = (f'<a class="buy" href="{buy}" target="_blank" rel="noopener" '
-                       f'aria-label="{e(_lbl(t["a"]))}, {e(b["t"])}, on Amazon">{e(_lbl(t["a"]))}</a>'
-                       f'<a class="next" href="{e(nhref)}">{e(nlabel)}</a>')
+            buy_asin = _books.print_edition(t["a"])[1]
+            buy = ""
+            if buy_asin and not _books.hide_kindle_buy(buy_asin) and not _books.hide_hardcover_buy(buy_asin):
+                buy = (f'<a class="buy" href="{AMZ.format(buy_asin)}" target="_blank" rel="noopener" '
+                       f'aria-label="{e(_lbl(t["a"]))}, {e(b["t"])}, on Amazon">{e(_lbl(t["a"]))}</a>')
+            actions = f'{buy}<a class="next" href="{e(nhref)}">{e(nlabel)}</a>'
         elif kind == "app":
             slug = t["slug"]
             a = apps.get(slug)
@@ -1248,7 +1255,9 @@ def book_ld(b, pos):
       "image": f"https://{S['domain']}/assets/covers/{b['a']}.jpg",
     }
     if not b.get("soon"):
-        d["sameAs"] = AMZ.format(b["a"])
+        listing = _books.amazon_listing_asin(b["a"])
+        if listing:
+            d["sameAs"] = AMZ.format(listing)
     if b.get("hook"):
         d["description"] = b["hook"]
     if b.get("narrator"):
