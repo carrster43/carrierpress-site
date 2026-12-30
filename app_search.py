@@ -25,7 +25,7 @@ the one documented exemption in SEO_LENGTH_EXEMPT in make_app_pages.py; its
 
 SEARCH = {
     "conceptionzodiac": ("Conception Sign Calculator | Conception Zodiac",
-                         "The sign overhead at conception rather than at birth. A pure calculation, no account and no database, and the date you enter never leaves your device."),
+                         "The sign overhead at conception rather than at birth. A pure calculation, with no account and no database. The birthday you enter stays in your browser."),
     "downpour": ("Rain Sounds for Tabletop RPG Game Masters | Downpour",
                  "Rain for tabletop game masters: on the tavern roof, over a camp in the forest, rolling in as the boss fight starts. Made live in your browser, no loop."),
     "throughthegate": ("Resume Parser Check: What ATS Software Keeps | Through the Gate", None),

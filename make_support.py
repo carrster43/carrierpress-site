@@ -147,7 +147,7 @@ UPDATED_OVERRIDE = {
     # said "no analytics"; Who Serves and Conception Zodiac ads "may show";
     # Vet Pocket "does not diagnose" rather than "does not name a condition".
     "channelmarks": "28 November 2026",
-    "conceptionzodiac": "28 November 2026",
+    "conceptionzodiac": "30 December 2026",
     "potluck": "28 November 2026",
     "quiet": "28 November 2026",
     "vetpocket": "28 November 2026",

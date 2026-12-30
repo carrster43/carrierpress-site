@@ -31,7 +31,7 @@ CARDS = {
     ],
     "conceptionzodiac": [
         ("Someone curious about astrology", "Works out the sign overhead at their conception rather than their birth."),
-        ("A friend choosing a gift", "Looks up the conception sign for a birthday, with nothing stored and no account."),
+        ("A friend choosing a gift", "Looks up the conception sign for a birthday, with no account. A name is kept in the browser only if someone taps Save."),
         ("A parent-to-be", "Plays with the dates for fun, knowing the birthday never leaves the device."),
     ],
     "cancelled": [

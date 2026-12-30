@@ -64,20 +64,14 @@ WEB = {
     "nightwatch": dict(web="/nightwatch/app/"),
     "channelmarks": dict(web="/channelmarks/app/"),
     # Published by Jeffrey 2026-10-18.
-    # Free with ads on the web since 2026-11-22 (author); the $7.99 key, an
-    # earlier buyer's key and the Apps tier of Access only turn the ads off
-    # (AppGate 706bc1c freeApp; ConceptionZodiac lib/ads.ts isAdFree).
-    "conceptionzodiac": dict(web="/conceptionzodiac/app/", buy=GUMROAD + "conceptionzodiac", buy_price="$7.99",
-                             page_price="Free to use, or $7.99 once with no promos",
-                             buy_label="Turn off the promos",
-                             buy_note="$7.99 once, never renews, license key by email",
-                             price_note="Everything is free, and a promo for Carrier Press books and apps may show below a result. One "
-                                        "payment of $7.99 turns the promos off for good, in any browser you enter "
-                                        "the key in. If you bought a key before, it already turns them off.",
+    # Held copy for the web build that shows no ads and does not sell a key.
+    # The Gumroad listing is unchanged here; pausing it is an owner decision.
+    "conceptionzodiac": dict(web="/conceptionzodiac/app/",
+                             page_price="Free to use",
+                             price_note="Everything is free, for any birthday, with no account. The app shows no ads, and there is nothing to buy to see a result.",
                              open_label="Open Conception Zodiac",
                              open_note="Free in your browser, no account",
-                             key_on_page=True,
-                             access_note="no promos in Conception Zodiac, plus the other web apps, with one key, %s" % ACCESS_PRICE),
+                             key_on_page=True),
     # Web only since 2026-10-16: no App Store price to set beside the web one.
     "downpour": dict(web="/downpour/app/", buy=GUMROAD + "downpour", buy_price="$14.99", web_only=True),
     # Who Serves (store name until 1.0.1: Home Rule) is a SUBSCRIPTION on the

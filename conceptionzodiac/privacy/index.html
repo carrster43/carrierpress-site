@@ -65,7 +65,7 @@ gtag('config','G-7NC9NMW1P3',{allow_google_signals:false,allow_ad_personalizatio
 
 <div class="policy">
 
-<p class="updated">Last updated 7 December 2026.</p>
+<p class="updated">Last updated 30 December 2026.</p>
 
 <p>The iPhone app is not out yet. This page describes the web app, which is what you can use today. It is at <a href="/conceptionzodiac/app/">carrierpress.com/conceptionzodiac/app</a>.</p>
 
@@ -77,7 +77,7 @@ lasted. It is date arithmetic for fun, not a medical tool.</p>
 
 <p><strong>There is no account, no sign in and no database.</strong> The app does the arithmetic on your device, and anything it keeps
 is kept there. The app uploads nothing, because there is nowhere for it to
-go. The one exception is a license key you paste into the web version, which goes to our key check and to Gumroad and nowhere else. The published web app does not load Google's ad script, because no AdSense client id is set in this build, so nothing is asked of Google. A key, described below, is what turns ads off if they start later. Nothing you type goes with a key check.</p>
+go. A key you paste into the web version is not checked and is not sent. This build does not load Google's ad script, and it does not sell a key.</p>
 
 <h2>What is stored, in your browser</h2>
 
@@ -131,7 +131,7 @@ happened.</p>
 
 <h2>Who else is involved</h2>
 
-<p>Everything is free in the browser. A key that turns ads off, once ads exist, is sold by <a href="https://gumroad.com/privacy">Gumroad</a>, which handles that payment and your receipt on its own pages. Paying happens there, not on this site. The published build does not load Google's ad script. Who else is involved, and what is kept, is in the next section.</p>
+<p>Everything is free in the browser. This build does not load Google's ad script, and it does not send a key to Gumroad.</p>
 
 <p>The calculation runs in your browser. The web app has no analytics of its own, no tracking, no crash reporting and no language model. <strong>If that ever changes, this page changes with it, and the date at the top will tell you so.</strong></p>
 
@@ -139,17 +139,7 @@ happened.</p>
 
 <h2>The web version</h2>
 
-<p><strong>The license key.</strong> When you paste the key from your Gumroad
-receipt, it goes to our key check on carrierpress.com, which asks Gumroad about
-<strong>the key and a product number</strong>: this app's, and, if Gumroad does not
-know the key for this app, the Carrier Press Access membership's. No birth date,
-pregnancy length or name goes with it.</p>
-
-<p><strong>What happens to the key.</strong> Our key check keeps its answer in the
-encrypted cookie described under The key check on the web. This page does not store
-the key itself, and the app's own storage does not record it. A Carrier Press Access
-key saved in this browser's storage for carrierpress.com by an older version of this
-page may still be there; clearing the site's data removes it.</p>
+<p><strong>An older key.</strong> If you paste a key from an earlier purchase, the app accepts it and ignores it. The key is not checked, not stored, and not sent. A key or an encrypted key cookie saved by an older version may still be there. The app does not read either one, though the browser may still send that cookie to carrierpress.com with ordinary page requests. A key that other Carrier Press web apps may use can also stay in the browser. This app does not read it. Clearing the site's data removes it, and also removes the people saved in this browser.</p>
 
 <p><strong>What stays in your browser.</strong> People you save stay in that
 browser, on that device. They are not sent anywhere and do not follow a key to
@@ -158,26 +148,22 @@ leave the page. The storage belongs to carrierpress.com as a whole and the Carri
 Press web apps share it, so clearing the site's data removes the saved people and
 any stored key, for this app and for those apps in that browser.</p>
 
-<p><strong>The ads.</strong> The web version is free. The published build does not load Google's ad script: no AdSense client id is set, so Google is not asked for an ad and receives nothing from this page. A one-time key from Gumroad is what turns ads off if a later build starts them. <strong>No birth date, pregnancy length or name would go with an ad request</strong>: none of them is in the page's address.</p>
-
-<p><strong>A key.</strong> The page asks our key check, described at the end of this page, whether this browser holds a live key. The answer is yes or no. A key bought before the web version became free counts too.</p>
+<p><strong>The ads.</strong> The web version is free. This build does not load Google's ad script, so Google is not asked for an ad and receives nothing from this page.</p>
 
 <p><strong>The page itself.</strong> The page's files come from the web host for
 carrierpress.com, which receives the ordinary details of any page request, such as
 your internet address and browser. Nothing you typed is in those requests.</p>
 
-<p><strong>Sharing a result.</strong> Share this result passes a single line of text, the one described above, to your browser's share sheet, or copies it to your clipboard if the browser has no share sheet; there is no picture. Pasting the same key again turns ads off again, once ads exist, without paying again. The web app keeps no rating note. Contact support opens whatever your browser uses for email, with the app's name and version in the subject.</p>
+<p><strong>Sharing a result.</strong> Share this result passes a single line of text, the one described above, to your browser's share sheet, or copies it to your clipboard if the browser has no share sheet. There is no picture. The web app keeps no rating note. Email a question opens whatever your browser uses for email, with the app's name and version in the subject.</p>
 
 <h2>Deleting it</h2>
 
-<p>There is no account to close. <strong>Removing a person deletes them.</strong> Clearing the site's data deletes the saved list and any stored key. A purchase is held by Gumroad, not by us.</p>
+<p>There is no account to close. <strong>Removing a person deletes them.</strong> Clearing the site's data deletes the saved list and any key an older version left in this browser. The record of a past purchase is held by Gumroad, not by us.</p>
 
 
-<h2>The key check on the web</h2>
+<h2>Keys on the web</h2>
 
-<p>The web version opens without a key; a key only turns the ads off. When you paste your key on this app's page, it goes to a small server of ours on Cloudflare, which asks Gumroad whether the key is good and stores nothing. Nothing else of yours goes with it.</p>
-
-<p>If the key is good, your browser keeps it in an encrypted cookie that scripts on the page cannot read, with the times Gumroad last answered. The cookie goes to the same server whenever you open the app, and about once a day the server asks Gumroad about the key again, so that the ads come back when a subscription ends. The server keeps no list of keys or visitors. The app may also keep the key in your browser's own storage, as this page describes. <strong>Remove my key from this browser</strong>, on the app's page, deletes both.</p>
+<p>The web version opens without a key. A pasted key is not sent to a key check, and this build does not set a key cookie. An encrypted key cookie set by an older version may remain until it expires or is removed. The app does not use it. <strong>Remove my key from this browser</strong>, on the Conception Zodiac page, deletes this app's own saved key details and cookie. It leaves any key that other Carrier Press web apps may use. Conception Zodiac does not read that key. Clearing the site's data removes it, and also deletes saved people.</p>
 
 <p>carrierpress.com is served through Cloudflare, which handles your IP address and each request the way any web host does.</p>
 

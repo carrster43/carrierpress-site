@@ -10,6 +10,7 @@
   var input = box.querySelector("input");
   var note = box.querySelector(".gate-note");
   var openBox = box.querySelector(".gate-open");
+  var forgetOnly = box.getAttribute("data-forget-only") === "1";
   var locked = /[?&]locked=1\b/.test(location.search);
 
   var MESSAGES = {
@@ -57,6 +58,17 @@
   }
 
   function unseed() {
+    // Conception Zodiac is free and does not use a key. carrierPressLicense is
+    // one shared record for carrierpress.com: it holds a key and a product
+    // ("own" or "access"), and it does not say which app wrote it. This page
+    // cannot tell that the record belongs to Conception Zodiac alone, and it
+    // must not send the key anywhere to find out. Leave the shared record.
+    // An Access key is another app's key and has to survive here too.
+    if (slug === "conceptionzodiac") {
+      drop("unlocked:conceptionzodiac");
+      drop("unlocked:conceptionzodiac:access");
+      return;
+    }
     (RECORDS[slug] || []).forEach(drop);
     drop("unlocked:" + slug); drop("unlocked:" + slug + ":access");
     if (slug === "cast") drop("web.books");
@@ -79,27 +91,33 @@
     }).catch(function () { return false; });
   }
 
-  form.addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    var key = input.value.trim();
-    if (!key) return say("Paste the license key from your Gumroad receipt.", true);
-    var btn = form.querySelector("button");
-    btn.disabled = true;
-    say("Checking your key.", false);
-    post("/__gate/unlock", { slug: slug, key: key }).then(function (res) {
-      if (res.ok) { seed(key, res); location.href = appUrl; return; }
-      btn.disabled = false;
-      say(MESSAGES[res.reason] || MESSAGES.offline, true);
-    }).catch(function () { btn.disabled = false; say(MESSAGES.offline, true); });
-  });
+  if (form) {
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var key = input.value.trim();
+      if (!key) return say("Paste the license key from your Gumroad receipt.", true);
+      var btn = form.querySelector("button");
+      btn.disabled = true;
+      say("Checking your key.", false);
+      post("/__gate/unlock", { slug: slug, key: key }).then(function (res) {
+        if (res.ok) { seed(key, res); location.href = appUrl; return; }
+        btn.disabled = false;
+        say(MESSAGES[res.reason] || MESSAGES.offline, true);
+      }).catch(function () { btn.disabled = false; say(MESSAGES.offline, true); });
+    });
+  }
 
   box.querySelector(".gate-forget").addEventListener("click", function () {
     post("/__gate/forget", { slug: slug }).then(function () {
       unseed();
-      openBox.hidden = true; form.hidden = false;
-      say("Your key is gone from this browser.", false);
+      if (!forgetOnly) { openBox.hidden = true; if (form) form.hidden = false; }
+      say(slug === "conceptionzodiac"
+        ? "Conception Zodiac's own key is gone from this browser. Keys for other Carrier Press apps were left alone."
+        : "Your key is gone from this browser.", false);
     }).catch(function () { say("That did not go through. Please try again.", true); });
   });
+
+  if (forgetOnly) return;
 
   if (locked) {
     say("This app opens with a license key.", false);
