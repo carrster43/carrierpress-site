@@ -8705,6 +8705,846 @@
       "vacant": true,
       "current": true,
       "holderIndex": 0
+    },
+    {
+      "seat": "statewide:ak:governor",
+      "place": "AK",
+      "oldName": "Mike Dunleavy",
+      "newName": "Jonathan Kreiss-Tomkins",
+      "timeZone": "America/Anchorage",
+      "sourceUrl": "https://gov.alaska.gov/",
+      "note": "Corrected as current. No start date was invented. ALREADY WRONG TODAY: Sworn in Dec 7, 2026 (first Monday in December at noon, AK Const. Art. III, Sec. 4). gov.alaska.gov already lists Jonathan Kreiss-Tomkins.",
+      "current": true
+    },
+    {
+      "seat": "statewide:al:governor",
+      "place": "AL",
+      "oldName": "Kay Ivey",
+      "newName": "Tommy Tuberville",
+      "timeZone": "America/Chicago",
+      "sourceUrl": "https://www2.alabamavotes.gov/electionNight/statewideResultsByContest.aspx?ecode=1001305",
+      "note": "No official source gives a time of day, so this starts at midnight local time. AL SoS 67/67 counties results (labeled unofficial on ENR); AL Const. Art. V, Sec. 116: first Monday after second Tuesday in January (Jan 18, 2027).",
+      "effectiveAt": "2027-01-18T00:00:00"
+    },
+    {
+      "seat": "statewide:ca:governor",
+      "place": "CA",
+      "oldName": "Gavin Newsom",
+      "newName": "Xavier Becerra",
+      "timeZone": "America/Los_Angeles",
+      "sourceUrl": "https://elections.cdn.sos.ca.gov/statewide-elections/2026-general/sov/06-sov-summary.pdf",
+      "note": "No official source gives a time of day, so this starts at midnight local time. CA SoS certified Statement of Vote; CA Const. Art. V, Sec. 2: Monday after January 1.",
+      "effectiveAt": "2027-01-04T00:00:00"
+    },
+    {
+      "seat": "statewide:co:governor",
+      "place": "CO",
+      "oldName": "Jared Polis",
+      "newName": "Phil Weiser",
+      "timeZone": "America/Denver",
+      "sourceUrl": "https://governorsoffice.colorado.gov/governor/news/governor-polis-congratulates-phil-weiser-colorados-44th-governor",
+      "note": "No official source gives a time of day, so this starts at midnight local time. CO Governor's Office official release; CO Const. Art. IV, Sec. 1: second Tuesday of January.",
+      "effectiveAt": "2027-01-12T00:00:00"
+    },
+    {
+      "seat": "statewide:dc:mayor",
+      "place": "DC",
+      "oldName": "Muriel Bowser",
+      "newName": "Janeese Lewis George",
+      "timeZone": "America/New_York",
+      "sourceUrl": "https://electionresults.dcboe.org/Downloads/Reports/November_3_2026_General_Election_Certified_Results.pdf",
+      "note": "The source gives noon local time. DCBOE certified results; D.C. Code § 1-204.21(b): noon on January 2.",
+      "effectiveAt": "2027-01-02T12:00:00"
+    },
+    {
+      "seat": "statewide:fl:governor",
+      "place": "FL",
+      "oldName": "Ron DeSantis",
+      "newName": "Byron Donalds",
+      "timeZone": "America/New_York",
+      "sourceUrl": "https://floridaelectionwatch.gov/StateOffices",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Florida Election Watch official results for the Nov. 3, 2026 general election: Byron Donalds and Bryan Avila won (4,135,955 votes, 50%). Date: Fla. Stat. § 100.041, first Tuesday after first Monday in January.",
+      "effectiveAt": "2027-01-05T00:00:00"
+    },
+    {
+      "seat": "statewide:ga:governor",
+      "place": "GA",
+      "oldName": "Brian P. Kemp",
+      "newName": "Keisha Lance Bottoms",
+      "timeZone": "America/New_York",
+      "sourceUrl": "https://georgia.gov/georgias-2027-government-transition",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Official Georgia.gov 2027 transition page confirms Governor-elect Keisha Lance Bottoms takes oath of office Tuesday, Jan 12, 2027 at 11 a.m. EST.",
+      "effectiveAt": "2027-01-12T00:00:00"
+    },
+    {
+      "seat": "statewide:ia:governor",
+      "place": "IA",
+      "oldName": "Kim Reynolds",
+      "newName": "Rob Sand",
+      "timeZone": "America/Chicago",
+      "sourceUrl": "https://sos.iowa.gov/sites/default/files/2026-12/2.%20WinnerReport.pdf",
+      "note": "No official source gives a time of day, so this starts at midnight local time. IA SoS official Winner List; IA Const. Art. IV, Sec. 15: official term commences Tuesday after second Monday of January (Jan 12, 2027).",
+      "effectiveAt": "2027-01-12T00:00:00"
+    },
+    {
+      "seat": "statewide:ks:governor",
+      "place": "KS",
+      "oldName": "Laura Kelly",
+      "newName": "Cindy Holscher",
+      "timeZone": "America/Chicago",
+      "sourceUrl": "https://sos.ks.gov/elections/26elec/2026-General-Election-Official-Vote-Totals.pdf",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Kansas Secretary of State 2026 General Election Official Vote Totals shows Cindy Holscher won. Read from the official PDF downloaded today by another worker to /workspace/whoserves/january-2027/src/states/KS-gen.pdf; the live site previously returned HTTP 403. Date: K.S.A. § 25-313, second Monday in January.",
+      "effectiveAt": "2027-01-11T00:00:00"
+    },
+    {
+      "seat": "statewide:me:governor",
+      "place": "ME",
+      "oldName": "Janet T. Mills",
+      "newName": "Hannah Pingree",
+      "timeZone": "America/New_York",
+      "sourceUrl": "https://www.maine.gov/governor/mills/news/governor-mills-congratulates-governor-elect-hannah-pingree-2026-11-04",
+      "note": "No official source gives a time of day, so this starts at midnight local time. ME Governor's Office release; ME Const. Art. V, Pt. 1, Sec. 2: first Wednesday after first Tuesday of January.",
+      "effectiveAt": "2027-01-06T00:00:00"
+    },
+    {
+      "seat": "statewide:mi:governor",
+      "place": "MI",
+      "oldName": "Gretchen Whitmer",
+      "newName": "Jocelyn Benson",
+      "timeZone": "America/Detroit",
+      "sourceUrl": "https://mvic.sos.state.mi.us/votehistory/Index?type=C&electionDate=11-3-2026",
+      "note": "The source gives noon local time. MI SoS Official General Election Results (83/83 counties); MI Const. Art. XI, Sec. 2: 12 noon on January 1.",
+      "effectiveAt": "2027-01-01T12:00:00"
+    },
+    {
+      "seat": "statewide:mn:governor",
+      "place": "MN",
+      "oldName": "Tim Walz",
+      "newName": "Amy Klobuchar",
+      "timeZone": "America/Chicago",
+      "sourceUrl": "https://electionresults.sos.mn.gov/Results/Index?ersElectionId=201&scenario=Governor&officeInElectionId=38695",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Minnesota Secretary of State 2026 election results: Amy Klobuchar and Ben Schierer won (1,570,672 votes, 55.48%). Read from the official page saved today by another worker at /workspace/whoserves/january-2027/src/states/MN-gov.html; direct access previously returned HTTP 403. Date: Minn. Stat. § 204D.02, subd. 2, first Monday in January. The saved state results page is labeled unofficial; all 87 counties reported.",
+      "effectiveAt": "2027-01-04T00:00:00"
+    },
+    {
+      "seat": "statewide:nm:governor",
+      "place": "NM",
+      "oldName": "Michelle Lujan Grisham",
+      "newName": "Deb Haaland",
+      "timeZone": "America/Denver",
+      "sourceUrl": "https://www.lgo.nm.gov/newsroom/happening-friday-governor-to-meet-with-governor-elect-2198",
+      "note": "No official source gives a time of day, so this starts at midnight local time. NM Governor/Lt. Gov official release; NM Const. Art. V, Sec. 1: first day of January.",
+      "effectiveAt": "2027-01-01T00:00:00"
+    },
+    {
+      "seat": "statewide:nv:governor",
+      "place": "NV",
+      "oldName": "Joe Lombardo",
+      "newName": "Aaron D. Ford",
+      "timeZone": "America/Los_Angeles",
+      "sourceUrl": "https://www.nvsos.gov/SOSelectionPages/results/2026StateWideGeneral/ElectionSummary.aspx",
+      "note": "No official source gives a time of day, so this starts at midnight local time. NV SoS 2026 Election Summary; NV Const. Art. 5, Sec. 2: first Monday of January.",
+      "effectiveAt": "2027-01-04T00:00:00"
+    },
+    {
+      "seat": "statewide:oh:governor",
+      "place": "OH",
+      "oldName": "Mike DeWine",
+      "newName": "Amy Acton",
+      "timeZone": "America/New_York",
+      "sourceUrl": "https://www.voteloraincountyohio.gov/elected-officials",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Lorain County Board of Elections official directory lists Amy Acton under State Elected Officials as elected in 2026 for a four-year term. Alternative official government source; Ohio Secretary of State site returned HTTP 403 and was not retried. Date: Ohio Const. Art. III, Sec. 2, second Monday of January.",
+      "effectiveAt": "2027-01-11T00:00:00"
+    },
+    {
+      "seat": "statewide:ok:governor",
+      "place": "OK",
+      "oldName": "J. Kevin Stitt",
+      "newName": "Mike Mazzei",
+      "timeZone": "America/Chicago",
+      "sourceUrl": "https://oklahoma.gov/governor/newsroom/newsroom/2026/governor-stitt-congratulates-governor-elect-mike-mazzei--looks-a.html",
+      "note": "No official source gives a time of day, so this starts at midnight local time. OK Governor's Office official release; OK Const. Art. VI, Sec. 4: second Monday of January.",
+      "effectiveAt": "2027-01-11T00:00:00"
+    },
+    {
+      "seat": "statewide:ri:governor",
+      "place": "RI",
+      "oldName": "Daniel McKee",
+      "newName": "Helena Buonanno Foulkes",
+      "timeZone": "America/New_York",
+      "sourceUrl": "https://electionresults.ri.gov/results/public/api/elections/RhodeIsland/2026StatewideGeneralElection/data",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Rhode Island official statewide election results data (marked official, as of Nov. 25, 2026) show Helena Buonanno Foulkes won. Helena Buonanno Foulkes is also called Helena Foulkes. Date: R.I. Gen. Laws § 17-2-1, first Tuesday of January.",
+      "effectiveAt": "2027-01-05T00:00:00"
+    },
+    {
+      "seat": "statewide:sc:governor",
+      "place": "SC",
+      "oldName": "Henry McMaster",
+      "newName": "Alan Wilson",
+      "timeZone": "America/New_York",
+      "sourceUrl": "https://wilson.sc.gov/",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Official SC Governor-elect transition site wilson.sc.gov; SC Const. Art. IV, Sec. 4: Wednesday following second Tuesday in January.",
+      "effectiveAt": "2027-01-13T00:00:00"
+    },
+    {
+      "seat": "statewide:tn:governor",
+      "place": "TN",
+      "oldName": "Bill Lee",
+      "newName": "Marsha Blackburn",
+      "timeZone": "America/Chicago",
+      "sourceUrl": "https://www.tn.gov/governor/news/2026/11/3/gov--lee-congratulates-governor-elect-marsha-blackburn.html",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Official TN Governor's Office release confirms Marsha Blackburn; TN inaugural ceremony scheduled Saturday, Jan 16, 2027 (third Saturday in January).",
+      "effectiveAt": "2027-01-16T00:00:00"
+    },
+    {
+      "seat": "statewide:tx:governor",
+      "place": "TX",
+      "oldName": "Greg Abbott",
+      "newName": "Gina Hinojosa",
+      "timeZone": "America/Chicago",
+      "sourceUrl": "https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Texas Governor’s certified statement of canvass for the Nov. 3, 2026 general election shows Gina Hinojosa won. Date: Texas Const. Art. 4, Secs. 4 and 16; inauguration the first Tuesday after the Legislature organizes.",
+      "effectiveAt": "2027-01-19T00:00:00"
+    },
+    {
+      "seat": "statewide:vi:governor",
+      "place": "VI",
+      "oldName": "Albert Bryan Jr.",
+      "newName": "Stacey Plaskett",
+      "timeZone": "America/St_Thomas",
+      "sourceUrl": "https://www.vi.gov/governor-bryan-congratulates-governor-elect-stacey-plaskett-lieutenant-governor-elect-milton-potter-and-election-winners/",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Official USVI Governor's Office release; 48 U.S.C. § 1591: first Monday of January.",
+      "effectiveAt": "2027-01-04T00:00:00"
+    },
+    {
+      "seat": "statewide:wi:governor",
+      "place": "WI",
+      "oldName": "Tony Evers",
+      "newName": "David Crowley",
+      "timeZone": "America/Chicago",
+      "sourceUrl": "https://crowley.wi.gov/Pages/LearnMore.aspx",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Official WI Governor-elect transition site crowley.wi.gov; WI Const. Art. V, Sec. 1 / Art. XIII, Sec. 1: first Monday in January.",
+      "effectiveAt": "2027-01-04T00:00:00"
+    },
+    {
+      "seat": "statewide:wy:governor",
+      "place": "WY",
+      "oldName": "Mark Gordon",
+      "newName": "Eric Barlow",
+      "timeZone": "America/Denver",
+      "sourceUrl": "https://governor-elect.wyo.gov/news/governor-elect-barlow-announces-staff-for-incoming-administration",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Official WY Governor-elect transition site governor-elect.wyo.gov; Wyo. Stat. § 9-1-101: first Monday in January.",
+      "effectiveAt": "2027-01-04T00:00:00"
+    },
+    {
+      "seat": "statewide:ak:lieutenant_governor",
+      "place": "AK",
+      "oldName": "Nancy Dahlstrom",
+      "newName": "Zac Johnson",
+      "timeZone": "America/Anchorage",
+      "sourceUrl": "https://ltgov.alaska.gov/",
+      "note": "Corrected as current. No start date was invented. ALREADY WRONG TODAY: Sworn in Dec 7, 2026 (first Monday in December at noon, AK Const. Art. III, Sec. 4 & 8). ltgov.alaska.gov already lists Zac Johnson.",
+      "current": true
+    },
+    {
+      "seat": "statewide:al:lieutenant_governor",
+      "place": "AL",
+      "oldName": "Will Ainsworth",
+      "newName": "John Wahl",
+      "timeZone": "America/Chicago",
+      "sourceUrl": "https://www2.alabamavotes.gov/electionNight/statewideResultsByContest.aspx?ecode=1001305",
+      "note": "No official source gives a time of day, so this starts at midnight local time. AL SoS 67/67 counties results (unofficial ENR); AL Const. Art. V, Sec. 116: first Monday after second Tuesday in January.",
+      "effectiveAt": "2027-01-18T00:00:00"
+    },
+    {
+      "seat": "statewide:ca:lieutenant_governor",
+      "place": "CA",
+      "oldName": "Eleni Kounalakis",
+      "newName": "Fiona Ma",
+      "timeZone": "America/Los_Angeles",
+      "sourceUrl": "https://elections.cdn.sos.ca.gov/statewide-elections/2026-general/sov/06-sov-summary.pdf",
+      "note": "No official source gives a time of day, so this starts at midnight local time. CA SoS certified Statement of Vote; CA Const. Art. V, Sec. 2 & 11: Monday after January 1.",
+      "effectiveAt": "2027-01-04T00:00:00"
+    },
+    {
+      "seat": "statewide:ca:treasurer",
+      "place": "CA",
+      "oldName": "Fiona Ma",
+      "newName": "Eleni Kounalakis",
+      "timeZone": "America/Los_Angeles",
+      "sourceUrl": "https://elections.cdn.sos.ca.gov/statewide-elections/2026-general/sov/06-sov-summary.pdf",
+      "note": "No official source gives a time of day, so this starts at midnight local time. CA SoS certified Statement of Vote; CA Const. Art. V, Sec. 2 & 11: Monday after January 1.",
+      "effectiveAt": "2027-01-04T00:00:00"
+    },
+    {
+      "seat": "statewide:ca:insurance_commissioner",
+      "place": "CA",
+      "oldName": "Ricardo Lara",
+      "newName": "Jane Kim",
+      "timeZone": "America/Los_Angeles",
+      "sourceUrl": "https://elections.cdn.sos.ca.gov/statewide-elections/2026-general/sov/06-sov-summary.pdf",
+      "note": "No official source gives a time of day, so this starts at midnight local time. CA SoS certified Statement of Vote; Cal. Ins. Code § 12900 sets same term as Governor (Monday after January 1).",
+      "effectiveAt": "2027-01-04T00:00:00"
+    },
+    {
+      "seat": "statewide:ca:superintendent_of_public_instruction",
+      "place": "CA",
+      "oldName": "Tony Thurmond",
+      "newName": "Richard Barrera",
+      "timeZone": "America/Los_Angeles",
+      "sourceUrl": "https://elections.cdn.sos.ca.gov/statewide-elections/2026-general/sov/06-sov-summary.pdf",
+      "note": "No official source gives a time of day, so this starts at midnight local time. CA SoS certified Statement of Vote; CA Const. Art. IX, Sec. 2 sets Monday after January 1.",
+      "effectiveAt": "2027-01-04T00:00:00"
+    },
+    {
+      "seat": "statewide:ia:lieutenant_governor",
+      "place": "IA",
+      "oldName": "Chris Cournoyer",
+      "newName": "Dave Muhlbauer",
+      "timeZone": "America/Chicago",
+      "sourceUrl": "https://sos.iowa.gov/sites/default/files/2026-12/2.%20WinnerReport.pdf",
+      "note": "No official source gives a time of day, so this starts at midnight local time. IA SoS official Winner List; IA Const. Art. IV, Sec. 15: Tuesday after second Monday of January.",
+      "effectiveAt": "2027-01-12T00:00:00"
+    },
+    {
+      "seat": "statewide:ia:auditor",
+      "place": "IA",
+      "oldName": "Rob Sand",
+      "newName": "Taylor Wettach",
+      "timeZone": "America/Chicago",
+      "sourceUrl": "https://sos.iowa.gov/sites/default/files/2026-12/2.%20WinnerReport.pdf",
+      "note": "No official source gives a time of day, so this starts at midnight local time. IA SoS official Winner List; Iowa Code § 39.8: first day of January not a Sunday or legal holiday (Jan 1 is holiday, Jan 2 is Saturday).",
+      "effectiveAt": "2027-01-02T00:00:00"
+    },
+    {
+      "seat": "statewide:ia:attorney_general",
+      "place": "IA",
+      "oldName": "Brenna Bird",
+      "newName": "Nate Willems",
+      "timeZone": "America/Chicago",
+      "sourceUrl": "https://sos.iowa.gov/sites/default/files/2026-12/2.%20WinnerReport.pdf",
+      "note": "No official source gives a time of day, so this starts at midnight local time. IA SoS official Winner List; Iowa Code § 39.8: first day of January not a Sunday or legal holiday.",
+      "effectiveAt": "2027-01-02T00:00:00"
+    },
+    {
+      "seat": "statewide:mi:lieutenant_governor",
+      "place": "MI",
+      "oldName": "Garlin Gilchrist II",
+      "newName": "Winnie Brinks",
+      "timeZone": "America/Detroit",
+      "sourceUrl": "https://mvic.sos.state.mi.us/votehistory/Index?type=C&electionDate=11-3-2026",
+      "note": "The source gives noon local time. MI SoS Official Results (Benson/Brinks joint ticket; running mate Winnie Brinks confirmed via official transition site mi2027transition.com); MI Const. Art. XI, Sec. 2: 12 noon on Jan 1.",
+      "effectiveAt": "2027-01-01T12:00:00"
+    },
+    {
+      "seat": "statewide:mi:secretary_of_state",
+      "place": "MI",
+      "oldName": "Jocelyn Benson",
+      "newName": "Garlin Gilchrist",
+      "timeZone": "America/Detroit",
+      "sourceUrl": "https://mvic.sos.state.mi.us/votehistory/Index?type=C&electionDate=11-3-2026",
+      "note": "The source gives noon local time. MI SoS Official General Election Results (83/83 counties); MI Const. Art. XI, Sec. 2: 12 noon on Jan 1.",
+      "effectiveAt": "2027-01-01T12:00:00"
+    },
+    {
+      "seat": "statewide:mi:attorney_general",
+      "place": "MI",
+      "oldName": "Dana Nessel",
+      "newName": "Eli Savit",
+      "timeZone": "America/Detroit",
+      "sourceUrl": "https://mvic.sos.state.mi.us/votehistory/Index?type=C&electionDate=11-3-2026",
+      "note": "The source gives noon local time. MI SoS Official General Election Results (83/83 counties); MI Const. Art. XI, Sec. 2: 12 noon on Jan 1.",
+      "effectiveAt": "2027-01-01T12:00:00"
+    },
+    {
+      "seat": "statewide:nj:lieutenant_governor",
+      "place": "NJ",
+      "oldName": "",
+      "newName": "Shirley U. Emehelu",
+      "timeZone": "America/New_York",
+      "sourceUrl": "https://www.nj.gov/governor/news/2026/20261109a.shtml",
+      "note": "Corrected as current. No start date was invented. ALREADY WRONG TODAY: Listed as vacant in statewide.json, but Gov. Mikie Sherrill appointed Shirley U. Emehelu and she assumed office Monday, Nov 9, 2026.",
+      "current": true
+    },
+    {
+      "seat": "statewide:nv:lieutenant_governor",
+      "place": "NV",
+      "oldName": "Stavros Anthony",
+      "newName": "Sandra Jauregui",
+      "timeZone": "America/Los_Angeles",
+      "sourceUrl": "https://www.nvsos.gov/SOSelectionPages/results/2026StateWideGeneral/ElectionSummary.aspx",
+      "note": "No official source gives a time of day, so this starts at midnight local time. NV SoS 2026 Election Summary; NV Const. Art. 5, Sec. 17/19: first Monday of January.",
+      "effectiveAt": "2027-01-04T00:00:00"
+    },
+    {
+      "seat": "statewide:nv:treasurer",
+      "place": "NV",
+      "oldName": "Zach Conine",
+      "newName": "Tya Mathis-Coleman",
+      "timeZone": "America/Los_Angeles",
+      "sourceUrl": "https://www.nvsos.gov/SOSelectionPages/results/2026StateWideGeneral/ElectionSummary.aspx",
+      "note": "No official source gives a time of day, so this starts at midnight local time. NV SoS 2026 Election Summary; NV Const. Art. 5, Sec. 19: first Monday of January.",
+      "effectiveAt": "2027-01-04T00:00:00"
+    },
+    {
+      "seat": "statewide:nv:controller",
+      "place": "NV",
+      "oldName": "Andy Matthews",
+      "newName": "Michael MacDougall",
+      "timeZone": "America/Los_Angeles",
+      "sourceUrl": "https://www.nvsos.gov/SOSelectionPages/results/2026StateWideGeneral/ElectionSummary.aspx",
+      "note": "No official source gives a time of day, so this starts at midnight local time. NV SoS 2026 Election Summary; NV Const. Art. 5, Sec. 19: first Monday of January.",
+      "effectiveAt": "2027-01-04T00:00:00"
+    },
+    {
+      "seat": "statewide:nv:attorney_general",
+      "place": "NV",
+      "oldName": "Aaron D. Ford",
+      "newName": "Nicole Jeanette Cannizzaro",
+      "timeZone": "America/Los_Angeles",
+      "sourceUrl": "https://www.nvsos.gov/SOSelectionPages/results/2026StateWideGeneral/ElectionSummary.aspx",
+      "note": "No official source gives a time of day, so this starts at midnight local time. NV SoS 2026 Election Summary; NV Const. Art. 5, Sec. 19: first Monday of January.",
+      "effectiveAt": "2027-01-04T00:00:00"
+    },
+    {
+      "seat": "statewide:vi:lieutenant_governor",
+      "place": "VI",
+      "oldName": "Tregenza A. Roach",
+      "newName": "Milton Potter",
+      "timeZone": "America/St_Thomas",
+      "sourceUrl": "https://www.vi.gov/governor-bryan-congratulates-governor-elect-stacey-plaskett-lieutenant-governor-elect-milton-potter-and-election-winners/",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Official USVI Governor's Office release; 48 U.S.C. § 1591: first Monday of January.",
+      "effectiveAt": "2027-01-04T00:00:00"
+    },
+    {
+      "seat": "statewide:al:attorney_general",
+      "place": "AL",
+      "oldName": "Steve Marshall",
+      "newName": "Katherine Robertson",
+      "timeZone": "America/Chicago",
+      "sourceUrl": "https://www2.alabamavotes.gov/electionNight/statewideResultsByContest.aspx?ecode=1001305",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Alabama Secretary of State statewide results (page 2) show Katherine Robertson won; 67 of 67 counties reported. The Secretary of State labels this results page unofficial. Date: AL Const. Art. V, Sec. 116, first Monday after second Tuesday in January.",
+      "effectiveAt": "2027-01-18T00:00:00"
+    },
+    {
+      "seat": "statewide:al:secretary_of_state",
+      "place": "AL",
+      "oldName": "Wes Allen",
+      "newName": "Caroleene Dobson",
+      "timeZone": "America/Chicago",
+      "sourceUrl": "https://www2.alabamavotes.gov/electionNight/statewideResultsByContest.aspx?ecode=1001305",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Alabama Secretary of State statewide results (page 2) show Caroleene Dobson won; 67 of 67 counties reported. The Secretary of State labels this results page unofficial. Date: AL Const. Art. V, Sec. 116, first Monday after second Tuesday in January.",
+      "effectiveAt": "2027-01-18T00:00:00"
+    },
+    {
+      "seat": "statewide:al:agriculture_commissioner",
+      "place": "AL",
+      "oldName": "Rick Pate",
+      "newName": "Corey Hill",
+      "timeZone": "America/Chicago",
+      "sourceUrl": "https://www2.alabamavotes.gov/electionNight/statewideResultsByContest.aspx?ecode=1001305",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Alabama Secretary of State statewide results (page 2) show Corey Hill won; 67 of 67 counties reported. The Secretary of State labels this results page unofficial. Date: AL Const. Art. V, Sec. 116, first Monday after second Tuesday in January.",
+      "effectiveAt": "2027-01-18T00:00:00"
+    },
+    {
+      "seat": "statewide:co:lieutenant_governor",
+      "place": "CO",
+      "oldName": "Dianne Primavera",
+      "newName": "Lesley Dahlkemper",
+      "timeZone": "America/Denver",
+      "sourceUrl": "https://www.sos.state.co.us/pubs/elections/Results/2026/2026GeneralStateAbstractofResultsCast.pdf",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Colorado Secretary of State certified statewide abstract (Nov. 27, 2026) shows Lesley Dahlkemper won. Date: CO Const. Art. IV, Sec. 1, second Tuesday of January.",
+      "effectiveAt": "2027-01-12T00:00:00"
+    },
+    {
+      "seat": "statewide:co:attorney_general",
+      "place": "CO",
+      "oldName": "Phil Weiser",
+      "newName": "Jena Griswold",
+      "timeZone": "America/Denver",
+      "sourceUrl": "https://www.sos.state.co.us/pubs/elections/Results/2026/2026GeneralStateAbstractofResultsCast.pdf",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Colorado Secretary of State certified statewide abstract (Nov. 27, 2026) shows Jena Griswold won. Date: CO Const. Art. IV, Sec. 1, second Tuesday of January.",
+      "effectiveAt": "2027-01-12T00:00:00"
+    },
+    {
+      "seat": "statewide:co:secretary_of_state",
+      "place": "CO",
+      "oldName": "Jena Griswold",
+      "newName": "Amanda Gonzalez",
+      "timeZone": "America/Denver",
+      "sourceUrl": "https://www.sos.state.co.us/pubs/elections/Results/2026/2026GeneralStateAbstractofResultsCast.pdf",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Colorado Secretary of State certified statewide abstract (Nov. 27, 2026) shows Amanda Gonzalez won. Date: CO Const. Art. IV, Sec. 1, second Tuesday of January.",
+      "effectiveAt": "2027-01-12T00:00:00"
+    },
+    {
+      "seat": "statewide:co:treasurer",
+      "place": "CO",
+      "oldName": "Dave Young",
+      "newName": "Jeff Bridges",
+      "timeZone": "America/Denver",
+      "sourceUrl": "https://www.sos.state.co.us/pubs/elections/Results/2026/2026GeneralStateAbstractofResultsCast.pdf",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Colorado Secretary of State certified statewide abstract (Nov. 27, 2026) shows Jeff Bridges won. Date: CO Const. Art. IV, Sec. 1, second Tuesday of January.",
+      "effectiveAt": "2027-01-12T00:00:00"
+    },
+    {
+      "seat": "statewide:fl:lieutenant_governor",
+      "place": "FL",
+      "oldName": "Jay Collins",
+      "newName": "Bryan Avila",
+      "timeZone": "America/New_York",
+      "sourceUrl": "https://floridaelectionwatch.gov/StateOffices",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Florida Election Watch official results for the Nov. 3, 2026 general election: Byron Donalds and Bryan Avila won (4,135,955 votes, 50%). Date: Fla. Stat. § 100.041, first Tuesday after first Monday in January.",
+      "effectiveAt": "2027-01-05T00:00:00"
+    },
+    {
+      "seat": "statewide:ga:lieutenant_governor",
+      "place": "GA",
+      "oldName": "Burt Jones",
+      "newName": "Josh McLaurin",
+      "timeZone": "America/New_York",
+      "sourceUrl": "https://georgia.gov/georgias-2027-government-transition",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Official Georgia.gov 2027 transition page confirms Lieutenant Governor-elect Josh McLaurin and statewide constitutional officers sworn in Jan 12, 2027.",
+      "effectiveAt": "2027-01-12T00:00:00"
+    },
+    {
+      "seat": "statewide:ga:attorney_general",
+      "place": "GA",
+      "oldName": "Chris Carr",
+      "newName": "Tanya Miller",
+      "timeZone": "America/New_York",
+      "sourceUrl": "https://results.sos.ga.gov/results/public/api/elections/Georgia/11032026GeneralAndSpecialElection/data",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Name confirmed: Georgia Secretary of State official results data (Nov. 20, 2026) show Tanya Miller won. Date confirmed: Georgia.gov transition page says the lieutenant governor-elect and other statewide constitutional officers are scheduled to participate in the January 12, 2027 inauguration ceremony, and lists Secretary of State, Attorney General, State School Superintendent, Commissioner of Agriculture, Commissioner of Insurance, and Commissioner of Labor among those executive offices.",
+      "effectiveAt": "2027-01-12T00:00:00"
+    },
+    {
+      "seat": "statewide:ga:secretary_of_state",
+      "place": "GA",
+      "oldName": "Brad Raffensperger",
+      "newName": "Penny Brown Reynolds",
+      "timeZone": "America/New_York",
+      "sourceUrl": "https://results.sos.ga.gov/results/public/api/elections/Georgia/11032026GeneralAndSpecialElection/data",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Name confirmed: Georgia Secretary of State official results data (Nov. 20, 2026) show Penny Brown Reynolds won. Date confirmed: Georgia.gov transition page says the lieutenant governor-elect and other statewide constitutional officers are scheduled to participate in the January 12, 2027 inauguration ceremony, and lists Secretary of State, Attorney General, State School Superintendent, Commissioner of Agriculture, Commissioner of Insurance, and Commissioner of Labor among those executive offices.",
+      "effectiveAt": "2027-01-12T00:00:00"
+    },
+    {
+      "seat": "statewide:ga:superintendent_of_public_instruction",
+      "place": "GA",
+      "oldName": "Richard Woods",
+      "newName": "Lydia Powell",
+      "timeZone": "America/New_York",
+      "sourceUrl": "https://results.sos.ga.gov/results/public/api/elections/Georgia/11032026GeneralAndSpecialElection/data",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Name confirmed: Georgia Secretary of State official results data (Nov. 20, 2026) show Lydia Powell won. Date confirmed: Georgia.gov transition page says the lieutenant governor-elect and other statewide constitutional officers are scheduled to participate in the January 12, 2027 inauguration ceremony, and lists Secretary of State, Attorney General, State School Superintendent, Commissioner of Agriculture, Commissioner of Insurance, and Commissioner of Labor among those executive offices.",
+      "effectiveAt": "2027-01-12T00:00:00"
+    },
+    {
+      "seat": "statewide:ga:agriculture_commissioner",
+      "place": "GA",
+      "oldName": "Tyler J Harper",
+      "newName": "Katherine Juhan-Arnold",
+      "timeZone": "America/New_York",
+      "sourceUrl": "https://results.sos.ga.gov/results/public/api/elections/Georgia/11032026GeneralAndSpecialElection/data",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Name confirmed: Georgia Secretary of State official results data (Nov. 20, 2026) show Katherine Juhan-Arnold won. Date confirmed: Georgia.gov transition page says the lieutenant governor-elect and other statewide constitutional officers are scheduled to participate in the January 12, 2027 inauguration ceremony, and lists Secretary of State, Attorney General, State School Superintendent, Commissioner of Agriculture, Commissioner of Insurance, and Commissioner of Labor among those executive offices. Georgia official results print the same person as Katherine E. Juhan-Arnold.",
+      "effectiveAt": "2027-01-12T00:00:00"
+    },
+    {
+      "seat": "statewide:ga:insurance_commissioner",
+      "place": "GA",
+      "oldName": "John F. King",
+      "newName": "Keisha Sean Waites",
+      "timeZone": "America/New_York",
+      "sourceUrl": "https://results.sos.ga.gov/results/public/api/elections/Georgia/11032026GeneralAndSpecialElection/data",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Name confirmed: Georgia Secretary of State official results data (Nov. 20, 2026) show Keisha Sean Waites won. Date confirmed: Georgia.gov transition page says the lieutenant governor-elect and other statewide constitutional officers are scheduled to participate in the January 12, 2027 inauguration ceremony, and lists Secretary of State, Attorney General, State School Superintendent, Commissioner of Agriculture, Commissioner of Insurance, and Commissioner of Labor among those executive offices.",
+      "effectiveAt": "2027-01-12T00:00:00"
+    },
+    {
+      "seat": "statewide:ga:labor_commissioner",
+      "place": "GA",
+      "oldName": "Bárbara Rivera Holmes",
+      "newName": "Nikki Porcher",
+      "timeZone": "America/New_York",
+      "sourceUrl": "https://results.sos.ga.gov/results/public/api/elections/Georgia/11032026GeneralAndSpecialElection/data",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Name confirmed: Georgia Secretary of State official results data (Nov. 20, 2026) show Nikki Porcher won. Date confirmed: Georgia.gov transition page says the lieutenant governor-elect and other statewide constitutional officers are scheduled to participate in the January 12, 2027 inauguration ceremony, and lists Secretary of State, Attorney General, State School Superintendent, Commissioner of Agriculture, Commissioner of Insurance, and Commissioner of Labor among those executive offices.",
+      "effectiveAt": "2027-01-12T00:00:00"
+    },
+    {
+      "seat": "statewide:ks:lieutenant_governor",
+      "place": "KS",
+      "oldName": "David Toland",
+      "newName": "KC Ohaebosim",
+      "timeZone": "America/Chicago",
+      "sourceUrl": "https://sos.ks.gov/elections/26elec/2026-General-Election-Official-Vote-Totals.pdf",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Kansas Secretary of State 2026 General Election Official Vote Totals shows KC Ohaebosim won. Read from the official PDF downloaded today by another worker to /workspace/whoserves/january-2027/src/states/KS-gen.pdf; the live site previously returned HTTP 403. Date: K.S.A. § 25-313, second Monday in January.",
+      "effectiveAt": "2027-01-11T00:00:00"
+    },
+    {
+      "seat": "statewide:ks:attorney_general",
+      "place": "KS",
+      "oldName": "Kris W. Kobach",
+      "newName": "Chris Mann",
+      "timeZone": "America/Chicago",
+      "sourceUrl": "https://sos.ks.gov/elections/26elec/2026-General-Election-Official-Vote-Totals.pdf",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Kansas Secretary of State 2026 General Election Official Vote Totals shows Chris Mann won. Read from the official PDF downloaded today by another worker to /workspace/whoserves/january-2027/src/states/KS-gen.pdf; the live site previously returned HTTP 403. Date: K.S.A. § 25-313, second Monday in January.",
+      "effectiveAt": "2027-01-11T00:00:00"
+    },
+    {
+      "seat": "statewide:ks:secretary_of_state",
+      "place": "KS",
+      "oldName": "Scott Schwab",
+      "newName": "Pat Proctor",
+      "timeZone": "America/Chicago",
+      "sourceUrl": "https://sos.ks.gov/elections/26elec/2026-General-Election-Official-Vote-Totals.pdf",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Kansas Secretary of State 2026 General Election Official Vote Totals shows Pat Proctor won. Read from the official PDF downloaded today by another worker to /workspace/whoserves/january-2027/src/states/KS-gen.pdf; the live site previously returned HTTP 403. Date: K.S.A. § 25-313, second Monday in January.",
+      "effectiveAt": "2027-01-11T00:00:00"
+    },
+    {
+      "seat": "statewide:ks:insurance_commissioner",
+      "place": "KS",
+      "oldName": "Vicki Schmidt",
+      "newName": "Daniel Hawkins",
+      "timeZone": "America/Chicago",
+      "sourceUrl": "https://sos.ks.gov/elections/26elec/2026-General-Election-Official-Vote-Totals.pdf",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Kansas Secretary of State 2026 General Election Official Vote Totals shows Daniel Hawkins won. Read from the official PDF downloaded today by another worker to /workspace/whoserves/january-2027/src/states/KS-gen.pdf; the live site previously returned HTTP 403. Date: K.S.A. § 25-313, second Monday in January.",
+      "effectiveAt": "2027-01-11T00:00:00"
+    },
+    {
+      "seat": "statewide:mn:lieutenant_governor",
+      "place": "MN",
+      "oldName": "Peggy Flanagan",
+      "newName": "Ben Schierer",
+      "timeZone": "America/Chicago",
+      "sourceUrl": "https://electionresults.sos.mn.gov/Results/Index?ersElectionId=201&scenario=Governor&officeInElectionId=38695",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Minnesota Secretary of State 2026 election results: Amy Klobuchar and Ben Schierer won (1,570,672 votes, 55.48%). Read from the official page saved today by another worker at /workspace/whoserves/january-2027/src/states/MN-gov.html; direct access previously returned HTTP 403. Date: Minn. Stat. § 204D.02, subd. 2, first Monday in January. The saved state results page is labeled unofficial; all 87 counties reported.",
+      "effectiveAt": "2027-01-04T00:00:00"
+    },
+    {
+      "seat": "statewide:mn:auditor",
+      "place": "MN",
+      "oldName": "Julie Blaha",
+      "newName": "Zack Filipovich",
+      "timeZone": "America/Chicago",
+      "sourceUrl": "https://www.osa.state.mn.us/news/updates/e-update-articles/2026/osa-weekly-update-1162026-1/",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Minnesota Office of the State Auditor, Nov. 6, 2026: voters elected Zack Filipovich as the 20th State Auditor. Date: Minn. Stat. § 204D.02, subd. 2, first Monday in January.",
+      "effectiveAt": "2027-01-04T00:00:00"
+    },
+    {
+      "seat": "statewide:ne:secretary_of_state",
+      "place": "NE",
+      "oldName": "Robert B. Evnen",
+      "newName": "Scott Petersen",
+      "timeZone": "America/Chicago",
+      "sourceUrl": "https://sos.nebraska.gov/sites/default/files/doc/elections/2026/2026_General_Canvass_Book.pdf",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Nebraska Board of State Canvassers official 2026 general election canvass marks Scott Petersen elected Secretary of State with 403,134 votes. The same report gives the term start as January 7, 2027 (Neb. Const. Art. IV).",
+      "effectiveAt": "2027-01-07T00:00:00"
+    },
+    {
+      "seat": "statewide:nm:lieutenant_governor",
+      "place": "NM",
+      "oldName": "Howie C. Morales",
+      "newName": "Stephanie Garcia Richard",
+      "timeZone": "America/Denver",
+      "sourceUrl": "https://www.lgo.nm.gov/newsroom/happening-friday-governor-to-meet-with-governor-elect-2198",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Official NM Governor/Lt. Gov release confirms Lieutenant Governor-elect Stephanie Garcia Richard; NM Const. Art. V, Sec. 1: Jan 1, 2027.",
+      "effectiveAt": "2027-01-01T00:00:00"
+    },
+    {
+      "seat": "statewide:nm:secretary_of_state",
+      "place": "NM",
+      "oldName": "Maggie Toulouse Oliver",
+      "newName": "Amanda López Askin",
+      "timeZone": "America/Denver",
+      "sourceUrl": "https://electionresults.sos.nm.gov/resultsCSV.aspx?text=All&type=SW&map=CTY",
+      "note": "No official source gives a time of day, so this starts at midnight local time. New Mexico Secretary of State statewide results CSV shows Amanda López Askin won, with all 2,204 precincts reporting. Certified Nov. 24, 2026: https://www.sos.nm.gov/2026/11/24/state-canvassing-board-certifies-2026-general-election-results/. Date: NM Const. Art. V, Sec. 1, January 1.",
+      "effectiveAt": "2027-01-01T00:00:00"
+    },
+    {
+      "seat": "statewide:nm:land_commissioner",
+      "place": "NM",
+      "oldName": "Stephanie Garcia Richard",
+      "newName": "Juan De Jesus Sanchez III",
+      "timeZone": "America/Denver",
+      "sourceUrl": "https://electionresults.sos.nm.gov/resultsCSV.aspx?text=All&type=SW&map=CTY",
+      "note": "No official source gives a time of day, so this starts at midnight local time. New Mexico Secretary of State statewide results CSV shows Juan De Jesus Sanchez III won, with all 2,204 precincts reporting. Certified Nov. 24, 2026: https://www.sos.nm.gov/2026/11/24/state-canvassing-board-certifies-2026-general-election-results/. Date: NM Const. Art. V, Sec. 1, January 1.",
+      "effectiveAt": "2027-01-01T00:00:00"
+    },
+    {
+      "seat": "statewide:oh:lieutenant_governor",
+      "place": "OH",
+      "oldName": "Jim Tressel",
+      "newName": "David Pepper",
+      "timeZone": "America/New_York",
+      "sourceUrl": "https://www.voteloraincountyohio.gov/elected-officials",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Lorain County Board of Elections official directory lists David Pepper under State Elected Officials as elected in 2026 for a four-year term. Alternative official government source; Ohio Secretary of State site returned HTTP 403 and was not retried. Date: Ohio Const. Art. III, Sec. 2, second Monday of January.",
+      "effectiveAt": "2027-01-11T00:00:00"
+    },
+    {
+      "seat": "statewide:oh:attorney_general",
+      "place": "OH",
+      "oldName": "Andy Wilson",
+      "newName": "John Kulewicz",
+      "timeZone": "America/New_York",
+      "sourceUrl": "https://www.ohioattorneygeneral.gov/Media/News-Releases/November-2026/Statement-From-AG-Wilson-on-Election-of-John-Kulew",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Ohio Attorney General Andy Wilson announced Nov. 4, 2026 that John Kulewicz was elected Ohio’s 53rd attorney general. Date: Ohio Const. Art. III, Sec. 2, second Monday of January. Lorain County Board of Elections lists the same person as John J. Kulewicz.",
+      "effectiveAt": "2027-01-11T00:00:00"
+    },
+    {
+      "seat": "statewide:oh:secretary_of_state",
+      "place": "OH",
+      "oldName": "Frank LaRose",
+      "newName": "Allison Russo",
+      "timeZone": "America/New_York",
+      "sourceUrl": "https://www.voteloraincountyohio.gov/elected-officials",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Lorain County Board of Elections official directory lists Allison Russo under State Elected Officials as elected in 2026 for a four-year term. Alternative official government source; Ohio Secretary of State site returned HTTP 403 and was not retried. Date: Ohio Const. Art. III, Sec. 2, second Monday of January.",
+      "effectiveAt": "2027-01-11T00:00:00"
+    },
+    {
+      "seat": "statewide:oh:treasurer",
+      "place": "OH",
+      "oldName": "Robert Sprague",
+      "newName": "Seth Walsh",
+      "timeZone": "America/New_York",
+      "sourceUrl": "https://www.voteloraincountyohio.gov/elected-officials",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Lorain County Board of Elections official directory lists Seth Walsh under State Elected Officials as elected in 2026 for a four-year term. Alternative official government source; Ohio Secretary of State site returned HTTP 403 and was not retried. Date: Ohio Const. Art. III, Sec. 2, second Monday of January.",
+      "effectiveAt": "2027-01-11T00:00:00"
+    },
+    {
+      "seat": "statewide:oh:auditor",
+      "place": "OH",
+      "oldName": "Keith Faber",
+      "newName": "Frank LaRose",
+      "timeZone": "America/New_York",
+      "sourceUrl": "https://www.voteloraincountyohio.gov/elected-officials",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Lorain County Board of Elections official directory lists Frank LaRose under State Elected Officials as elected in 2026 for a four-year term. Alternative official government source; Ohio Secretary of State site returned HTTP 403 and was not retried. Date: Ohio Const. Art. III, Sec. 2, second Monday of January.",
+      "effectiveAt": "2027-01-11T00:00:00"
+    },
+    {
+      "seat": "statewide:ri:attorney_general",
+      "place": "RI",
+      "oldName": "Peter Neronha",
+      "newName": "Kimberly Ahern",
+      "timeZone": "America/New_York",
+      "sourceUrl": "https://electionresults.ri.gov/results/public/api/elections/RhodeIsland/2026StatewideGeneralElection/data",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Rhode Island official statewide election results data (marked official, as of Nov. 25, 2026) show Kimberly Ahern won. Kimberly Ahern is also called Kimberly Renee Ahern and Kim Ahern. Date: R.I. Gen. Laws § 17-2-1, first Tuesday of January.",
+      "effectiveAt": "2027-01-05T00:00:00"
+    },
+    {
+      "seat": "statewide:sc:lieutenant_governor",
+      "place": "SC",
+      "oldName": "Pamela S. Evette",
+      "newName": "Mike Reichenbach",
+      "timeZone": "America/New_York",
+      "sourceUrl": "https://wilson.sc.gov/",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Official SC transition site wilson.sc.gov confirms Wilson–Reichenbach Administration; SC Const. Art. IV, Sec. 4: Jan 13, 2027.",
+      "effectiveAt": "2027-01-13T00:00:00"
+    },
+    {
+      "seat": "statewide:sc:attorney_general",
+      "place": "SC",
+      "oldName": "Alan Wilson",
+      "newName": "David Stumbo",
+      "timeZone": "America/New_York",
+      "sourceUrl": "https://web.archive.org/web/20261117083841id_/https://www.enr-scvotes.org/SC/127300/386661/json/en/summary.json",
+      "note": "The source gives noon local time. Name confirmed: archived copy (Nov. 17, 2026) of South Carolina Election Commission 2026 general election results shows David Stumbo won. Date: SC Const. Art. VI, Sec. 7 makes this office coterminous with the Governor; Art. IV, Sec. 4 sets the Governor term to begin at noon on the first Wednesday following the second Tuesday in January (Jan. 13, 2027): https://www.scstatehouse.gov/scconstitution/A04.pdf",
+      "effectiveAt": "2027-01-13T12:00:00"
+    },
+    {
+      "seat": "statewide:sc:comptroller",
+      "place": "SC",
+      "oldName": "Brian J. Gaines",
+      "newName": "Mike Burkhold",
+      "timeZone": "America/New_York",
+      "sourceUrl": "https://web.archive.org/web/20261117083841id_/https://www.enr-scvotes.org/SC/127300/386661/json/en/summary.json",
+      "note": "The source gives noon local time. Name confirmed: archived copy (Nov. 17, 2026) of South Carolina Election Commission 2026 general election results shows Mike Burkhold won. Date: SC Const. Art. VI, Sec. 7 makes this office coterminous with the Governor; Art. IV, Sec. 4 sets the Governor term to begin at noon on the first Wednesday following the second Tuesday in January (Jan. 13, 2027): https://www.scstatehouse.gov/scconstitution/A04.pdf",
+      "effectiveAt": "2027-01-13T12:00:00"
+    },
+    {
+      "seat": "statewide:sc:agriculture_commissioner",
+      "place": "SC",
+      "oldName": "Hugh E. Weathers",
+      "newName": "Cody Simpson",
+      "timeZone": "America/New_York",
+      "sourceUrl": "https://web.archive.org/web/20261117083841id_/https://www.enr-scvotes.org/SC/127300/386661/json/en/summary.json",
+      "note": "The source gives noon local time. Name confirmed: archived copy (Nov. 17, 2026) of South Carolina Election Commission 2026 general election results shows Cody Simpson won. Date: SC Const. Art. VI, Sec. 7 makes this office coterminous with the Governor; Art. IV, Sec. 4 sets the Governor term to begin at noon on the first Wednesday following the second Tuesday in January (Jan. 13, 2027): https://www.scstatehouse.gov/scconstitution/A04.pdf",
+      "effectiveAt": "2027-01-13T12:00:00"
+    },
+    {
+      "seat": "statewide:tx:lieutenant_governor",
+      "place": "TX",
+      "oldName": "Dan Patrick",
+      "newName": "Vikki Goodwin",
+      "timeZone": "America/Chicago",
+      "sourceUrl": "https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Texas Governor’s certified statement of canvass for the Nov. 3, 2026 general election shows Vikki Goodwin won. Date: Texas Const. Art. 4, Secs. 4 and 16; inauguration the first Tuesday after the Legislature organizes.",
+      "effectiveAt": "2027-01-19T00:00:00"
+    },
+    {
+      "seat": "statewide:tx:attorney_general",
+      "place": "TX",
+      "oldName": "Ken Paxton",
+      "newName": "Nathan Johnson",
+      "timeZone": "America/Chicago",
+      "sourceUrl": "https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Texas Governor’s certified statement of canvass for the Nov. 3, 2026 general election shows Nathan Johnson won. Date: Texas Gov’t Code § 601.003, January 1.",
+      "effectiveAt": "2027-01-01T00:00:00"
+    },
+    {
+      "seat": "statewide:tx:comptroller",
+      "place": "TX",
+      "oldName": "Don Huffines",
+      "newName": "Sarah Eckhardt",
+      "timeZone": "America/Chicago",
+      "sourceUrl": "https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Texas Governor’s certified statement of canvass for the Nov. 3, 2026 general election shows Sarah Eckhardt won. Date: Texas Gov’t Code § 601.003, January 1.",
+      "effectiveAt": "2027-01-01T00:00:00"
+    },
+    {
+      "seat": "statewide:tx:land_commissioner",
+      "place": "TX",
+      "oldName": "Dawn Buckingham, M.D.",
+      "newName": "Benjamin Flores",
+      "timeZone": "America/Chicago",
+      "sourceUrl": "https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Texas Governor’s certified statement of canvass for the Nov. 3, 2026 general election shows Benjamin Flores won. Same person: the state canvass lists Benjamin Flores; previously recorded as Ben Flores. Date: Texas Gov’t Code § 601.003, January 1.",
+      "effectiveAt": "2027-01-01T00:00:00"
+    },
+    {
+      "seat": "statewide:tx:agriculture_commissioner",
+      "place": "TX",
+      "oldName": "Sid Miller",
+      "newName": "Clayton Tucker",
+      "timeZone": "America/Chicago",
+      "sourceUrl": "https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Texas Governor’s certified statement of canvass for the Nov. 3, 2026 general election shows Clayton Tucker won. Date: Texas Gov’t Code § 601.003, January 1.",
+      "effectiveAt": "2027-01-01T00:00:00"
+    },
+    {
+      "seat": "statewide:wi:lieutenant_governor",
+      "place": "WI",
+      "oldName": "Sara Rodriguez",
+      "newName": "Sarah Godlewski",
+      "timeZone": "America/Chicago",
+      "sourceUrl": "https://crowley.wi.gov/Pages/LearnMore.aspx",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Official Wisconsin governor-elect transition site identifies Sarah Godlewski as Lieutenant Governor-elect. She is the current Secretary of State moving to Lieutenant Governor. Date: WI Const. Art. V, Sec. 1 / Art. XIII, Sec. 1, first Monday in January.",
+      "effectiveAt": "2027-01-04T00:00:00"
+    },
+    {
+      "seat": "statewide:wy:secretary_of_state",
+      "place": "WY",
+      "oldName": "Chuck Gray",
+      "newName": "Robert Short",
+      "timeZone": "America/Denver",
+      "sourceUrl": "https://web.archive.org/web/20261210035017id_/https://sos.wyo.gov/Elections/Docs/2026/Results/General/2026_General_Statewide_Candidates_Summary.pdf",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Archived copy (Dec. 10, 2026) of the Wyoming Secretary of State official 2026 general election statewide summary shows Robert Short won; the live site returned HTTP 503. Date: Wyo. Stat. § 9-1-101, first Monday in January.",
+      "effectiveAt": "2027-01-04T00:00:00"
+    },
+    {
+      "seat": "statewide:wy:superintendent_of_public_instruction",
+      "place": "WY",
+      "oldName": "Megan Degenfelder",
+      "newName": "Steve Harshman",
+      "timeZone": "America/Denver",
+      "sourceUrl": "https://web.archive.org/web/20261210035017id_/https://sos.wyo.gov/Elections/Docs/2026/Results/General/2026_General_Statewide_Candidates_Summary.pdf",
+      "note": "No official source gives a time of day, so this starts at midnight local time. Archived copy (Dec. 10, 2026) of the Wyoming Secretary of State official 2026 general election statewide summary shows Steve Harshman won; the live site returned HTTP 503. Date: Wyo. Stat. § 9-1-101, first Monday in January.",
+      "effectiveAt": "2027-01-04T00:00:00"
     }
   ]
 }

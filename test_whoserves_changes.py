@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Dated officeholder changes: day before, day of, day after, and the zone edge."""
+import json
 import os
 import pathlib
 import unittest
@@ -188,6 +189,31 @@ class LegislatureChanges(unittest.TestCase):
             changes,
         )
         self.assertEqual(shown[0]["name"], "Later Holder")
+
+
+class StatewideChanges(unittest.TestCase):
+    def test_michigan_governor_switches_at_noon_eastern(self):
+        change = next(c for c in wc.load_changes() if c["seat"] == "statewide:mi:governor")
+        before = datetime(2027, 1, 1, 11, 59, 59, tzinfo=ZoneInfo("America/Detroit"))
+        at = datetime(2027, 1, 1, 12, 0, 0, tzinfo=ZoneInfo("America/Detroit"))
+        self.assertEqual(wc.displayed_name(change, before), change["oldName"])
+        self.assertEqual(wc.displayed_name(change, at), change["newName"])
+
+    def test_alabama_governor_stays_until_midnight_central(self):
+        change = next(c for c in wc.load_changes() if c["seat"] == "statewide:al:governor")
+        before = datetime(2027, 1, 17, 23, 59, 59, tzinfo=ZoneInfo("America/Chicago"))
+        at = datetime(2027, 1, 18, 0, 0, 0, tzinfo=ZoneInfo("America/Chicago"))
+        self.assertEqual(wc.displayed_name(change, before), "Kay Ivey")
+        self.assertEqual(wc.displayed_name(change, at), "Tommy Tuberville")
+
+    def test_alaska_and_new_jersey_are_current(self):
+        changes = {c["seat"]: c for c in wc.load_changes()}
+        self.assertTrue(changes["statewide:ak:governor"].get("current"))
+        self.assertTrue(changes["statewide:nj:lieutenant_governor"].get("current"))
+        sw = json.loads((pathlib.Path(__file__).resolve().parent / "whoserves" / "data" / "statewide.json").read_text())
+        self.assertEqual(sw["states"]["ak"][0]["holder"]["name"], "Jonathan Kreiss-Tomkins")
+        nj = next(r for r in sw["states"]["nj"] if r["key"] == "lieutenant_governor")
+        self.assertEqual(nj["holder"]["name"], "Shirley U. Emehelu")
 
 
 class RefreshGuard(unittest.TestCase):

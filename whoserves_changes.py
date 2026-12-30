@@ -181,7 +181,10 @@ def resolve_seat_holders(holders: list[dict], seat: str, now: datetime, changes:
             continue
         updated = apply_to_holder(out[index], change, now)
         if updated is None:
-            out[index] = {"vacant": True, "name": ""}
+            kept = {"vacant": True}
+            if out[index].get("src"):
+                kept["src"] = out[index]["src"]
+            out[index] = kept
         else:
             out[index] = updated
     return out
