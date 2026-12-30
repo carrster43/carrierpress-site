@@ -375,6 +375,10 @@
     "lastmod": "2026-12-10",
     "sha256": "cb36339ea325052b042ba92a68349e7a6210a5a41a09a32b2b943a4ac3ea4758"
   },
+  "/boatready/support/ios/": {
+    "lastmod": "2026-12-30",
+    "sha256": "9ac13b27e817a4e820c113a19a020eba7dc15f7993c4f101751ef40a3e155681"
+  },
   "/books/6000-tons-of-gold/": {
     "lastmod": "2026-12-24",
     "sha256": "b808a8add026f9da95ac82ad996b2270bafb7d6450ce27ba079b6716deaa8494"
@@ -759,9 +763,17 @@
     "lastmod": "2026-12-10",
     "sha256": "d31f58634f5a21b2673a8ea4fb4873516260c157abf5d40d850310dbc9dae407"
   },
+  "/cancelled/support/ios/": {
+    "lastmod": "2026-12-30",
+    "sha256": "9522b1ec0b0aba6866e7b9da415e263ec7e915f5728fd81714e61c0205b81ec8"
+  },
   "/cast/": {
     "lastmod": "2026-12-10",
     "sha256": "0ad3cd168975133141f262c536f4ff336c0dbcebbadca5c67169fb4889856822"
+  },
+  "/cast/support/ios/": {
+    "lastmod": "2026-12-30",
+    "sha256": "11d5d523ade41edd4fd3931e0216145aac796a6d3c62737d547fe59b2bc6d422"
   },
   "/catalog/": {
     "lastmod": "2026-12-28",
