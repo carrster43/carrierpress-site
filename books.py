@@ -147,9 +147,20 @@ HIDE_GREEK_ENGLISH_KINDLE_BUY = True
 # Hide hardcover buy links for the English hardcover B0GVB42HZ1. The live
 # hardcover has the same text problem. Set False to put those links back.
 HIDE_GREEK_ENGLISH_HARDCOVER_BUY = True
+# Show the English paperback buy button. Hold until the corrected paperback
+# is live. Set False to take the paperback button down again.
+SHOW_GREEK_ENGLISH_PAPERBACK_BUY = True
 GREEK_ENGLISH_KINDLE_ASIN = "B07VPL3FS3"
 GREEK_ENGLISH_HARDCOVER_ASIN = "B0GVB42HZ1"
+GREEK_ENGLISH_PAPERBACK_ASIN = "1080751726"
 CORRECTED_EDITION_LINE = "A corrected edition is on the way."
+
+
+def show_greek_paperback_buy(asin=None):
+    """True when the English paperback may be offered for sale."""
+    if not SHOW_GREEK_ENGLISH_PAPERBACK_BUY:
+        return False
+    return asin in (None, GREEK_ENGLISH_PAPERBACK_ASIN, GREEK_ENGLISH_KINDLE_ASIN, "B07ZTZ7WXQ")
 
 
 def hide_kindle_buy(asin):
@@ -191,9 +202,12 @@ def _formats_html(asin, title):
         return ""
     # A book with no hardcover keeps its paperback row, or it would list no print edition.
     has_hc = any(f["f"] == "Hardcover" and f.get("asin") for f in rec["formats"])
+    paperback_first = show_greek_paperback_buy(asin) and any(
+        f.get("asin") == GREEK_ENGLISH_PAPERBACK_ASIN for f in rec["formats"])
+    order = ["Paperback", "Hardcover", "Kindle", "Audiobook"] if paperback_first else FORMAT_ORDER
     rows = []
-    for f in sorted(rec["formats"], key=lambda f: FORMAT_ORDER.index(f["f"]) if f["f"] in FORMAT_ORDER else 9):
-        if f["f"] == "Paperback" and has_hc:
+    for f in sorted(rec["formats"], key=lambda f: order.index(f["f"]) if f["f"] in order else 9):
+        if f["f"] == "Paperback" and has_hc and not paperback_first:
             continue
         if format_buy_hidden(f):
             continue
@@ -215,6 +229,9 @@ def print_edition(asin):
     fmts = {f["f"]: f for f in (FORMATS["books"].get(asin) or {}).get("formats", [])}
     hc = fmts.get("Hardcover") or {}
     pb = fmts.get("Paperback") or {}
+    # English paperback is the main button while its hold switch is on.
+    if pb.get("asin") == GREEK_ENGLISH_PAPERBACK_ASIN and show_greek_paperback_buy(pb["asin"]):
+        return "Paperback", pb["asin"], None
     if hc.get("asin") and not hide_hardcover_buy(hc["asin"]):
         return "Hardcover", hc["asin"], None
     # Paperback stays off the buy buttons while a hardcover listing exists,
@@ -246,7 +263,7 @@ def _buy_link(asin, title, label=None):
     name, a, _ = print_edition(asin)
     if not a or hide_kindle_buy(a) or hide_hardcover_buy(a):
         return ""
-    fmt = buy_label(name)
+    fmt = "Buy the paperback" if a == GREEK_ENGLISH_PAPERBACK_ASIN else buy_label(name)
     return (f'<a class="go" href="{AMZ.format(a)}" target="_blank" rel="noopener" '
             f'aria-label="{e(fmt)}, {e(title)}, on Amazon">{e(label or fmt)}</a>')
 

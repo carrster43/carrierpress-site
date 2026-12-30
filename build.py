@@ -76,7 +76,10 @@ def _guard_select():
 
 def _lbl(asin):
     """The Buy button's words for this title's print edition ("Buy the hardcover")."""
-    return _books.buy_label(_books.print_edition(asin)[0])
+    fmt, buy_asin, _ = _books.print_edition(asin)
+    if buy_asin == _books.GREEK_ENGLISH_PAPERBACK_ASIN:
+        return "Buy the paperback"
+    return _books.buy_label(fmt)
 
 
 def book_card(b, kind, anchor=True, gifts=False):
@@ -152,7 +155,8 @@ def book_card(b, kind, anchor=True, gifts=False):
     buy = ""
     if buy_asin and not _books.hide_kindle_buy(buy_asin) and not _books.hide_hardcover_buy(buy_asin):
         url = AMZ.format(buy_asin)
-        label = _books.buy_label(fmt)
+        label = ("Buy the paperback" if buy_asin == _books.GREEK_ENGLISH_PAPERBACK_ASIN
+                 else _books.buy_label(fmt))
         buy = (f'<a class="buy" href="{url}" target="_blank" rel="noopener" '
                f'aria-label="{e(label)}, {e(b["t"])}, on Amazon">{e(label)}</a>')
     bits.append(f'<p class="actions">'

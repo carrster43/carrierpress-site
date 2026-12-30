@@ -1,7 +1,7 @@
 {
   "/": {
-    "lastmod": "2026-12-28",
-    "sha256": "2eddc5168d8f992ed7c580216ec0eb33eefa9ad7b24b5c25b22eb596087304ad"
+    "lastmod": "2026-12-30",
+    "sha256": "6afb611488e335ae9b289170479b628d4c59af6501dbec3e7b57487dbd4f6900"
   },
   "/apps/": {
     "lastmod": "2026-12-24",
@@ -744,12 +744,12 @@
     "sha256": "bfa6f81970f24295b5f8d5db43806892a2f2381db25f5c67e3bd660f3a8f1660"
   },
   "/books/who-wants-to-be-greek-audiobook-edition/": {
-    "lastmod": "2026-12-24",
-    "sha256": "cb3d3a65fd520f6c85cc140e02e4a80468e9a2abb1b9028109aa3ef8bb658e54"
+    "lastmod": "2026-12-30",
+    "sha256": "45075ea3c42da8f942e974f360215d1b81541723e427b90f8931799049549a7f"
   },
   "/books/who-wants-to-be-greek-english-narrative-edition/": {
-    "lastmod": "2026-12-24",
-    "sha256": "1606616eee1d2c54d92a848a3e6aff147637c9d8d175c806f28bf3a131769153"
+    "lastmod": "2026-12-30",
+    "sha256": "1c8fc213c5aa3e2486c115feed5cb1692a4691a55d76362488786cd38f179aa4"
   },
   "/books/who-wants-to-be-greek-greek-bilingual-edition/": {
     "lastmod": "2026-12-24",
@@ -764,8 +764,8 @@
     "sha256": "0ad3cd168975133141f262c536f4ff336c0dbcebbadca5c67169fb4889856822"
   },
   "/catalog/": {
-    "lastmod": "2026-12-28",
-    "sha256": "98014636a58c14c565f0f5b63f0b31a2dc90c70eee015cb511e176c18536f7ed"
+    "lastmod": "2026-12-30",
+    "sha256": "db91e1be8ac080fd5179646165f88f8a0abfcb860c0f7be2accc08f6d9d3c069"
   },
   "/channelmarks/": {
     "lastmod": "2026-12-10",
@@ -1056,8 +1056,8 @@
     "sha256": "8c70b64e929621d1355a739c8bf1de2391ade7864931d89df746d84183139df8"
   },
   "/fiction/": {
-    "lastmod": "2026-12-24",
-    "sha256": "2e627eebef223f516501146f22b3076e2c227bbe3e6f5a9d906a3e034a10c00d"
+    "lastmod": "2026-12-30",
+    "sha256": "e97eaec67127d1b08c236471844d16eb477b1088a7f5c0d25b93124b6781cae3"
   },
   "/firstday/": {
     "lastmod": "2026-12-10",
@@ -1076,16 +1076,16 @@
     "sha256": "cdf29b2cd60d87ebf782783628d158f706fcb34b000aad296330054a7414396b"
   },
   "/free/": {
-    "lastmod": "2026-12-28",
-    "sha256": "eefe94bb49d2bced5ef3fb939cf46af6aa4f1740f1dcfbab209e5f166ed24cd0"
+    "lastmod": "2026-12-30",
+    "sha256": "2cf51a37e1988a189f95b76c828fad163899e69a7fce0a9d246d5ea91c11f99f"
   },
   "/gedcompletion/": {
     "lastmod": "2026-12-10",
     "sha256": "465da75f10b86da5c7cc3bc2fd8ccc2390831c19397215ca22fef536e3d728e9"
   },
   "/gifts/": {
-    "lastmod": "2026-12-28",
-    "sha256": "c37ddfa6f70f50606ff4f18b1ef874ad2b2b7f4a33a58c24e252b10d9ccc6495"
+    "lastmod": "2026-12-30",
+    "sha256": "a42618f402b7aabedf7bad70291bebb51d6aa69d5f9d40634fb84aac6c0d32db"
   },
   "/guides/": {
     "lastmod": "2026-12-24",
