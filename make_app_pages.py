@@ -30,6 +30,7 @@ import commerce
 import folds
 import make_licensing
 import nav
+import planfinder_copy
 
 DOMAIN = "carrierpress.com"
 SUPPORT = "support@carrierpress.com"
@@ -622,8 +623,9 @@ def app_ld(app, og, c):
     page already shows. No rating, ever: there are none to report, and Google
     would read one as a claim. For Offer, see offer_ld.
     operatingSystem is "Web" only when the app really runs in a browser now."""
+    ld_name = planfinder_copy.PUBLIC_NAME if app["slug"] == "planfinder" else app["name"]
     ld = {"@context": "https://schema.org", "@type": "SoftwareApplication",
-          "name": app["name"], "description": app["blurb"],
+          "name": ld_name, "description": app["blurb"],
           "url": "https://%s/apps/%s/" % (DOMAIN, app["slug"]), "image": og,
           "applicationCategory": APP_CATEGORY.get(app["slug"], "UtilitiesApplication"),
           "publisher": {"@type": "Organization", "name": "Carrier Press",
@@ -681,7 +683,8 @@ def page(app):
     if not names and not folded:
         og = card   # no screenshot: the card, not the books card, in the structured data too
 
-    head = HEAD.format(name=e(app["name"]), blurb=e(app["blurb"]), slug=e(slug),
+    display_name = planfinder_copy.PUBLIC_NAME if slug == "planfinder" else app["name"]
+    head = HEAD.format(name=e(display_name), blurb=e(app["blurb"]), slug=e(slug),
                        domain=DOMAIN, og=e(card))
     if slug not in UNTOUCHED:
         head = head.replace("</style>", NEXT_CSS + "</style>", 1)
@@ -723,12 +726,12 @@ def page(app):
         href, label = MOVED_INTO[slug]
         ident.append('<div><span class="lp-name">%s</span>'
                      '<a class="lp-status" href="%s" style="color:#fff;text-decoration:underline">%s</a>'
-                     '</div></div>' % (e(app["name"]), e(href), e(label)))
+                     '</div></div>' % (e(display_name), e(href), e(label)))
     else:
         ident.append('<div><span class="lp-name">%s</span><span class="lp-status">%s</span></div></div>'
-                     % (e(app["name"]), e(label)))
+                     % (e(display_name), e(label)))
     b.append("".join(ident))
-    b.append("<h1>%s</h1>" % e((seo or {}).get("h1") or app.get("headline") or app["name"]))
+    b.append("<h1>%s</h1>" % e((seo or {}).get("h1") or app.get("headline") or display_name))
     b.append('<p class="lp-blurb">%s</p>' % e(app["blurb"]))
     if slug == "soleledger":
         b.append(BETA_BANNER)

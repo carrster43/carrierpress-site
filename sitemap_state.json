@@ -1,11 +1,11 @@
 {
   "/": {
     "lastmod": "2026-12-28",
-    "sha256": "259b70ff57e188b146238514d09105b1eb736f8c096817c7e04dee44a7219ace"
+    "sha256": "a565927f7c4626182cd8e13e42ed27596c572f6d09e6a7fa2e452ec81fbfe256"
   },
   "/apps/": {
     "lastmod": "2026-12-24",
-    "sha256": "77dd7212ee89d9cc8707be677fb3535140f5b205cca1702dbd62d86a0affb91e"
+    "sha256": "1032a9c0f295a5b97c3d6935594869a8e2073dcdfd3e4eda253a8c8b40b5cade"
   },
   "/apps/bench/": {
     "lastmod": "2026-12-24",
@@ -249,7 +249,7 @@
   },
   "/apps/planfinder/": {
     "lastmod": "2026-12-24",
-    "sha256": "1168fcbcd47be36736f67c0943c684da423bed03343b7e2a5947d4e3e208e091"
+    "sha256": "e68e4672230b20370515a805d05537d7a193e704b114b0afca719001dee678e0"
   },
   "/apps/potluck/": {
     "lastmod": "2026-12-24",
@@ -1185,15 +1185,15 @@
   },
   "/labs/": {
     "lastmod": "2026-12-24",
-    "sha256": "e4e1964a0f4d5cd2bdb26fee9839c95d41745d27ffffb8adf37e520b8f4c9d5e"
+    "sha256": "efb559a522149914ab1a53961b8a6fb7e459b2f97c189bc41e413b083b27a7af"
   },
   "/licensing/gedcompletion/": {
     "lastmod": "2026-11-22",
     "sha256": "d427d8823e07daea02e0560c59838996a12d1c5bbd2d544579fb227913f5f2fa"
   },
   "/licensing/planfinder/": {
-    "lastmod": "2026-12-11",
-    "sha256": "eeca91b74f7510eccef24c5bb33fcc3a153c539818dc7659ee3e3690c486865a"
+    "lastmod": "2026-12-30",
+    "sha256": "7e20e636ffb96e50fafb3448b3be109ffd108c70e15eef6273b88d1f0ee4a027"
   },
   "/licensing/waitlist/": {
     "lastmod": "2026-11-22",
@@ -1460,8 +1460,8 @@
     "sha256": "15ae24b3626684255e2f7b5913af335965d7d63945ecc6add6138a8b3c7a9708"
   },
   "/planfinder/": {
-    "lastmod": "2026-12-11",
-    "sha256": "ba54b7164da1011b78d716afc4f4e8529b958fc108bbea5fc59139e02f048c67"
+    "lastmod": "2026-12-30",
+    "sha256": "ece7418c7f9a9aedd7936adae80b7866e3dd9b8a230cef50d7e03078a2fb2e55"
   },
   "/podcast/": {
     "lastmod": "2026-12-24",

@@ -15,6 +15,10 @@ SIGNIN_NOTICE = (
     "The sample comparison is still available and uses invented data."
 )
 
+# First visible / metadata name on the marketing, support and privacy pages.
+# Later mentions, footers and image alt text keep "Plan Finder".
+PUBLIC_NAME = "Plan Finder by Carrier Labs"
+
 SUPPORT_SIGNIN = "agency and role. Signing in is by an emailed code."
 PRIVACY_SIGNIN = "we never see a password."
 PRIVACY_PATH = pathlib.Path("planfinder/privacy/index.html")

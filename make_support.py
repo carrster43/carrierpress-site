@@ -175,12 +175,12 @@ HEAD = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{name} support</title>
+<title>{title}</title>
 <meta name="description" content="{blurb}">
 <link rel="canonical" href="https://{domain}/{slug}/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="{name}">
-<meta property="og:title" content="{name} support">
+<meta property="og:title" content="{og_title}">
 <meta property="og:description" content="{blurb}">
 <meta property="og:url" content="https://{domain}/{slug}/">
 <meta property="og:image" content="{og}">
@@ -218,7 +218,7 @@ HEAD = """<!doctype html>
 <section><div class="wrap wrap-narrow">
 
 <div class="sec-head">
-  <p class="eyebrow">{name}</p>
+  <p class="eyebrow">{eyebrow}</p>
   <h1>{name} support</h1>
 </div>
 
@@ -321,10 +321,19 @@ def build(slug):
             'professional before you file. We are still checking and improving it. Found a problem? '
             'Write to <a href="mailto:support@carrierpress.com">support@carrierpress.com</a>.</p>\n'
         )
+    title = "%s support" % name
+    og_title = title
+    eyebrow = name
+    if slug == "planfinder":
+        title = "%s | Support" % planfinder_copy.PUBLIC_NAME
+        og_title = title
+        eyebrow = planfinder_copy.PUBLIC_NAME
     page = (HEAD.format(name=html.escape(name), blurb=html.escape(blurb),
                         slug=slug, domain=DOMAIN, privacy_nav=privacy_nav,
                         og=make_app_og.card_url(slug, DOMAIN),
-                        updated=UPDATED_OVERRIDE.get(slug, UPDATED))
+                        updated=UPDATED_OVERRIDE.get(slug, UPDATED),
+                        title=html.escape(title), og_title=html.escape(og_title),
+                        eyebrow=html.escape(eyebrow))
             + banner
             + body + "\n"
             + TAIL.format(name=html.escape(name), slug=slug, domain=DOMAIN,

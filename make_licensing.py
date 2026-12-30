@@ -54,6 +54,7 @@ Customers never see merged or old app names here. No em or en dashes.
 import html, pathlib
 
 from make_publish import STYLE as PUBLISH_STYLE
+import planfinder_copy
 
 INBOX = "licensing@carrierpress.com"
 DOMAIN = "carrierpress.com"
@@ -85,28 +86,27 @@ PF_SCREEN = [
      "prescriptions and doctors and complete an application with you."),
 ]
 PLANFINDER = dict(
-    slug="planfinder", name="Plan Finder", buyer="agency",
+    slug="planfinder", name="Plan Finder", brand="Plan Finder by Carrier Labs", buyer="agency",
     title="Plan Finder for Medicare agencies",
-    desc=("A guided Medicare Advantage comparison your agents run with a client, ranked only on the client's own "
-          "medicines, doctors and priorities. Licensed to agencies. It compares; your licensed agent enrolls."),
+    desc=("A guided Medicare Advantage comparison your agents run with a client, sorted using the client's own "
+          "medicines, doctors and priorities, along with the plan data loaded for your agency. Licensed to agencies. It compares; your licensed agent enrolls."),
     lede=[
-        "A guided Medicare Advantage comparison your agents run with a client across the table. Plans are ranked only "
-        "on what the client said: their medicines, their doctors, and how they weigh cost against coverage.",
+        "A guided Medicare Advantage comparison your agents run with a client across the table. Plans are sorted using "
+        "the medicines, doctors and cost preferences entered for the client, along with the plan data loaded for your agency.",
         "A plan that does not cover one of their medicines is shown and flagged in plain words, never quietly dropped "
-        "down the list. That one sentence can spare a client a four figure surprise at the pharmacy.",
+        "down the list. A warning that a medicine isn't listed can help you and your client check coverage before choosing a plan.",
     ],
     cta=("Open the sample comparison", PF_DEMO, "Invented plans and an invented client, no account needed"),
     what=[
-        ("The whole picture, ranked", "Premium, the yearly cost of the client's own medicines and the worst-case "
-         "out of pocket figure, side by side for every plan in the county."),
+        ("The whole picture, ranked", "Premium, estimated yearly medicine costs and the plan's medical out-of-pocket "
+         "maximum, side by side for the plans loaded for the counties you serve."),
         ("Medicines checked plan by plan", "Each plan says whether it covers each medicine, needs prior approval, "
          "or charges a share of the price instead of a fixed amount."),
         ("Doctor network data", "Provider network data is not currently loaded, so Plan Finder cannot check "
          "which doctors are in a plan's network. Confirm each doctor and plan with the practice."),
         ("Your agency's name on it", "Your agency name, colour and phone number on the comparison your client sees."),
         ("Seats for your whole team", "One licence covers the agents you invite. An admin adds and removes them."),
-        ("Never locked out mid-appointment", "If a payment is late, your agents keep access while it is sorted out, "
-         "so no client is left waiting in the room."),
+        ("Late payments", "If a payment is late, your agents keep access while your agency sorts out the payment."),
     ],
     sample_h="See it working",
     sample=Raw(
@@ -119,7 +119,7 @@ PLANFINDER = dict(
         % (PF_DEMO, "".join('<li><b>%s</b><span>%s</span></li>' % (e(h), e(t)) for h, t in PF_SCREEN))),
     includes_h="What a licence includes",
     includes=[
-        ("Your counties' plans", "We load the plans sold in the counties you serve from CMS's published plan files, "
+        ("Your counties' plans", "We load plans sold in the counties you serve from CMS's published plan files, "
          "and refresh them each year before the enrollment period."),
         ("Agent seats", "A seat for each agent you name, managed by your admin."),
         ("Your branding, kept honest", "Name, colour and phone number. Branding stops there on purpose, so no setting "
@@ -128,15 +128,13 @@ PLANFINDER = dict(
         ("Set-up with you", "We set the agency up with your admin before the first client sees it."),
     ],
     next_line="Coming next, shaped by the first agencies: a printable comparison for the client to take home.",
-    rules_h="Built inside the Medicare marketing rules",
+    rules_h="Designed to support your agency's compliance",
     rules=Raw(
-        '<p>Plan Finder is a comparison tool. It is built so that the three things that would turn a tool into marketing '
-        'are not there to switch on:</p>'
+        '<p>Plan Finder is a comparison tool with three built-in limits:</p>'
         '<ul class="grid core">'
-        '<li><b>No pay per lead or per enrollment</b><span>Your agency pays a flat licence. Nothing is paid per lead, '
+        '<li><b>No pay per lead or per enrollment</b><span>Your agency pays a licence quoted in writing for your agency. Nothing is paid per lead, '
         'per enrollment or as a share of commission, and there is no place in the system to record such a term.</span></li>'
-        '<li><b>No steering</b><span>The ranking takes no carrier preference and no agency setting. The order comes '
-        'only from what the client said.</span></li>'
+        '<li><b>No steering</b><span>The ranking takes no carrier preference and no agency setting. Plans are sorted using the medicines, doctors and cost preferences entered for the client, along with the plan data loaded for your agency.</span></li>'
         '<li><b>No enrollment</b><span>The comparison ends with a hand-off to your licensed agent. There is no way to '
         'submit an application through it.</span></li></ul>'
         '<p>Your agency\'s own marketing obligations, including the CMS disclaimer where your agency is a third party '
@@ -145,13 +143,13 @@ PLANFINDER = dict(
     disclaimer=("Carrier Labs LLC does not sell, offer, market or represent any Medicare plan, is not paid for leads "
                 "or enrollments, and is not connected with or endorsed by Medicare, CMS or any government agency. Plan "
                 "Finder does not enroll anyone in a plan. For information on all of your Medicare options, contact "
-                "Medicare.gov or 1-800-MEDICARE (TTY 1-877-486-2048), or your State Health Insurance Assistance "
+                "Medicare.gov or 1-800-MEDICARE (TTY 1-877-486-2048), 24 hours a day, 7 days a week, or your State Health Insurance Assistance "
                 "Program (SHIP)."),
     faq=[
         ("Is Plan Finder sold to people on Medicare?", "No. It is licensed to agencies and used by their licensed "
          "agents with a client. Nothing on it is sold to a beneficiary."),
-        ("Can we favour the carriers we contract with?", "No. There is no setting for it, by design. The order comes only "
-         "from the client's own medicines, doctors and priorities, and every comparison tells the client so."),
+        ("Can we favour the carriers we contract with?", "No. There is no setting for it, by design. Plans are sorted using "
+         "the medicines, doctors and cost preferences entered for the client, along with the plan data loaded for your agency."),
         ("Where does the plan data come from?", "From the plan files CMS publishes each year, loaded for the counties you "
          "serve. The comparison tells the client it covers the plans your agency loaded, which may not be every plan in "
          "the area."),
@@ -456,6 +454,9 @@ def page(p):
     slug, name = p["slug"], p["name"]
     canon = "https://%s%s" % (DOMAIN, url(slug))
     cta_label, cta_href, cta_sub = p["cta"]
+    cta_notice = ""
+    if slug == "planfinder" and planfinder_copy.SIGNIN_NOTICE_ON:
+        cta_notice = ' <span class="small">%s</span>' % e(planfinder_copy.SIGNIN_NOTICE)
     ext = ' target="_blank" rel="noopener"' if cta_href.startswith("http") else ""
     script = (SCRIPT.replace("__TO__", INBOX).replace("__APP__", name)
               .replace("__PAGE__", url(slug)).replace("__SIZE__", p["size_label"]))
@@ -488,7 +489,7 @@ def page(p):
     <a class="brand" href="/apps/{e(slug)}/">
       <img class="mark-dark" src="/assets/logo-mark-small.png" alt="" width="34" height="24">
       <img class="mark-light" src="/assets/logo-mark-light-small.png" alt="" width="34" height="24">
-      <span>{e(name)}</span>
+      <span>{e(p.get("brand", name))}</span>
     </a>
     <nav class="nav" aria-label="Main">
       <a class="nav-cta" href="#inquire">Get in touch</a>
@@ -501,7 +502,7 @@ def page(p):
 <h1>{e(p["title"])}</h1>
 {"".join('<p class="lede">%s</p>' % e(x) for x in p["lede"])}
 <div class="lic-cta"><a class="btn btn-gold" href="{e(cta_href)}"{ext}>{e(cta_label)}</a>
-<span class="small">{e(cta_sub)}</span></div>
+<span class="small">{e(cta_sub)}</span>{cta_notice}</div>
 <nav class="jump" aria-label="On this page"><a href="#what">What it does</a><a href="#sample">{e(p["sample_h"])}</a><a href="#includes">{e(p["includes_h"])}</a><a href="#rules">{e(p["rules_h"])}</a><a href="#faq">Questions</a><a href="#inquire">Get in touch</a></nav>
 
 <h2 id="what">What it does</h2>
