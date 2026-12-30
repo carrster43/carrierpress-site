@@ -112,7 +112,7 @@
       unseed();
       if (!forgetOnly) { openBox.hidden = true; if (form) form.hidden = false; }
       say(slug === "conceptionzodiac"
-        ? "This app's unlock notes and cookie are gone from this browser."
+        ? "Conception Zodiac's own key is gone from this browser. Keys for other Carrier Press apps were left alone."
         : "Your key is gone from this browser.", false);
     }).catch(function () { say("That did not go through. Please try again.", true); });
   });

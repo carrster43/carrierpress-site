@@ -138,7 +138,7 @@ function assert(cond, msg) {
   assert(!("unlocked:conceptionzodiac" in cz.store), "Conception Zodiac unlock entry is removed");
   assert(!("unlocked:conceptionzodiac:access" in cz.store), "Conception Zodiac access unlock entry is removed");
   assert(cz.store.people === people, "saved people survive");
-  assert(cz.note === "This app's unlock notes and cookie are gone from this browser.", "Conception Zodiac success message matches the narrower forget");
+  assert(cz.note === "Conception Zodiac's own key is gone from this browser. Keys for other Carrier Press apps were left alone.", "Conception Zodiac success message matches the narrower forget");
 
   const own = await run("conceptionzodiac", true, {
     carrierPressLicense: ownShared,
