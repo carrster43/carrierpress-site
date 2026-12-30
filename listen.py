@@ -327,18 +327,25 @@ def book_block(asin, title):
     out = ['<section class="listen" aria-labelledby="h-listen">',
            '<h2 id="h-listen">Listen</h2>']
     if c:
+        import books
+        hide_cast = books.hide_greek_english_cast_buy(asin, c.get("n"))
+        buy = ('<p class="ls-note">A corrected audio version is on the way.</p>'
+               if hide_cast else
+               '<p class="ls-acts">'
+               '<a class="go" href="%s" target="_blank" rel="noopener" '
+               'aria-label="Buy the Cast performance of %s, %s">Buy the performance, %s</a>'
+               '</p>'
+               % (e(cast_buy_url(c)), e(title), price(c["cents"]), price(c["cents"])))
+        note = ('<p class="ls-note"><a href="/apps/cast/">About Cast</a></p>'
+                if hide_cast else
+                '<p class="ls-note">Checkout on Gumroad, license key by email. '
+                '<a href="/apps/cast/">About Cast</a></p>')
         out += ['<div class="ls-row">', '<p class="ls-k">The whole book, performed in Cast</p>',
                 '<p>%s, played in your browser. The full '
                 'performance is yours to keep.</p>'
                 % ("A narrator and a voice for each character" if c.get("mode") != "narrator"
                    else "Read in one voice from start to finish"),
-                '<p class="ls-acts">'
-                '<a class="go" href="%s" target="_blank" rel="noopener" '
-                'aria-label="Buy the Cast performance of %s, %s">Buy the performance, %s</a>'
-                '</p>'
-                % (e(cast_buy_url(c)), e(title), price(c["cents"]), price(c["cents"])),
-                '<p class="ls-note">Checkout on Gumroad, license key by email. '
-                '<a href="/apps/cast/">About Cast</a></p>', '</div>']
+                buy, note, '</div>']
     if ep:
         out += ['<div class="ls-row" id="ls-podcast">', '<p class="ls-k">The Carrier Press podcast</p>',
                 '<p class="ls-t">%s<span>%s</span></p>' % (e(ep["title"]), e(ep["runtime"])),

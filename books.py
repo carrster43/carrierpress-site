@@ -147,6 +147,10 @@ HIDE_GREEK_ENGLISH_KINDLE_BUY = True
 # Hide hardcover buy links for the English hardcover B0GVB42HZ1. The live
 # hardcover has the same text problem. Set False to put those links back.
 HIDE_GREEK_ENGLISH_HARDCOVER_BUY = True
+# Hide the Cast performance buy button for Who Wants To Be Greek? English
+# Narrative Edition. The live audio has the same text problem. Set False to
+# put "Buy the performance" back.
+HIDE_GREEK_ENGLISH_CAST_BUY = True
 GREEK_ENGLISH_KINDLE_ASIN = "B07VPL3FS3"
 GREEK_ENGLISH_HARDCOVER_ASIN = "B0GVB42HZ1"
 CORRECTED_EDITION_LINE = "A corrected edition is on the way."
@@ -160,6 +164,15 @@ def hide_kindle_buy(asin):
 def hide_hardcover_buy(asin):
     """True when purchase links to this hardcover ASIN should stay off the site."""
     return bool(HIDE_GREEK_ENGLISH_HARDCOVER_BUY) and asin == GREEK_ENGLISH_HARDCOVER_ASIN
+
+
+def hide_greek_english_cast_buy(asin=None, cast_n=None):
+    """True when the English Cast performance must not be sold on the site."""
+    if not HIDE_GREEK_ENGLISH_CAST_BUY:
+        return False
+    if asin == GREEK_ENGLISH_KINDLE_ASIN:
+        return True
+    return str(cast_n or "") == "36"
 
 
 def format_buy_hidden(fmt):
