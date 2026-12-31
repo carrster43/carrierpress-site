@@ -101,6 +101,11 @@ def apply_statewide(changes: list[dict], now: datetime) -> bool:
             kept = row.get("holder") if isinstance(row.get("holder"), dict) and row["holder"].get("name") == wanted else None
             row["holder"] = kept or {"name": wanted}
             row["sourceUrl"] = change["sourceUrl"]
+            if not row.get("sourcePublisher"):
+                # The live app refuses the whole statewide file if any row
+                # lacks a publisher. A row filled from a vacancy never had one.
+                sibling = next((item.get("sourcePublisher") for item in rows if item.get("sourcePublisher")), None)
+                row["sourcePublisher"] = sibling or change.get("place") or state.upper()
             payload["vacant"][state] = [item for item in vacancies if item.get("key") != key]
             if not payload["vacant"][state]:
                 payload["vacant"].pop(state, None)

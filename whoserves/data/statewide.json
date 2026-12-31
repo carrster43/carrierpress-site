@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-24",
+  "updatedAt": "2026-12-31",
   "states": {
     "ak": [
       {
@@ -2046,7 +2046,8 @@
           "name": "Shirley U. Emehelu"
         },
         "sourceUrl": "https://nj.gov/governor/",
-        "verifiedAt": "2026-12-30"
+        "verifiedAt": "2026-12-30",
+        "sourcePublisher": "Office of the Governor of New Jersey"
       }
     ],
     "nm": [
