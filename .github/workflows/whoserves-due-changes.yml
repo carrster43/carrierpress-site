@@ -38,7 +38,12 @@ jobs:
 
       - name: Apply changes that are due
         id: apply
+        # The default Linux shell on this repository is `bash -e`, which does
+        # not set pipefail. Without it, a failed publish script leaves this
+        # step green because tee succeeds, and the rebuild and push still run.
+        shell: bash
         run: |
+          set -euo pipefail
           python3 publish_due_changes.py | tee due.log
           if grep -q "holding until" due.log; then
             echo "held=true" >> "$GITHUB_OUTPUT"

@@ -20,7 +20,9 @@ applied by the app at lookup.
 from __future__ import annotations
 
 import json
+import os
 import pathlib
+import tempfile
 from datetime import datetime, timezone
 
 import whoserves_changes as wc
@@ -29,6 +31,24 @@ ROOT = pathlib.Path(__file__).resolve().parent
 LIVE = ROOT / "whoserves" / "data" / "officeholders.json"
 MIRROR = ROOT / "homerule" / "data" / "officeholders.json"
 STATEWIDE = ROOT / "whoserves" / "data" / "statewide.json"
+
+
+def write_atomic(path: pathlib.Path, text: str) -> None:
+    """Replace `path` in one rename, so a crash cannot leave a half-written file."""
+    path = pathlib.Path(path)
+    fd, tmp = tempfile.mkstemp(prefix=path.name + ".", suffix=".tmp", dir=path.parent)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            handle.write(text)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(tmp, path)
+    except Exception:
+        try:
+            os.unlink(tmp)
+        except FileNotFoundError:
+            pass
+        raise
 
 
 def apply(now: datetime | None = None) -> bool:
@@ -57,9 +77,9 @@ def apply(now: datetime | None = None) -> bool:
     statewide_dirty = apply_statewide(changes, now)
     if dirty:
         text = json.dumps(payload, separators=(",", ":"), ensure_ascii=False)
-        LIVE.write_text(text, encoding="utf-8")
+        write_atomic(LIVE, text)
         if MIRROR.exists():
-            MIRROR.write_text(text, encoding="utf-8")
+            write_atomic(MIRROR, text)
     if not dirty and not statewide_dirty:
         print("dated changes: published seats already match")
         return False
@@ -125,7 +145,7 @@ def apply_statewide(changes: list[dict], now: datetime) -> bool:
                 })
             dirty = True
     if dirty:
-        STATEWIDE.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        write_atomic(STATEWIDE, json.dumps(payload, indent=2, ensure_ascii=False) + "\n")
     return dirty
 
 
