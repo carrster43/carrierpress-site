@@ -79,6 +79,10 @@ jobs:
           # in changes.json, which this job never rewrites. Re-apply them so a
           # refresh cannot show a successor early or drop a recorded vacancy.
           python3 apply_published_changes.py
+          # The Clerk file can still say 119 after noon on 3 January, or 120
+          # before that noon. The live app switches House maps from this field,
+          # so the published congress number follows the seated Congress.
+          python3 -c "from datetime import datetime, timezone; import publish_due_changes as due; due.pin_congress(datetime.now(timezone.utc))"
           cp whoserves/data/officeholders.json homerule/data/officeholders.json
 
       - name: Rebuild the voting record and its official recording links
