@@ -1,29 +1,25 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-24",
+  "updatedAt": "2026-12-31",
   "states": {
     "ak": [
       {
         "key": "governor",
         "holder": {
-          "name": "Mike Dunleavy",
-          "url": "https://gov.alaska.gov/meet-mike-dunleavy/",
-          "photo": "https://gov.alaska.gov/wp-content/uploads/Gov-website-photo.jpg"
+          "name": "Jonathan Kreiss-Tomkins"
         },
         "sourceUrl": "https://gov.alaska.gov/",
         "sourcePublisher": "Office of the Governor of Alaska",
-        "verifiedAt": "2026-11-24"
+        "verifiedAt": "2026-12-30"
       },
       {
         "key": "lieutenant_governor",
         "holder": {
-          "name": "Nancy Dahlstrom",
-          "url": "https://ltgov.alaska.gov/meet-lt-governor-nancy-dahlstrom/",
-          "photo": "https://ltgov.alaska.gov/wp-content/uploads/Screenshot-2023-09-14-115341.jpg"
+          "name": "Zac Johnson"
         },
         "sourceUrl": "https://ltgov.alaska.gov/",
         "sourcePublisher": "Office of the Lieutenant Governor of Alaska",
-        "verifiedAt": "2026-11-24"
+        "verifiedAt": "2026-12-30"
       }
     ],
     "al": [
@@ -2043,6 +2039,15 @@
         "sourceUrl": "https://www.nj.gov/governor/admin/about/",
         "sourcePublisher": "Office of the Governor of New Jersey",
         "verifiedAt": "2026-11-24"
+      },
+      {
+        "key": "lieutenant_governor",
+        "holder": {
+          "name": "Shirley U. Emehelu"
+        },
+        "sourceUrl": "https://nj.gov/governor/",
+        "verifiedAt": "2026-12-30",
+        "sourcePublisher": "Office of the Governor of New Jersey"
       }
     ],
     "nm": [
@@ -3258,16 +3263,5 @@
       }
     ]
   },
-  "vacant": {
-    "nj": [
-      {
-        "key": "lieutenant_governor",
-        "since": "2026-09-25",
-        "note": "Dale Caldwell resigned on 25 September 2026; the Governor names a successor within 45 days.",
-        "sourceUrl": "https://nj.gov/governor/",
-        "sourcePublisher": "Office of the Governor of New Jersey",
-        "verifiedAt": "2026-10-23"
-      }
-    ]
-  }
+  "vacant": {}
 }

@@ -1,0 +1,70 @@
+# Write due Who Serves changes into the files the live app already fetches.
+#
+# The live web app reads officeholders.json and statewide.json. It does not
+# read changes.json. This job copies each recorded change into those two files
+# only after the change's own instant, then rebuilds the officials pages in
+# the same commit. It does not run before merge: a schedule starts only from
+# the default branch.
+#
+# Same-day changes are held until the last one due that UTC day has come due.
+# The live app accepts a file only when its YYYY-MM-DD stamp is strictly later
+# than the copy already cached, so one stamp per UTC day is what a device can
+# take. The stamp is never set ahead of today.
+name: whoserves-due-changes
+
+on:
+  schedule:
+    # Hourly, off the hour. Covers midnight in every US zone, including
+    # Alaska, Hawaii, and the territories, and noon Eastern on 3 January.
+    # A late or dropped run is caught by the next hour: the job applies
+    # every change that is already due, not only the change for this hour.
+    - cron: "23 * * * *"
+    - cron: "7 17 3 1 *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: whoserves-due-changes
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Apply changes that are due
+        id: apply
+        run: |
+          python3 publish_due_changes.py | tee due.log
+          if grep -q "holding until" due.log; then
+            echo "held=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Rebuild the pages that print these files
+        if: steps.apply.outputs.held != 'true'
+        run: |
+          python3 make_apps.py
+          python3 make_audio.py
+          python3 make_privacy.py
+          python3 make_support.py
+          python3 make_immersive.py
+          python3 nav.py
+          python3 build.py
+
+      - name: Publish if anything changed
+        if: steps.apply.outputs.held != 'true'
+        run: |
+          if git diff --quiet -- whoserves/data/officeholders.json whoserves/data/statewide.json homerule/data/officeholders.json officials sitemap.xml sitemap_state.json; then
+            echo "No change since the last published copy."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add whoserves/data/officeholders.json whoserves/data/statewide.json homerule/data/officeholders.json officials sitemap.xml sitemap_state.json
+          git commit -m "Who Serves: publish officeholder changes due $(date -u +%F)"
+          git pull --rebase origin main
+          git push

@@ -1896,6 +1896,8 @@ print("officials: %d state page(s) -> officials/<state>/" % len(_officials.build
 # TO RETIRE THE OLD PATH, delete homerule/data/statewide.json. This writes the
 # mirror only when it is already there, so removing the file ends the mirror
 # instead of resurrecting it on the next build.
+import apply_published_changes as _dated
+_dated.apply()
 _SW_LIVE = pathlib.Path("whoserves") / "data" / "statewide.json"
 _SW_COPY = pathlib.Path("homerule") / "data" / "statewide.json"
 if not _SW_COPY.exists():

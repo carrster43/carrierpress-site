@@ -1,0 +1,261 @@
+#!/usr/bin/env python3
+"""Dated officeholder changes: day before, day of, day after, and the zone edge."""
+import json
+import os
+import pathlib
+import unittest
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
+
+import make_officials
+import whoserves_changes as wc
+
+
+CHANGE = {
+    "seat": "statewide:ms:governor",
+    "place": "ms",
+    "oldName": "Outgoing Holder",
+    "newName": "Incoming Holder",
+    "party": "I",
+    "effectiveAt": "2027-01-13T00:00:00",
+    "timeZone": "America/Chicago",
+    "sourceUrl": "https://www.sos.ms.gov/elections-voting/example",
+    "fields": {"url": "https://www.ms.gov/example-incoming"},
+}
+
+
+class DatedChangeTests(unittest.TestCase):
+    def setUp(self):
+        self.change = wc.validate_change(CHANGE)
+
+    def test_day_before_keeps_the_old_name(self):
+        now = datetime(2027, 1, 12, 23, 59, 59, tzinfo=ZoneInfo("America/Chicago"))
+        self.assertFalse(wc.is_effective(self.change, now))
+        self.assertEqual(wc.displayed_name(self.change, now), "Outgoing Holder")
+        shown = wc.apply_to_holder({"name": "Outgoing Holder", "party": "R"}, self.change, now)
+        self.assertEqual(shown["name"], "Outgoing Holder")
+
+    def test_day_of_at_the_effective_instant_shows_the_new_name(self):
+        now = datetime(2027, 1, 13, 0, 0, 0, tzinfo=ZoneInfo("America/Chicago"))
+        self.assertTrue(wc.is_effective(self.change, now))
+        self.assertEqual(wc.displayed_name(self.change, now), "Incoming Holder")
+        shown = wc.apply_to_holder({"name": "Outgoing Holder"}, self.change, now)
+        self.assertEqual(shown["name"], "Incoming Holder")
+        self.assertEqual(shown["party"], "I")
+        self.assertEqual(shown["url"], "https://www.ms.gov/example-incoming")
+
+    def test_day_after_keeps_the_new_name(self):
+        now = datetime(2027, 1, 14, 8, 0, 0, tzinfo=ZoneInfo("America/Chicago"))
+        self.assertEqual(wc.displayed_name(self.change, now), "Incoming Holder")
+
+    def test_timezone_edge_chicago_midnight_is_not_utc_midnight(self):
+        # 2027-01-13 00:00 America/Chicago is 06:00 UTC. One second earlier the
+        # old name must still be showing, including for a reader whose clock is UTC.
+        before = datetime(2027, 1, 13, 5, 59, 59, tzinfo=timezone.utc)
+        at = datetime(2027, 1, 13, 6, 0, 0, tzinfo=timezone.utc)
+        self.assertEqual(wc.displayed_name(self.change, before), "Outgoing Holder")
+        self.assertEqual(wc.displayed_name(self.change, at), "Incoming Holder")
+
+    def test_never_early_when_the_base_file_already_has_the_new_name(self):
+        now = datetime(2027, 1, 12, 18, 0, 0, tzinfo=ZoneInfo("America/Chicago"))
+        shown = wc.apply_to_holder({"name": "Incoming Holder", "party": "I"}, self.change, now)
+        self.assertEqual(shown["name"], "Outgoing Holder")
+
+    def test_honolulu_and_chicago_do_not_share_a_midnight(self):
+        hawaii = dict(CHANGE, timeZone="Pacific/Honolulu")
+        # 2027-01-13 00:00 Honolulu is 10:00 UTC, four hours after Chicago.
+        chicago_midnight_utc = datetime(2027, 1, 13, 6, 0, 0, tzinfo=timezone.utc)
+        self.assertEqual(wc.displayed_name(hawaii, chicago_midnight_utc), "Outgoing Holder")
+        honolulu_midnight_utc = datetime(2027, 1, 13, 10, 0, 0, tzinfo=timezone.utc)
+        self.assertEqual(wc.displayed_name(hawaii, honolulu_midnight_utc), "Incoming Holder")
+
+
+class GeneratorClockTests(unittest.TestCase):
+    def test_officials_rebuild_does_not_read_today(self):
+        source = pathlib.Path("make_officials.py").read_text(encoding="utf-8")
+        self.assertNotIn("date.today", source)
+        self.assertNotIn("datetime.now", source)
+        self.assertNotIn("datetime.today", source)
+
+    def test_rebuild_is_identical_under_two_clock_zones(self):
+        before = {
+            path: path.read_bytes()
+            for path in pathlib.Path("officials").glob("*/index.html")
+        }
+        before[pathlib.Path("officials/index.html")] = pathlib.Path("officials/index.html").read_bytes()
+        old = os.environ.get("TZ")
+        try:
+            os.environ["TZ"] = "Pacific/Kiritimati"
+            make_officials.build()
+            os.environ["TZ"] = "Pacific/Honolulu"
+            make_officials.build()
+        finally:
+            if old is None:
+                os.environ.pop("TZ", None)
+            else:
+                os.environ["TZ"] = old
+        for path, content in before.items():
+            self.assertEqual(path.read_bytes(), content, path)
+
+
+class ChangesFileTests(unittest.TestCase):
+    def test_committed_changes_file_is_well_formed(self):
+        changes = wc.load_changes()
+        seats = {(c["seat"], c.get("seatLabel"), c["oldName"], c["newName"]) for c in changes}
+        self.assertIn(("county:fl:volusia:governing_body_member", "At-Large", "Jake Johansson", "Nancy Miller"), seats)
+        self.assertIn(("county:fl:volusia:governing_body_member", "District 1", "Don Dempsey", "Wendy Anderson"), seats)
+        self.assertIn(("county:fl:volusia:governing_body_member", "District 5", "David Santiago", "J. David Sosa"), seats)
+        self.assertTrue(any(c["seat"] == "sldu:fl:39" and c.get("vacant") for c in changes))
+        self.assertFalse(any(c.get("seatLabel") == "District 3" for c in changes))
+        self.assertFalse(any("Johansson" == c.get("newName") for c in changes))
+
+    def test_rejects_a_change_without_an_official_source(self):
+        bad = dict(CHANGE, sourceUrl="http://example.com/not-official")
+        with self.assertRaises(wc.ChangeError):
+            wc.validate_change(bad)
+
+
+class VolusiaDateTests(unittest.TestCase):
+    def setUp(self):
+        self.change = next(
+            c for c in wc.load_changes()
+            if c.get("seatLabel") == "At-Large" and c["oldName"] == "Jake Johansson"
+        )
+
+    def test_day_before_new_year_keeps_johansson(self):
+        now = datetime(2026, 12, 31, 23, 59, 59, tzinfo=ZoneInfo("America/New_York"))
+        self.assertEqual(wc.displayed_name(self.change, now), "Jake Johansson")
+
+    def test_new_year_midnight_eastern_shows_miller(self):
+        now = datetime(2027, 1, 1, 0, 0, 0, tzinfo=ZoneInfo("America/New_York"))
+        self.assertEqual(wc.displayed_name(self.change, now), "Nancy Miller")
+
+    def test_day_after_keeps_miller(self):
+        now = datetime(2027, 1, 2, 9, 0, 0, tzinfo=ZoneInfo("America/New_York"))
+        self.assertEqual(wc.displayed_name(self.change, now), "Nancy Miller")
+
+    def test_eastern_midnight_is_not_utc_midnight(self):
+        before = datetime(2027, 1, 1, 4, 59, 59, tzinfo=timezone.utc)
+        at = datetime(2027, 1, 1, 5, 0, 0, tzinfo=timezone.utc)
+        self.assertEqual(wc.displayed_name(self.change, before), "Jake Johansson")
+        self.assertEqual(wc.displayed_name(self.change, at), "Nancy Miller")
+
+
+class LegislatureChanges(unittest.TestCase):
+    def show(self, seat, when):
+        holders = wc.resolve_seat_holders(
+            list(__import__("json").loads(
+                (__import__("pathlib").Path(__file__).resolve().parent / "whoserves" / "data" / "officeholders.json").read_text()
+            )["seats"].get(seat) or []),
+            seat,
+            when,
+            wc.load_changes(),
+        )
+        return [h.get("name") or "" for h in holders]
+
+    def test_three_states_switch_at_local_midnight(self):
+        cases = [
+            ("sldl:nc:105", "America/New_York", "2027-01-01", "Tricia Cotham", "Ken McCool"),
+            ("sldu:ne:10", "America/Chicago", "2027-01-06", "Wendy DeBoer", "Cindy Johnson"),
+            ("sldl:ak:5", "America/Anchorage", "2027-01-19", "Louise Stutes", "Kathy C. Simpler"),
+        ]
+        for seat, zone, day, old, new in cases:
+            start = datetime.fromisoformat(day + "T00:00:00").replace(tzinfo=ZoneInfo(zone))
+            before = start.timestamp() - 1
+            self.assertEqual(self.show(seat, datetime.fromtimestamp(before, tz=ZoneInfo(zone))), [old])
+            self.assertEqual(self.show(seat, start), [new])
+
+    def test_iowa_texas_and_carolina_sequences(self):
+        now = datetime(2026, 12, 30, 18, 0, tzinfo=ZoneInfo("America/Chicago"))
+        self.assertEqual(self.show("sldu:ia:11", now), ["Sinikka Waugh"])
+        self.assertEqual(self.show("sldu:ia:11", datetime(2027, 1, 2, 0, 0, tzinfo=ZoneInfo("America/Chicago"))), ["Hollie Arlene Zajicek"])
+        self.assertEqual(self.show("sldu:tx:14", now), [""])
+        eastern = datetime(2026, 12, 30, 18, 0, tzinfo=ZoneInfo("America/New_York"))
+        self.assertEqual(self.show("sldu:nc:4", eastern), [""])
+        self.assertEqual(self.show("sldu:nc:4", datetime(2027, 1, 1, 0, 0, tzinfo=ZoneInfo("America/New_York"))), ["Jessica (Jess) Rivera"])
+
+    def test_vermont_changes_only_the_member_who_left(self):
+        before = datetime(2027, 1, 5, 23, 59, 59, tzinfo=ZoneInfo("America/New_York"))
+        after = datetime(2027, 1, 6, 0, 0, 0, tzinfo=ZoneInfo("America/New_York"))
+        self.assertEqual(self.show("sldl:vt:addison_1", before), ["Amy Sheldon", "Robin Scheu"])
+        self.assertEqual(self.show("sldl:vt:addison_1", after), ["MIKE ROY", "Robin Scheu"])
+
+    def test_current_correction_stops_when_a_later_holder_is_recorded(self):
+        changes = [c for c in wc.load_changes() if c["seat"] == "sldu:tx:14"]
+        shown = wc.resolve_seat_holders(
+            [{"name": "Later Holder"}],
+            "sldu:tx:14",
+            datetime(2026, 12, 30, 18, 0, tzinfo=ZoneInfo("America/Chicago")),
+            changes,
+        )
+        self.assertEqual(shown[0]["name"], "Later Holder")
+
+
+class StatewideChanges(unittest.TestCase):
+    def test_michigan_governor_switches_at_noon_eastern(self):
+        change = next(c for c in wc.load_changes() if c["seat"] == "statewide:mi:governor")
+        before = datetime(2027, 1, 1, 11, 59, 59, tzinfo=ZoneInfo("America/Detroit"))
+        at = datetime(2027, 1, 1, 12, 0, 0, tzinfo=ZoneInfo("America/Detroit"))
+        self.assertEqual(wc.displayed_name(change, before), change["oldName"])
+        self.assertEqual(wc.displayed_name(change, at), change["newName"])
+
+    def test_alabama_governor_stays_until_midnight_central(self):
+        change = next(c for c in wc.load_changes() if c["seat"] == "statewide:al:governor")
+        before = datetime(2027, 1, 17, 23, 59, 59, tzinfo=ZoneInfo("America/Chicago"))
+        at = datetime(2027, 1, 18, 0, 0, 0, tzinfo=ZoneInfo("America/Chicago"))
+        self.assertEqual(wc.displayed_name(change, before), "Kay Ivey")
+        self.assertEqual(wc.displayed_name(change, at), "Tommy Tuberville")
+
+    def test_alaska_and_new_jersey_are_current(self):
+        changes = {c["seat"]: c for c in wc.load_changes()}
+        self.assertTrue(changes["statewide:ak:governor"].get("current"))
+        self.assertTrue(changes["statewide:nj:lieutenant_governor"].get("current"))
+        sw = json.loads((pathlib.Path(__file__).resolve().parent / "whoserves" / "data" / "statewide.json").read_text())
+        self.assertEqual(sw["states"]["ak"][0]["holder"]["name"], "Jonathan Kreiss-Tomkins")
+        nj = next(r for r in sw["states"]["nj"] if r["key"] == "lieutenant_governor")
+        self.assertEqual(nj["holder"]["name"], "Shirley U. Emehelu")
+
+
+class RefreshGuard(unittest.TestCase):
+    def builder(self):
+        import importlib.util
+        path = pathlib.Path(__file__).resolve().parent / "vendor" / "whoserves" / "build-officeholders.py"
+        spec = importlib.util.spec_from_file_location("build_officeholders", path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+
+    def seats(self, n, prefix="rep:xx:"):
+        return {f"{prefix}{i}": [{"name": f"Holder {i}"}] for i in range(n)}
+
+    def test_recorded_turnover_does_not_trip_the_ten_percent_limit(self):
+        mod = self.builder()
+        previous = self.seats(100)
+        seats = self.seats(100)
+        recorded = set()
+        for i in range(20):
+            seats[f"rep:xx:{i}"] = [{"name": f"Successor {i}"}]
+            recorded.add(f"rep:xx:{i}")
+        self.assertIsNone(mod.guard_refusal(previous, seats, recorded))
+
+    def test_unrecorded_turnover_still_trips_the_ten_percent_limit(self):
+        mod = self.builder()
+        previous = self.seats(100)
+        seats = self.seats(100)
+        for i in range(20):
+            seats[f"rep:xx:{i}"] = [{"name": f"Successor {i}"}]
+        refusal = mod.guard_refusal(previous, seats, set())
+        self.assertIsNotNone(refusal)
+        self.assertIn("REFUSED", refusal)
+
+    def test_seat_count_drop_over_five_percent_is_still_refused(self):
+        mod = self.builder()
+        previous = self.seats(100)
+        seats = self.seats(90)
+        refusal = mod.guard_refusal(previous, seats, set(previous))
+        self.assertIsNotNone(refusal)
+        self.assertIn("90 seats", refusal)
+
+
+if __name__ == "__main__":
+    unittest.main()

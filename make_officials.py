@@ -55,6 +55,13 @@ import re
 
 import make_sprout
 import nav
+import whoserves_changes as wc
+
+PROVISIONAL_LABEL = "Provisional. Source: House Clerk unofficial list of 17 December 2026."
+
+
+def provisional_changes():
+    return [change for change in wc.load_changes() if change.get("provisional")]
 
 # The lead line over the Sprout form on these pages. The standard pitch in
 # make_sprout.pitch() opens with "New books, new apps", which reads as a non
@@ -130,6 +137,72 @@ def slug_for(name):
 # The mobile menu. Verbatim from the other generators' templates: it must sit
 # inside .site-head, because it finds its own header with currentScript.closest.
 # Kept out of HEAD's format string so its braces need no doubling.
+# Dated changes are applied in the browser, never at generate time. Baking
+# "who holds this today" into the HTML would make the rebuild check fail the
+# morning a recorded change takes effect, and a static page only changes when
+# it is rebuilt. The published names stay in the HTML; this script reads
+# /whoserves/data/changes.json and swaps a name only at or after its instant.
+CHANGES_JS = r"""<script>(function(){
+function instant(change){
+  var text=String(change.effectiveAt||"");
+  if(/Z$|[+-]\d\d:\d\d$/.test(text)) return Date.parse(text);
+  var m=/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2}))?)?$/.exec(text);
+  if(!m) return NaN;
+  var y=+m[1], mo=+m[2], d=+m[3], h=+(m[4]||0), mi=+(m[5]||0), s=+(m[6]||0);
+  var guess=Date.UTC(y, mo-1, d, h, mi, s);
+  for(var i=0;i<3;i++){
+    var parts=new Intl.DateTimeFormat("en-US",{timeZone:change.timeZone,hour12:false,
+      year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"}).formatToParts(new Date(guess));
+    var got={};
+    parts.forEach(function(p){got[p.type]=p.value});
+    var hour=got.hour==="24"?0:+got.hour;
+    var asUTC=Date.UTC(+got.year, +got.month-1, +got.day, hour, +got.minute, +got.second);
+    guess += Date.UTC(y, mo-1, d, h, mi, s) - asUTC;
+  }
+  return guess;
+}
+function apply(changes){
+  var now=Date.now();
+  var cards=[].slice.call(document.querySelectorAll(".seat[data-seat]"));
+  changes.forEach(function(change){
+    var at=instant(change);
+    if(!change.current && !isFinite(at)) return;
+    cards.forEach(function(card){
+      if(card.getAttribute("data-seat")!==change.seat) return;
+      if(change.holderIndex!=null && String(change.holderIndex)!==card.getAttribute("data-index")) return;
+      var current=card.getAttribute("data-name")||"";
+      if(change.holderIndex==null && current && current!==change.oldName && current!==change.newName) return;
+      if(change.current && current && current!==change.oldName && current!==change.newName) return;
+      var showNew=change.current || now>=at;
+      var name=showNew?change.newName:change.oldName;
+      if(!showNew && current===change.newName) name=change.oldName;
+      if(showNew && current===change.oldName) name=change.newName;
+      if(!showNew && current && current!==change.newName && current!==change.oldName) return;
+      var who=card.querySelector(".who");
+      if(!who) return;
+      var fields=change.fields||{};
+      var url=showNew?(fields.url||null):null;
+      if(showNew && !name){ who.textContent="Vacant"; card.classList.add("vacant"); }
+      else if(url){ who.innerHTML='<a rel="noopener" href="'+url.replace(/"/g,"&quot;")+'">'+name.replace(/</g,"&lt;")+"</a>"; }
+      else { who.textContent=name; }
+      card.setAttribute("data-name", name);
+      var mark=card.querySelector(".provisional");
+      if(showNew && change.provisional && name===change.newName){
+        if(!mark){ mark=document.createElement("p"); mark.className="meta provisional"; card.appendChild(mark); }
+        mark.textContent="Provisional. Source: House Clerk unofficial list of 17 December 2026.";
+      } else if(mark && name!==change.newName){ mark.remove(); }
+      if(showNew && change.party){
+        var meta=card.querySelector(".meta");
+        if(meta) meta.textContent=change.party;
+      }
+    });
+  });
+}
+fetch("/whoserves/data/changes.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(payload){
+  if(payload && payload.version===1 && Array.isArray(payload.changes)) apply(payload.changes);
+}).catch(function(){});
+})();</script>"""
+
 NAV_JS = ('<script>(function(){var d=document.documentElement,'
           'h=document.currentScript.closest(".site-head"),b=h.querySelector(".nav-toggle"),'
           'n=h.querySelector(".nav");d.classList.add("navjs");'
@@ -239,9 +312,14 @@ def ld_block(path, name, crumbs):
                    % json.dumps(d, ensure_ascii=False) for d in (page, crumb))
 
 
-def seat_card(role, holder, source=None, note=None):
+def seat_card(role, holder, source=None, note=None, seat=None, index=None):
     """One officeholder. `holder` may be None for a vacancy."""
-    out = ['<li class="seat%s">' % (" vacant" if holder is None else "")]
+    attrs = ""
+    if seat:
+        name = "" if holder is None else (holder.get("name") or "")
+        attrs = ' data-seat="%s" data-index="%s" data-name="%s"' % (
+            e(seat), "" if index is None else e(index), e(name))
+    out = ['<li class="seat%s"%s>' % (" vacant" if holder is None else "", attrs)]
     out.append('<p class="role">%s</p>' % e(role))
     if holder is None:
         out.append('<p class="who">Vacant</p>')
@@ -275,6 +353,9 @@ def seat_card(role, holder, source=None, note=None):
     if source:
         pub, when = source
         out.append('<p class="src">Source: %s, checked %s</p>' % (e(pub), e(when)))
+    shown = "" if holder is None else (holder.get("name") or "")
+    if seat and shown and any(change.get("seat") == seat and change.get("newName") == shown for change in provisional_changes()):
+        out.append('<p class="meta provisional">%s</p>' % e(PROVISIONAL_LABEL))
     out.append("</li>")
     return "".join(out)
 
@@ -371,19 +452,24 @@ def build():
             for row in statewide:
                 src = (row.get("sourcePublisher") or "", row.get("verifiedAt") or "")
                 body.append(seat_card(office_label(row.get("key", "")), row.get("holder"),
-                                      src if src[0] else None))
+                                      src if src[0] else None,
+                                      seat="statewide:%s:%s" % (code, row.get("key", "")),
+                                      index=0))
             for row in vacancies.get(code, []):
                 body.append(seat_card(office_label(row.get("key", "")), None,
                                       (row.get("sourcePublisher") or "", row.get("verifiedAt") or ""),
-                                      row.get("note")))
+                                      row.get("note"),
+                                      seat="statewide:%s:%s" % (code, row.get("key", "")),
+                                      index=0))
             body.append("</ul>")
 
         if senators:
             body.append("<h2>United States Senate</h2>")
             body.append('<p class="sub">Both seats, with the Washington office and line.</p>')
             body.append('<ul class="seats">')
-            for s in senators:
-                body.append(seat_card("US Senator", s, ("the Senate", fed_when)))
+            for i, s in enumerate(senators):
+                body.append(seat_card("US Senator", s, ("the Senate", fed_when),
+                                      seat="sen:%s" % code, index=i))
             body.append("</ul>")
 
         if reps:
@@ -401,8 +487,9 @@ def build():
                     role = "At-large district"
                 else:
                     role = "District %d" % district
-                for h in holders:
-                    body.append(seat_card(role, h, ("the Clerk of the House", fed_when)))
+                for i, h in enumerate(holders):
+                    body.append(seat_card(role, h, ("the Clerk of the House", fed_when),
+                                          seat="rep:%s:%s" % (code, district), index=i))
             body.append("</ul>")
 
         if upper or lower:
@@ -433,6 +520,7 @@ def build():
                             ogtitle=e("Who represents you in %s" % name),
                             desc=e(desc), domain=DOMAIN, path=path, navjs=NAV_JS)
                 + "\n".join(body) + "\n"
+                + CHANGES_JS + "\n"
                 + FOOT.format(ld=ld_block(path, "Who represents you in %s" % name,
                                           [("Carrier Press", "/"), ("Officials", "/officials/"),
                                            (name, path)])))
