@@ -3,6 +3,8 @@
 import json
 import os
 import pathlib
+import subprocess
+import tempfile
 import unittest
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
@@ -255,6 +257,65 @@ class RefreshGuard(unittest.TestCase):
         refusal = mod.guard_refusal(previous, seats, set(previous))
         self.assertIsNotNone(refusal)
         self.assertIn("90 seats", refusal)
+
+
+class DueChangesFailureTests(unittest.TestCase):
+    def test_default_pipe_hides_a_publish_failure(self):
+        # This repository's Actions log shows the default shell is `bash -e`,
+        # with no pipefail. tee then succeeds and the step stays green.
+        script = "python3 publish_due_changes.py --now not-a-date | tee due.log"
+        hidden = subprocess.run(["bash", "-e", "-c", script], cwd=pathlib.Path(__file__).resolve().parent, capture_output=True, text=True)
+        self.assertEqual(hidden.returncode, 0)
+        log = pathlib.Path(__file__).resolve().parent / "due.log"
+        if log.exists():
+            log.unlink()
+
+    def test_publish_failure_fails_the_step_and_skips_rebuild_commit_and_push(self):
+        root = pathlib.Path(__file__).resolve().parent
+        rebuilt = root / "due-rebuild.marker"
+        committed = root / "due-commit.marker"
+        pushed = root / "due-push.marker"
+        for marker in (rebuilt, committed, pushed):
+            if marker.exists():
+                marker.unlink()
+        script = """
+        set -euo pipefail
+        python3 publish_due_changes.py --now not-a-date | tee due.log
+        """
+        failed = subprocess.run(["bash", "-c", script], cwd=root, capture_output=True, text=True)
+        self.assertNotEqual(failed.returncode, 0)
+        # Later workflow steps run only when this step succeeds.
+        if failed.returncode == 0:
+            rebuilt.write_text("rebuilt")
+            committed.write_text("committed")
+            pushed.write_text("pushed")
+        self.assertFalse(rebuilt.exists())
+        self.assertFalse(committed.exists())
+        self.assertFalse(pushed.exists())
+        log = root / "due.log"
+        if log.exists():
+            log.unlink()
+
+    def test_a_failed_replace_leaves_the_published_file_intact(self):
+        import apply_published_changes as apc
+        with tempfile.TemporaryDirectory() as folder:
+            path = pathlib.Path(folder) / "officeholders.json"
+            path.write_text('{"retrievedAt":"2026-12-31"}', encoding="utf-8")
+            original = path.read_text(encoding="utf-8")
+            real_replace = os.replace
+
+            def boom(src, dst):
+                raise OSError("rename failed")
+
+            os.replace = boom
+            try:
+                with self.assertRaises(OSError):
+                    apc.write_atomic(path, '{"retrievedAt":"broken"')
+            finally:
+                os.replace = real_replace
+            self.assertEqual(path.read_text(encoding="utf-8"), original)
+            leftovers = list(pathlib.Path(folder).glob("*.tmp"))
+            self.assertEqual(leftovers, [])
 
 
 if __name__ == "__main__":

@@ -82,9 +82,9 @@ def pin_congress(now: datetime) -> bool:
         return False
     payload["congress"] = wanted
     text = json.dumps(payload, separators=(",", ":"), ensure_ascii=False)
-    apc.LIVE.write_text(text, encoding="utf-8")
+    apc.write_atomic(apc.LIVE, text)
     if apc.MIRROR.exists():
-        apc.MIRROR.write_text(text, encoding="utf-8")
+        apc.write_atomic(apc.MIRROR, text)
     return True
 
 
@@ -100,14 +100,14 @@ def bump_stamps(now: datetime) -> bool:
         if isinstance(senate, str) and senate > today:
             officeholders["senateListReadAt"] = today
         text = json.dumps(officeholders, separators=(",", ":"), ensure_ascii=False)
-        apc.LIVE.write_text(text, encoding="utf-8")
+        apc.write_atomic(apc.LIVE, text)
         if apc.MIRROR.exists():
-            apc.MIRROR.write_text(text, encoding="utf-8")
+            apc.write_atomic(apc.MIRROR, text)
         changed = True
     statewide = json.loads(apc.STATEWIDE.read_text(encoding="utf-8"))
     if today > (statewide.get("updatedAt") or ""):
         statewide["updatedAt"] = today
-        apc.STATEWIDE.write_text(json.dumps(statewide, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        apc.write_atomic(apc.STATEWIDE, json.dumps(statewide, indent=2, ensure_ascii=False) + "\n")
         changed = True
     return changed
 
