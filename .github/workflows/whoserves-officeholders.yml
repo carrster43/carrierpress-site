@@ -75,9 +75,13 @@ jobs:
       - name: Rebuild the list from the public sources
         run: |
           python3 vendor/whoserves/build-officeholders.py --json whoserves/data/officeholders.json
+          # A provisional House name becomes final only when this fresh Clerk
+          # list already names the incoming member. Check before dated changes
+          # are put back, or a stale Clerk list would look final.
+          python3 finalize_provisional.py
           # The builder copies the sources as they stand. Dated changes live
-          # in changes.json, which this job never rewrites. Re-apply them so a
-          # refresh cannot show a successor early or drop a recorded vacancy.
+          # in changes.json. Re-apply them so a refresh cannot show a successor
+          # early or drop a recorded vacancy.
           python3 apply_published_changes.py
           # The Clerk file can still say 119 after noon on 3 January, or 120
           # before that noon. The live app switches House maps from this field,
@@ -109,13 +113,13 @@ jobs:
       - name: Publish if anything changed
         run: |
           git add -N vendor/whoserves/cache/ whoserves/data/record.json
-          if git diff --quiet -- whoserves/data/officeholders.json whoserves/data/record.json vendor/whoserves/cache/ officials sitemap.xml sitemap_state.json; then
+          if git diff --quiet -- whoserves/data/officeholders.json whoserves/data/changes.json whoserves/data/record.json vendor/whoserves/cache/ officials sitemap.xml sitemap_state.json; then
             echo "No change since the last published copy."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add whoserves/data/officeholders.json homerule/data/officeholders.json whoserves/data/record.json vendor/whoserves/cache/ officials sitemap.xml sitemap_state.json
+          git add whoserves/data/officeholders.json whoserves/data/changes.json homerule/data/officeholders.json whoserves/data/record.json vendor/whoserves/cache/ officials sitemap.xml sitemap_state.json
           git commit -m "Who Serves officeholders and record: weekly refresh $(date -u +%F)"
           # The record build takes about 25 minutes, long enough for another
           # push to land on main. Replay this data commit on top before pushing.

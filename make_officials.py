@@ -55,6 +55,13 @@ import re
 
 import make_sprout
 import nav
+import whoserves_changes as wc
+
+PROVISIONAL_LABEL = "Provisional. Source: House Clerk unofficial list of 17 December 2026."
+
+
+def provisional_changes():
+    return [change for change in wc.load_changes() if change.get("provisional")]
 
 # The lead line over the Sprout form on these pages. The standard pitch in
 # make_sprout.pitch() opens with "New books, new apps", which reads as a non
@@ -179,6 +186,11 @@ function apply(changes){
       else if(url){ who.innerHTML='<a rel="noopener" href="'+url.replace(/"/g,"&quot;")+'">'+name.replace(/</g,"&lt;")+"</a>"; }
       else { who.textContent=name; }
       card.setAttribute("data-name", name);
+      var mark=card.querySelector(".provisional");
+      if(showNew && change.provisional && name===change.newName){
+        if(!mark){ mark=document.createElement("p"); mark.className="meta provisional"; card.appendChild(mark); }
+        mark.textContent="Provisional. Source: House Clerk unofficial list of 17 December 2026.";
+      } else if(mark && name!==change.newName){ mark.remove(); }
       if(showNew && change.party){
         var meta=card.querySelector(".meta");
         if(meta) meta.textContent=change.party;
@@ -341,6 +353,9 @@ def seat_card(role, holder, source=None, note=None, seat=None, index=None):
     if source:
         pub, when = source
         out.append('<p class="src">Source: %s, checked %s</p>' % (e(pub), e(when)))
+    shown = "" if holder is None else (holder.get("name") or "")
+    if seat and shown and any(change.get("seat") == seat and change.get("newName") == shown for change in provisional_changes()):
+        out.append('<p class="meta provisional">%s</p>' % e(PROVISIONAL_LABEL))
     out.append("</li>")
     return "".join(out)
 

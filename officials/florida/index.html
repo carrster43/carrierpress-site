@@ -187,6 +187,11 @@ function apply(changes){
       else if(url){ who.innerHTML='<a rel="noopener" href="'+url.replace(/"/g,"&quot;")+'">'+name.replace(/</g,"&lt;")+"</a>"; }
       else { who.textContent=name; }
       card.setAttribute("data-name", name);
+      var mark=card.querySelector(".provisional");
+      if(showNew && change.provisional && name===change.newName){
+        if(!mark){ mark=document.createElement("p"); mark.className="meta provisional"; card.appendChild(mark); }
+        mark.textContent="Provisional. Source: House Clerk unofficial list of 17 December 2026.";
+      } else if(mark && name!==change.newName){ mark.remove(); }
       if(showNew && change.party){
         var meta=card.querySelector(".meta");
         if(meta) meta.textContent=change.party;
