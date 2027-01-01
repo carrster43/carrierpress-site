@@ -61,6 +61,11 @@ jobs:
         # control that clean copy still passes. Standard library only.
         run: python3 -m unittest test_copy_rules -v
 
+      - name: A counted page that loads Google Analytics names it
+        # A built page that loads GA and describes visitor counting must also
+        # mention Google Analytics. /privacy/ already does; the app pages did not.
+        run: python3 -m unittest test_visit_count -v
+
       - name: The classics on sale agree with themselves
         # Reads the COMMITTED sale list, search file, pages and thumbnails: every
         # Buy button names its own book, every search row sits on its own rank,

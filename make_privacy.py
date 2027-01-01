@@ -43,6 +43,7 @@ import sys
 import folds
 import make_app_og
 import page_ld
+import visit_count
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FORCE = "--force" in sys.argv
@@ -424,7 +425,8 @@ settings, because Apple owns that relationship rather than us.</p>
 APPS["quiet"] = dict(
     name="Quiet",
     # 28 November 2026: visit counts on the web named (author decisions 2026-11-28).
-    updated="28 November 2026",
+    # 30 December 2026: Google Analytics 4 named beside that Cloudflare count.
+    updated="30 December 2026",
     summary="Quiet keeps your notes, photos and voice memos on your iPhone, or in your browser on the web. There is no account, no sync and no server to hold anything.",
     body="""
 <p>Quiet is a personal journal of notes, photographs and voice memos that is kept
@@ -443,6 +445,8 @@ receive it, so we cannot read it, hand it over, lose it or sell it.</p>
 party service inside Quiet on iPhone.</p>
 
 <p>On the web, carrierpress.com, this app's own pages included, counts visits with Cloudflare Web Analytics. For each page it sees the page address, the page you came from, your browser and device type, and how long the page took to load. It sets no cookies, and it does not see anything you type or save in the app.</p>
+
+""" + visit_count.WEB_GA_PARAGRAPH + """
 
 <p>Besides your journal, Quiet stores only its own settings (the hemisphere for
 season searches, whether the lock is on, whether you have unlocked it), one

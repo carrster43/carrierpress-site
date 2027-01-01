@@ -48,6 +48,7 @@ import check_links
 import folds
 import make_app_og
 import page_ld
+import visit_count
 
 DOMAIN = "carrierpress.com"
 BODIES = pathlib.Path("support_bodies")
@@ -146,12 +147,12 @@ UPDATED_OVERRIDE = {
     # 2026-11-28 (author decisions): visit counts on the web named where a page
     # said "no analytics"; Who Serves and Conception Zodiac ads "may show";
     # Vet Pocket "does not diagnose" rather than "does not name a condition".
-    "channelmarks": "28 November 2026",
+    "channelmarks": "30 December 2026",
     "conceptionzodiac": "28 November 2026",
-    "potluck": "28 November 2026",
-    "quiet": "28 November 2026",
+    "potluck": "30 December 2026",
+    "quiet": "30 December 2026",
     "vetpocket": "28 November 2026",
-    "whoserves": "28 November 2026",
+    "whoserves": "30 December 2026",
     # Permit Path rewritten 2026-12-07: folded into Who Serves. These stay
     # written pages. It is not in folds.FOLDED, which would replace them with
     # redirect stubs.
@@ -273,7 +274,7 @@ def build(slug):
     if not m:
         return None, f"{slug}: body must begin <!-- name: X | blurb: Y -->"
     name, blurb = m.group(1).strip(), m.group(2).strip()
-    body = raw[m.end():].strip()
+    body = visit_count.insert_after_cloudflare(raw[m.end():].strip())
     if len(blurb) > 200:
         return None, f"{slug}: blurb is {len(blurb)} chars, keep it under 200"
     # Four apps have no privacy page on this domain yet. Linking one anyway

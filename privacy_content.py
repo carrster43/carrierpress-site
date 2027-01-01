@@ -40,6 +40,8 @@ privacy would read as clearing a gate that is not cleared. They get pages
 when they get an attorney, not before.
 """
 
+import visit_count
+
 APPS = {}
 
 # ── Cancelled ───────────────────────────────────────────────────────────────
@@ -63,7 +65,8 @@ APPS = {}
 APPS["boatready"] = dict(
     name="Boat Ready",
     # 28 November 2026: visit counts on the web named (author decisions 2026-11-28).
-    updated="28 November 2026",
+    # 30 December 2026: Google Analytics 4 named beside that Cloudflare count.
+    updated="30 December 2026",
     summary="What Boat Ready keeps about your boats, your equipment checks and your practice, which stays on your phone.",
     body="""
 <p>Boat Ready answers what safety equipment federal rules require a
@@ -152,6 +155,8 @@ software of any kind. There is no language model. The only server of ours is the
 
 <p>On the web, carrierpress.com, this app's own pages included, counts visits with Cloudflare Web Analytics. For each page it sees the page address, the page you came from, your browser and device type, and how long the page took to load. It sets no cookies, and it does not see anything you type or save in the app.</p>
 
+""" + visit_count.WEB_GA_PARAGRAPH + """
+
 <h2>The links that leave the app</h2>
 
 <p>The app has two links to the US Coast Guard's own sites, its boating
@@ -183,7 +188,8 @@ brings the unlock back without paying again.</p>
 APPS["channelmarks"] = dict(
     name="Channel Marks",
     # 28 November 2026: visit counts on the web named (author decisions 2026-11-28).
-    updated="28 November 2026",
+    # 30 December 2026: Google Analytics 4 named beside that Cloudflare count.
+    updated="30 December 2026",
     summary="What Channel Marks keeps about you, which is three small things on your own device: whether you bought it, your Practice progress, and when it last asked for a rating.",
     body="""
 <p>Channel Marks tells you what a US buoy or beacon means and which side to
@@ -226,6 +232,8 @@ anything to be sent to.</p>
 
 <p>On the web, carrierpress.com, this app's own pages included, counts visits with Cloudflare Web Analytics. For each page it sees the page address, the page you came from, your browser and device type, and how long the page took to load. It sets no cookies, and it does not see anything you type or save in the app.</p>
 
+""" + visit_count.WEB_GA_PARAGRAPH + """
+
 <h2>The links in the app</h2>
 
 <p>The About tab has three links: the US Coast Guard Navigation Center, because
@@ -248,7 +256,8 @@ again.</p>
 APPS["nightwatch"] = dict(
     name="Night Watch",
     # 28 November 2026: visit counts on the web named (author decisions 2026-11-28).
-    updated="28 November 2026",
+    # 30 December 2026: Google Analytics 4 named beside that Cloudflare count.
+    updated="30 December 2026",
     summary="What Night Watch keeps about you, which is four small things on your own device and nothing that leaves it.",
     body="""
 <p>Night Watch helps you work out what a vessel is from the lights or day
@@ -289,6 +298,8 @@ anything to be sent to.</p>
 
 <p>On the web, carrierpress.com, this app's own pages included, counts visits with Cloudflare Web Analytics. For each page it sees the page address, the page you came from, your browser and device type, and how long the page took to load. It sets no cookies, and it does not see anything you type or save in the app.</p>
 
+""" + visit_count.WEB_GA_PARAGRAPH + """
+
 <h2>The one moment anything leaves</h2>
 
 <p>The app has a link to the US Coast Guard's own site, because the official
@@ -313,7 +324,8 @@ APPS["cancelled"] = dict(
     # 2026-11-04: the web version said exactly, re-derived from the web build
     # (lib/webLicense.web.ts, lib/statement-files.web.ts, lib/links.web.ts).
     # 28 November 2026: visit counts on the web named (author decisions 2026-11-28).
-    updated="28 November 2026",
+    # 30 December 2026: Google Analytics 4 named beside that Cloudflare count.
+    updated="30 December 2026",
     name="Canceled",
     summary="What Canceled keeps on your device: the charges you track, a short summary of each statement you open, and nothing from the statement itself.",
     body="""
@@ -338,6 +350,8 @@ APPS["cancelled"] = dict(
 <p>The app itself has no analytics, no crash reporting, no advertising and no tracking software of any kind. There is no language model. The only server of ours is the key check on the web, described below, and it receives nothing but your key.</p>
 
 <p>On the web, carrierpress.com, this app's own pages included, counts visits with Cloudflare Web Analytics. For each page it sees the page address, the page you came from, your browser and device type, and how long the page took to load. It sets no cookies, and it does not see anything you type or save in the app.</p>
+
+""" + visit_count.WEB_GA_PARAGRAPH + """
 
 <p>One exception in the web version: the address of a charge's own page carries the merchant name and billing day from your statement, so the visit count can see them when you open it.</p>
 <h2>When you follow a link</h2>
@@ -385,7 +399,8 @@ APPS["cancelled"] = dict(
 APPS["conceptionzodiac"] = dict(
     name="Conception Zodiac",
     # 28 November 2026: visit counts on the web named (author decisions 2026-11-28).
-    updated="28 November 2026",
+    # 30 December 2026: Google Analytics 4 named beside that Cloudflare count.
+    updated="30 December 2026",
     summary="What Conception Zodiac does with the birth date and pregnancy length you type, where the people you save are kept, and what the share card contains.",
     body="""
 <p>Conception Zodiac works out the zodiac sign at conception rather than at
@@ -490,6 +505,8 @@ with it, and the date at the top will tell you so.</strong></p>
 
 <p>On the web, carrierpress.com, this app's own pages included, counts visits with Cloudflare Web Analytics. For each page it sees the page address, the page you came from, your browser and device type, and how long the page took to load. It sets no cookies, and it does not see anything you type or save in the app.</p>
 
+""" + visit_count.WEB_GA_PARAGRAPH + """
+
 <h2>The web version</h2>
 
 <p><strong>The license key.</strong> When you paste the key from your Gumroad
@@ -556,7 +573,8 @@ APPS["crosscheck"] = dict(
     # the web form asks for Member ID, so "no member number" is no longer said
     # of both versions).
     # 28 November 2026: visit counts on the web named (author decisions 2026-11-28).
-    updated="28 November 2026",
+    # 30 December 2026: Google Analytics 4 named beside that Cloudflare count.
+    updated="30 December 2026",
     name="Crosscheck",
     summary="How Crosscheck handles the figures you enter from medical bills and insurance statements, which are health information, on the phone and in a browser.",
     body="""
@@ -654,6 +672,8 @@ from loading its pages, the key check above is the only request it makes. Contac
 support opens your own email app, and nothing is sent unless you send it.</p>
 
 <p>On the web, carrierpress.com, this app's own pages included, counts visits with Cloudflare Web Analytics. For each page it sees the page address, the page you came from, your browser and device type, and how long the page took to load. It sets no cookies, and it does not see anything you type or save in the app.</p>
+
+""" + visit_count.WEB_GA_PARAGRAPH + """
 
 <p><strong>Your copy.</strong> Clearing the site's data in your browser erases your
 cases, so Account offers <strong>Download a copy</strong> (every case, as one file
@@ -1172,7 +1192,8 @@ APPS["handoff"] = dict(
     # the settlement record is named, the daily count is per parent, and invite
     # links carry the code after a # (gate object.js custody_changes, settlements,
     # party_writes; api.js #join=).
-    updated="30 November 2026",
+    # 30 December 2026: Google Analytics 4 named beside that Cloudflare count.
+    updated="30 December 2026",
     name="Handoff",
     summary="What Handoff keeps for a shared custody arrangement, what the other parent can see, and what an export contains, on the phone and in a browser.",
     body="""
@@ -1332,6 +1353,8 @@ carrierpress.com is served through Cloudflare, which handles your IP address and
 request the way any web host does.</p>
 
 <p>On the web, carrierpress.com, this app's own pages included, counts visits with Cloudflare Web Analytics. For each page it sees the page address, the page you came from, your browser and device type, and how long the page took to load. It sets no cookies, and it does not see anything you type or save in the app.</p>
+
+""" + visit_count.WEB_GA_PARAGRAPH + """
 
 <p>An invite link carries its code after a # in the address, which is never sent to any server; the page removes it from the address as soon as it opens.</p>
 
@@ -3597,7 +3620,8 @@ you.</p>
 APPS["whoserves"] = dict(
     name="Who Serves",
     # 28 November 2026: visit counts on the web named (author decisions 2026-11-28).
-    updated="28 November 2026",
+    # 30 December 2026: Google Analytics 4 named beside that Cloudflare count.
+    updated="30 December 2026",
     summary="Who Serves has no account and no server. Your address goes to one named place, and nothing about you goes anywhere else.",
     body="""
 <p>Who Serves tells you which governments have authority over an address and who
@@ -3688,6 +3712,8 @@ and an address is only ever one you typed.</p>
 
 <p>On the web, carrierpress.com, this app's own pages included, counts visits with Cloudflare Web Analytics. For each page it sees the page address, the page you came from, your browser and device type, and how long the page took to load. It sets no cookies, and it does not see anything you type or save in the app.</p>
 
+""" + visit_count.WEB_GA_PARAGRAPH + """
+
 <h2>The key check on the web</h2>
 
 <p>The web version opens only with a license key. When you paste your key on this app's page, it goes to a small server of ours on Cloudflare, which asks Gumroad whether the key is good and stores nothing. Nothing else of yours goes with it.</p>
@@ -3743,7 +3769,8 @@ recover if you change your mind.</p>
 APPS["cast"] = dict(
     name="Cast",
     # 28 November 2026: visit counts on the web named (author decisions 2026-11-28).
-    updated="28 November 2026",
+    # 30 December 2026: Google Analytics 4 named beside that Cloudflare count.
+    updated="30 December 2026",
     summary="What Cast keeps about you, which is where you are in each book, your listening settings, the books you add and what you have bought, all on your phone, or in your browser on the web version.",
     body="""
 <p>Cast performs books with a narrator and separate voices for the characters.
@@ -3838,6 +3865,8 @@ account and no sign in. Cast keeps no database, its only server is the key check
 analytics, no crash reporting, no advertising and no tracking software of its own.</p>
 
 <p>On the web, carrierpress.com, this app's own pages included, counts visits with Cloudflare Web Analytics. For each page it sees the page address, the page you came from, your browser and device type, and how long the page took to load. It sets no cookies, and it does not see anything you type or save in the app.</p>
+
+""" + visit_count.WEB_GA_PARAGRAPH + """
 
 <p><strong>The natural voices are made in your browser.</strong> The web
 version can play the same natural voices as the iPhone app, made by your own
@@ -4071,7 +4100,8 @@ unless you send it, and the app is not told whether you did.</p>
 APPS["endorsed"] = dict(
     name="Endorsed",
     # 28 November 2026: visit counts on the web named (author decisions 2026-11-28).
-    updated="28 November 2026",
+    # 30 December 2026: Google Analytics 4 named beside that Cloudflare count.
+    updated="30 December 2026",
     summary="What Endorsed keeps about you: your practice progress and whether you unlocked it, on your device or in your browser.",
     body="""
 <p>Endorsed helps you study for the CDL and other transport licenses: study
@@ -4119,6 +4149,8 @@ software of any kind.</p>
 
 <p>On the web, carrierpress.com, this app's own pages included, counts visits with Cloudflare Web Analytics. For each page it sees the page address, the page you came from, your browser and device type, and how long the page took to load. It sets no cookies, and it does not see anything you type or save in the app.</p>
 
+""" + visit_count.WEB_GA_PARAGRAPH + """
+
 <h2>The key check on the web</h2>
 
 <p>The web version opens only with a license key. When you paste your key on this app's page, it goes to a small server of ours on Cloudflare, which asks Gumroad whether the key is good and stores nothing. Nothing else of yours goes with it.</p>
@@ -4154,7 +4186,8 @@ reinstalling and tapping Restore purchase brings it back.</p>
 APPS["downpour"] = dict(
     name="Downpour",
     # 28 November 2026: visit counts on the web named (author decisions 2026-11-28).
-    updated="28 November 2026",
+    # 30 December 2026: Google Analytics 4 named beside that Cloudflare count.
+    updated="30 December 2026",
     summary="What the Downpour web app keeps in your browser, and the three outside services it can talk to: Gumroad for a license key, MET Norway and YouTube for Rain Window.",
     body="""
 <p>Downpour makes rain for tabletop game masters, in your browser, at
@@ -4222,6 +4255,8 @@ plays.</p>
 software of its own.</p>
 
 <p>On the web, carrierpress.com, this app's own pages included, counts visits with Cloudflare Web Analytics. For each page it sees the page address, the page you came from, your browser and device type, and how long the page took to load. It sets no cookies, and it does not see anything you type or save in the app.</p>
+
+""" + visit_count.WEB_GA_PARAGRAPH + """
 
 <h2>Writing to us</h2>
 
@@ -4293,7 +4328,8 @@ record of your purchase.</p>
 APPS["spellbright"] = dict(
     name="Spellbright",
     # 28 November 2026: visit counts on the web named (author decisions 2026-11-28).
-    updated="28 November 2026",
+    # 30 December 2026: Google Analytics 4 named beside that Cloudflare count.
+    updated="30 December 2026",
     summary="What the Spellbright word game keeps in your browser, how its ads work for children, and what a membership changes.",
     body="""
 <p>Spellbright is a word game for children aged 4 to 12, played in a browser at
@@ -4444,6 +4480,8 @@ has a link to Spellbright's page on carrierpress.com, and nothing is sent when i
 opens.</p>
 
 <p>On the web, carrierpress.com, this app's own pages included, counts visits with Cloudflare Web Analytics. For each page it sees the page address, the page you came from, your browser and device type, and how long the page took to load. It sets no cookies, and it does not see anything you type or save in the app.</p>
+
+""" + visit_count.WEB_GA_PARAGRAPH + """
 
 <p>One exception: a spelling group's join link carries the group's code in its address, so the visit count can see it. A player's name and age never go in the address.</p>
 
