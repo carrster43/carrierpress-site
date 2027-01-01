@@ -1,7 +1,7 @@
 {
   "/": {
     "lastmod": "2026-12-28",
-    "sha256": "259b70ff57e188b146238514d09105b1eb736f8c096817c7e04dee44a7219ace"
+    "sha256": "2eddc5168d8f992ed7c580216ec0eb33eefa9ad7b24b5c25b22eb596087304ad"
   },
   "/apps/": {
     "lastmod": "2026-12-24",
@@ -745,11 +745,11 @@
   },
   "/books/who-wants-to-be-greek-audiobook-edition/": {
     "lastmod": "2026-12-24",
-    "sha256": "e1f982b0276cda10b68866cf9c42ce9ee422dcec4614ec29025fde71a8156217"
+    "sha256": "cb3d3a65fd520f6c85cc140e02e4a80468e9a2abb1b9028109aa3ef8bb658e54"
   },
   "/books/who-wants-to-be-greek-english-narrative-edition/": {
     "lastmod": "2026-12-24",
-    "sha256": "6115aec40209c310efe9547b0204d50281b323d79f8406087b22975a48a75c55"
+    "sha256": "1606616eee1d2c54d92a848a3e6aff147637c9d8d175c806f28bf3a131769153"
   },
   "/books/who-wants-to-be-greek-greek-bilingual-edition/": {
     "lastmod": "2026-12-24",
@@ -765,7 +765,7 @@
   },
   "/catalog/": {
     "lastmod": "2026-12-28",
-    "sha256": "62ae7bf300b6154e7bc0d140e40f001969e985ecb063d4adfc7115f212e7a6d6"
+    "sha256": "98014636a58c14c565f0f5b63f0b31a2dc90c70eee015cb511e176c18536f7ed"
   },
   "/channelmarks/": {
     "lastmod": "2026-12-10",
@@ -1057,7 +1057,7 @@
   },
   "/fiction/": {
     "lastmod": "2026-12-24",
-    "sha256": "522c456023893ffe760ce818e74079cbe102ac2c80a5f3dc12ab8bb6529f9b8d"
+    "sha256": "2e627eebef223f516501146f22b3076e2c227bbe3e6f5a9d906a3e034a10c00d"
   },
   "/firstday/": {
     "lastmod": "2026-12-10",
@@ -1077,7 +1077,7 @@
   },
   "/free/": {
     "lastmod": "2026-12-28",
-    "sha256": "33cf2f14cecf5dc4c96624328328757fade89343ec15570c328d49c1248e6724"
+    "sha256": "eefe94bb49d2bced5ef3fb939cf46af6aa4f1740f1dcfbab209e5f166ed24cd0"
   },
   "/gedcompletion/": {
     "lastmod": "2026-12-10",
@@ -1085,7 +1085,7 @@
   },
   "/gifts/": {
     "lastmod": "2026-12-28",
-    "sha256": "735f875137d7c69167be6470f649ce1f9e61582253ff4e6efe771a4c731e6b0f"
+    "sha256": "c37ddfa6f70f50606ff4f18b1ef874ad2b2b7f4a33a58c24e252b10d9ccc6495"
   },
   "/guides/": {
     "lastmod": "2026-12-24",
@@ -1493,7 +1493,7 @@
   },
   "/reviews/": {
     "lastmod": "2026-12-28",
-    "sha256": "ad9c49c55f7ef48b73056f4a5df43df27937faa2f605389173f44d8483fa49b6"
+    "sha256": "ee22e4d8a0ad1a29a83dd5e9646f4d06334c073bf289e47e4843c262eb41ed7a"
   },
   "/reviews/the-murder-of-roger-ackroyd/": {
     "lastmod": "2026-12-11",

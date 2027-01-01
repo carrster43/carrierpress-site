@@ -140,6 +140,47 @@ _FMT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "formats.js
 FORMATS = json.load(open(_FMT_PATH, encoding="utf-8")) if os.path.exists(_FMT_PATH) else {"books": {}}
 FORMAT_ORDER = ["Hardcover", "Paperback", "Kindle", "Audiobook"]
 
+# Hide Kindle buy links for Who Wants To Be Greek? English Narrative Edition.
+# The live Kindle file is being corrected. B07VPL3FS3 stays the catalog key
+# (covers, reviews, audio). Set False to put the Kindle buy links back.
+HIDE_GREEK_ENGLISH_KINDLE_BUY = True
+# Hide hardcover buy links for the English hardcover B0GVB42HZ1. The live
+# hardcover has the same text problem. Set False to put those links back.
+HIDE_GREEK_ENGLISH_HARDCOVER_BUY = True
+GREEK_ENGLISH_KINDLE_ASIN = "B07VPL3FS3"
+GREEK_ENGLISH_HARDCOVER_ASIN = "B0GVB42HZ1"
+CORRECTED_EDITION_LINE = "A corrected edition is on the way."
+
+
+def hide_kindle_buy(asin):
+    """True when purchase links to this Kindle ASIN should stay off the site."""
+    return bool(HIDE_GREEK_ENGLISH_KINDLE_BUY) and asin == GREEK_ENGLISH_KINDLE_ASIN
+
+
+def hide_hardcover_buy(asin):
+    """True when purchase links to this hardcover ASIN should stay off the site."""
+    return bool(HIDE_GREEK_ENGLISH_HARDCOVER_BUY) and asin == GREEK_ENGLISH_HARDCOVER_ASIN
+
+
+def format_buy_hidden(fmt):
+    """True when this formats.json row must not be offered for sale."""
+    if not fmt:
+        return False
+    if fmt.get("f") == "Kindle" and hide_kindle_buy(fmt.get("asin")):
+        return True
+    if fmt.get("f") == "Hardcover" and hide_hardcover_buy(fmt.get("asin")):
+        return True
+    return False
+
+
+def amazon_listing_asin(asin):
+    """ASIN a sameAs URL should open. Catalog keys stay unchanged.
+    A hidden Kindle or hardcover listing is not offered. Returns None when
+    this title currently has no buyable replacement edition."""
+    if hide_kindle_buy(asin) or hide_hardcover_buy(asin):
+        return print_edition(asin)[1]
+    return asin
+
 
 def _formats_html(asin, title):
     """The formats list on a book page. No prices and no paperback row (author
@@ -153,6 +194,8 @@ def _formats_html(asin, title):
     rows = []
     for f in sorted(rec["formats"], key=lambda f: FORMAT_ORDER.index(f["f"]) if f["f"] in FORMAT_ORDER else 9):
         if f["f"] == "Paperback" and has_hc:
+            continue
+        if format_buy_hidden(f):
             continue
         bits = [x for x in (f"{f['pages']} pages" if f.get("pages") else "",
                             f"ISBN {f['isbn']}" if f.get("isbn") else "") if x]
@@ -170,9 +213,16 @@ def print_edition(asin):
     longer shown anywhere on the site, so the third value is always None; it stays
     in the tuple so callers keep their shape. Returns (format, asin, None)."""
     fmts = {f["f"]: f for f in (FORMATS["books"].get(asin) or {}).get("formats", [])}
-    for name in ("Hardcover", "Paperback"):
-        if fmts.get(name, {}).get("asin"):
-            return name, fmts[name]["asin"], None
+    hc = fmts.get("Hardcover") or {}
+    pb = fmts.get("Paperback") or {}
+    if hc.get("asin") and not hide_hardcover_buy(hc["asin"]):
+        return "Hardcover", hc["asin"], None
+    # Paperback stays off the buy buttons while a hardcover listing exists,
+    # even if that hardcover buy is temporarily hidden.
+    if pb.get("asin") and not hc.get("asin"):
+        return "Paperback", pb["asin"], None
+    if hc.get("asin") and hide_hardcover_buy(hc["asin"]):
+        return None, None, None
     return None, asin, None
 
 
@@ -185,7 +235,7 @@ def kindle_asin(asin):
     """The Kindle edition ASIN from formats.json, or None when the title has none."""
     for f in (FORMATS["books"].get(asin) or {}).get("formats", []):
         if f.get("f") == "Kindle" and f.get("asin"):
-            return f["asin"]
+            return None if hide_kindle_buy(f["asin"]) else f["asin"]
     return None
 
 
@@ -194,6 +244,8 @@ def _buy_link(asin, title, label=None):
     series chart), where "Buy the hardcover" next to "Buy on Amazon" reads as
     a mismatch; the screen-reader label still names the format."""
     name, a, _ = print_edition(asin)
+    if not a or hide_kindle_buy(a) or hide_hardcover_buy(a):
+        return ""
     fmt = buy_label(name)
     return (f'<a class="go" href="{AMZ.format(a)}" target="_blank" rel="noopener" '
             f'aria-label="{e(fmt)}, {e(title)}, on Amazon">{e(label or fmt)}</a>')
@@ -563,13 +615,15 @@ def _page(D, S, b, sec, slug, siblings):
         "description": desc,
     }
     # A "soon" title has no Amazon listing yet, so no sameAs, no buy and no review link.
-    if not b.get("soon"):
-        ld["sameAs"] = AMZ.format(asin)
+    listing = amazon_listing_asin(asin)
+    if not b.get("soon") and listing:
+        ld["sameAs"] = AMZ.format(listing)
     if b.get("isbn"):
         ld["isbn"] = b["isbn"]
     # One workExample per print edition, so a crawler sees the real ISBNs.
     # No Offer: prices are a dated snapshot, not a live offer we control.
-    eds = [f for f in (FORMATS["books"].get(asin) or {}).get("formats", []) if f.get("isbn")]
+    eds = [f for f in (FORMATS["books"].get(asin) or {}).get("formats", [])
+           if f.get("isbn") and not format_buy_hidden(f)]
     if eds:
         ld["workExample"] = [dict({"@type": "Book", "bookFormat": f"https://schema.org/{'Hardcover' if f['f'] == 'Hardcover' else 'Paperback'}",
                                    "isbn": f["isbn"].replace("-", "")},
@@ -678,13 +732,22 @@ def _page(D, S, b, sec, slug, siblings):
         body.append('<div class="adds"><h2>What this edition adds</h2><ul>'
                     + "".join(f'<li>{e(a)}</li>' for a in adds) + '</ul>' + guide + '</div>')
     fmts = _formats_html(asin, title)
+    buy = "" if b.get("soon") else _buy_link(asin, title)
     if b.get("soon"):
         body += ['<p class="avail">Coming soon from Carrier Press.</p>', '</div>',
                  '' if sq else '<div class="bk-3d"></div>', '</div>']
     else:
-        body += [fmts or '<p class="avail">Available on Amazon.</p>',
+        if fmts:
+            lead = fmts
+        elif buy:
+            lead = '<p class="avail">Available on Amazon.</p>'
+        elif asin == GREEK_ENGLISH_KINDLE_ASIN:
+            lead = f'<p class="avail">{e(CORRECTED_EDITION_LINE)}</p>'
+        else:
+            lead = ""
+        body += [lead,
              '<p class="acts">'
-             + _buy_link(asin, title) +
+             + buy +
              f'<a class="rev" href="{REVIEW.format(asin)}" target="_blank" rel="noopener" '
              f'aria-label="Leave a review of {e(title)} on Amazon">Leave a review</a>'
              '</p>' + other_formats_html(asin, title), '</div>',
