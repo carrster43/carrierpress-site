@@ -24,6 +24,8 @@ import os
 import pathlib
 import tempfile
 from datetime import datetime, timezone
+from urllib.parse import urlparse
+from zoneinfo import ZoneInfo
 
 import whoserves_changes as wc
 
@@ -31,6 +33,113 @@ ROOT = pathlib.Path(__file__).resolve().parent
 LIVE = ROOT / "whoserves" / "data" / "officeholders.json"
 MIRROR = ROOT / "homerule" / "data" / "officeholders.json"
 STATEWIDE = ROOT / "whoserves" / "data" / "statewide.json"
+
+# Publisher names follow the office that posted the cited page, never a
+# personal office named for the outgoing holder.
+SOURCE_PUBLISHERS = {
+    "mvic.sos.state.mi.us": "Michigan Secretary of State",
+    "sos.texas.gov": "Texas Secretary of State",
+    "www.sos.texas.gov": "Texas Secretary of State",
+    "electionresults.sos.nm.gov": "New Mexico Secretary of State",
+    "www.sos.nm.gov": "New Mexico Secretary of State",
+    "www.lgo.nm.gov": "Office of the Lieutenant Governor of New Mexico",
+    "www.ltgov.nm.gov": "Office of the Lieutenant Governor of New Mexico",
+    "gov.alaska.gov": "Office of the Governor of Alaska",
+    "ltgov.alaska.gov": "Office of the Lieutenant Governor of Alaska",
+    "www2.alabamavotes.gov": "Alabama Secretary of State",
+    "elections.cdn.sos.ca.gov": "California Secretary of State",
+    "www.sos.ca.gov": "California Secretary of State",
+    "governorsoffice.colorado.gov": "Office of the Governor of Colorado",
+    "www.sos.state.co.us": "Colorado Secretary of State",
+    "electionresults.dcboe.org": "District of Columbia Board of Elections",
+    "floridaelectionwatch.gov": "Florida Division of Elections",
+    "georgia.gov": "State of Georgia",
+    "results.sos.ga.gov": "Georgia Secretary of State",
+    "sos.iowa.gov": "Iowa Secretary of State",
+    "sos.ks.gov": "Kansas Secretary of State",
+    "www.maine.gov": "State of Maine",
+    "electionresults.sos.mn.gov": "Minnesota Secretary of State",
+    "www.sos.mn.gov": "Minnesota Secretary of State",
+    "www.osa.state.mn.us": "Minnesota Office of the State Auditor",
+    "sos.nebraska.gov": "Nebraska Secretary of State",
+    "www.nj.gov": "State of New Jersey",
+    "www.nvsos.gov": "Nevada Secretary of State",
+    "www.voteloraincountyohio.gov": "Lorain County Board of Elections",
+    "www.ohioattorneygeneral.gov": "Ohio Attorney General",
+    "oklahoma.gov": "State of Oklahoma",
+    "electionresults.ri.gov": "Rhode Island Board of Elections",
+    "wilson.sc.gov": "South Carolina Governor-elect transition",
+    "enr-scvotes.org": "South Carolina Election Commission",
+    "www.enr-scvotes.org": "South Carolina Election Commission",
+    "www.tn.gov": "State of Tennessee",
+    "www.vi.gov": "Government of the United States Virgin Islands",
+    "crowley.wi.gov": "Wisconsin Governor-elect transition",
+    "governor-elect.wyo.gov": "Wyoming Governor-elect transition",
+    "sos.wyo.gov": "Wyoming Secretary of State",
+}
+
+
+def _cited_url(url: str) -> str:
+    parsed = urlparse(url)
+    host = (parsed.netloc or "").lower()
+    if host == "web.archive.org":
+        path = parsed.path or ""
+        marker = "/http"
+        index = path.find(marker)
+        if index != -1:
+            return path[index + 1 :]
+    return url
+
+
+def publisher_for_url(url: str) -> str:
+    cited = _cited_url(url)
+    host = (urlparse(cited).netloc or "").lower()
+    if host in SOURCE_PUBLISHERS:
+        return SOURCE_PUBLISHERS[host]
+    if host.startswith("www."):
+        host = host[4:]
+        if host in SOURCE_PUBLISHERS:
+            return SOURCE_PUBLISHERS[host]
+    return host or "official source"
+
+
+def change_publisher(change: dict) -> str:
+    named = str(change.get("sourcePublisher") or "").strip()
+    if named:
+        return named
+    return publisher_for_url(str(change.get("sourceUrl") or ""))
+
+
+def change_verified_at(change: dict, now: datetime) -> str:
+    """Calendar date the cited change took effect, never a future date."""
+    today = now.astimezone(timezone.utc).date().isoformat()
+    if change.get("current"):
+        return today
+    zone = ZoneInfo(str(change["timeZone"]))
+    effective = wc.effective_instant(change).astimezone(zone).date().isoformat()
+    return effective if effective <= today else today
+
+
+def _row_metadata(row: dict) -> tuple:
+    return (row.get("sourceUrl"), row.get("sourcePublisher"), row.get("verifiedAt"))
+
+
+def _write_change_metadata(row: dict, change: dict, now: datetime) -> None:
+    row["sourceUrl"] = change["sourceUrl"]
+    row["sourcePublisher"] = change_publisher(change)
+    row["verifiedAt"] = change_verified_at(change, now)
+
+
+def _restore_old_metadata(row: dict, change: dict) -> None:
+    if change.get("oldSourceUrl"):
+        row["sourceUrl"] = change["oldSourceUrl"]
+    if change.get("oldSourcePublisher"):
+        row["sourcePublisher"] = change["oldSourcePublisher"]
+    if change.get("oldVerifiedAt"):
+        row["verifiedAt"] = change["oldVerifiedAt"]
+    old_holder = change.get("oldHolder")
+    if isinstance(old_holder, dict) and old_holder.get("name"):
+        row["holder"] = dict(old_holder)
 
 
 def write_atomic(path: pathlib.Path, text: str) -> None:
@@ -107,25 +216,53 @@ def apply_statewide(changes: list[dict], now: datetime) -> bool:
             continue
         wanted = change["newName"] if wc.is_effective(change, now) else change["oldName"]
         vacant_now = any(item.get("key") == key for item in vacancies) and not current
+        showing_new = bool(wanted) and wanted == (change.get("newName") or "") and wc.is_effective(change, now)
+        showing_old = bool(wanted) and wanted == (change.get("oldName") or "") and not wc.is_effective(change, now)
         if wanted:
             if current == wanted and not vacant_now:
+                # Names can already be current while the previous holder’s
+                # publisher and verification date are still on the row.
+                if (
+                    row
+                    and showing_new
+                    and not change.get("current")
+                    and _row_metadata(row) != (change["sourceUrl"], change_publisher(change), change_verified_at(change, now))
+                ):
+                    _write_change_metadata(row, change, now)
+                    dirty = True
+                elif (
+                    row
+                    and showing_old
+                    and change.get("oldSourceUrl")
+                    and _row_metadata(row) != (change.get("oldSourceUrl"), change.get("oldSourcePublisher"), change.get("oldVerifiedAt"))
+                ):
+                    _restore_old_metadata(row, change)
+                    dirty = True
                 continue
             if row is None:
                 row = {
                     "key": key,
                     "sourceUrl": change["sourceUrl"],
-                    "sourcePublisher": change.get("place") or state.upper(),
-                    "verifiedAt": now.date().isoformat(),
+                    "sourcePublisher": change_publisher(change),
+                    "verifiedAt": change_verified_at(change, now),
                 }
                 rows.append(row)
             kept = row.get("holder") if isinstance(row.get("holder"), dict) and row["holder"].get("name") == wanted else None
             row["holder"] = kept or {"name": wanted}
-            row["sourceUrl"] = change["sourceUrl"]
+            if showing_new:
+                _write_change_metadata(row, change, now)
+            elif showing_old:
+                if change.get("oldSourceUrl") or change.get("oldHolder"):
+                    _restore_old_metadata(row, change)
+                else:
+                    row["sourceUrl"] = change["sourceUrl"]
+            else:
+                row["sourceUrl"] = change["sourceUrl"]
             if not row.get("sourcePublisher"):
                 # The live app refuses the whole statewide file if any row
                 # lacks a publisher. A row filled from a vacancy never had one.
                 sibling = next((item.get("sourcePublisher") for item in rows if item.get("sourcePublisher")), None)
-                row["sourcePublisher"] = sibling or change.get("place") or state.upper()
+                row["sourcePublisher"] = sibling or change_publisher(change)
             payload["vacant"][state] = [item for item in vacancies if item.get("key") != key]
             if not payload["vacant"][state]:
                 payload["vacant"].pop(state, None)

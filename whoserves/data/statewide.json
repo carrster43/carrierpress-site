@@ -1396,8 +1396,8 @@
           "name": "Jocelyn Benson"
         },
         "sourceUrl": "https://mvic.sos.state.mi.us/votehistory/Index?type=C&electionDate=11-3-2026",
-        "sourcePublisher": "Office of Governor Gretchen Whitmer",
-        "verifiedAt": "2026-11-24"
+        "sourcePublisher": "Michigan Secretary of State",
+        "verifiedAt": "2027-01-01"
       },
       {
         "key": "lieutenant_governor",
@@ -1405,8 +1405,8 @@
           "name": "Winnie Brinks"
         },
         "sourceUrl": "https://mvic.sos.state.mi.us/votehistory/Index?type=C&electionDate=11-3-2026",
-        "sourcePublisher": "Office of Governor Gretchen Whitmer",
-        "verifiedAt": "2026-11-24"
+        "sourcePublisher": "Michigan Secretary of State",
+        "verifiedAt": "2027-01-01"
       },
       {
         "key": "secretary_of_state",
@@ -1414,8 +1414,8 @@
           "name": "Garlin Gilchrist"
         },
         "sourceUrl": "https://mvic.sos.state.mi.us/votehistory/Index?type=C&electionDate=11-3-2026",
-        "sourcePublisher": "Michigan Department of State",
-        "verifiedAt": "2026-11-24"
+        "sourcePublisher": "Michigan Secretary of State",
+        "verifiedAt": "2027-01-01"
       },
       {
         "key": "attorney_general",
@@ -1423,8 +1423,8 @@
           "name": "Eli Savit"
         },
         "sourceUrl": "https://mvic.sos.state.mi.us/votehistory/Index?type=C&electionDate=11-3-2026",
-        "sourcePublisher": "Michigan Department of Attorney General",
-        "verifiedAt": "2026-11-24"
+        "sourcePublisher": "Michigan Secretary of State",
+        "verifiedAt": "2027-01-01"
       }
     ],
     "mn": [
@@ -2049,8 +2049,8 @@
           "name": "Deb Haaland"
         },
         "sourceUrl": "https://www.lgo.nm.gov/newsroom/happening-friday-governor-to-meet-with-governor-elect-2198",
-        "sourcePublisher": "Office of the Governor of New Mexico",
-        "verifiedAt": "2026-11-24"
+        "sourcePublisher": "Office of the Lieutenant Governor of New Mexico",
+        "verifiedAt": "2027-01-01"
       },
       {
         "key": "lieutenant_governor",
@@ -2059,7 +2059,7 @@
         },
         "sourceUrl": "https://www.lgo.nm.gov/newsroom/happening-friday-governor-to-meet-with-governor-elect-2198",
         "sourcePublisher": "Office of the Lieutenant Governor of New Mexico",
-        "verifiedAt": "2026-11-24"
+        "verifiedAt": "2027-01-01"
       },
       {
         "key": "secretary_of_state",
@@ -2068,7 +2068,7 @@
         },
         "sourceUrl": "https://electionresults.sos.nm.gov/resultsCSV.aspx?text=All&type=SW&map=CTY",
         "sourcePublisher": "New Mexico Secretary of State",
-        "verifiedAt": "2026-11-24"
+        "verifiedAt": "2027-01-01"
       },
       {
         "key": "attorney_general",
@@ -2107,8 +2107,8 @@
           "name": "Juan De Jesus Sanchez III"
         },
         "sourceUrl": "https://electionresults.sos.nm.gov/resultsCSV.aspx?text=All&type=SW&map=CTY",
-        "sourcePublisher": "New Mexico State Land Office",
-        "verifiedAt": "2026-11-24"
+        "sourcePublisher": "New Mexico Secretary of State",
+        "verifiedAt": "2027-01-01"
       }
     ],
     "nv": [
@@ -2747,8 +2747,8 @@
           "name": "Nathan Johnson"
         },
         "sourceUrl": "https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf",
-        "sourcePublisher": "Office of the Attorney General of Texas",
-        "verifiedAt": "2026-11-24"
+        "sourcePublisher": "Texas Secretary of State",
+        "verifiedAt": "2027-01-01"
       },
       {
         "key": "comptroller",
@@ -2756,8 +2756,8 @@
           "name": "Sarah Eckhardt"
         },
         "sourceUrl": "https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf",
-        "sourcePublisher": "Texas Comptroller of Public Accounts",
-        "verifiedAt": "2026-11-24"
+        "sourcePublisher": "Texas Secretary of State",
+        "verifiedAt": "2027-01-01"
       },
       {
         "key": "land_commissioner",
@@ -2765,8 +2765,8 @@
           "name": "Benjamin Flores"
         },
         "sourceUrl": "https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf",
-        "sourcePublisher": "Texas General Land Office",
-        "verifiedAt": "2026-11-24"
+        "sourcePublisher": "Texas Secretary of State",
+        "verifiedAt": "2027-01-01"
       },
       {
         "key": "agriculture_commissioner",
@@ -2774,8 +2774,8 @@
           "name": "Clayton Tucker"
         },
         "sourceUrl": "https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf",
-        "sourcePublisher": "Texas Department of Agriculture",
-        "verifiedAt": "2026-11-24"
+        "sourcePublisher": "Texas Secretary of State",
+        "verifiedAt": "2027-01-01"
       }
     ],
     "ut": [
@@ -3267,6 +3267,7 @@
     "nj": [],
     "ne": [],
     "nm": [],
-    "tx": []
+    "tx": [],
+    "mi": []
   }
 }

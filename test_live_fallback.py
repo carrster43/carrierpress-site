@@ -13,7 +13,7 @@ import publish_due_changes as due
 import whoserves_changes as wc
 
 ROOT = pathlib.Path(__file__).resolve().parent
-DATA = ROOT / "whoserves" / "data"
+DATA = ROOT / "tests" / "fixtures" / "whoserves"
 BUNDLED_SEATS = 7383
 
 
@@ -27,9 +27,9 @@ class LiveFallbackTests(unittest.TestCase):
         self.live = self.tmp / "officeholders.json"
         self.statewide = self.tmp / "statewide.json"
         self.mirror = self.tmp / "mirror.json"
-        shutil.copy(DATA / "officeholders.json", self.live)
+        shutil.copy(DATA / "officeholders-dec31.json", self.live)
         shutil.copy(DATA / "statewide.json", self.statewide)
-        shutil.copy(DATA / "officeholders.json", self.mirror)
+        shutil.copy(DATA / "officeholders-dec31.json", self.mirror)
         self.saved = (apc.LIVE, apc.STATEWIDE, apc.MIRROR)
         apc.LIVE, apc.STATEWIDE, apc.MIRROR = self.live, self.statewide, self.mirror
         self.changes = wc.load_changes()

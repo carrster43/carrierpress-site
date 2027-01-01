@@ -368,6 +368,13 @@ class BuildOrderTests(unittest.TestCase):
                     path.unlink()
 
 
+FIXTURES = pathlib.Path(__file__).resolve().parent / "tests" / "fixtures" / "whoserves"
+
+
+def statewide_row(payload, state, key):
+    return next(row for row in payload["states"][state] if row["key"] == key)
+
+
 class StampAdvanceTests(unittest.TestCase):
     def setUp(self):
         import apply_published_changes as apc
@@ -377,9 +384,8 @@ class StampAdvanceTests(unittest.TestCase):
         apc.LIVE = self.tmp / "officeholders.json"
         apc.STATEWIDE = self.tmp / "statewide.json"
         apc.MIRROR = self.tmp / "mirror.json"
-        root = pathlib.Path(__file__).resolve().parent
-        apc.LIVE.write_bytes((root / "whoserves/data/officeholders.json").read_bytes())
-        apc.STATEWIDE.write_bytes((root / "whoserves/data/statewide.json").read_bytes())
+        apc.LIVE.write_bytes((FIXTURES / "officeholders.json").read_bytes())
+        apc.STATEWIDE.write_bytes((FIXTURES / "statewide.json").read_bytes())
         apc.MIRROR.write_bytes(apc.LIVE.read_bytes())
 
     def tearDown(self):
@@ -436,6 +442,91 @@ class StampAdvanceTests(unittest.TestCase):
         self.assertEqual(statewide["updatedAt"], "2027-01-03")
         self.assertIsNotNone(live_accept.accept_payload(officeholders, "2026-12-31", len(officeholders["seats"]), noon))
         self.assertEqual(due.publish(noon), "unchanged")
+
+    def test_already_current_names_and_stamps_publish_as_unchanged(self):
+        import publish_due_changes as due
+        now = datetime(2027, 1, 1, 18, 30, tzinfo=timezone.utc)
+        self.assertEqual(due.publish(now), "updated")
+        officeholders, statewide = self.stamps()
+        before = (
+            officeholders["retrievedAt"],
+            statewide["updatedAt"],
+            officeholders.get("congress"),
+            statewide_row(statewide, "mi", "governor")["holder"]["name"],
+            statewide_row(statewide, "tx", "attorney_general")["holder"]["name"],
+        )
+        self.assertEqual(before[0], "2027-01-01")
+        self.assertEqual(before[1], "2027-01-01")
+        self.assertEqual(due.publish(now), "unchanged")
+        again, again_sw = self.stamps()
+        self.assertEqual(
+            (
+                again["retrievedAt"],
+                again_sw["updatedAt"],
+                again.get("congress"),
+                statewide_row(again_sw, "mi", "governor")["holder"]["name"],
+                statewide_row(again_sw, "tx", "attorney_general")["holder"]["name"],
+            ),
+            before,
+        )
+
+
+class StatewideMetadataTests(unittest.TestCase):
+    def setUp(self):
+        import apply_published_changes as apc
+        self.apc = apc
+        self.tmp = pathlib.Path(tempfile.mkdtemp())
+        self.saved = (apc.LIVE, apc.STATEWIDE, apc.MIRROR)
+        apc.LIVE = self.tmp / "officeholders.json"
+        apc.STATEWIDE = self.tmp / "statewide.json"
+        apc.MIRROR = self.tmp / "mirror.json"
+        apc.LIVE.write_bytes((FIXTURES / "officeholders.json").read_bytes())
+        apc.STATEWIDE.write_bytes((FIXTURES / "statewide.json").read_bytes())
+        apc.MIRROR.write_bytes(apc.LIVE.read_bytes())
+
+    def tearDown(self):
+        self.apc.LIVE, self.apc.STATEWIDE, self.apc.MIRROR = self.saved
+        shutil.rmtree(self.tmp)
+
+    def statewide(self):
+        return json.loads(self.apc.STATEWIDE.read_text(encoding="utf-8"))
+
+    def test_effective_change_rewrites_publisher_and_verified_at(self):
+        now = datetime(2027, 1, 1, 18, 30, tzinfo=timezone.utc)
+        self.assertTrue(self.apc.apply(now))
+        statewide = self.statewide()
+        michigan = statewide_row(statewide, "mi", "governor")
+        texas = statewide_row(statewide, "tx", "attorney_general")
+        self.assertEqual(michigan["holder"]["name"], "Jocelyn Benson")
+        self.assertEqual(michigan["sourcePublisher"], "Michigan Secretary of State")
+        self.assertEqual(michigan["verifiedAt"], "2027-01-01")
+        self.assertNotIn("url", michigan["holder"])
+        self.assertNotIn("photo", michigan["holder"])
+        self.assertEqual(texas["holder"]["name"], "Nathan Johnson")
+        self.assertEqual(texas["sourcePublisher"], "Texas Secretary of State")
+        self.assertEqual(texas["verifiedAt"], "2027-01-01")
+        self.assertNotIn("url", texas["holder"])
+        self.assertNotIn("photo", texas["holder"])
+        first = self.apc.STATEWIDE.read_bytes()
+        self.assertFalse(self.apc.apply(now))
+        self.assertEqual(self.apc.STATEWIDE.read_bytes(), first)
+
+    def test_before_effective_restores_prior_holder_metadata(self):
+        after = datetime(2027, 1, 1, 18, 30, tzinfo=timezone.utc)
+        before = datetime(2026, 12, 31, 15, 35, tzinfo=timezone.utc)
+        self.apc.apply(after)
+        self.apc.apply(before)
+        statewide = self.statewide()
+        michigan = statewide_row(statewide, "mi", "governor")
+        texas = statewide_row(statewide, "tx", "attorney_general")
+        self.assertEqual(michigan["holder"]["name"], "Gretchen Whitmer")
+        self.assertEqual(michigan["sourcePublisher"], "Office of Governor Gretchen Whitmer")
+        self.assertEqual(michigan["verifiedAt"], "2026-11-24")
+        self.assertEqual(michigan["sourceUrl"], "https://www.michigan.gov/whitmer/about")
+        self.assertEqual(texas["holder"]["name"], "Ken Paxton")
+        self.assertEqual(texas["sourcePublisher"], "Office of the Attorney General of Texas")
+        self.assertEqual(texas["verifiedAt"], "2026-11-24")
+        self.assertEqual(texas["sourceUrl"], "https://www.texasattorneygeneral.gov/about-office")
 
 
 if __name__ == "__main__":
