@@ -1008,6 +1008,10 @@ def page(app):
         foot.append('<a href="/%s/">Support</a>' % e(home))
     if pathlib.Path(home, "privacy", "index.html").exists():
         foot.append('<a href="/%s/privacy/">Privacy</a>' % e(home))
+    if pathlib.Path(home, "terms", "web", "index.html").exists():
+        foot.append('<a href="/%s/terms/web/">Terms</a>' % e(home))
+    elif pathlib.Path(home, "terms", "index.html").exists():
+        foot.append('<a href="/%s/terms/">Terms</a>' % e(home))
     b.append('<div class="lp-foot">%s</div>' % "".join(foot))
     b.append(FOOT.format(year=datetime.date.today().year))
 

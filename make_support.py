@@ -136,7 +136,7 @@ UPDATED_OVERRIDE = {
     # recovery code, export needs a key of your own, cancel, Forget vs Leave, the
     # /handoff/verify/ page); the phone-only sign-in and Account check moved under
     # "In the iPhone app".
-    "handoff": "24 November 2026",
+    "handoff": "30 December 2026",
     "pantry": "24 November 2026",
     "potluck": "24 November 2026",
     "throughthegate": "24 November 2026",
@@ -207,7 +207,7 @@ HEAD = """<!doctype html>
       <span>{name}</span>
     </a>
     <nav class="nav" aria-label="Main">
-      <a class="nav-cta" href="/{slug}/">Support</a>{privacy_nav}
+      <a class="nav-cta" href="/{slug}/">Support</a>{privacy_nav}{terms_nav}
     </nav>
   </div>
 </header>
@@ -242,7 +242,7 @@ TAIL = """
   <div class="wrap">
     <div class="colophon">
       <span>&copy; {year} Carrier Labs LLC. All rights reserved.</span>
-      <span>{privacy_foot}<a href="/">Carrier Press</a></span>
+      <span>{privacy_foot}{terms_foot}<a href="/">Carrier Press</a></span>
     </div>
   </div>
 </footer>
@@ -282,6 +282,22 @@ def build(slug):
     has_privacy = (pathlib.Path(slug) / "privacy" / "index.html").exists()
     privacy_nav = f'\n      <a href="/{slug}/privacy/">Privacy</a>' if has_privacy else ""
     privacy_foot = f'<a href="/{slug}/privacy/">Privacy</a> &middot; ' if has_privacy else ""
+    # Terms appear only when that app's terms page exists, same existence guard
+    # as Privacy. A dead link on a support page App Review opens is the defect
+    # these pages exist to close.
+    # The support page describes the browser version when a web terms page
+    # exists, so Terms points there. /<slug>/terms/ stays the iPhone URL the
+    # app opens.
+    terms_web = pathlib.Path(slug) / "terms" / "web" / "index.html"
+    terms_page = pathlib.Path(slug) / "terms" / "index.html"
+    if terms_web.exists():
+        terms_href = f"/{slug}/terms/web/"
+    elif terms_page.exists():
+        terms_href = f"/{slug}/terms/"
+    else:
+        terms_href = ""
+    terms_nav = f'\n      <a href="{terms_href}">Terms</a>' if terms_href else ""
+    terms_foot = f'<a href="{terms_href}">Terms</a> &middot; ' if terms_href else ""
     # ⚠️ Check EVERY site-relative link the body contains, not just this app's
     # own privacy page. The first version of this guard asked only "does
     # /<slug>/privacy/ exist", and a body that hardcoded ANOTHER app's path
@@ -318,12 +334,13 @@ def build(slug):
         )
     page = (HEAD.format(name=html.escape(name), blurb=html.escape(blurb),
                         slug=slug, domain=DOMAIN, privacy_nav=privacy_nav,
+                        terms_nav=terms_nav,
                         og=make_app_og.card_url(slug, DOMAIN),
                         updated=UPDATED_OVERRIDE.get(slug, UPDATED))
             + banner
             + body + "\n"
             + TAIL.format(name=html.escape(name), slug=slug, domain=DOMAIN,
-                          privacy_foot=privacy_foot,
+                          privacy_foot=privacy_foot, terms_foot=terms_foot,
                           year=datetime.date.today().year))
     out = pathlib.Path(slug) / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)

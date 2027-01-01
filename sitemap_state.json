@@ -5,7 +5,7 @@
   },
   "/apps/": {
     "lastmod": "2026-12-24",
-    "sha256": "77dd7212ee89d9cc8707be677fb3535140f5b205cca1702dbd62d86a0affb91e"
+    "sha256": "1785f0334bfb754c90969726088f8fe2f6362eeba0c45424a5f0860a1334ccdd"
   },
   "/apps/bench/": {
     "lastmod": "2026-12-24",
@@ -193,7 +193,7 @@
   },
   "/apps/handoff/": {
     "lastmod": "2026-12-24",
-    "sha256": "9a168e5f764506dafbc671633096a0d50e54b4c226328eeb83ccb77ba8a98789"
+    "sha256": "8e34cf2daaa2df17707c0439ae6fb989c0f5079250380ce70f91aa0e9da1bcb7"
   },
   "/apps/homeroom/": {
     "lastmod": "2026-12-24",
@@ -1168,12 +1168,12 @@
     "sha256": "4534100be2eef8fc6cc0ae164758677aa22583c6fe9f169dda2bf0bddcaa5079"
   },
   "/handoff/": {
-    "lastmod": "2026-12-10",
-    "sha256": "ee0e0e50c6323d1a7205c390af17f49817818bcdb8169f027914e1a6e9e68a9d"
+    "lastmod": "2026-12-11",
+    "sha256": "a4cfc713c010c7d86a69f69f6fe48f113b140b2c69a7636c9710f5fb76778651"
   },
   "/handoff/verify/": {
-    "lastmod": "2026-11-21",
-    "sha256": "9935503502970c9b426ff8d29f08c1ecd047e9368fe3b932b9659752705ebf11"
+    "lastmod": "2026-12-11",
+    "sha256": "5568f9e1b83195a05e32e9666d045b2fc59cd4760d0d959d4908cf25c1ef3aad"
   },
   "/homeroom/": {
     "lastmod": "2026-12-10",

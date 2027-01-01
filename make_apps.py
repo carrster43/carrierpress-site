@@ -405,6 +405,12 @@ def card(app):
             links.append('<a href="/%s/">Support</a>' % e(app["slug"]))
         if pathlib.Path(app["slug"], "privacy", "index.html").exists():
             links.append('<a href="/%s/privacy/">Privacy</a>' % e(app["slug"]))
+        terms_web = pathlib.Path(app["slug"], "terms", "web", "index.html")
+        terms_page = pathlib.Path(app["slug"], "terms", "index.html")
+        if terms_web.exists():
+            links.append('<a href="/%s/terms/web/">Terms</a>' % e(app["slug"]))
+        elif terms_page.exists():
+            links.append('<a href="/%s/terms/">Terms</a>' % e(app["slug"]))
     out.append(store_badge(app))
     if links:
         out.append('<div class="ap-links">%s</div>' % "".join(links))
