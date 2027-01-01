@@ -63,13 +63,14 @@ jobs:
       - name: Publish if anything changed
         if: steps.apply.outputs.held != 'true'
         run: |
-          if git diff --quiet -- whoserves/data/officeholders.json whoserves/data/statewide.json homerule/data/officeholders.json officials sitemap.xml sitemap_state.json; then
+          if git diff --quiet -- whoserves/data/officeholders.json whoserves/data/statewide.json homerule/data/officeholders.json homerule/data/statewide.json officials sitemap.xml sitemap_state.json; then
             echo "No change since the last published copy."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add whoserves/data/officeholders.json whoserves/data/statewide.json homerule/data/officeholders.json officials sitemap.xml sitemap_state.json
+          git add whoserves/data/officeholders.json whoserves/data/statewide.json homerule/data/officeholders.json homerule/data/statewide.json officials sitemap.xml sitemap_state.json
+          git status --short
           git commit -m "Who Serves: publish officeholder changes due $(date -u +%F)"
-          git pull --rebase origin main
+          git pull --rebase --autostash origin main
           git push
