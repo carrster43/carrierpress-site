@@ -48,6 +48,7 @@ import check_links
 import folds
 import make_app_og
 import page_ld
+import planfinder_copy
 
 DOMAIN = "carrierpress.com"
 BODIES = pathlib.Path("support_bodies")
@@ -156,6 +157,8 @@ UPDATED_OVERRIDE = {
     # written pages. It is not in folds.FOLDED, which would replace them with
     # redirect stubs.
     "permitpath": "7 December 2026",
+    # Plan Finder support: who loads the plans, and the temporary sign-in notice.
+    "planfinder": "30 December 2026",
 }
 
 # Flare's support page is copied from the Flare repo (site/flare/index.html at
@@ -172,12 +175,12 @@ HEAD = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{name} support</title>
+<title>{title}</title>
 <meta name="description" content="{blurb}">
 <link rel="canonical" href="https://{domain}/{slug}/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="{name}">
-<meta property="og:title" content="{name} support">
+<meta property="og:title" content="{og_title}">
 <meta property="og:description" content="{blurb}">
 <meta property="og:url" content="https://{domain}/{slug}/">
 <meta property="og:image" content="{og}">
@@ -215,7 +218,7 @@ HEAD = """<!doctype html>
 <section><div class="wrap wrap-narrow">
 
 <div class="sec-head">
-  <p class="eyebrow">{name}</p>
+  <p class="eyebrow">{eyebrow}</p>
   <h1>{name} support</h1>
 </div>
 
@@ -274,6 +277,8 @@ def build(slug):
         return None, f"{slug}: body must begin <!-- name: X | blurb: Y -->"
     name, blurb = m.group(1).strip(), m.group(2).strip()
     body = raw[m.end():].strip()
+    if slug == "planfinder":
+        body = planfinder_copy.with_support_signin_notice(body)
     if len(blurb) > 200:
         return None, f"{slug}: blurb is {len(blurb)} chars, keep it under 200"
     # Four apps have no privacy page on this domain yet. Linking one anyway
@@ -316,10 +321,19 @@ def build(slug):
             'professional before you file. We are still checking and improving it. Found a problem? '
             'Write to <a href="mailto:support@carrierpress.com">support@carrierpress.com</a>.</p>\n'
         )
+    title = "%s support" % name
+    og_title = title
+    eyebrow = name
+    if slug == "planfinder":
+        title = "%s | Support" % planfinder_copy.PUBLIC_NAME
+        og_title = title
+        eyebrow = planfinder_copy.PUBLIC_NAME
     page = (HEAD.format(name=html.escape(name), blurb=html.escape(blurb),
                         slug=slug, domain=DOMAIN, privacy_nav=privacy_nav,
                         og=make_app_og.card_url(slug, DOMAIN),
-                        updated=UPDATED_OVERRIDE.get(slug, UPDATED))
+                        updated=UPDATED_OVERRIDE.get(slug, UPDATED),
+                        title=html.escape(title), og_title=html.escape(og_title),
+                        eyebrow=html.escape(eyebrow))
             + banner
             + body + "\n"
             + TAIL.format(name=html.escape(name), slug=slug, domain=DOMAIN,
@@ -345,6 +359,7 @@ if __name__ == "__main__":
             ok += 1
             page_ld.patch(out)   # head-only search metadata (2026-11-20)
             print(f"  {out}")
+    planfinder_copy.sync_privacy()
     print(f"{ok} page(s) written")
     for b in bad:
         print(f"  SKIPPED  {b}")

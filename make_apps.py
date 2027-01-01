@@ -28,6 +28,7 @@ import html, pathlib, sys, datetime
 import apps_data
 import commerce
 import nav
+import planfinder_copy
 
 DOMAIN = "carrierpress.com"
 OUT = pathlib.Path("apps")
@@ -320,7 +321,8 @@ def card(app):
     out = ['<article class="ap-card%s">' % (" is-open" if open_now else "")]
     out.append('<div class="ap-top">')
     out.append('<span class="ap-num">%02d</span>' % app["n"])
-    out.append("<h3>%s</h3>" % e(app["name"]))
+    card_name = planfinder_copy.PUBLIC_NAME if app.get("slug") == "planfinder" else app["name"]
+    out.append("<h3>%s</h3>" % e(card_name))
     if app.get("slug") == "permitpath":
         # One label. The checklist lives in Who Serves; "Coming soon" was wrong.
         out.append('<a class="ap-moved" href="/apps/whoserves/">Moved into Who Serves</a>')

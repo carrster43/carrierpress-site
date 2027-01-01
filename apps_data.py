@@ -115,10 +115,11 @@ APPS = [
 
     # ---- Runs in a browser today ----
     dict(n=31, slug="planfinder", name="Plan Finder",
-         blurb="Guided Medicare Advantage comparison that compares on the whole picture, including whether a plan covers the drugs somebody already takes. No enrollment, no commission, no TPMO status.",
+         blurb="Guided Medicare Advantage comparison. Compares plan premiums, estimated drug costs, drug coverage and other details, including whether a plan covers the drugs somebody already takes. No enrollment, no commission. Carrier Labs licenses comparison software to agencies. We don't generate leads, sell plans or submit enrollments.",
          status="browser", shape="b2b", price="Licensed to agencies",
+         tag="No cost to agents at a licensed agency. The agency pays the licence.",
          free="The sample comparison is open to anyone, with no account and no email address.",
-         note="Sample data is invented on purpose. Carriers, plans and coverage are fictional, so a demo can never misdescribe a real product.",
+         note="Sample data is invented on purpose. The sample uses invented carriers, plans and coverage.",
          link="https://carrster43.github.io/planfinder-web/sample", link_label="Open the sample comparison"),
 
     dict(n=14, slug="throughthegate", name="Through the Gate",

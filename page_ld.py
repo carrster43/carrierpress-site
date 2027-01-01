@@ -97,7 +97,11 @@ def patch(path):
     if desc_m:
         ld["description"] = html.unescape(desc_m.group(1))
     if _public_landing(slug):
-        ld["about"] = {"@type": "SoftwareApplication", "name": NAMES[slug],
+        about_name = NAMES[slug]
+        if slug == "planfinder":
+            import planfinder_copy
+            about_name = planfinder_copy.PUBLIC_NAME
+        ld["about"] = {"@type": "SoftwareApplication", "name": about_name,
                        "url": "https://%s/apps/%s/" % (DOMAIN, slug)}
     head = LD_RE.sub("", head).rstrip("\n")
     head += '\n<script type="application/ld+json" data-gen="page_ld">%s</script>\n' % json.dumps(ld, ensure_ascii=False)
