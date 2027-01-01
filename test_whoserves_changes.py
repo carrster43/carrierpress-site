@@ -529,5 +529,26 @@ class StatewideMetadataTests(unittest.TestCase):
         self.assertEqual(texas["sourceUrl"], "https://www.texasattorneygeneral.gov/about-office")
 
 
+class PublishWorkflowTests(unittest.TestCase):
+    def test_due_changes_workflow_stages_every_published_data_path(self):
+        import apply_published_changes as apc
+        root = pathlib.Path(__file__).resolve().parent
+        workflow = (root / ".github" / "workflows" / "whoserves-due-changes.yml").read_text(encoding="utf-8")
+        add_lines = [line.strip() for line in workflow.splitlines() if line.strip().startswith("git add ")]
+        self.assertTrue(add_lines, "whoserves-due-changes.yml has no git add line")
+        staged = " ".join(add_lines)
+        # LIVE, STATEWIDE, MIRROR, and the statewide copy build.py writes for
+        # old app builds. Omitting the last of those left it unstaged, and
+        # git pull --rebase then refused to publish.
+        paths = [
+            apc.LIVE.relative_to(root).as_posix(),
+            apc.STATEWIDE.relative_to(root).as_posix(),
+            apc.MIRROR.relative_to(root).as_posix(),
+            "homerule/data/statewide.json",
+        ]
+        for path in paths:
+            self.assertIn(path, staged, path)
+
+
 if __name__ == "__main__":
     unittest.main()
