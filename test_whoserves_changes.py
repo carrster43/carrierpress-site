@@ -318,5 +318,54 @@ class DueChangesFailureTests(unittest.TestCase):
             self.assertEqual(leftovers, [])
 
 
+class BuildOrderTests(unittest.TestCase):
+    def test_one_build_renders_due_changes_and_a_second_build_changes_nothing(self):
+        root = pathlib.Path(__file__).resolve().parent
+        before = {
+            path: path.read_bytes()
+            for path in root.rglob("*")
+            if path.is_file() and ".git" not in path.parts
+        }
+        try:
+            subprocess.run(["python3", "build.py"], cwd=root, check=True, capture_output=True, text=True)
+            statewide = json.loads((root / "whoserves/data/statewide.json").read_text(encoding="utf-8"))
+            mirror = (root / "homerule/data/statewide.json").read_bytes()
+            expected = json.dumps(statewide, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+            self.assertEqual(mirror, expected)
+            import make_officials
+            for code, name in make_officials.STATES.items():
+                page = (root / "officials" / make_officials.slug_for(name) / "index.html").read_text(encoding="utf-8")
+                for row in statewide["states"].get(code, []):
+                    holder = (row.get("holder") or {}).get("name")
+                    if holder:
+                        self.assertIn(holder.replace('"', "&quot;"), page, "%s %s" % (code, row.get("key")))
+            officeholders = json.loads((root / "whoserves/data/officeholders.json").read_text(encoding="utf-8"))
+            self.assertTrue(officeholders.get("seats"))
+            after_first = {
+                path: path.read_bytes()
+                for path in root.rglob("*")
+                if path.is_file() and ".git" not in path.parts
+            }
+            subprocess.run(["python3", "build.py"], cwd=root, check=True, capture_output=True, text=True)
+            after_second = {
+                path: path.read_bytes()
+                for path in root.rglob("*")
+                if path.is_file() and ".git" not in path.parts
+            }
+            self.assertEqual(after_second, after_first)
+        finally:
+            current = {
+                path: path.read_bytes()
+                for path in root.rglob("*")
+                if path.is_file() and ".git" not in path.parts
+            }
+            for path, content in before.items():
+                if current.get(path) != content:
+                    path.write_bytes(content)
+            for path in current:
+                if path not in before:
+                    path.unlink()
+
+
 if __name__ == "__main__":
     unittest.main()

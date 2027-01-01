@@ -1393,44 +1393,36 @@
       {
         "key": "governor",
         "holder": {
-          "name": "Gretchen Whitmer",
-          "url": "https://www.michigan.gov/whitmer/about/gov",
-          "photo": "https://www.michigan.gov/whitmer/-/media/Project/Websites/Whitmer/Images/About/Governor-Bio/GovWhitmerPortMaster_8x10.jpg"
+          "name": "Jocelyn Benson"
         },
-        "sourceUrl": "https://www.michigan.gov/whitmer/about",
+        "sourceUrl": "https://mvic.sos.state.mi.us/votehistory/Index?type=C&electionDate=11-3-2026",
         "sourcePublisher": "Office of Governor Gretchen Whitmer",
         "verifiedAt": "2026-11-24"
       },
       {
         "key": "lieutenant_governor",
         "holder": {
-          "name": "Garlin Gilchrist II",
-          "url": "https://www.michigan.gov/whitmer/ltgov",
-          "photo": "https://www.michigan.gov/whitmer/-/media/Project/Websites/Whitmer/Images/About/Lt-Governor-Bio/LtGovGilchrist2x.jpg"
+          "name": "Winnie Brinks"
         },
-        "sourceUrl": "https://www.michigan.gov/whitmer/ltgov",
+        "sourceUrl": "https://mvic.sos.state.mi.us/votehistory/Index?type=C&electionDate=11-3-2026",
         "sourcePublisher": "Office of Governor Gretchen Whitmer",
         "verifiedAt": "2026-11-24"
       },
       {
         "key": "secretary_of_state",
         "holder": {
-          "name": "Jocelyn Benson",
-          "url": "https://www.michigan.gov/sos/resources/the-secretary-of-state",
-          "photo": "https://www.michigan.gov/sos/-/media/Project/Websites/sos/Resources/Secretary-of-State/Benson/SOS_Jocelyn_Benson_web.jpg"
+          "name": "Garlin Gilchrist"
         },
-        "sourceUrl": "https://www.michigan.gov/sos/resources/the-secretary-of-state",
+        "sourceUrl": "https://mvic.sos.state.mi.us/votehistory/Index?type=C&electionDate=11-3-2026",
         "sourcePublisher": "Michigan Department of State",
         "verifiedAt": "2026-11-24"
       },
       {
         "key": "attorney_general",
         "holder": {
-          "name": "Dana Nessel",
-          "url": "https://www.michigan.gov/ag/team-listing-page/attorney-general-dana-nessel",
-          "photo": "https://www.michigan.gov/ag/-/media/Project/Websites/AG/headshots/AG_Dana_Nessel_press.jpg"
+          "name": "Eli Savit"
         },
-        "sourceUrl": "https://www.michigan.gov/ag",
+        "sourceUrl": "https://mvic.sos.state.mi.us/votehistory/Index?type=C&electionDate=11-3-2026",
         "sourcePublisher": "Michigan Department of Attorney General",
         "verifiedAt": "2026-11-24"
       }
@@ -3262,7 +3254,6 @@
     "ia": [],
     "ks": [],
     "me": [],
-    "mi": [],
     "mn": [],
     "nv": [],
     "oh": [],
@@ -3274,6 +3265,8 @@
     "wi": [],
     "wy": [],
     "nj": [],
-    "ne": []
+    "ne": [],
+    "nm": [],
+    "tx": []
   }
 }
