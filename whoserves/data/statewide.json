@@ -2054,31 +2054,27 @@
       {
         "key": "governor",
         "holder": {
-          "name": "Michelle Lujan Grisham",
-          "url": "https://www.governor.state.nm.us/about-the-governor/",
-          "photo": "https://www.governor.state.nm.us/wp-content/uploads/2018/12/Michelle-Lujan-Grisham.jpg"
+          "name": "Deb Haaland"
         },
-        "sourceUrl": "https://www.governor.state.nm.us/",
+        "sourceUrl": "https://www.lgo.nm.gov/newsroom/happening-friday-governor-to-meet-with-governor-elect-2198",
         "sourcePublisher": "Office of the Governor of New Mexico",
         "verifiedAt": "2026-11-24"
       },
       {
         "key": "lieutenant_governor",
         "holder": {
-          "name": "Howie C. Morales",
-          "url": "https://www.lgo.nm.gov/about-the-lt-governor"
+          "name": "Stephanie Garcia Richard"
         },
-        "sourceUrl": "https://www.ltgov.nm.gov/",
+        "sourceUrl": "https://www.lgo.nm.gov/newsroom/happening-friday-governor-to-meet-with-governor-elect-2198",
         "sourcePublisher": "Office of the Lieutenant Governor of New Mexico",
         "verifiedAt": "2026-11-24"
       },
       {
         "key": "secretary_of_state",
         "holder": {
-          "name": "Maggie Toulouse Oliver",
-          "url": "https://www.sos.nm.gov/about-the-office/"
+          "name": "Amanda López Askin"
         },
-        "sourceUrl": "https://www.sos.nm.gov/about-the-office/",
+        "sourceUrl": "https://electionresults.sos.nm.gov/resultsCSV.aspx?text=All&type=SW&map=CTY",
         "sourcePublisher": "New Mexico Secretary of State",
         "verifiedAt": "2026-11-24"
       },
@@ -2116,10 +2112,9 @@
       {
         "key": "land_commissioner",
         "holder": {
-          "name": "Stephanie Garcia Richard",
-          "url": "https://www.nmstatelands.org/"
+          "name": "Juan De Jesus Sanchez III"
         },
-        "sourceUrl": "https://www.nmstatelands.org/",
+        "sourceUrl": "https://electionresults.sos.nm.gov/resultsCSV.aspx?text=All&type=SW&map=CTY",
         "sourcePublisher": "New Mexico State Land Office",
         "verifiedAt": "2026-11-24"
       }
@@ -2757,43 +2752,36 @@
       {
         "key": "attorney_general",
         "holder": {
-          "name": "Ken Paxton",
-          "url": "https://www.texasattorneygeneral.gov/about-office",
-          "photo": "https://www.texasattorneygeneral.gov/sites/default/files/inline-images/ken_paxton_bio_thumb.jpg"
+          "name": "Nathan Johnson"
         },
-        "sourceUrl": "https://www.texasattorneygeneral.gov/about-office",
+        "sourceUrl": "https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf",
         "sourcePublisher": "Office of the Attorney General of Texas",
         "verifiedAt": "2026-11-24"
       },
       {
         "key": "comptroller",
         "holder": {
-          "name": "Don Huffines",
-          "url": "https://comptroller.texas.gov/about/bio.php",
-          "interim": true
+          "name": "Sarah Eckhardt"
         },
-        "sourceUrl": "https://comptroller.texas.gov/about/bio.php",
+        "sourceUrl": "https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf",
         "sourcePublisher": "Texas Comptroller of Public Accounts",
         "verifiedAt": "2026-11-24"
       },
       {
         "key": "land_commissioner",
         "holder": {
-          "name": "Dawn Buckingham, M.D.",
-          "url": "https://www.glo.texas.gov/about-glo/about-the-commissioner"
+          "name": "Benjamin Flores"
         },
-        "sourceUrl": "https://www.glo.texas.gov/about-glo/about-the-commissioner",
+        "sourceUrl": "https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf",
         "sourcePublisher": "Texas General Land Office",
         "verifiedAt": "2026-11-24"
       },
       {
         "key": "agriculture_commissioner",
         "holder": {
-          "name": "Sid Miller",
-          "url": "https://texasagriculture.gov/About/Commissioner-Miller",
-          "photo": "https://texasagriculture.gov/Portals/0/forms/COMM/Sid%20Miller.jpg"
+          "name": "Clayton Tucker"
         },
-        "sourceUrl": "https://texasagriculture.gov/About/Commissioner-Miller",
+        "sourceUrl": "https://www.sos.texas.gov/sites/default/files/form-library/documents/governor-statement-of-canvass-nov-3-2026-general-elec.pdf",
         "sourcePublisher": "Texas Department of Agriculture",
         "verifiedAt": "2026-11-24"
       }
@@ -3263,5 +3251,29 @@
       }
     ]
   },
-  "vacant": {}
+  "vacant": {
+    "ak": [],
+    "al": [],
+    "ca": [],
+    "co": [],
+    "dc": [],
+    "fl": [],
+    "ga": [],
+    "ia": [],
+    "ks": [],
+    "me": [],
+    "mi": [],
+    "mn": [],
+    "nv": [],
+    "oh": [],
+    "ok": [],
+    "ri": [],
+    "sc": [],
+    "tn": [],
+    "vi": [],
+    "wi": [],
+    "wy": [],
+    "nj": [],
+    "ne": []
+  }
 }
