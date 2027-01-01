@@ -3,6 +3,7 @@
 import json
 import os
 import pathlib
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -316,6 +317,125 @@ class DueChangesFailureTests(unittest.TestCase):
             self.assertEqual(path.read_text(encoding="utf-8"), original)
             leftovers = list(pathlib.Path(folder).glob("*.tmp"))
             self.assertEqual(leftovers, [])
+
+
+class BuildOrderTests(unittest.TestCase):
+    def test_one_build_renders_due_changes_and_a_second_build_changes_nothing(self):
+        root = pathlib.Path(__file__).resolve().parent
+        before = {
+            path: path.read_bytes()
+            for path in root.rglob("*")
+            if path.is_file() and ".git" not in path.parts
+        }
+        try:
+            subprocess.run(["python3", "build.py"], cwd=root, check=True, capture_output=True, text=True)
+            statewide = json.loads((root / "whoserves/data/statewide.json").read_text(encoding="utf-8"))
+            mirror = (root / "homerule/data/statewide.json").read_bytes()
+            expected = json.dumps(statewide, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+            self.assertEqual(mirror, expected)
+            import make_officials
+            for code, name in make_officials.STATES.items():
+                page = (root / "officials" / make_officials.slug_for(name) / "index.html").read_text(encoding="utf-8")
+                for row in statewide["states"].get(code, []):
+                    holder = (row.get("holder") or {}).get("name")
+                    if holder:
+                        self.assertIn(holder.replace('"', "&quot;"), page, "%s %s" % (code, row.get("key")))
+            officeholders = json.loads((root / "whoserves/data/officeholders.json").read_text(encoding="utf-8"))
+            self.assertTrue(officeholders.get("seats"))
+            after_first = {
+                path: path.read_bytes()
+                for path in root.rglob("*")
+                if path.is_file() and ".git" not in path.parts
+            }
+            subprocess.run(["python3", "build.py"], cwd=root, check=True, capture_output=True, text=True)
+            after_second = {
+                path: path.read_bytes()
+                for path in root.rglob("*")
+                if path.is_file() and ".git" not in path.parts
+            }
+            self.assertEqual(after_second, after_first)
+        finally:
+            current = {
+                path: path.read_bytes()
+                for path in root.rglob("*")
+                if path.is_file() and ".git" not in path.parts
+            }
+            for path, content in before.items():
+                if current.get(path) != content:
+                    path.write_bytes(content)
+            for path in current:
+                if path not in before:
+                    path.unlink()
+
+
+class StampAdvanceTests(unittest.TestCase):
+    def setUp(self):
+        import apply_published_changes as apc
+        self.apc = apc
+        self.tmp = pathlib.Path(tempfile.mkdtemp())
+        self.saved = (apc.LIVE, apc.STATEWIDE, apc.MIRROR)
+        apc.LIVE = self.tmp / "officeholders.json"
+        apc.STATEWIDE = self.tmp / "statewide.json"
+        apc.MIRROR = self.tmp / "mirror.json"
+        root = pathlib.Path(__file__).resolve().parent
+        apc.LIVE.write_bytes((root / "whoserves/data/officeholders.json").read_bytes())
+        apc.STATEWIDE.write_bytes((root / "whoserves/data/statewide.json").read_bytes())
+        apc.MIRROR.write_bytes(apc.LIVE.read_bytes())
+
+    def tearDown(self):
+        self.apc.LIVE, self.apc.STATEWIDE, self.apc.MIRROR = self.saved
+        shutil.rmtree(self.tmp)
+
+    def stamps(self):
+        officeholders = json.loads(self.apc.LIVE.read_text(encoding="utf-8"))
+        statewide = json.loads(self.apc.STATEWIDE.read_text(encoding="utf-8"))
+        return officeholders, statewide
+
+    def test_publish_advances_stamps_after_a_plain_apply_and_a_second_run_changes_nothing(self):
+        import live_accept
+        import publish_due_changes as due
+        now = datetime(2027, 1, 1, 18, 30, tzinfo=timezone.utc)
+        self.apc.apply(now)
+        officeholders, statewide = self.stamps()
+        self.assertEqual(officeholders["retrievedAt"], "2026-12-31")
+        self.assertEqual(statewide["updatedAt"], "2026-12-31")
+        self.assertEqual(due.publish(now), "updated")
+        officeholders, statewide = self.stamps()
+        self.assertEqual(officeholders["retrievedAt"], "2027-01-01")
+        self.assertEqual(statewide["updatedAt"], "2027-01-01")
+        self.assertLessEqual(officeholders["retrievedAt"], "2027-01-01")
+        keys = {state: {row["key"] for row in rows} for state, rows in statewide["states"].items()}
+        self.assertIsNotNone(live_accept.accept_payload(officeholders, "2026-12-31", len(officeholders["seats"]), now))
+        self.assertIsNotNone(live_accept.accept_statewide(statewide, "2026-12-31", keys, now))
+        self.assertIsNone(live_accept.accept_payload(officeholders, "2027-01-01", len(officeholders["seats"]), now))
+        self.assertEqual(due.publish(now), "unchanged")
+        again, again_sw = self.stamps()
+        self.assertEqual(again["retrievedAt"], "2027-01-01")
+        self.assertEqual(again_sw["updatedAt"], "2027-01-01")
+
+    def test_stamps_do_not_advance_before_the_change_is_due(self):
+        import publish_due_changes as due
+        before = datetime(2026, 12, 31, 15, 35, tzinfo=timezone.utc)
+        self.apc.apply(before)
+        officeholders, statewide = self.stamps()
+        old = (officeholders["retrievedAt"], statewide["updatedAt"])
+        self.assertEqual(due.publish(before), "unchanged")
+        officeholders, statewide = self.stamps()
+        self.assertEqual((officeholders["retrievedAt"], statewide["updatedAt"]), old)
+        self.assertEqual(officeholders["seats"]["sldl:ia:1"][0]["name"], "J.D. Scholten")
+
+    def test_january_3_publish_sets_congress_120_and_advances_the_stamp(self):
+        import live_accept
+        import publish_due_changes as due
+        noon = datetime(2027, 1, 3, 17, 5, tzinfo=timezone.utc)
+        self.apc.apply(noon)
+        self.assertEqual(due.publish(noon), "updated")
+        officeholders, statewide = self.stamps()
+        self.assertEqual(officeholders.get("congress"), 120)
+        self.assertEqual(officeholders["retrievedAt"], "2027-01-03")
+        self.assertEqual(statewide["updatedAt"], "2027-01-03")
+        self.assertIsNotNone(live_accept.accept_payload(officeholders, "2026-12-31", len(officeholders["seats"]), noon))
+        self.assertEqual(due.publish(noon), "unchanged")
 
 
 if __name__ == "__main__":

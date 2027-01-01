@@ -112,6 +112,23 @@ def bump_stamps(now: datetime) -> bool:
     return changed
 
 
+def due_change_newer_than_stamp(changes: list[dict], now: datetime, stamp: str, statewide: bool) -> bool:
+    """True when a change already due belongs to this file and is newer than its stamp."""
+    if not stamp:
+        return True
+    for change in changes:
+        if change.get("current") or not published_by_fallback(change):
+            continue
+        seat = str(change.get("seat") or "")
+        if statewide != seat.startswith("statewide:"):
+            continue
+        if not statewide and not seat.startswith(("sen:", "rep:", "sld")):
+            continue
+        if wc.is_effective(change, now) and wc.effective_instant(change).date().isoformat() > stamp:
+            return True
+    return False
+
+
 def publish(now: datetime | None = None) -> str:
     now = _utc(now or datetime.now(timezone.utc))
     changes = wc.load_changes()
@@ -123,13 +140,20 @@ def publish(now: datetime | None = None) -> str:
     congress_changed = pin_congress(now)
     after = names_snapshot()
     names_changed = before[:4] != after[:4] or congress_changed
-    if not names_changed:
+    officeholders = json.loads(apc.LIVE.read_text(encoding="utf-8"))
+    statewide = json.loads(apc.STATEWIDE.read_text(encoding="utf-8"))
+    # A plain build can apply the names and leave yesterday's stamp. The live
+    # app then refuses the file. Advance the stamp when a due change is newer
+    # than the stamp, even if this run did not change a name.
+    stamps_behind = (
+        due_change_newer_than_stamp(changes, now, officeholders.get("retrievedAt") or "", False)
+        or due_change_newer_than_stamp(changes, now, statewide.get("updatedAt") or "", True)
+    )
+    if not names_changed and not stamps_behind:
         print("due changes: published files already match")
         return "unchanged"
     today = now.date().isoformat()
-    officeholders = json.loads(apc.LIVE.read_text(encoding="utf-8"))
-    statewide = json.loads(apc.STATEWIDE.read_text(encoding="utf-8"))
-    if today <= (officeholders.get("retrievedAt") or "") or today <= (statewide.get("updatedAt") or ""):
+    if names_changed and (today <= (officeholders.get("retrievedAt") or "") or today <= (statewide.get("updatedAt") or "")):
         # A second stamp today would have to be tomorrow. The live app refuses
         # a stamp more than two days ahead and compares dates only, and a
         # future stamp would misstate when the file was read. The hold above

@@ -1862,8 +1862,11 @@ import make_guides as _guides   # /guides/, reader's guides (2026-11-27); before
 _guides.build()
 import make_series_author as _series_author
 print("series and author: %s" % ", ".join(_series_author.build()))
-import make_officials as _officials   # /officials/<state>/ (2026-11-23); before the sitemap
-print("officials: %d state page(s) -> officials/<state>/" % len(_officials.build()))
+# Apply due officeholder changes before the officials pages are rendered.
+# make_officials.build() reads the JSON files. Applying afterwards updates the
+# JSON and leaves /officials/<state>/ on the previous names until a later build.
+import apply_published_changes as _dated
+_dated.apply()
 
 # MIRROR THE STATEWIDE FILE TO THE OLD PATH (2026-11-24).
 #
@@ -1896,8 +1899,6 @@ print("officials: %d state page(s) -> officials/<state>/" % len(_officials.build
 # TO RETIRE THE OLD PATH, delete homerule/data/statewide.json. This writes the
 # mirror only when it is already there, so removing the file ends the mirror
 # instead of resurrecting it on the next build.
-import apply_published_changes as _dated
-_dated.apply()
 _SW_LIVE = pathlib.Path("whoserves") / "data" / "statewide.json"
 _SW_COPY = pathlib.Path("homerule") / "data" / "statewide.json"
 if not _SW_COPY.exists():
@@ -1911,6 +1912,9 @@ else:
         _SW_COPY.write_bytes(_sw)
         print("homerule mirror: statewide.json refreshed from whoserves/data/"
               " (%s bytes)" % format(len(_sw), ","))
+
+import make_officials as _officials   # /officials/<state>/ (2026-11-23); before the sitemap
+print("officials: %d state page(s) -> officials/<state>/" % len(_officials.build()))
 
 STATIC_PAGES = _landing_pages()
 for _must in ("/labs/", "/apps/", "/audio/", "/progress/", "/reviews/", "/support/", "/links/"):
