@@ -77,7 +77,7 @@ would read it again knowing the secret. Try it and see.
 
 If Ackroyd leaves you wanting more Christie, go back a year. In 1925 she published
 [**The Secret of Chimneys**](/books/the-secret-of-chimneys/), in which Anthony Cade agrees to carry
-a packet of explosive royal memoirs to England and walks into stolen jewels, foreign intrigue and
+a dead statesman's scandalous memoirs to England and walks into stolen jewels, foreign intrigue and
 murder at a great country house. It is quick, witty and full of misdirection, and it introduced
 Superintendent Battle. Read it next, as the lighter course after a very rich meal.
 
