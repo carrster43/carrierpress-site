@@ -793,12 +793,11 @@
       {
         "key": "attorney_general",
         "holder": {
-          "name": "Brenna Bird",
-          "url": "https://www.iowaattorneygeneral.gov/"
+          "name": "Nate Willems"
         },
-        "sourceUrl": "https://www.iowaattorneygeneral.gov/",
-        "sourcePublisher": "Iowa Attorney General",
-        "verifiedAt": "2026-11-24"
+        "sourceUrl": "https://sos.iowa.gov/sites/default/files/2026-12/2.%20WinnerReport.pdf",
+        "sourcePublisher": "Iowa Secretary of State",
+        "verifiedAt": "2027-01-02"
       },
       {
         "key": "treasurer",
@@ -813,12 +812,11 @@
       {
         "key": "auditor",
         "holder": {
-          "name": "Rob Sand",
-          "url": "https://www.auditor.iowa.gov/about-us/"
+          "name": "Taylor Wettach"
         },
-        "sourceUrl": "https://www.auditor.iowa.gov/about-us/",
-        "sourcePublisher": "Iowa Auditor of State",
-        "verifiedAt": "2026-11-24"
+        "sourceUrl": "https://sos.iowa.gov/sites/default/files/2026-12/2.%20WinnerReport.pdf",
+        "sourcePublisher": "Iowa Secretary of State",
+        "verifiedAt": "2027-01-02"
       },
       {
         "key": "agriculture_commissioner",
@@ -3251,7 +3249,6 @@
     "dc": [],
     "fl": [],
     "ga": [],
-    "ia": [],
     "ks": [],
     "me": [],
     "mn": [],
