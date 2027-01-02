@@ -62,6 +62,39 @@
     if (slug === "cast") drop("web.books");
   }
 
+  function quietScopePath(scope) {
+    try { return new URL(scope, location.href).pathname; } catch (e) { return ""; }
+  }
+
+  /* Quiet's upcoming web build keeps an offline copy under quiet-offline-*
+     and a worker at /quiet/app/sw.js with scope /quiet/app/. Removing the
+     key has to drop that copy, or an offline visit still opens the journal.
+     Other apps' workers stay. */
+  function dropQuietOffline() {
+    var cacheJob = Promise.resolve();
+    var workerJob = Promise.resolve();
+    try {
+      if (window.caches && caches.keys) {
+        cacheJob = caches.keys().then(function (names) {
+          return Promise.all(names.filter(function (name) {
+            return name.indexOf("quiet-offline-") === 0;
+          }).map(function (name) { return caches.delete(name); }));
+        });
+      }
+    } catch (e) {}
+    try {
+      if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+        workerJob = navigator.serviceWorker.getRegistrations().then(function (regs) {
+          return Promise.all(regs.filter(function (reg) {
+            var path = quietScopePath(reg.scope);
+            return path === "/quiet/app/" || path === "/quiet/app";
+          }).map(function (reg) { return reg.unregister(); }));
+        });
+      }
+    } catch (e) {}
+    return Promise.all([cacheJob, workerJob]).then(function () {}, function () {});
+  }
+
   function post(path, body) {
     return fetch(path, { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
       .then(function (r) { return r.json(); });
@@ -96,6 +129,12 @@
   box.querySelector(".gate-forget").addEventListener("click", function () {
     post("/__gate/forget", { slug: slug }).then(function () {
       unseed();
+      if (slug === "quiet") {
+        return dropQuietOffline().then(function () {
+          openBox.hidden = true; form.hidden = false;
+          say("Your key is gone from this browser.", false);
+        });
+      }
       openBox.hidden = true; form.hidden = false;
       say("Your key is gone from this browser.", false);
     }).catch(function () { say("That did not go through. Please try again.", true); });
