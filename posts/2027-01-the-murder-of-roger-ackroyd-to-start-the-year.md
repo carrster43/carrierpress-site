@@ -3,7 +3,7 @@ title: The Murder of Roger Ackroyd, the mystery to start the year
 date: 2027-01-02
 slug: the-murder-of-roger-ackroyd-to-start-the-year
 summary: Begin the reading year with Agatha Christie's The Murder of Roger Ackroyd, the 1926 mystery readers have argued about for a century, and how to read it fresh.
-draft: true
+draft: false
 ---
 
 The decorations are down, the diary is new, and the year has not yet asked anything of you. Give
