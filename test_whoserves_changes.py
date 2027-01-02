@@ -529,6 +529,110 @@ class StatewideMetadataTests(unittest.TestCase):
         self.assertEqual(texas["sourceUrl"], "https://www.texasattorneygeneral.gov/about-office")
 
 
+def _person_urls(holder):
+    contact = holder.get("contact") if isinstance(holder.get("contact"), dict) else {}
+    return " ".join(
+        str(value)
+        for value in (holder.get("photo"), holder.get("url"), contact.get("email"), contact.get("form"))
+        if value
+    ).lower()
+
+
+def _surname(name):
+    parts = [part for part in __import__("re").findall(r"[A-Za-z']+", name or "") if part]
+    return parts[-1].lower() if parts else ""
+
+
+class HolderReplacementTests(unittest.TestCase):
+    def setUp(self):
+        import apply_published_changes as apc
+        self.apc = apc
+        self.tmp = pathlib.Path(tempfile.mkdtemp())
+        self.saved = (apc.LIVE, apc.STATEWIDE, apc.MIRROR)
+        apc.LIVE = self.tmp / "officeholders.json"
+        apc.STATEWIDE = self.tmp / "statewide.json"
+        apc.MIRROR = self.tmp / "mirror.json"
+        apc.LIVE.write_bytes((FIXTURES / "officeholders.json").read_bytes())
+        apc.STATEWIDE.write_bytes((FIXTURES / "statewide.json").read_bytes())
+        apc.MIRROR.write_bytes(apc.LIVE.read_bytes())
+
+    def tearDown(self):
+        self.apc.LIVE, self.apc.STATEWIDE, self.apc.MIRROR = self.saved
+        shutil.rmtree(self.tmp)
+
+    def test_applying_a_change_drops_the_previous_holder_from_contact_urls(self):
+        now = datetime(2027, 1, 1, 18, 30, tzinfo=timezone.utc)
+        self.assertTrue(self.apc.apply(now))
+        officeholders = json.loads(self.apc.LIVE.read_text(encoding="utf-8"))
+        statewide = json.loads(self.apc.STATEWIDE.read_text(encoding="utf-8"))
+        nc = officeholders["seats"]["sldl:nc:105"][0]
+        self.assertEqual(nc["name"], "Ken McCool")
+        self.assertNotIn("cotham", _person_urls(nc))
+        self.assertNotIn("photo", nc)
+        self.assertNotIn("email", nc.get("contact") or {})
+        iowa = officeholders["seats"]["sldl:ia:1"][0]
+        change = next(c for c in wc.load_changes() if c["seat"] == "sldl:ia:1")
+        self.assertEqual(iowa["name"], change["newName"])
+        self.assertNotIn(_surname(change["oldName"]), _person_urls(iowa))
+        michigan = statewide_row(statewide, "mi", "governor")
+        texas = statewide_row(statewide, "tx", "attorney_general")
+        self.assertEqual(michigan["holder"]["name"], "Jocelyn Benson")
+        self.assertNotIn("whitmer", _person_urls(michigan["holder"]))
+        self.assertNotIn("photo", michigan["holder"])
+        self.assertEqual(texas["holder"]["name"], "Nathan Johnson")
+        self.assertNotIn("paxton", _person_urls(texas["holder"]))
+        self.assertNotIn("photo", texas["holder"])
+
+    def test_congress_successors_do_not_keep_the_previous_member_contact(self):
+        before = datetime(2027, 1, 3, 16, 59, tzinfo=timezone.utc)
+        after = datetime(2027, 1, 3, 17, 5, tzinfo=timezone.utc)
+        self.apc.apply(before)
+        officeholders = json.loads(self.apc.LIVE.read_text(encoding="utf-8"))
+        self.assertEqual(officeholders["seats"]["rep:al:1"][0]["name"], "Barry Moore")
+        self.apc.apply(after)
+        officeholders = json.loads(self.apc.LIVE.read_text(encoding="utf-8"))
+        house = officeholders["seats"]["rep:al:1"][0]
+        senate = officeholders["seats"]["sen:al"][1]
+        self.assertEqual(house["name"], "Jerry L. Carl")
+        self.assertEqual(senate["name"], "Barry Moore")
+        self.assertNotIn("moore", _person_urls(house))
+        self.assertNotIn("tuberville", _person_urls(senate))
+        self.assertNotIn("photo", house)
+        self.assertNotIn("photo", senate)
+        self.assertNotIn("M001212", json.dumps(house))
+        self.assertEqual(house.get("url"), "https://clerk.house.gov/members")
+        self.assertEqual(senate.get("url"), "https://www.senate.gov/senators/")
+        self.assertEqual(officeholders["seats"]["sen:al"][0]["name"], "Katie Boyd Britt")
+
+
+class MissingContactFallbackTests(unittest.TestCase):
+    def test_officials_card_omits_missing_email_photo_and_profile(self):
+        html = make_officials.seat_card(
+            "Governor",
+            {"name": "Incoming Holder", "party": "I"},
+        )
+        self.assertIn("Incoming Holder", html)
+        self.assertNotIn("mailto:", html)
+        self.assertNotIn("<img", html)
+        self.assertNotIn("<a ", html)
+        self.assertNotIn("href=\"\"", html)
+
+    def test_officials_card_prints_email_only_when_one_is_present(self):
+        html = make_officials.seat_card(
+            "US Representative",
+            {
+                "name": "Incoming Holder",
+                "url": "https://clerk.house.gov/members",
+                "photo": "",
+                "contact": {"email": "", "phone": ""},
+            },
+        )
+        self.assertIn("https://clerk.house.gov/members", html)
+        self.assertNotIn("mailto:", html)
+        self.assertNotIn("<img", html)
+        self.assertNotIn("href=\"\"", html)
+
+
 class PublishWorkflowTests(unittest.TestCase):
     def test_due_changes_workflow_stages_every_published_data_path(self):
         import apply_published_changes as apc
@@ -548,6 +652,21 @@ class PublishWorkflowTests(unittest.TestCase):
         ]
         for path in paths:
             self.assertIn(path, staged, path)
+
+    def test_due_changes_workflow_keeps_hourly_cron_and_adds_january_3_slots(self):
+        root = pathlib.Path(__file__).resolve().parent
+        workflow = (root / ".github" / "workflows" / "whoserves-due-changes.yml").read_text(encoding="utf-8")
+        self.assertIn('cron: "23 * * * *"', workflow)
+        self.assertIn('cron: "7 17 3 1 *"', workflow)
+        for line in (
+            'cron: "12 18 3 1 *"',
+            'cron: "18 19 3 1 *"',
+            'cron: "27 20 3 1 *"',
+            'cron: "33 21 3 1 *"',
+            'cron: "38 22 3 1 *"',
+            'cron: "44 23 3 1 *"',
+        ):
+            self.assertIn(line, workflow)
 
 
 if __name__ == "__main__":

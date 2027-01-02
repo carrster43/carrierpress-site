@@ -330,8 +330,11 @@ def seat_card(role, holder, source=None, note=None, seat=None, index=None):
     else:
         name = holder.get("name", "")
         url = holder.get("url")
+        # A missing profile URL is omitted. A missing photo or email is not
+        # rendered at all: these cards never print a portrait or a mailto.
+        linked = isinstance(url, str) and url.startswith("https://")
         out.append('<p class="who">%s</p>'
-                   % ('<a href="%s" rel="noopener">%s</a>' % (e(url), e(name)) if url else e(name)))
+                   % ('<a href="%s" rel="noopener">%s</a>' % (e(url), e(name)) if linked else e(name)))
         bits = []
         party = PARTY.get(holder.get("party"))
         if party:
@@ -343,13 +346,15 @@ def seat_card(role, holder, source=None, note=None, seat=None, index=None):
             bits.append("interim")
         if holder.get("since"):
             bits.append("since %s" % e(pretty_date(holder["since"])))
-        contact = holder.get("contact") or {}
-        if contact.get("phone"):
-            bits.append(e(contact["phone"]))
+        contact = holder.get("contact") if isinstance(holder.get("contact"), dict) else {}
+        phone = str(contact.get("phone") or "").strip()
+        if phone:
+            bits.append(e(phone))
         if bits:
             out.append('<p class="meta">%s</p>' % " &middot; ".join(bits))
-        if contact.get("address"):
-            out.append('<p class="meta">%s</p>' % e(contact["address"]))
+        address = str(contact.get("address") or "").strip()
+        if address:
+            out.append('<p class="meta">%s</p>' % e(address))
     if source:
         pub, when = source
         out.append('<p class="src">Source: %s, checked %s</p>' % (e(pub), e(when)))

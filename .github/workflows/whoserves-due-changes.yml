@@ -20,6 +20,15 @@ on:
     # every change that is already due, not only the change for this hour.
     - cron: "23 * * * *"
     - cron: "7 17 3 1 *"
+    # Hourly runs are often skipped. Extra 3 January 2027 slots cover
+    # 17:00-23:59 UTC (11 AM-6 PM CT) so the Congress publish is likely
+    # to land in that window. Minutes stay off the hour.
+    - cron: "12 18 3 1 *"
+    - cron: "18 19 3 1 *"
+    - cron: "27 20 3 1 *"
+    - cron: "33 21 3 1 *"
+    - cron: "38 22 3 1 *"
+    - cron: "44 23 3 1 *"
   workflow_dispatch:
 
 permissions:

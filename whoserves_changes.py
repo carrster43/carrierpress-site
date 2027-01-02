@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import json
 import pathlib
+import re
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
@@ -97,23 +98,168 @@ def displayed_name(change: dict, now: datetime) -> str:
     return change["newName"] if is_effective(change, now) else change["oldName"]
 
 
+# Person-specific holder keys. A scheduled change that names a successor must
+# not keep the previous person's values for these.
+PERSON_HOLDER_KEYS = ("url", "photo", "bio", "since", "interim", "email", "phone")
+PERSON_CONTACT_KEYS = (
+    "email", "phone", "address", "form", "districtPhone", "districtAddress",
+    "twitter", "facebook", "instagram", "youtube",
+)
+DISTRICT_MAILBOX = re.compile(r"^[a-z]{1,6}\d{1,3}@", re.I)
+NAME_TOKEN = re.compile(r"[A-Za-z']+")
+
+# Non-personal directories used when a change names a successor but does not
+# give that person's own profile URL. Never used as a photo or email.
+FEDERAL_DIRECTORY = {
+    "sen": "https://www.senate.gov/senators/",
+    "rep": "https://clerk.house.gov/members",
+}
+
+
+def _name_tokens(name: str) -> list[str]:
+    return [token.lower() for token in NAME_TOKEN.findall(name or "") if len(token) >= 3]
+
+
+def _person_blob(holder: dict | None) -> str:
+    if not isinstance(holder, dict):
+        return ""
+    contact = holder.get("contact") if isinstance(holder.get("contact"), dict) else {}
+    parts = [holder.get(key) for key in PERSON_HOLDER_KEYS]
+    parts.extend(contact.get(key) for key in PERSON_CONTACT_KEYS)
+    return " ".join(str(part) for part in parts if part).lower()
+
+
+def holder_carries_previous(holder: dict | None, change: dict) -> bool:
+    """True when this record still identifies the outgoing holder."""
+    if not isinstance(holder, dict):
+        return False
+    old_holder = change.get("oldHolder")
+    if isinstance(old_holder, dict):
+        for key in ("url", "photo", "email"):
+            old_value = old_holder.get(key)
+            if old_value and holder.get(key) == old_value:
+                return True
+        old_contact = old_holder.get("contact") if isinstance(old_holder.get("contact"), dict) else {}
+        contact = holder.get("contact") if isinstance(holder.get("contact"), dict) else {}
+        for key in PERSON_CONTACT_KEYS:
+            if old_contact.get(key) and contact.get(key) == old_contact.get(key):
+                return True
+    blob = _person_blob(holder)
+    if not blob:
+        return False
+    new_tokens = set(_name_tokens(change.get("newName") or ""))
+    for token in _name_tokens(change.get("oldName") or ""):
+        if token in new_tokens:
+            continue
+        if token in blob:
+            return True
+        if len(token) >= 5 and token[:4] in blob:
+            return True
+    return False
+
+
+def _office_level_contact(holder: dict | None, change: dict) -> dict:
+    """Keep only contact values that belong to the seat, not the previous person."""
+    contact = holder.get("contact") if isinstance(holder, dict) and isinstance(holder.get("contact"), dict) else {}
+    kept = {}
+    email = str(contact.get("email") or "")
+    if email and DISTRICT_MAILBOX.match(email) and not holder_carries_previous({"contact": {"email": email}}, change):
+        kept["email"] = email
+    address = str(contact.get("address") or "")
+    lowered = address.lower()
+    if address and "room" not in lowered and ("capitol" in lowered or "statehouse" in lowered or "state house" in lowered):
+        if not holder_carries_previous({"contact": {"address": address}}, change):
+            kept["address"] = address
+    return kept
+
+
+def _overlay_fields(holder: dict, change: dict) -> dict:
+    fields = change.get("fields") or {}
+    for key, value in fields.items():
+        if key == "contact" and isinstance(value, dict):
+            contact = dict(holder.get("contact") or {})
+            for contact_key, contact_value in value.items():
+                if contact_value is None:
+                    contact.pop(contact_key, None)
+                else:
+                    contact[contact_key] = contact_value
+            if contact:
+                holder["contact"] = contact
+            else:
+                holder.pop("contact", None)
+            continue
+        if value is None:
+            holder.pop(key, None)
+        else:
+            holder[key] = value
+    if change.get("party") is not None:
+        holder["party"] = change["party"]
+    return holder
+
+
+def replacement_holder(holder: dict | None, change: dict) -> dict:
+    """Build the successor record without the previous holder's personal fields."""
+    updated = {"name": change["newName"]}
+    if isinstance(holder, dict) and holder.get("src"):
+        updated["src"] = holder["src"]
+    contact = _office_level_contact(holder, change)
+    if contact:
+        updated["contact"] = contact
+    seat = str(change.get("seat") or "")
+    prefix = seat.split(":", 1)[0]
+    fallback = FEDERAL_DIRECTORY.get(prefix)
+    if fallback:
+        updated["url"] = fallback
+    return _overlay_fields(updated, change)
+
+
+def successor_holder(holder: dict | None, change: dict) -> dict:
+    """Show the incoming holder, replacing leftover personal fields when needed."""
+    incoming = change["newName"]
+    already_new = isinstance(holder, dict) and holder.get("name") == incoming and not holder.get("vacant")
+    if already_new and not holder_carries_previous(holder, change):
+        updated = dict(holder)
+        return _overlay_fields(updated, change)
+    return replacement_holder(holder, change)
+
+
+def statewide_successor(holder: dict | None, change: dict) -> dict:
+    """Statewide rows carry name, url, photo, and interim on the holder."""
+    incoming = change["newName"]
+    already_new = isinstance(holder, dict) and holder.get("name") == incoming
+    if already_new and not holder_carries_previous(holder, change):
+        updated = {"name": incoming}
+        for key in ("url", "photo", "interim"):
+            if holder.get(key) is not None:
+                updated[key] = holder[key]
+        fields = change.get("fields") or {}
+        for key, value in fields.items():
+            if value is None:
+                updated.pop(key, None)
+            elif key in ("url", "photo", "interim", "name", "party"):
+                updated[key] = value
+        if change.get("party") is not None:
+            updated["party"] = change["party"]
+        return updated
+    updated = {"name": incoming}
+    fields = change.get("fields") or {}
+    for key in ("url", "photo", "interim", "party"):
+        if key in fields and fields[key] is not None:
+            updated[key] = fields[key]
+    if change.get("party") is not None:
+        updated["party"] = change["party"]
+    return updated
+
+
 def apply_to_holder(holder: dict | None, change: dict, now: datetime) -> dict | None:
     """Return the holder that should be shown for this change at `now`."""
     showing_new = is_effective(change, now)
     if showing_new:
         if change.get("vacant") or change["newName"] == "":
             return None
-        updated = dict(holder or {})
-        updated["name"] = change["newName"]
-        fields = change.get("fields") or {}
-        for key, value in fields.items():
-            if value is None:
-                updated.pop(key, None)
-            else:
-                updated[key] = value
-        if change.get("party") is not None:
-            updated["party"] = change["party"]
-        return updated
+        if str(change.get("seat") or "").startswith("statewide:"):
+            return statewide_successor(holder, change)
+        return successor_holder(holder, change)
 
     # Never early: if the base file already has the incoming name, pin the old one.
     if holder and holder.get("name") == change["newName"]:
