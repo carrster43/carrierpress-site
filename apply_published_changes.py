@@ -221,20 +221,32 @@ def apply_statewide(changes: list[dict], now: datetime) -> bool:
         if wanted:
             if current == wanted and not vacant_now:
                 # Names can already be current while the previous holder’s
-                # publisher and verification date are still on the row.
-                if (
-                    row
-                    and showing_new
-                    and not change.get("current")
-                    and _row_metadata(row) != (change["sourceUrl"], change_publisher(change), change_verified_at(change, now))
-                ):
-                    _write_change_metadata(row, change, now)
-                    dirty = True
+                # publisher, verification date, photo, or profile URL are still
+                # on the row.
+                if row and showing_new:
+                    cleaned = wc.statewide_successor(row.get("holder"), change)
+                    if cleaned != row.get("holder"):
+                        row["holder"] = cleaned
+                        dirty = True
+                    if (
+                        not change.get("current")
+                        and _row_metadata(row) != (change["sourceUrl"], change_publisher(change), change_verified_at(change, now))
+                    ):
+                        _write_change_metadata(row, change, now)
+                        dirty = True
                 elif (
                     row
                     and showing_old
                     and change.get("oldSourceUrl")
                     and _row_metadata(row) != (change.get("oldSourceUrl"), change.get("oldSourcePublisher"), change.get("oldVerifiedAt"))
+                ):
+                    _restore_old_metadata(row, change)
+                    dirty = True
+                elif (
+                    row
+                    and showing_old
+                    and isinstance(change.get("oldHolder"), dict)
+                    and row.get("holder") != change.get("oldHolder")
                 ):
                     _restore_old_metadata(row, change)
                     dirty = True
@@ -247,16 +259,19 @@ def apply_statewide(changes: list[dict], now: datetime) -> bool:
                     "verifiedAt": change_verified_at(change, now),
                 }
                 rows.append(row)
-            kept = row.get("holder") if isinstance(row.get("holder"), dict) and row["holder"].get("name") == wanted else None
-            row["holder"] = kept or {"name": wanted}
             if showing_new:
+                row["holder"] = wc.statewide_successor(row.get("holder"), change)
                 _write_change_metadata(row, change, now)
             elif showing_old:
+                kept = row.get("holder") if isinstance(row.get("holder"), dict) and row["holder"].get("name") == wanted else None
+                row["holder"] = kept or {"name": wanted}
                 if change.get("oldSourceUrl") or change.get("oldHolder"):
                     _restore_old_metadata(row, change)
                 else:
                     row["sourceUrl"] = change["sourceUrl"]
             else:
+                kept = row.get("holder") if isinstance(row.get("holder"), dict) and row["holder"].get("name") == wanted else None
+                row["holder"] = kept or {"name": wanted}
                 row["sourceUrl"] = change["sourceUrl"]
             if not row.get("sourcePublisher"):
                 # The live app refuses the whole statewide file if any row
