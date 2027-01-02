@@ -653,6 +653,21 @@ class PublishWorkflowTests(unittest.TestCase):
         for path in paths:
             self.assertIn(path, staged, path)
 
+    def test_due_changes_workflow_keeps_hourly_cron_and_adds_january_3_slots(self):
+        root = pathlib.Path(__file__).resolve().parent
+        workflow = (root / ".github" / "workflows" / "whoserves-due-changes.yml").read_text(encoding="utf-8")
+        self.assertIn('cron: "23 * * * *"', workflow)
+        self.assertIn('cron: "7 17 3 1 *"', workflow)
+        for line in (
+            'cron: "12 18 3 1 *"',
+            'cron: "18 19 3 1 *"',
+            'cron: "27 20 3 1 *"',
+            'cron: "33 21 3 1 *"',
+            'cron: "38 22 3 1 *"',
+            'cron: "44 23 3 1 *"',
+        ):
+            self.assertIn(line, workflow)
+
 
 if __name__ == "__main__":
     unittest.main()
