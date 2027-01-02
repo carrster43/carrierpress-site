@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31",
+  "updatedAt": "2027-01-02",
   "states": {
     "ak": [
       {
@@ -476,12 +476,11 @@
       {
         "key": "mayor",
         "holder": {
-          "name": "Muriel Bowser",
-          "url": "https://mayor.dc.gov/"
+          "name": "Janeese Lewis George"
         },
-        "sourceUrl": "https://mayor.dc.gov/",
-        "sourcePublisher": "Executive Office of the Mayor, District of Columbia",
-        "verifiedAt": "2026-11-24"
+        "sourceUrl": "https://electionresults.dcboe.org/Downloads/Reports/November_3_2026_General_Election_Certified_Results.pdf",
+        "sourcePublisher": "District of Columbia Board of Elections",
+        "verifiedAt": "2027-01-02"
       },
       {
         "key": "attorney_general",
@@ -3246,7 +3245,6 @@
     "al": [],
     "ca": [],
     "co": [],
-    "dc": [],
     "fl": [],
     "ga": [],
     "ks": [],
@@ -3265,6 +3263,7 @@
     "ne": [],
     "nm": [],
     "tx": [],
-    "mi": []
+    "mi": [],
+    "ia": []
   }
 }
