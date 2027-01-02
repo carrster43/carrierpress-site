@@ -27,8 +27,8 @@ Spring Bayou.
 At the bayou the Archbishop of America blesses the waters. The Gospel of the day is read.
 Then a white dove is released, a sign of the descent of the Holy Spirit.
 
-After the dove comes the cross. The Archbishop casts it into the bayou, a white wooden cross
-by press accounts, and the young men dive. They are young Orthodox Christian men ages
+After the dove comes the cross. The Archbishop casts it into the bayou, a white cross,
+and the young men dive. They are young Orthodox Christian men ages
 16 to 18. The one diver who retrieves the cross is considered blessed for the entire year.
 
 Thousands come to watch. When the dive is over, the day turns to the Glendi, the celebration
@@ -80,7 +80,7 @@ What stays with you after the last page is the family. Giorgos says it best, loo
 [**Who Wants To Be Greek?**](/books/who-wants-to-be-greek-english-narrative-edition/) is a
 warm, funny coming-of-age novel set in Tarpon Springs in the days before Epiphany and on the
 day itself. Read it before the feast and you will watch the procession with new eyes. Read it
-after, and you will want to be there next January. It is available on Amazon.
+after, and you will want to be there next January.
 
 If it leaves you wanting more of the sponge docks and the island behind them, two more
 novels come from the same world. [The Drosos Ledger](/books/the-drosos-ledger/) follows
